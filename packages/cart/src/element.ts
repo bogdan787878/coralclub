@@ -12,7 +12,8 @@
  *   free-from    порог бесплатной доставки (число в валюте корзины): полоска «ещё N до бесплатной доставки»
  *
  * Слоты (разметка сервиса со своими стилями): cart-banner (над строками), cart-extra (под строками, например
- * «Вам может понравиться»), cart-summary (вместо строк итога), cart-note (над кнопкой оформления).
+ * «Вам может понравиться»), cart-summary (вместо строк итога), cart-note (над кнопкой оформления), cart-empty (под
+ * пустой корзиной, например «Хиты продаж»).
  * Свойства: linePrice(raw) → {now, was, save, note} — цена строки по правилам сервиса; imageUrl(src) → адрес картинки;
  * lineSub(id) → подпись под названием строки (например, домен здоровья); shareLink(lines) → ссылка «Поделиться корзиной»
  * (задана — под «Оформить заказ» появляется кнопка: системное «Поделиться», иначе ссылка копируется).
@@ -186,7 +187,8 @@ export class CcCart extends HTMLElement {
     } else if (s.status === "error" && !lines.length) {
       main = `<div class="empty"><p>${esc(T.error)}</p><button class="cta wide" type="button" data-act="retry">${esc(T.retry)}</button></div>`;
     } else if (!lines.length) {
-      main = `<div class="empty">${ICON.bag}<p>${esc(T.empty)}</p>${shopLink}</div>`;
+      // под пустой корзиной — подборка магазина (слот cart-empty: хиты продаж)
+      main = `<div class="empty">${ICON.bag}<p>${esc(T.empty)}</p>${shopLink}</div><slot name="cart-empty"></slot>`;
     } else {
       const free = Number(this.getAttribute("free-from")) || 0;
       const left = Math.max(0, free - sum);

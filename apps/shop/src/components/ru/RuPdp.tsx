@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { catalogProduct, guestProductDetail, type ProductDetail } from "@coral/api";
 import { Container, Heading, Section } from "@/components/ui";
-import { RU_BASE, RU_PRODUCTS, ruProduct, ruProducts, ruTitle, type RuProduct } from "@/lib/ru/shop";
+import { RU_BASE, RU_PRODUCTS, ruName, ruProduct, ruProducts, ruVariant, type RuProduct } from "@/lib/ru/shop";
 import { DETOX_PACKS, HYDRATION_PACK } from "@/lib/ru/home";
 import { useRuMember } from "@/lib/ru/live";
 import { cityKey, useRuCity } from "@/lib/ru/city";
@@ -11,6 +11,7 @@ import shop from "@/app/(shop)/products/[slug]/page.module.css";
 import styles from "@/app/landing/product/[slug]/page.module.css";
 import { RuProductSkeleton, RuProductView } from "./RuProductView";
 import { RuCards } from "./RuCards";
+import { RuVariantPicker } from "./RuVariantPicker";
 
 /** Состав наборов главной — как на витрине (у канона он бывает другим). */
 const PACK_PARTS = new Map([HYDRATION_PACK, ...DETOX_PACKS].map((x) => [x.code, x.parts]));
@@ -40,32 +41,51 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
   }, [slug, lead]);
   const member = useRuMember();
   const city = useRuCity();
-  const [got, setGot] = useState<{ key: string; detail: ProductDetail | null } | null>(null);
+  // выбранная фасовка: из адреса (?v=артикул — ссылка из поиска), иначе главная
+  const [code, setCode] = useState<number | null>(null);
+  useEffect(() => {
+    if (!p) return;
+    const v = Number(new URLSearchParams(window.location.search).get("v"));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- адрес есть только в браузере
+    setCode(p.variants.some((x) => x.code === v) ? v : p.code);
+  }, [p]);
+  const pick = (next: number) => {
+    setCode(next);
+    const url = new URL(window.location.href);
+    if (p && next !== p.code) url.searchParams.set("v", String(next));
+    else url.searchParams.delete("v");
+    window.history.replaceState(window.history.state, "", url);
+  };
+  const cur = p && code !== null ? code : null;
+  const [got, setGot] = useState<{ key: string; slug: string; detail: ProductDetail | null } | null>(null);
   // наличие — со склада города: другой город, другой ответ
-  const key = `${slug}:${member ? "m" : "g"}:${city ? cityKey(city) : ""}`;
+  const key = `${slug}:${cur}:${member ? "m" : "g"}:${city ? cityKey(city) : ""}`;
 
   useEffect(() => {
-    if (!p || member === null || !city) return;
+    if (!p || cur === null || member === null || !city) return;
     let alive = true;
     const ask = member
       ? // цены участника — его сессия; наличие — склад города (город в сессию участника не пишем: там его корзина)
-        Promise.all([catalogProduct(p.code), guestProductDetail(String(p.code), { country: "RU", language: "ru", location: city })]).then(([mine, stock]) =>
+        Promise.all([catalogProduct(cur), guestProductDetail(String(cur), { country: "RU", language: "ru", location: city })]).then(([mine, stock]) =>
           mine && stock ? { ...mine, available: stock.available } : mine,
         )
-      : guestProductDetail(String(p.code), { country: "RU", language: "ru", location: city });
-    ask.then((detail) => alive && setGot({ key, detail }));
+      : guestProductDetail(String(cur), { country: "RU", language: "ru", location: city });
+    ask.then((detail) => alive && setGot({ key, slug, detail }));
     return () => {
       alive = false;
     };
     // city — новый объект на каждый рендер: следим за ключом
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [p, member, key]);
+  }, [p, cur, member, key]);
 
   if (!p) return null;
-  const detail = got?.key === key ? got.detail : undefined;
+  // другая фасовка грузится — пока показываем прежнюю страницу (без мигания скелетона)
+  const detail = got?.key === key ? got.detail : got?.slug === slug && got.detail ? got.detail : undefined;
 
-  const title = ruTitle(p);
-  if (detail === undefined) return <RuProductSkeleton p={p} title={title} images={p.gallery ?? p.images} backHref={`${RU_BASE}/`} />;
+  const pv = cur !== null ? ruVariant(p, cur) : p;
+  const title = ruName(p, pv.code);
+  const picker = p.variants.length > 1 && cur !== null ? <RuVariantPicker p={p} code={cur} onPick={pick} /> : undefined;
+  if (detail === undefined) return <RuProductSkeleton p={pv} title={title} images={pv.gallery ?? pv.images} backHref={`${RU_BASE}/`} picker={picker} />;
   if (detail === null) {
     return (
       <main className={shop.page}>
@@ -77,14 +97,15 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
   }
 
   const seen = new Set<string>();
-  const images = p.gallery ?? [...p.images, ...detail.pictures.map((src) => ({ src, alt: title }))].filter((i) => !seen.has(i.src) && seen.add(i.src));
+  const images = pv.gallery ?? [...pv.images, ...detail.pictures.map((src) => ({ src, alt: title }))].filter((i) => !seen.has(i.src) && seen.add(i.src));
   const { heading, list } = moreFor(p);
   return (
     <RuProductView
-      p={p}
+      p={pv}
       d={detail}
       title={title}
       images={images}
+      picker={picker}
       member={Boolean(member)}
       backHref={`${RU_BASE}/`}
       more={

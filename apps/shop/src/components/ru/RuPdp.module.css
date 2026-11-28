@@ -122,6 +122,40 @@
   line-height: 1rem;
   font-weight: var(--font-weight-medium);
 }
+/* ---------- выбор фасовки (RuVariantPicker): карточки выбора UI kit, все в ряд, без прокрутки ---------- */
+.variants {
+  display: grid;
+  gap: var(--space-16);
+  margin-top: var(--space-8);
+}
+.variants [role="radiogroup"] {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.variants [role="radiogroup"] > label {
+  flex: 1 1 0;
+  min-width: 120px;
+}
+.variants [role="radiogroup"] > label > span:first-of-type {
+  font-size: var(--text-body-long-size);
+  line-height: var(--text-body-long-line);
+}
+.variantOut {
+  color: var(--color-text-muted);
+}
+.flavors {
+  display: grid;
+  gap: var(--space-8);
+}
+.variantLabel {
+  margin: 0;
+  font-size: var(--text-body-long-size);
+  line-height: var(--text-body-long-line);
+  color: var(--color-text-muted);
+}
+.variantLabel span {
+  color: var(--color-text);
+}
 .soldOut {
   margin: var(--space-8) 0 0;
   font-size: var(--text-button-size);

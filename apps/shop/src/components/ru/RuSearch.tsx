@@ -6,7 +6,7 @@ import { createSearch, type Search, type SearchDoc } from "@coral/search";
 import { Container, Icon } from "@/components/ui";
 import { useRuPrices } from "@/lib/ru/live";
 import { searchQueryNow, setSearchQuery, useSearchQuery } from "@/lib/ru/searchQuery";
-import { RU_BASE, RU_PRODUCTS, ruProductByCode, type RuProduct } from "@/lib/ru/shop";
+import { RU_BASE, RU_PRODUCTS, ruProductByCode, ruVariant, type RuProduct } from "@/lib/ru/shop";
 import { RuCard } from "./RuCards";
 import grid from "./RuCatalog.module.css";
 import styles from "./RuSearch.module.css";
@@ -37,20 +37,26 @@ let engine: Promise<Search> | null = null;
 function loadEngine(): Promise<Search> {
   engine ??= import("../../../content/ru/search.json").then((m) => {
     const extra = new Map((m.default as Extra[]).map((e) => [e.code, e]));
-    const docs: SearchDoc[] = RU_PRODUCTS.map((p) => {
+    // фасовки (курс, 3 коробки масок, вкусы шейка) — отдельными строками: в каталоге их нет, в поиске есть
+    const docs: SearchDoc[] = RU_PRODUCTS.flatMap((p) => {
       const e = extra.get(p.code);
-      return {
-        id: String(p.code),
-        title: p.name,
-        aliases: [e?.en ?? "", ...(e?.terms ?? []), p.pack].filter(Boolean),
-        codes: p.codes.map(String),
+      const other = new Set(p.variants.filter((v) => v.code !== p.code).map((v) => v.code));
+      const doc = (id: number, title: string, pack: string, codes: number[]): SearchDoc => ({
+        id: String(id),
+        title,
+        aliases: [e?.en ?? "", ...(e?.terms ?? []), pack].filter(Boolean),
+        codes: codes.map(String),
         ingredients: e?.ingredients ?? [],
         domains: p.domains,
         phases: p.phase,
         feats: p.feat,
         forms: p.formGroup ? [p.formGroup] : [],
         text: e?.text ?? "",
-      };
+      });
+      return [
+        doc(p.code, p.name, p.pack, p.codes.filter((c) => !other.has(c))),
+        ...p.variants.filter((v) => other.has(v.code)).map((v) => doc(v.code, v.option ? v.name : p.name, v.pack, [v.code])),
+      ];
     });
     return createSearch(docs);
   });
@@ -99,7 +105,13 @@ export function RuSearch() {
 
   const result = useMemo(() => (search && q.trim() ? search.search(q) : null), [search, q]);
   const products = useMemo(() => {
-    const list = (result?.ids ?? []).map((id) => ruProductByCode(id)).filter((p): p is RuProduct => Boolean(p));
+    // строка поиска — товар в своей фасовке (подпись фасовки, цена, ссылка на неё)
+    const list = (result?.ids ?? [])
+      .map((id) => {
+        const p = ruProductByCode(id);
+        return p && ruVariant(p, Number(id));
+      })
+      .filter((p): p is RuProduct => Boolean(p));
     const sold = (p: RuProduct) => {
       const l = prices.get(p.code);
       return !l || (l.available && l.club !== null);

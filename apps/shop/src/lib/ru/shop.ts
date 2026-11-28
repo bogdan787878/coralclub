@@ -35,8 +35,23 @@ type Raw = {
   /** пэкшот на сером фоне (картинка карточки каталога сайта) */
   preview?: string;
   pictures: string[];
+  /** фасовки и вкусы (scripts/ru-variants.mjs): есть, только если выбирать есть из чего */
+  variants?: { code: number; pack: string; option: string; name: string; preview: string }[];
 };
 type Img = { src: string; alt: string };
+
+/** Фасовка товара: выбор на странице товара, отдельная строка в поиске; в каталоге — одной карточкой. */
+export type RuVariant = {
+  code: number;
+  /** подпись фасовки («1 упаковка по 10 флаконов», «3 коробки по 5 саше») */
+  pack: string;
+  /** вкус, если их несколько («Ваниль»); пусто — нет */
+  option: string;
+  /** название на сайте (у вкусов — со вкусом) */
+  name: string;
+  /** пэкшот фасовки (карточка каталога сайта) */
+  preview: string;
+};
 
 export type RuProduct = {
   slug: string;
@@ -69,6 +84,8 @@ export type RuProduct = {
   pictures: string[];
   /** галерея страницы товара по раскадровке гайда (/pdp-guide/): если есть — вместо фото карточки и сайта */
   gallery?: Img[];
+  /** фасовки (и вкусы) на выбор; пусто — выбора нет */
+  variants: RuVariant[];
 };
 
 /** Домены здоровья канона — коротко, для метки карточки и переключателя «Баланса». */
@@ -158,6 +175,15 @@ const GALLERY: Record<string, Img[]> = {
 /** «Корал-Майн Cильвер» (латинская C в названии сайта) → кириллица; лишние пробелы. */
 const fixName = (s: string) => s.replace(/C(?=[а-яё])/g, "С").replace(/\s+/g, " ").trim();
 
+/** Подписи фасовок сайта — понятнее («25 мл (5 саше*3)» → «3 коробки по 5 саше»). */
+const PACK_LABEL: Record<string, string> = {
+  "3x10 саше": "3 упаковки по 10 саше",
+  "25 мл (5 саше*3)": "3 коробки по 5 саше",
+  "В коробке 5 саше по 25 мл": "1 коробка, 5 саше",
+  "1 саше 25 мл": "1 саше",
+};
+const packLabel = (s: string) => PACK_LABEL[s] ?? s.replace(/(\d)x(\d)/g, "$1×$2");
+
 function tagOf(r: Raw): string {
   if (r.set) return "Набор";
   if (r.phase.includes("hydration")) return "Гидратация";
@@ -174,13 +200,15 @@ function fromRaw(r: Raw): RuProduct {
   // первым всегда пэкшот на сером: свой или карточка каталога сайта, за ним сцена
   const site = r.preview ? [r.preview, ...r.pictures.filter((x) => x !== r.preview)] : r.pictures;
   const images = (mine.length ? mine : site.slice(0, 2)).map((src) => ({ src, alt: name }));
+  const variants = (r.variants ?? []).map((v) => ({ ...v, pack: packLabel(v.pack), name: fixName(v.name) }));
   return {
     slug: r.slug,
     code: r.code,
     codes: r.codes.includes(r.code) ? r.codes : [r.code, ...r.codes],
     name,
     form: own.form ?? "",
-    pack: r.pack,
+    // фасовка главного артикула (у маски первая фасовка сайта — одно саше, а продаётся коробка)
+    pack: variants.find((v) => v.code === r.code)?.pack ?? r.pack,
     tag: own.tag ?? tagOf(r),
     phase: r.phase,
     domains: r.domains,
@@ -195,6 +223,7 @@ function fromRaw(r: Raw): RuProduct {
     // превью и запасной кадр сайта (полные фото — на странице товара из API)
     pictures: r.preview ? [r.preview, ...r.pictures.filter((x) => x !== r.preview)] : r.pictures,
     gallery: GALLERY[r.slug],
+    variants,
   };
 }
 
@@ -211,8 +240,33 @@ export const ruProductByCode = (code: number | string) => byCode.get(Number(code
 /** Товары по артикулам, в том же порядке; тех, что нет на витрине, — нет. */
 export const ruProducts = (codes: readonly number[]) => codes.map((c) => byCode.get(c)).filter((p): p is RuProduct => Boolean(p));
 
+/**
+ * Товар в выбранной фасовке: свой артикул (цена, наличие, корзина), подпись фасовки после названия, у другой
+ * фасовки — её пэкшот сайта. Главная фасовка (или код не из фасовок) — сам товар с подписью фасовки.
+ */
+export function ruVariant(p: RuProduct, code: number): RuProduct {
+  const v = p.variants.find((x) => x.code === code);
+  if (!v) return p;
+  const name = v.option ? v.name : p.name;
+  const form = v.pack;
+  if (code === p.code) return { ...p, name, form };
+  const images = v.preview ? [{ src: v.preview, alt: name }] : p.images;
+  return { ...p, code, name, form, images, pictures: v.preview ? [v.preview] : [], gallery: undefined, pack: v.pack };
+}
+
+/** Название товара без подписи фасовки (на странице товара фасовку выбирают отдельно); у вкуса — со вкусом. */
+export const ruName = (p: RuProduct, code = p.code) => {
+  const v = p.variants.find((x) => x.code === code);
+  return v?.option ? v.name : p.variants.length ? p.name : ruTitle(p);
+};
+
 export const ruTitle = (p: Pick<RuProduct, "name" | "form">) => (p.form ? `${p.name} – ${p.form}` : p.name);
 export const ruHref = (slug: string) => `${RU_BASE}/product/${slug}/`;
+/** Ссылка на товар в его фасовке: другая фасовка — с ?v=артикул (страница товара откроет её выбранной). */
+export const ruHrefOf = (p: Pick<RuProduct, "slug" | "code">) => {
+  const base = bySlug.get(p.slug);
+  return base && base.code !== p.code ? `${ruHref(p.slug)}?v=${p.code}` : ruHref(p.slug);
+};
 /** 10062 → «10 062 ₽», 2257.5 → «2 257,50 ₽». */
 export const rub = (n: number) =>
   new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n);

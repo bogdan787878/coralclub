@@ -7,7 +7,7 @@ import { asset } from "@/lib/asset";
 import cfLoader from "@/lib/cf-image-loader";
 import { repriceGuestCart, useRuCart } from "@/lib/ru/cart";
 import { RU_BASE, RU_CART_KEY, RU_PRODUCTS, ruProductByCode, rub, type RuProduct } from "@/lib/ru/shop";
-import { useRuMember, useRuPrices } from "@/lib/ru/live";
+import { loadRuHits, useRuMember, useRuPrices } from "@/lib/ru/live";
 import { cityKey, useRuCity } from "@/lib/ru/city";
 import { loadDelivery } from "@/lib/ru/delivery";
 import { loadShareRef, shareCartUrl } from "@/lib/ru/shareCart";
@@ -100,6 +100,9 @@ export function RuCart() {
           <div slot="cart-extra">
             <RuCartRecs />
           </div>
+          <div slot="cart-empty">
+            <RuCartHits />
+          </div>
         </cc-cart>
       ) : (
         <cc-cart
@@ -115,6 +118,9 @@ export function RuCart() {
         >
           <div slot="cart-extra">
             <RuCartRecs />
+          </div>
+          <div slot="cart-empty">
+            <RuCartHits />
           </div>
         </cc-cart>
       )}
@@ -144,6 +150,26 @@ function RuCartRecs() {
   return (
     <div className={styles.recs}>
       <RuCards products={list} title="Вам может понравиться" label="Вам может понравиться" listId="cart_recommend" />
+    </div>
+  );
+}
+
+/** Пустая корзина: «Хиты продаж» — подборка главной сайта, как на главной магазина (в наличии — первыми). */
+function RuCartHits() {
+  const [codes, setCodes] = useState<number[] | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadRuHits().then((c) => alive && setCodes(c));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  // фасовки одного товара — одна карточка
+  const list = [...new Map((codes ?? []).map((c) => ruProductByCode(c)).filter((p): p is RuProduct => Boolean(p)).map((p) => [p.code, p])).values()].slice(0, 12);
+  if (!list.length) return null;
+  return (
+    <div className={`${styles.recs} ${styles.hits}`}>
+      <RuCards products={list} title="Хиты продаж" label="Хиты продаж" listId="cart_empty_hits" availableFirst />
     </div>
   );
 }

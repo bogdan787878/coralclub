@@ -5,7 +5,7 @@ import { Carousel } from "@/components/organisms/Carousel";
 import { ProductCard } from "@/components/organisms/ProductCard";
 import { CARD_RU } from "@/components/organisms/ProductCard";
 import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
-import { ruHref, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
+import { ruHrefOf, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { useRuMember, useRuPrices, useRuSaleInfo } from "@/lib/ru/live";
 
 /** Карточка товара магазина России: цена участника, зачёркнутая обычная и тег скидки — для гостя и участника. */
@@ -53,8 +53,8 @@ export function RuCard({
         price={price}
         priceWas={was}
         priceTag={was ? tag : undefined}
-        href={ruHref(p.slug)}
-        cartHref={ruHref(p.slug)}
+        href={ruHrefOf(p)}
+        cartHref={ruHrefOf(p)}
         images={single ? p.images.slice(0, 1) : p.images /* первым всегда пэкшот на сером, и у широкой карточки */}
         cartQty={qtyOf(cart, p.code)}
         onSetQty={(next) => setRuQty(p.code, next)}

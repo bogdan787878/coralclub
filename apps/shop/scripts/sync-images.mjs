@@ -143,7 +143,7 @@ for (const abs of files) {
   console.log("ok");
 }
 
-// Фото товаров с сайта магазина России (превью карточки и один запасной кадр из content/ru/catalog.index.json) —
+// Фото товаров с сайта магазина России (превью карточки, один запасной кадр и пэкшоты фасовок из content/ru/catalog.index.json) —
 // загрузкой по URL: Cloudflare забирает картинку сам, а сайт берёт её ресайзом и в WebP/AVIF (format=auto), а не
 // полноразмерную с ru.coral.club. Ключ манифеста — адрес картинки (его же видит загрузчик next/image).
 async function uploadFromUrl(id, url) {
@@ -159,7 +159,7 @@ const ruIndex = join(ROOT, "content", "ru", "catalog.index.json");
 let remote = 0;
 try {
   const { products = [] } = JSON.parse(readFileSync(ruIndex, "utf8"));
-  const urls = [...new Set(products.flatMap((p) => [p.preview, ...(p.pictures ?? [])]).filter((u) => /^https:\/\//.test(u ?? "")))];
+  const urls = [...new Set(products.flatMap((p) => [p.preview, ...(p.pictures ?? []), ...(p.variants ?? []).map((v) => v.preview)]).filter((u) => /^https:\/\//.test(u ?? "")))];
   for (const url of urls) {
     seen.add(url);
     if (manifest.ids[url]) continue;

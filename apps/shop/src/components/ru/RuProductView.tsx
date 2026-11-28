@@ -352,6 +352,7 @@ export function RuProductView({
   member,
   backHref,
   more,
+  picker,
 }: {
   p: RuProduct;
   d: ProductDetail;
@@ -360,6 +361,8 @@ export function RuProductView({
   member: boolean;
   backHref: string;
   more?: ReactNode;
+  /** выбор фасовки (под описанием, над ценой) */
+  picker?: ReactNode;
 }) {
   const gallery = useRef<HTMLDivElement>(null);
   const buyRef = useRef<HTMLDivElement>(null);
@@ -415,6 +418,7 @@ export function RuProductView({
           <section className={styles.head}>
             <Heading className={styles.title}>{title}</Heading>
             {(d.description || p.lead) && <BodyLong muted>{d.description || p.lead}</BodyLong>}
+            {picker}
             {sold ? (
               <div className={styles.price}>
                 <span className={styles.now}>{price}</span>
@@ -572,7 +576,19 @@ export function RuProductView({
  * Пока грузятся цена и наличие — та же страница товара: фото, название и краткое описание уже известны
  * (каталог), вместо цены, кнопки, доставки и блоков — серые плашки тех же размеров. Ничего не прыгает.
  */
-export function RuProductSkeleton({ p, title, images, backHref }: { p: RuProduct; title: string; images: { src: string; alt: string }[]; backHref: string }) {
+export function RuProductSkeleton({
+  p,
+  title,
+  images,
+  backHref,
+  picker,
+}: {
+  p: RuProduct;
+  title: string;
+  images: { src: string; alt: string }[];
+  backHref: string;
+  picker?: ReactNode;
+}) {
   const gallery = useRef<HTMLDivElement>(null);
   const bar = (w: string, h: number, r = 8) => <span className={styles.skel} style={{ width: w, height: h, borderRadius: r }} />;
   return (
@@ -586,6 +602,7 @@ export function RuProductSkeleton({ p, title, images, backHref }: { p: RuProduct
           <section className={styles.head}>
             <Heading className={styles.title}>{title}</Heading>
             {p.lead && <BodyLong muted>{p.lead}</BodyLong>}
+            {picker}
             <div className={styles.price}>
               {bar("96px", 28)}
               {bar("64px", 20)}

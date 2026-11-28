@@ -33,7 +33,8 @@ function load(mode: "guest" | "member", city: RuCity, attempt = 0) {
   const key = `${mode}:${cityKey(city)}`;
   if (cache.has(key) || (attempt === 0 && loading.has(key))) return;
   loading.add(key);
-  const codes = RU_PRODUCTS.map((p) => p.code);
+  // и фасовки (цены в выборе фасовки и в поиске)
+  const codes = [...new Set(RU_PRODUCTS.flatMap((p) => [p.code, ...p.variants.map((v) => v.code)]))];
   const ask =
     mode === "member"
       ? // цены участника — его сессия (город в неё не пишем: в той же сессии его корзина), наличие — склад города
@@ -186,7 +187,8 @@ function loadRuSaleInfo(): Promise<void> {
         price: it.clubAmount,
         was: it.originalAmount,
         tag: pct ? pct.replace(/^[-–]/, "−") : `−${off}%`,
-        dates: (texts.find((t) => !/%/.test(t) && /\d/.test(t)) ?? "").replace(/\s*-\s*/, "–"),
+        // сроки акции — «23 - 30.11»; значок «Годен до: 02.27» — срок годности, не акция
+        dates: (texts.find((t) => !/%/.test(t) && /\d/.test(t) && !/годен/i.test(t)) ?? "").replace(/\s*-\s*/, "–"),
       });
     }
     saleInfo = map;
