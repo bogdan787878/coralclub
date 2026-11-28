@@ -14,22 +14,6 @@ import styles from "./RuSearch.module.css";
 /** Частые запросы — пока ничего не введено. */
 const POPULAR = ["Энергия", "Плохо сплю", "Коллаген", "Магний", "Детокс", "Иммунитет", "Для суставов", "Без глютена"];
 
-/** Интент поиска → домен каталога (плашка «Похоже, вы ищете…» ведёт туда). */
-const INTENT_DOMAIN: Record<string, string> = {
-  energy: "energy",
-  sleep: "sleep-stress",
-  immunity: "immunity",
-  digestion: "digestion-gut",
-  skin: "skin-hair-nails",
-  weight: "weight-metabolism",
-  brain: "brain-focus",
-  heart: "heart-vessels",
-  joints: "bones-joints",
-  aging: "longevity",
-  vision: "vision-eyes",
-  women: "reproductive",
-};
-
 type Extra = { code: number; en: string; terms: string[]; ingredients: string[]; text: string };
 
 /** Индекс поиска: товары каталога + то, что знает канон (content/ru/search.json — грузится только здесь). */
@@ -119,8 +103,6 @@ export function RuSearch() {
     return [...list.filter(sold), ...list.filter((p) => !sold(p))];
   }, [result, prices]);
 
-  const domainIntents = (result?.intents ?? []).filter((i) => i.kind === "domain" && INTENT_DOMAIN[i.id]);
-  const phaseIntents = (result?.intents ?? []).filter((i) => i.kind === "phase");
 
   return (
     <main className={styles.page} data-analytics-location="search">
@@ -180,23 +162,6 @@ export function RuSearch() {
               <p className={styles.note}>
                 Показываем результаты по запросу «{result.understood}»
               </p>
-            )}
-            {(domainIntents.length > 0 || phaseIntents.length > 0) && (
-              <div className={styles.block}>
-                <p className={styles.label}>Похоже, вы ищете</p>
-                <div className={styles.chips}>
-                  {domainIntents.map((i) => (
-                    <Link key={i.id} className={`${styles.chip} ${styles.chipIntent}`} href={`${RU_BASE}/catalog/?d=${INTENT_DOMAIN[i.id]}`}>
-                      {i.label} →
-                    </Link>
-                  ))}
-                  {phaseIntents.map((i) => (
-                    <Link key={i.id} className={`${styles.chip} ${styles.chipIntent}`} href={`${RU_BASE}/#phases`}>
-                      {i.label} →
-                    </Link>
-                  ))}
-                </div>
-              </div>
             )}
             {result.status === "ok" &&
               (products.length ? (
