@@ -35,6 +35,11 @@
   }
 }
 
+/* корзина на телефоне: «Оформить заказ» прилипает над нижним меню (64 px), затем встаёт в сводку */
+.ru cc-cart {
+  --cart-dock-bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 12px);
+  --cart-dock-offset: 76;
+}
 /* корзина (<cc-cart>) — на той же колонке сетки, а не в своей (1120 px) */
 @media (min-width: 1024px) {
   .ru cc-cart {

@@ -101,15 +101,35 @@ svg { display: block; }
 .sk.sq { width: 96px; height: 96px; border-radius: 12px; margin: 0; }
 @keyframes sh { to { background-position: -200% 0; } }
 
+/* телефон: «Оформить заказ» (и «Поделиться») — рядом со сводкой: прилипает к низу экрана (над нижним меню —
+   --cart-dock-bottom) и при прокрутке встаёт в низ карточки сводки, под её строки. В карточке — место под кнопки. */
+.inSum { display: none; }
+.grid { display: block; }
+.col { margin-bottom: 24px; }
+.sum { padding-bottom: calc(24px + 16px + 52px); }
+.sum.withShare { padding-bottom: calc(24px + 16px + 52px + 16px + 52px); }
+.dockCta { position: sticky; z-index: 5; bottom: var(--cart-dock-bottom, calc(16px + env(safe-area-inset-bottom, 0px)));
+  display: flex; width: calc(100% - 48px); margin: calc(-24px - 52px) 24px 0;
+  transition: box-shadow .25s var(--ease), background-color .15s var(--ease); }
+.sum.withShare + .dockCta { margin-top: calc(-24px - 52px - 16px - 52px); }
+.dockCta.floating { box-shadow: 0 8px 24px rgba(0, 32, 34, .28); }
+/* метка: кнопка дошла до своего места в карточке */
+.dockEnd { display: block; height: 0; }
+.dockEnd:last-child { margin-bottom: 24px; }
+.dockShare { display: flex; width: calc(100% - 48px); margin: 16px 24px 24px; }
+
 /* десктоп: товары и «Вам может понравиться» слева, итог справа (закреплён при прокрутке) */
 @media (min-width: 1024px) {
   .top { margin: 24px 0 16px; }
   .top h1 { font-size: 2.25rem; line-height: 2.5rem; }
   .ship { max-width: calc(100% - 360px - 48px); }
-  .grid { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+  .col { margin-bottom: 0; }
   .line { grid-template-columns: 136px 1fr; gap: 24px; padding: 24px 0; }
   .thumb { width: 136px; height: 136px; }
-  .sum { position: sticky; top: calc(var(--ru-sticky-top, 0px) + 24px); }
+  .sum, .sum.withShare { position: sticky; top: calc(var(--ru-sticky-top, 0px) + 24px); padding-bottom: 24px; }
+  .inSum { display: inline-flex; }
+  .dockCta, .dockShare, .dockEnd { display: none; }
   .cta { min-height: 56px; }
   .ghostBtn { min-height: 56px; }
   .qty { gap: 8px; padding: 4px; }

@@ -146,6 +146,28 @@ export class CcCart extends HTMLElement {
   }
   disconnectedCallback() {
     this.stop?.();
+    this.dockIO?.disconnect();
+  }
+
+  /** Телефон: «Оформить заказ» видна сразу (прилипла к низу экрана) и встаёт в сводку, когда до неё докрутили. */
+  private docked = false;
+  private dockIO?: IntersectionObserver;
+  private watchDock() {
+    this.dockIO?.disconnect();
+    const end = this.root.querySelector(".dockEnd");
+    if (!end || typeof IntersectionObserver === "undefined") return;
+    const bottom = parseFloat(getComputedStyle(this).getPropertyValue("--cart-dock-offset")) || 16;
+    this.dockIO = new IntersectionObserver(
+      ([e]) => {
+        // докрутили до конца сводки (или ниже) — кнопка на своём месте, без тени
+        const next = e.isIntersecting || e.boundingClientRect.top < 0;
+        if (next === this.docked) return;
+        this.docked = next;
+        this.root.querySelector(".dockCta")?.classList.toggle("floating", !next);
+      },
+      { rootMargin: `0px 0px -${bottom}px 0px` },
+    );
+    this.dockIO.observe(end);
   }
   attributeChangedCallback() {
     if (this.isConnected) this.render();
@@ -195,14 +217,18 @@ export class CcCart extends HTMLElement {
       const ship = free
         ? `<div class="ship"><p>${esc(left > 0 ? T.freeLeft(this.money(left)) : T.freeDone)}</p><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="${free}" aria-valuenow="${Math.min(sum, free)}"><span style="width:${Math.min(100, (sum / free) * 100).toFixed(1)}%"></span></div></div>`
         : "";
-      // итог — карточкой, как сводка заказа в оформлении: товары по обычным ценам, скидка участника, итого и кнопка
+      // «Поделиться корзиной» (если сервис дал ссылку)
+      const share = (cls: string) =>
+        this.shareFn ? `<button class="${cls}" type="button" data-act="share"${this.shareState === "busy" ? " disabled" : ""}>${esc(this.shareState === "copied" ? T.copied : T.share)}</button>` : "";
+      // итог — карточкой, как сводка заказа в оформлении: товары по обычным ценам, скидка участника, итого и кнопка.
+      // Кнопки — дважды: в карточке (веб) и рядом с ней (телефон: прилипает к низу экрана и встаёт в карточку)
       main = `<slot name="cart-banner"></slot>${ship}
         <div class="grid">
           <div class="col">
             <ul class="lines${s.busy ? " busy" : ""}">${lines.map((l) => this.line(l, T)).join("")}</ul>
             <slot name="cart-extra"></slot>
           </div>
-          <aside class="sum" aria-label="${esc(T.summary)}">
+          <aside class="sum${this.shareFn ? " withShare" : ""}" aria-label="${esc(T.summary)}">
             <h2 class="sumTitle">${esc(T.summary)}</h2>
             <slot name="cart-summary"><dl class="rows">
               <div><dt>${esc(T.goods(n))}</dt><dd>${esc(this.money(sum + saving))}</dd></div>
@@ -210,9 +236,12 @@ export class CcCart extends HTMLElement {
               <div class="total"><dt>${esc(T.total)}</dt><dd>${esc(this.money(sum))}</dd></div>
             </dl></slot>
             <slot name="cart-note"></slot>
-            <button class="cta" type="button" data-act="checkout">${esc(T.checkout)}</button>
-            ${this.shareFn ? `<button class="ghostBtn" type="button" data-act="share"${this.shareState === "busy" ? " disabled" : ""}>${esc(this.shareState === "copied" ? T.copied : T.share)}</button>` : ""}
+            <button class="cta inSum" type="button" data-act="checkout">${esc(T.checkout)}</button>
+            ${share("ghostBtn inSum")}
           </aside>
+          <button class="cta dockCta${this.docked ? "" : " floating"}" type="button" data-act="checkout">${esc(T.checkout)}</button>
+          <i class="dockEnd" aria-hidden="true"></i>
+          ${share("ghostBtn dockShare")}
         </div>`;
     }
     this.root.innerHTML = `<style>${CSS}</style>
@@ -220,6 +249,7 @@ export class CcCart extends HTMLElement {
         <header class="top"><h1>${esc(T.title)}</h1>${lines.length ? `<span class="count">${esc(T.items(n))}</span>` : ""}</header>
         ${main}
       </section>`;
+    this.watchDock();
   }
 
   /** «Поделиться корзиной»: ссылку даёт сервис; системное меню «Поделиться», иначе — в буфер обмена. */
