@@ -1,13 +1,15 @@
 "use client";
 
-import { Chip, Chips, OptionCard, OptionCards } from "@/components/ui";
+import Image from "next/image";
+import { OptionCard, OptionCards } from "@/components/ui";
 import { useRuPrices } from "@/lib/ru/live";
 import { rub, type RuProduct } from "@/lib/ru/shop";
 import styles from "./RuPdp.module.css";
 
 /**
  * Выбор фасовки на странице товара — карточки выбора UI kit (как способы доставки): подпись фасовки и цена
- * участника; у шейка — ещё вкус (чипы). Выбор меняет артикул: цену, наличие и то, что ляжет в корзину.
+ * участника; у шейка — ещё вкус (плитки: пэкшот вкуса и подпись под ним, выбранный — рамкой). Выбор меняет
+ * артикул: цену, наличие и то, что ляжет в корзину.
  */
 export function RuVariantPicker({ p, code, onPick }: { p: RuProduct; code: number; onPick: (code: number) => void }) {
   const prices = useRuPrices();
@@ -34,17 +36,25 @@ export function RuVariantPicker({ p, code, onPick }: { p: RuProduct; code: numbe
         </OptionCards>
       )}
       {flavors.length > 1 && (
-        <div className={styles.flavors}>
-          <p className={styles.variantLabel}>
-            Вкус: <span>{cur.option}</span>
-          </p>
-          <Chips aria-label="Вкус">
-            {flavors.map((v) => (
-              <Chip key={v.code} active={v.code === cur.code} aria-pressed={v.code === cur.code} onClick={() => onPick(v.code)}>
-                {v.option}
-              </Chip>
-            ))}
-          </Chips>
+        <div className={styles.flavors} role="radiogroup" aria-label="Вкус">
+          {flavors.map((v) => {
+            const on = v.code === cur.code;
+            return (
+              <button
+                key={v.code}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                className={`${styles.flavor} ${on ? styles.flavorOn : ""}`}
+                onClick={() => onPick(v.code)}
+              >
+                <span className={styles.flavorImg}>
+                  {v.preview && <Image src={v.preview} alt="" fill sizes="88px" />}
+                </span>
+                <span className={styles.flavorName}>{v.option}</span>
+              </button>
+            );
+          })}
         </div>
       )}
     </div>

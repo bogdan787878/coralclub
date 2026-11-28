@@ -410,7 +410,8 @@ export function RuProductView({
 
       <div className={styles.layout}>
         <div ref={gallery} className={styles.gallery}>
-          <LandingGallery images={images} title={title} fit="contain" zoom />
+          {/* другая фасовка — галерея заново, с первого кадра */}
+          <LandingGallery key={p.code} images={images} title={title} fit="contain" zoom />
         </div>
 
         <div className={styles.info}>

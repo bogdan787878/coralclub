@@ -169,18 +169,67 @@
 .variantOut {
   color: var(--color-text-muted);
 }
+/* вкусы: плитка — пэкшот вкуса и подпись под ним; выбранный — рамкой, как фасовка. Телефон — прокрутка вбок */
 .flavors {
-  display: grid;
+  display: flex;
   gap: var(--space-8);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--page-padding-inline, 16px));
+  padding: 2px var(--page-padding-inline, 16px);
+  scroll-padding-inline: var(--page-padding-inline, 16px);
+  scroll-snap-type: x proximity;
 }
-.variantLabel {
-  margin: 0;
-  font-size: var(--text-body-long-size);
-  line-height: var(--text-body-long-line);
-  color: var(--color-text-muted);
+.flavors::-webkit-scrollbar {
+  display: none;
 }
-.variantLabel span {
+.flavor {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  width: 104px;
+  padding: var(--space-8) var(--space-8) var(--space-12);
+  border: 1.5px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
   color: var(--color-text);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+.flavorOn {
+  border-color: var(--color-text);
+}
+.flavor:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+}
+.flavorImg {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-neutral-30);
+}
+.flavorImg img {
+  object-fit: contain;
+}
+.flavorName {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .flavors {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: -2px;
+    padding-inline: 2px;
+  }
 }
 .soldOut {
   margin: var(--space-8) 0 0;

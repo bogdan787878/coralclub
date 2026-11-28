@@ -97,7 +97,10 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
   }
 
   const seen = new Set<string>();
-  const images = pv.gallery ?? [...pv.images, ...detail.pictures.map((src) => ({ src, alt: title }))].filter((i) => !seen.has(i.src) && seen.add(i.src));
+  // фото другой фасовки — сразу её пэкшот; фото из API — только её (пока грузятся, прежние не показываем)
+  const fresh = got?.key === key;
+  const images =
+    pv.gallery ?? [...pv.images, ...(fresh ? detail.pictures : []).map((src) => ({ src, alt: title }))].filter((i) => !seen.has(i.src) && seen.add(i.src));
   const { heading, list } = moreFor(p);
   return (
     <RuProductView
