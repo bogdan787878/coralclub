@@ -233,25 +233,27 @@ export function RuRegister({
           </span>
         </div>
       ) : (
-        <div className={styles.regField}>
-          <p className={styles.authText}>Консультант — участник клуба, который вас пригласил.</p>
-          <div className={styles.regRow}>
-            <FloatInput
-              name="sponsor"
-              label="Coral ID или телефон консультанта"
-              value={sponsorQuery}
-              onChange={(v) => {
-                setSponsorQuery(v);
-                setConsultant(null);
-                setSponsorMsg("");
-              }}
-              error={bad("consultant") && !sponsorMsg}
-              hint={sponsorMsg || hint("consultant")}
-            />
-            <Button variant="secondary" type="button" onClick={lookUp} disabled={busy === "sponsor" || !sponsorQuery.trim()}>
-              {busy === "sponsor" ? "…" : "Найти"}
-            </Button>
-          </div>
+        // консультант — серым блоком, как сводка заказа; «Найти» — внутри поля (и по Enter)
+        <div className={styles.regBox}>
+          <p className={styles.regBoxText}>Консультант — участник клуба, который вас пригласил.</p>
+          <FloatInput
+            name="sponsor"
+            label="Coral ID или телефон"
+            value={sponsorQuery}
+            onChange={(v) => {
+              setSponsorQuery(v);
+              setConsultant(null);
+              setSponsorMsg("");
+            }}
+            onEnter={() => sponsorQuery.trim() && busy !== "sponsor" && lookUp()}
+            error={bad("consultant") && !sponsorMsg}
+            hint={sponsorMsg || hint("consultant")}
+            trailing={
+              <button type="button" onClick={lookUp} disabled={busy === "sponsor" || !sponsorQuery.trim()}>
+                {busy === "sponsor" ? "…" : "Найти"}
+              </button>
+            }
+          />
           {consultant && (
             <div className={styles.regSponsor}>
               {consultant.avatar && (

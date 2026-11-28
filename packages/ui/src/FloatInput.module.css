@@ -25,6 +25,46 @@
   transition: border-color 0.15s var(--ease-standard);
 }
 
+/* an action inside the field at the right (FloatInput trailing): text button «Найти» */
+.withTrailing .floatInput {
+  padding-right: 96px;
+}
+.withTrailing .floatLabel {
+  right: 96px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.trailing {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding-right: var(--space-4, 4px);
+}
+.trailing > button {
+  height: 44px;
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-button-size, 1rem);
+  line-height: var(--text-button-line, 1.5rem);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+.trailing > button:hover:not(:disabled) {
+  background: var(--color-neutral-30);
+}
+.trailing > button:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
 .floatInput::placeholder {
   color: transparent;
   transition: color 0.15s var(--ease-standard);

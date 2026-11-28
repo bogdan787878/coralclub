@@ -161,24 +161,28 @@
   text-decoration: underline;
   cursor: pointer;
 }
-.regField {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
-}
 .regErr {
   font-size: 0.8125rem;
   line-height: 1.125rem;
   color: var(--color-error, #c0392b);
 }
-.regRow {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--space-8);
-  align-items: start;
+/* консультант при регистрации — серым блоком, как сводка заказа в корзине и оформлении */
+.regBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  border-radius: var(--radius-m, 16px);
+  background: var(--color-neutral-30);
 }
-.regRow > button {
-  min-height: 56px;
+.regBoxText {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  color: var(--color-text-muted);
+}
+.regBox .regSponsor {
+  background: var(--color-neutral-white, #fff);
 }
 .regSponsor {
   display: flex;

@@ -47,7 +47,6 @@ const SLUG = {
 /** Наши картинки у товаров, чей код в магазине США другой: код России → слаг content/products. */
 const OWN = {
   80720: "hydramax-plus",
-  80380: "hydramax",
   2200: "coral-mine-silver",
   8035007: "coral-detox-plus", // коробка «Coral Detox» — состав российского Корал Детокса
   80320: "parashield",
@@ -55,8 +54,9 @@ const OWN = {
   8039009: "immunity-pack",
   80730: "womens-balance",
 };
-/** Наших картинок не брать: другой товар под тем же кодом США (Корал-Майн без серебра). */
-const NO_OWN = new Set([2220]);
+/** Наших картинок не брать: другой товар под тем же кодом США (Корал-Майн без серебра); у Гидрамакса наш кадр —
+ *  коробка Гидрамакс Плюс (берём фото сайта). */
+const NO_OWN = new Set([2220, 80380]);
 
 const json = async (url, init) => {
   const r = await fetch(url, init);
