@@ -39,7 +39,7 @@ function maskRuPhone(next: string, prev: string): string {
 /**
  * Регистрация магазина России — упрощённая, как на coralclub.ru для России: имя, фамилия, телефон, e-mail, пароль,
  * согласие (и подписка по желанию). Консультант: по пригласительной ссылке он уже известен, иначе — поиск по
- * Coral ID или телефону. Аккаунт — POST /account/register API кабинета (lib/ru/registration: registerSimple),
+ * Coral ID. Аккаунт — POST /account/register API кабинета (lib/ru/registration: registerSimple),
  * создаётся только по нажатию. После регистрации — сразу вход, перенос корзины и переход дальше, без экрана «готово».
  */
 export function RuRegister({
@@ -104,7 +104,7 @@ export function RuRegister({
     phone: phoneDigits.length !== 10 && "Введите номер полностью: +7 (900) 000-00-00",
     email: (!EMAIL_RX.test(email.trim()) && "Введите корректный e-mail") || emailTaken,
     password: !validPassword(password) && "Не короче 6 символов, хотя бы одна цифра или символ",
-    consultant: !consultant && "Найдите консультанта по Coral ID или телефону",
+    consultant: !consultant && "Найдите консультанта по Coral ID",
   };
   const bad = (k: keyof typeof errors) => tried && Boolean(errors[k]);
   const hint = (k: keyof typeof errors) => (bad(k) ? String(errors[k]) : undefined);
@@ -115,13 +115,11 @@ export function RuRegister({
     setBusy("sponsor");
     setConsultant(null);
     setSponsorMsg("");
-    const digits = q.replace(/\D/g, "");
-    // телефон — с «+» или 10–11 цифр; иначе Coral ID
-    const byPhone = q.startsWith("+") || digits.length >= 10;
-    const c = await findConsultant(byPhone ? { phone: q } : { memberId: q }).catch(() => null);
+    // консультанта ищем только по Coral ID (по телефону участника не ищем)
+    const c = await findConsultant({ memberId: q }).catch(() => null);
     setBusy("");
     if (c) setConsultant(c);
-    else setSponsorMsg("Консультант не найден. Проверьте Coral ID или телефон.");
+    else setSponsorMsg("Консультант не найден. Проверьте Coral ID.");
   };
 
   // свободен ли e-mail — через полсекунды после ввода (проверка сайта магазина)
@@ -238,7 +236,8 @@ export function RuRegister({
           <p className={styles.regBoxText}>Консультант — участник клуба, который вас пригласил.</p>
           <FloatInput
             name="sponsor"
-            label="Coral ID или телефон"
+            label="Coral ID консультанта"
+            inputMode="numeric"
             value={sponsorQuery}
             onChange={(v) => {
               setSponsorQuery(v);

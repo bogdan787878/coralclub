@@ -132,14 +132,35 @@
 .variants [role="radiogroup"] svg[aria-hidden="true"] {
   display: none;
 }
+/* телефон: карточки в ряд с прокруткой вбок, до краёв экрана; подпись и цена — через 8 px */
 .variants [role="radiogroup"] {
-  flex-wrap: wrap;
-  overflow: visible;
+  margin-inline: calc(-1 * var(--page-padding-inline, 16px));
+  padding-inline: var(--page-padding-inline, 16px);
+  scroll-padding-inline: var(--page-padding-inline, 16px);
 }
 .variants [role="radiogroup"] > label {
-  flex: 1 1 0;
-  min-width: 96px;
-  padding: var(--space-12);
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: 132px;
+  max-width: 220px;
+  justify-content: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+}
+/* веб: все фасовки видны сразу, поровну по ширине колонки */
+@media (min-width: 1024px) {
+  .variants [role="radiogroup"] {
+    margin-inline: -2px;
+    padding-inline: 2px;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .variants [role="radiogroup"] > label {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 96px;
+    max-width: none;
+  }
 }
 .variants [role="radiogroup"] > label > span:first-of-type {
   font-size: var(--text-body-long-size);
