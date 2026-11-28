@@ -85,7 +85,10 @@ export function qs(params: Record<string, unknown>): string {
  * area lives on another origin and plugs the checkout gateway in with
  * `setShopTransport` (see lib/gateway.ts): the same calls, another road.
  */
-export type ShopTransport = (url: string, init: RequestInit) => Promise<Response>;
+export type ShopTransport = ((url: string, init: RequestInit) => Promise<Response>) & {
+  /** open the shop session ahead of time (the gateway: the cart page, before «Оформить заказ») */
+  warm?: () => Promise<void>;
+};
 
 const sameOrigin: ShopTransport = (url, init) =>
   fetch(url, {
@@ -105,6 +108,11 @@ export function setShopTransport(t: ShopTransport | null): void {
 
 export function shopFetch(url: string, init: RequestInit = {}) {
   return transport(url, init);
+}
+
+/** Open the shop session ahead of time, so the checkout does not wait for it (no-op without a gateway). */
+export function warmShopSession(): void {
+  void transport.warm?.().catch(() => undefined);
 }
 
 /** GET /sv-api<path> → JSON; a non-JSON body becomes `{ error }`. */

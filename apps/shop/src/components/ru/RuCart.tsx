@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { warmShopSession } from "@coral/api/shop";
 import { asset } from "@/lib/asset";
 import cfLoader from "@/lib/cf-image-loader";
 import { repriceGuestCart, useRuCart } from "@/lib/ru/cart";
@@ -38,6 +39,13 @@ export function RuCart() {
     return () => {
       alive = false;
     };
+  }, [member]);
+  // участник: сессию на сайте магазина (через шлюз) открываем уже здесь — оформление не ждёт входа на сайт.
+  // После эффектов оболочки (она ставит шлюз) — поэтому в следующей задаче
+  useEffect(() => {
+    if (!member) return;
+    const t = setTimeout(warmShopSession, 0);
+    return () => clearTimeout(t);
   }, [member]);
   const city = useRuCity();
   const [freeFrom, setFreeFrom] = useState<number | null>(null);

@@ -58,12 +58,23 @@ export type GatewayOptions = {
 export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOptions): ShopTransport {
   const base = baseUrl.replace(/\/+$/, "");
 
+  // one session at a time: the checkout's first calls go out together — they share one login to the shop
+  const opening = new Map<string, Promise<string>>();
+
   async function session(force = false): Promise<string> {
     const token = getToken();
     const site = token ? "" : (guestSite?.() ?? "");
     const key = site ? guestKey(site) : SID_KEY;
     const have = force ? null : readSid(key);
     if (have) return have;
+    const pending = opening.get(key);
+    if (pending) return pending;
+    const p = open(token, site, key).finally(() => opening.delete(key));
+    opening.set(key, p);
+    return p;
+  }
+
+  async function open(token: string | null, site: string, key: string): Promise<string> {
     if (!token && !site) throw new GatewayError("нужно войти", 401);
     const r = token
       ? await fetch(`${base}/session`, { method: "POST", headers: { authorization: `Bearer ${token}` } })
@@ -88,7 +99,7 @@ export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOption
       },
     });
 
-  return async (url, init) => {
+  const transport: ShopTransport = async (url, init) => {
     let r = await send(url, init, false);
     if (r.status === 401) {
       // the session expired (an hour without calls): open it again, once
@@ -97,6 +108,10 @@ export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOption
     }
     return r;
   };
+  transport.warm = async () => {
+    if (getToken() || guestSite?.()) await session();
+  };
+  return transport;
 }
 
 /** Forget the shop session (sign-out). */
