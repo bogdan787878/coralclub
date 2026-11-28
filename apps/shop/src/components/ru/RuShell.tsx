@@ -71,7 +71,6 @@ export function RuShell({ children }: { children: ReactNode }) {
       : new RegExp(`^${RU_BASE}/?$`).test(path)
         ? "home"
         : "";
-  const inCheckout = path.startsWith(`${RU_BASE}/checkout`);
   const inSearch = path.startsWith(`${RU_BASE}/search`);
   const router = useRouter();
   // последняя страница перед поиском (рамка живёт между переходами внутри приложения)
@@ -151,7 +150,8 @@ export function RuShell({ children }: { children: ReactNode }) {
             <RuHeaderSearch />
           </div>
           <div slot="corner" style={{ display: "flex", alignItems: "center" }}>
-            {!inCheckout && <RuCityButton />}
+            {/* город — и в оформлении: от него доставка, пункты выдачи и склад */}
+            <RuCityButton />
             {inSearch ? (
               // в поиске лупа становится крестиком: выйти из режима поиска
               <button type="button" className={`${menu.flagBtn} ${shell.phoneOnly}`} onClick={closeSearch} aria-label="Закрыть поиск" style={{ color: "inherit" }}>
@@ -169,7 +169,7 @@ export function RuShell({ children }: { children: ReactNode }) {
       <div key={path} className={`${shell.page} ${dir > 0 ? shell.forward : shell.back}`}>
         {children}
       </div>
-      {!inCheckout && <RuCitySheet isHome={isHome} />}
+      <RuCitySheet isHome={isHome} />
     </>
   );
 }

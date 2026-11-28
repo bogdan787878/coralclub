@@ -20,7 +20,9 @@ export function RuCheckout() {
   const city = useRuCity();
   const [ready, setReady] = useState(false);
   // из корзины или со входа — с начала страницы, а не с той прокрутки, что была
-  useEffect(() => window.scrollTo(0, 0), []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
     if (member === false) router.replace(`${RU_BASE}/login/?next=${encodeURIComponent(`${RU_BASE}/checkout/`)}`);
