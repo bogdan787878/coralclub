@@ -272,51 +272,54 @@ button.row {
 }
 
 /* ---------- сертификаты (дизайн прототипа: карточка с рамкой, текст и фото) ---------- */
-/* блок сертификатов: картинка, под ней кнопка */
-.certBlock {
-  display: grid;
-  gap: var(--space-12);
-}
-.certMedia {
+/* сертификаты — баннер как на сайте магазина: фото, затемнение, по центру заголовок и ссылка на документы */
+.certBanner {
   position: relative;
-  height: 160px;
-  border-radius: 16px;
+  isolation: isolate;
   overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  padding: var(--space-32) var(--space-24);
+  text-align: center;
 }
-.certMedia img {
+.certBannerImg {
+  z-index: -2;
   object-fit: cover;
 }
-/* «Сертификат качества» — карточка-кнопка: лавровые ветви по краям надписи, золотистый цвет скидок */
-.cert {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.certBanner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(57, 68, 76);
+  opacity: 0.64;
+}
+.certBannerContent {
+  display: grid;
+  justify-items: center;
   gap: var(--space-12);
-  width: 100%;
-  min-height: 64px;
-  padding: var(--space-12) var(--space-16);
-  border: 1px solid var(--color-border-strong, rgba(0, 32, 34, 0.1));
-  border-radius: 16px;
-  background: var(--color-bg);
-  color: var(--color-special);
+}
+.certBannerTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: var(--font-weight-medium);
+  color: rgba(255, 255, 255, 0.94);
+}
+.certBannerLink {
+  padding: 0;
+  border: 0;
+  background: none;
   font: inherit;
   font-family: var(--font-sans);
-  font-size: 1rem; /* 16 */
-  line-height: 1.25rem; /* 20 */
+  font-size: 1rem;
+  line-height: 1.5rem;
   font-weight: var(--font-weight-medium);
+  color: rgba(255, 255, 255, 0.94);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-standard);
-}
-.cert:hover {
-  background: var(--color-peach-10, #faeee2);
-}
-.laurel {
-  flex: none;
-  width: 16px;
-  height: 35px;
-}
-.laurelRight {
-  transform: scaleX(-1);
 }
 
 .details {
@@ -606,7 +609,20 @@ button.row {
   .d6 { order: 6; }
   .d7 { order: 7; }
   .d8 { order: 8; grid-column: 1 / -1; }
-  .d9 { order: 9; }
+  .d9 { order: 9; grid-column: 1 / -1; }
+  .certBanner {
+    min-height: 368px;
+  }
+  .certBannerTitle {
+    font-size: 2rem;
+    line-height: 2.5rem;
+  }
+  /* описание, применение, противопоказания, хранение, форма выпуска — на вебе крупнее (16/24) */
+  .details .rich,
+  .details .block p:not(.small) {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
   /* описание — строки не длиннее ~90 знаков */
   .d3 {
     max-width: 880px;
