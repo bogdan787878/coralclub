@@ -22,6 +22,8 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const niceName = (s: string) => (s === s.toUpperCase() ? s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (_, sep: string, c: string) => sep + c.toUpperCase()) : s);
 
 export function RuLogin() {
+  // из корзины (длинная страница) — сразу к полям входа, а не к низу страницы, где стояла прокрутка
+  useEffect(() => window.scrollTo(0, 0), []);
   const member = useRuMember();
   const q = useSearchParams();
   const raw = q?.get("next") ?? "";
