@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useState } from "react";
-import { Accent, Container, Section } from "@/components/ui";
+import { Accent, Section } from "@/components/ui";
 import { HeroCarousel } from "@/components/organisms/HeroCarousel";
 import { PhaseSwitcherPills } from "@/components/organisms/PhaseSwitcherPills";
 import { SeriesFeature } from "@/components/organisms/SeriesFeature";
@@ -209,14 +209,6 @@ export function RuHome() {
         <Tail />
       </div>
 
-      <footer className={styles.footer} data-analytics-location="footer">
-        <Container>
-          <p>
-            Биологически активные добавки не являются лекарственным средством. Не заменяют разнообразное и
-            сбалансированное питание и здоровый образ жизни. Перед применением проконсультируйтесь со специалистом.
-          </p>
-        </Container>
-      </footer>
     </main>
   );
 }

@@ -221,14 +221,6 @@
   font-weight: 600;
 }
 
-.footer {
-  padding: var(--space-32) 0 var(--space-48);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  line-height: 1.125rem;
-  color: var(--color-text-muted);
-}
-
 /* ---------- город магазина: кнопка в шапке и шторка выбора ---------- */
 .cityBtn {
   display: inline-flex;

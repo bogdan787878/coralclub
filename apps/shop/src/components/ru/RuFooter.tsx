@@ -71,7 +71,7 @@ const icon = (file: string) => asset(`/images/ru/footer/${file}`);
 
 export function RuFooter() {
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-analytics-location="footer">
       <div className={styles.inner}>
         <nav className={styles.columns} aria-label="Разделы сайта Coral Club">
           {COLUMNS.map((c, i) => (
@@ -129,6 +129,12 @@ export function RuFooter() {
             </div>
           </div>
         </div>
+
+        {/* обязательное предупреждение о БАД — внизу каждой страницы */}
+        <p className={styles.note}>
+          Биологически активные добавки не являются лекарственным средством. Не заменяют разнообразное и сбалансированное питание и здоровый образ
+          жизни. Перед применением проконсультируйтесь со специалистом.
+        </p>
       </div>
     </footer>
   );
