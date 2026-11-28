@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RuShell } from "@/components/ru/RuShell";
+import { RuFooter } from "@/components/ru/RuFooter";
 import grid from "@/components/ru/RuGrid.module.css";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default function RuLayout({ children }: { children: React.ReactNode }) {
     <>
       <div className={`appShell ${grid.ru}`}>
         <RuShell>{children}</RuShell>
+        <RuFooter />
       </div>
     </>
   );
