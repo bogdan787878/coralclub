@@ -5,7 +5,7 @@ import { catalogProduct, guestProductDetail, type ProductDetail } from "@coral/a
 import { Container, Heading, Section } from "@/components/ui";
 import { RU_BASE, RU_PRODUCTS, ruName, ruProduct, ruProducts, ruVariant, type RuProduct } from "@/lib/ru/shop";
 import { DETOX_PACKS, HYDRATION_PACK } from "@/lib/ru/home";
-import { useRuMember } from "@/lib/ru/live";
+import { useRuMember, useRuPrices } from "@/lib/ru/live";
 import { cityKey, useRuCity } from "@/lib/ru/city";
 import shop from "@/app/(shop)/products/[slug]/page.module.css";
 import styles from "@/app/landing/product/[slug]/page.module.css";
@@ -40,6 +40,7 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
     return base && lead ? { ...base, lead } : base;
   }, [slug, lead]);
   const member = useRuMember();
+  const prices = useRuPrices();
   const city = useRuCity();
   // выбранная фасовка: из адреса (?v=артикул — ссылка из поиска), иначе главная
   const [code, setCode] = useState<number | null>(null);
@@ -99,13 +100,16 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
   const seen = new Set<string>();
   // фото другой фасовки — сразу её пэкшот; фото из API — только её (пока грузятся, прежние не показываем)
   const fresh = got?.key === key;
+  // другая фасовка ещё грузится — цена и наличие сразу её, из цен каталога (они есть у всех фасовок)
+  const live = prices.get(pv.code);
+  const shown = fresh || !live ? detail : { ...detail, club: live.club, retail: live.retail, available: live.available };
   const images =
     pv.gallery ?? [...pv.images, ...(fresh ? detail.pictures : []).map((src) => ({ src, alt: title }))].filter((i) => !seen.has(i.src) && seen.add(i.src));
   const { heading, list } = moreFor(p);
   return (
     <RuProductView
       p={pv}
-      d={detail}
+      d={shown}
       title={title}
       images={images}
       picker={picker}
