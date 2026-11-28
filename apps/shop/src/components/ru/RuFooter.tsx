@@ -4,11 +4,11 @@ import { asset } from "@/lib/asset";
 import styles from "./RuFooter.module.css";
 
 /**
- * Подвал магазина России — как на сайте магазина (coralclub.online): разделы со ссылками, логотип, телефон,
- * «Где купить», соцсети и приложения. Ссылки — с сайта магазина (относительные — от coralclub.online).
+ * Подвал магазина России — как на сайте магазина: разделы со ссылками, логотип, телефон, «Где купить», соцсети
+ * и приложения. Ссылки — с сайта магазина (относительные — на coralclub.ru).
  * Подписки на рассылку и значков оплаты нет.
  */
-const SITE = "https://coralclub.online";
+const SITE = "https://coralclub.ru";
 const abs = (to: string) => (/^https?:/.test(to) ? to : `${SITE}${to}`);
 
 type Link = { label: string; to: string };
