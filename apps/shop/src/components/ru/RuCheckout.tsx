@@ -38,5 +38,5 @@ export function RuCheckout() {
       </div>
     );
   }
-  return <LkCheckout base={RU_BASE} doneLink={{ href: `${RU_BASE}/`, label: "Вернуться в магазин" }} bar={false} taxNote={false} shopCity={city} />;
+  return <LkCheckout base={RU_BASE} doneLink={{ href: `${RU_BASE}/`, label: "Вернуться в магазин" }} bar={false} taxNote={false} shopCity={city} consentByButton />;
 }

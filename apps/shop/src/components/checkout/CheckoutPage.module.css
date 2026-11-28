@@ -741,6 +741,20 @@ details[open] > .sumHead svg {
   gap: var(--space-12);
 }
 
+/* согласия нажатием кнопки (магазин России): мелко, по центру, под «Перейти к оплате» — как при регистрации */
+.consentNote {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  text-align: center;
+  color: var(--color-text);
+}
+.consentNote a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .pay {
   height: 56px;
   border: none;

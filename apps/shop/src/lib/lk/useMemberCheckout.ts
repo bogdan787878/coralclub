@@ -103,7 +103,11 @@ function basketDiff(site: SiteLine[], want: Map<string, number>, names: Map<stri
   return [extra.length ? `в корзине сайта лишнее: ${extra.join(", ")}` : "", missing.length ? `не хватает: ${missing.join(", ")}` : ""].filter(Boolean).join("; ");
 }
 
-export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area: string }) {
+/**
+ * consentByButton — согласия даются нажатием кнопки оплаты (текстом под ней, как на сайте магазина России), без
+ * галочек: оферта и обработка персональных данных приняты сразу.
+ */
+export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area: string }, consentByButton = false) {
   const cart = useCart();
   // a render can run on a stale snapshot: re-read the cart once on mount
   useEffect(() => refreshCart(), []);
@@ -132,8 +136,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
   const [manual, setManual] = useState(false);
   const [picked, setPicked] = useState(false);
   const [searchText, setSearchText] = useState("");
-  const [acceptTerms, setAcceptTerms] = useState(false);
-  const [agreeData, setAgreeData] = useState(false);
+  const [acceptTerms, setAcceptTerms] = useState(consentByButton);
+  const [agreeData, setAgreeData] = useState(consentByButton);
   const { street, build } = splitStreet(address);
 
   /* ---- delivery, pick-up, payment ---- */

@@ -63,6 +63,7 @@ export function LkCheckout({
   bar = true,
   taxNote = true,
   shopCity,
+  consentByButton = false,
 }: {
   base?: string;
   doneLink?: { href: string; label: string };
@@ -72,8 +73,10 @@ export function LkCheckout({
   taxNote?: boolean;
   /** город магазина (магазин России: город из шапки) — город доставки; при самовывозе полей города нет */
   shopCity?: { city: string; area: string };
+  /** согласия — текстом под кнопкой оплаты («Нажимая…, вы принимаете…»), без галочек (магазин России) */
+  consentByButton?: boolean;
 } = {}) {
-  const c = useMemberCheckout(base, shopCity);
+  const c = useMemberCheckout(base, shopCity, consentByButton);
   const searchOn = useAddressSearchEnabled();
   const { form, delivery: d, payment: p, promoState: pr, bonusState: b, lines, money, field, attempted } = c;
   const place = Boolean(form.city);
@@ -548,6 +551,7 @@ export function LkCheckout({
               {c.totalSaving > 0 && <p className={styles.saved}>Общая экономия {money(c.totalSaving)}</p>}
             </section>
 
+            {!consentByButton && (
             <div className={styles.consents}>
               <Consent name="terms" checked={form.acceptTerms} onChange={form.setAcceptTerms} shake={c.field("terms").shake} attention={attempted && !form.acceptTerms}>
                 Принимаю{" "}
@@ -563,10 +567,27 @@ export function LkCheckout({
                 Согласен на обработку персональных данных
               </Consent>
             </div>
+            )}
 
             <button type="button" className={styles.pay} disabled={c.sending || c.ready !== "ok" || c.totalsLoading || !c.canOrder} onClick={() => void c.submit()}>
               {c.sending ? "Оформляем заказ…" : "Перейти к оплате"}
             </button>
+            {consentByButton && (
+              <p className={styles.consentNote}>
+                Нажимая «Перейти к оплате», вы принимаете{" "}
+                <a href="https://coralclub.ru/faq/terms/" target="_blank" rel="noopener noreferrer">
+                  условия оферты
+                </a>{" "}
+                и{" "}
+                <a href="https://coralclub.ru/faq/privacy/" target="_blank" rel="noopener noreferrer">
+                  политику конфиденциальности
+                </a>{" "}
+                и соглашаетесь на{" "}
+                <a href="https://coralclub.ru/faq/personalinformation/" target="_blank" rel="noopener noreferrer">
+                  обработку персональных данных
+                </a>
+              </p>
+            )}
               </>
             )}
           </div>
