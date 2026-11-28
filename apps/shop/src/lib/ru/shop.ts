@@ -240,16 +240,22 @@ export const ruProductByCode = (code: number | string) => byCode.get(Number(code
 /** Товары по артикулам, в том же порядке; тех, что нет на витрине, — нет. */
 export const ruProducts = (codes: readonly number[]) => codes.map((c) => byCode.get(c)).filter((p): p is RuProduct => Boolean(p));
 
+/** Наши фото (пэкшоты, галерея PDP) сняты с другой фасовки, чем главная: слаг → её артикул. Остальным фасовкам — фото сайта. */
+const OWN_PHOTOS_AT: Record<string, number> = {
+  // наша галерея — пакет 10 саше; «3×10 саше» (главный артикул) — фото сайта
+  "coral-mine-silver": 2201,
+};
+
 /**
- * Товар в выбранной фасовке: свой артикул (цена, наличие, корзина), подпись фасовки после названия, у другой
- * фасовки — её пэкшот сайта. Главная фасовка (или код не из фасовок) — сам товар с подписью фасовки.
+ * Товар в выбранной фасовке: свой артикул (цена, наличие, корзина), подпись фасовки после названия. Наши фото — у той
+ * фасовки, с которой они сняты (обычно главной), у других — пэкшот фасовки с сайта (и её фото из API на странице).
  */
 export function ruVariant(p: RuProduct, code: number): RuProduct {
   const v = p.variants.find((x) => x.code === code);
   if (!v) return p;
   const name = v.option ? v.name : p.name;
   const form = v.pack;
-  if (code === p.code) return { ...p, name, form };
+  if (code === (OWN_PHOTOS_AT[p.slug] ?? p.code)) return { ...p, code, name, form, pack: v.pack };
   const images = v.preview ? [{ src: v.preview, alt: name }] : p.images;
   return { ...p, code, name, form, images, pictures: v.preview ? [v.preview] : [], gallery: undefined, pack: v.pack };
 }
