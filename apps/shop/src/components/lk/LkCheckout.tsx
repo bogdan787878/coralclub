@@ -16,7 +16,7 @@ import {
 } from "@/components/checkout";
 import { Consent, FloatInput, Loader, OptionCard, OptionCards, OptionInfo, Icon } from "@/components/ui";
 import { useAddressSearchEnabled } from "@/lib/useAddressSearch";
-import { useMemberCheckout } from "@/lib/lk/useMemberCheckout";
+import { useMemberCheckout, type CheckoutStep } from "@/lib/lk/useMemberCheckout";
 import styles from "@/components/checkout/CheckoutPage.module.css";
 import extra from "@/components/checkout/CheckoutExtras.module.css";
 import own from "./LkCheckout.module.css";
@@ -64,6 +64,7 @@ export function LkCheckout({
   taxNote = true,
   shopCity,
   consentByButton = false,
+  onStep,
 }: {
   base?: string;
   doneLink?: { href: string; label: string };
@@ -75,8 +76,10 @@ export function LkCheckout({
   shopCity?: { city: string; area: string };
   /** согласия — текстом под кнопкой оплаты («Нажимая…, вы принимаете…»), без галочек (магазин России) */
   consentByButton?: boolean;
+  /** шаги оформления — для аналитики (магазин России) */
+  onStep?: (e: CheckoutStep) => void;
 } = {}) {
-  const c = useMemberCheckout(base, shopCity, consentByButton);
+  const c = useMemberCheckout(base, shopCity, consentByButton, onStep);
   const searchOn = useAddressSearchEnabled();
   const { form, delivery: d, payment: p, promoState: pr, bonusState: b, lines, money, field, attempted } = c;
   const place = Boolean(form.city);

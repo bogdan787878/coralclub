@@ -8,6 +8,7 @@ import { loadMemberCart } from "@/lib/lk/memberCart";
 import { RU_BASE } from "@/lib/ru/shop";
 import { useRuMember } from "@/lib/ru/live";
 import { useRuCity } from "@/lib/ru/city";
+import { trackRuCheckout } from "@/lib/ru/analytics";
 
 /**
  * Оформление магазина России — только для участника (механика регистрации): гостя отправляем на вход, а после
@@ -51,5 +52,5 @@ export function RuCheckout() {
       </div>
     );
   }
-  return <LkCheckout base={RU_BASE} doneLink={{ href: `${RU_BASE}/`, label: "Вернуться в магазин" }} bar={false} taxNote={false} shopCity={city} consentByButton />;
+  return <LkCheckout base={RU_BASE} doneLink={{ href: `${RU_BASE}/`, label: "Вернуться в магазин" }} bar={false} taxNote={false} shopCity={city} consentByButton onStep={trackRuCheckout} />;
 }

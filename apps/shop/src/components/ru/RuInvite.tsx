@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
 import QRCode from "qrcode";
 import { cc4 } from "@coral/api";
 import { inviteUrl } from "@/lib/ru/ref";
@@ -59,6 +60,7 @@ export function RuInvite({ memberId, accountWhy = "", onManual }: { memberId: st
 
   const shareLink = async () => {
     if (!link) return;
+    track("share", { content_type: "invite", method: typeof navigator.share === "function" ? "system" : "copy" });
     setNote("");
     if (navigator.share) {
       try {
@@ -81,6 +83,7 @@ export function RuInvite({ memberId, accountWhy = "", onManual }: { memberId: st
     return new File([blob], "coral-club-priglashenie.png", { type: "image/png" });
   };
   const shareQr = async () => {
+    track("share", { content_type: "invite_qr", method: "qr" });
     try {
       const file = await qrFile();
       if (navigator.canShare?.({ files: [file] })) {

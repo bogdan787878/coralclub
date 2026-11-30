@@ -108,7 +108,37 @@ function basketDiff(site: SiteLine[], want: Map<string, number>, names: Map<stri
  * consentByButton — согласия даются нажатием кнопки оплаты (текстом под ней, как на сайте магазина России), без
  * галочек: оферта и обработка персональных данных приняты сразу.
  */
-export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area: string }, consentByButton = false) {
+/**
+ * Шаги оформления для аналитики (её подключает тот, кто показывает оформление: магазин России). Только действия
+ * человека и результаты — автовыбор доставки и оплаты не сообщается.
+ */
+export type CheckoutStep =
+  | { step: "view"; lines: CartLine[] }
+  | { step: "load_error"; message: string }
+  | { step: "delivery_mode"; mode: "courier" | "pickup" }
+  | { step: "delivery"; id: string; name: string; type: string; pickup: boolean }
+  | { step: "pickup_point"; code: string }
+  | { step: "slot"; date: string; time: string }
+  | { step: "payment"; id: string; name: string }
+  | { step: "promo"; code: string; ok: boolean }
+  | { step: "bonus"; value: number }
+  | { step: "invalid"; fields: string[] }
+  | { step: "order"; id: string; paymentName: string; deliveryName: string; deliveryType: string; lines: CartLine[]; total: number | null; goods: number; delivery: number | null; promo: string; bonus: number }
+  | { step: "order_error"; message: string }
+  | { step: "pay_error"; id: string; message: string };
+
+export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area: string }, consentByButton = false, onStep?: (e: CheckoutStep) => void) {
+  const stepRef = useRef(onStep);
+  useEffect(() => {
+    stepRef.current = onStep;
+  });
+  const emit = (e: CheckoutStep) => {
+    try {
+      stepRef.current?.(e);
+    } catch {
+      /* аналитика не мешает заказу */
+    }
+  };
   const cart = useCart();
   // a render can run on a stale snapshot: re-read the cart once on mount
   useEffect(() => refreshCart(), []);
@@ -476,6 +506,17 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     };
   }, [ready, deliveryId, paymentId, place, country, city, region, area, promo, bonus, profileKey, pickPointParam, totalsKey]);
 
+  /* ---- analytics: the page with the cart, a cart the shop did not take ---- */
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (ready === "ok" && lines.length && !viewed.current) {
+      viewed.current = true;
+      emit({ step: "view", lines });
+    }
+    if (ready === "error") emit({ step: "load_error", message: error });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per state change
+  }, [ready]);
+
   /* ---- actions ---- */
   function applyAddress(a: ResolvedAddress) {
     const line = streetLine(country, a.street, a.houseNumber);
@@ -523,6 +564,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     // the order calculation answers 500 for an unknown code, so ask first
     const r = await api<{ result?: { DISCOUNT?: number | string } | number }>("/promo", { promo: code, deliveryId, COUNTRY: country, CITY: city, AREA: area });
     const discount = typeof r.result === "object" && r.result ? num(r.result.DISCOUNT) : 0;
+    emit({ step: "promo", code, ok: discount > 0 });
     if (discount > 0) {
       setPromo(code);
     } else {
@@ -535,6 +577,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
   const walletLimit = Math.floor(num(totals?.CW_VALUE_LIMIT) || walletHave);
   function setBonusTo(v: number) {
     const next = Math.max(0, Math.min(walletLimit, Math.floor(v)));
+    if (next !== bonus) emit({ step: "bonus", value: next });
     setBonus(next);
     setBonusDraft(next ? String(next) : "");
     if (!next) setBonusOpen(false);
@@ -600,6 +643,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     if (sending || !canOrder) return;
     const gaps = required.filter((f) => f.bad);
     if (gaps.length) {
+      emit({ step: "invalid", fields: gaps.map((g) => g.key) });
       setAttempted(true);
       pointAt(gaps[0].key);
       return;
@@ -638,15 +682,31 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         const id = String(data.result);
         announceCartChanged(); // корзина после заказа пуста: Layout перечитает её в общем меню
         setOrder({ id, paymentName: name, failed: "" });
+        emit({
+          step: "order",
+          id,
+          paymentName: name,
+          deliveryName: activeItem?.NAME ?? "",
+          deliveryType: pickup ? "pickup" : "courier",
+          lines,
+          total: shownTotal,
+          goods: goodsSum,
+          delivery: deliveryPrice,
+          promo,
+          bonus,
+        });
         const failed = await goToPayment(id, name);
+        if (failed) emit({ step: "pay_error", id, message: failed });
         setOrder({ id, paymentName: name, failed });
         setSending(false);
         return;
       }
       setError(data.error || "Магазин не принял заказ. Проверьте данные.");
+      emit({ step: "order_error", message: data.error || "order_rejected" });
     } catch (e) {
       console.error(e);
       setError("Не удалось отправить заказ. Попробуйте ещё раз.");
+      emit({ step: "order_error", message: "network" });
     }
     setSending(false);
   }
@@ -681,9 +741,35 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     form: { email, setEmail, fullName, setFullName, phone, setPhone, address, setAddress, apartment, setApartment, zip, setZip, cityDraft, setCityDraft, city, region, setRegion, needsRegion, manual, setManual, picked, setPicked, searchText, setSearchText, street, build, acceptTerms, setAcceptTerms, agreeData, setAgreeData },
     applyAddress, field, required,
     // delivery
-    delivery: { pickup, pickupNone, mode, setMode, items, activeItem, deliveryId, setDeliveryChoice, deliveryErr, deliveryLoading, deliveryFor, deliveryKey, point, pickupItems, points, pointsLoading, setPointCode, sheetOpen, setSheetOpen, mapOpen, setMapOpen, slotDays, slotDay, slotHours, setSlotDate, setSlotTime },
+    delivery: {
+      pickup, pickupNone, mode, items, activeItem, deliveryId, deliveryErr, deliveryLoading, deliveryFor, deliveryKey, point, pickupItems, points, pointsLoading, sheetOpen, setSheetOpen, mapOpen, setMapOpen, slotDays, slotDay, slotHours, setSlotDate,
+      // the member's choices (also reported to analytics)
+      setMode: (m: "courier" | "pickup") => {
+        if (m !== mode) emit({ step: "delivery_mode", mode: m });
+        setMode(m);
+      },
+      setDeliveryChoice: (id: string) => {
+        const it = [...courierItems, ...pickupItems].find((i) => i.ID === id);
+        if (id !== deliveryId) emit({ step: "delivery", id, name: it?.NAME ?? "", type: it?.TYPE ?? "", pickup });
+        setDeliveryChoice(id);
+      },
+      setPointCode: (code: string) => {
+        if (code && code !== pointCode) emit({ step: "pickup_point", code });
+        setPointCode(code);
+      },
+      setSlotTime: (t: string) => {
+        if (t && t !== slotTime) emit({ step: "slot", date: slotDate, time: t });
+        setSlotTime(t);
+      },
+    },
     // payment
-    payment: { payments, paymentId, setPaymentChoice, paymentsLoading },
+    payment: {
+      payments, paymentId, paymentsLoading,
+      setPaymentChoice: (id: string) => {
+        if (id !== paymentId) emit({ step: "payment", id, name: payments.find((x) => x.ID === id)?.NAME ?? "" });
+        setPaymentChoice(id);
+      },
+    },
     // code and bonuses
     promoState: { promoOpen, setPromoOpen, promoDraft, setPromoDraft, promo, promoMsg, applyPromo },
     bonusState: { walletHave, walletLimit, bonus, bonusOpen, setBonusOpen, bonusDraft, setBonusDraft, setBonusTo },

@@ -77,6 +77,20 @@ export function useRuPrices(): Prices {
   );
 }
 
+/**
+ * Цена и наличие артикула вне React (аналитика): из последних загруженных цен по текущему входу (гость или участник).
+ * Пока цены не загружены — undefined.
+ */
+export function ruPriceNow(code: number): Product | undefined {
+  const mode = getToken() ? "member:" : "guest:";
+  const keys = [...cache.keys()].filter((k) => k.startsWith(mode));
+  for (let i = keys.length - 1; i >= 0; i--) {
+    const p = cache.get(keys[i])?.get(code);
+    if (p) return p;
+  }
+  return undefined;
+}
+
 /* ------------------------- главная сайта: акции и хиты ------------------------- */
 
 export type RuBanner = { image: string; title: string; button: string; href: string; logo?: string };

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createSearch, type Search, type SearchDoc } from "@coral/search";
 import { Container, Icon } from "@/components/ui";
 import { useRuPrices } from "@/lib/ru/live";
+import { track, trackOnce } from "@/lib/analytics";
 import { searchQueryNow, setSearchQuery, useSearchQuery } from "@/lib/ru/searchQuery";
 import { RU_BASE, RU_PRODUCTS, ruProductByCode, ruVariant, type RuProduct } from "@/lib/ru/shop";
 import { RuCard } from "./RuCards";
@@ -103,6 +104,20 @@ export function RuSearch() {
     return [...list.filter(sold), ...list.filter((p) => !sold(p))];
   }, [result, prices]);
 
+  // запрос — `search` и `view_search_results` (или `search_no_results`), когда человек перестал печатать
+  const term = q.trim();
+  const found = result ? result.ids.length : null;
+  useEffect(() => {
+    if (!term || found === null) return;
+    const t = setTimeout(() => {
+      trackOnce(`search:${term.toLowerCase()}`, () => {
+        track("search", { search_term: term });
+        track(found ? "view_search_results" : "search_no_results", { search_term: term, results_count: found });
+      });
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [term, found]);
+
 
   return (
     <main className={styles.page} data-analytics-location="search">
@@ -142,7 +157,7 @@ export function RuSearch() {
             <p className={styles.label}>Часто ищут</p>
             <div className={styles.chips}>
               {POPULAR.map((p) => (
-                <button key={p} type="button" className={styles.chip} onClick={() => setQ(p)}>
+                <button key={p} type="button" className={styles.chip} onClick={() => (track("search_suggestion_click", { search_term: p }), setQ(p))} data-analytics-id="search_popular_chip">
                   {p}
                 </button>
               ))}
@@ -169,7 +184,7 @@ export function RuSearch() {
                   <p className={styles.count}>
                     {result.partial ? "Точных совпадений нет — похожие товары" : `Найдено: ${products.length}`}
                   </p>
-                  <ul key={result.ids.join(",")} className={`${grid.grid} ${styles.results}`} data-analytics-list="search">
+                  <ul key={result.ids.join(",")} className={`${grid.grid} ${styles.results}`} data-analytics-list="search" data-analytics-list-name="Поиск" data-analytics-list-items={products.map((p) => p.code).join(",")}>
                     {products.map((p, i) => (
                       <li key={p.code}>
                         <RuCard p={p} index={i + 1} eager={i < 4} />

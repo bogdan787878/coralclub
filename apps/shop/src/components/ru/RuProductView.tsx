@@ -233,21 +233,21 @@ function Qty({ p, member, price, was }: { p: RuProduct; member: boolean; price: 
   const qty = qtyOf(cart, p.code);
   if (qty === 0) {
     return (
-      <Button variant="primary" block onClick={() => addRu(p, member, price, was)}>
+      <Button variant="primary" block onClick={() => addRu(p, member, price, was)} data-analytics-id="pdp_add_to_cart_btn">
         В корзину
       </Button>
     );
   }
   return (
     <div className={styles.stepper} role="group" aria-label="Количество в корзине">
-      <button type="button" onClick={() => setRuQty(p.code, qty - 1)} aria-label="Убрать одну">
+      <button type="button" onClick={() => setRuQty(p.code, qty - 1)} aria-label="Убрать одну" data-analytics-id="pdp_qty_dec">
         <Icon name="minus" size={20} />
       </button>
       <span>
         {qty} в корзине
-        <Link href={`${RU_BASE}/cart/`}>Перейти</Link>
+        <Link href={`${RU_BASE}/cart/`} data-analytics-id="pdp_in_cart_btn">Перейти</Link>
       </span>
-      <button type="button" onClick={() => setRuQty(p.code, qty + 1)} aria-label="Добавить ещё">
+      <button type="button" onClick={() => setRuQty(p.code, qty + 1)} aria-label="Добавить ещё" data-analytics-id="pdp_qty_inc">
         <Icon name="plus" size={20} />
       </button>
     </div>
@@ -438,7 +438,7 @@ export function RuProductView({
           {/* доставка и наличие */}
           <section className={styles.rows}>
             <Delivery price={d.club} />
-            <button type="button" className={styles.row} onClick={() => setStockOpen(true)}>
+            <button type="button" className={styles.row} onClick={() => setStockOpen(true)} data-analytics-id="pdp_stock_btn">
               <Icon name="package" size={22} />
               <span>
                 <span className={`${styles.rowTitle} ${sold ? styles.yes : styles.no}`}>{sold ? "В наличии" : "Нет в наличии"}</span>
@@ -526,7 +526,7 @@ export function RuProductView({
                 <h2 id={`cert-${p.code}`} className={styles.certBannerTitle}>
                   Продукт имеет клиническую сертификацию
                 </h2>
-                <button type="button" className={styles.certBannerLink} onClick={() => setDocsOpen(true)}>
+                <button type="button" className={styles.certBannerLink} onClick={() => setDocsOpen(true)} data-analytics-id="pdp_docs_btn">
                   Смотреть: Сертификаты
                 </button>
               </div>

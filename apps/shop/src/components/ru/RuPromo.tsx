@@ -36,7 +36,13 @@ export function RuPromo({ title }: { title?: ReactNode } = {}) {
     >
       {(banners ?? [null, null]).map((b, i) =>
         b ? (
-          <Link key={b.href + i} className={`${styles.promo} ${single ? styles.promoWide : ""}`} href={`${RU_BASE}/catalog/?sale=${encodeURIComponent(promoSlug(b.href) || "sale")}`} data-analytics-id="promo_banner">
+          <Link key={b.href + i} className={`${styles.promo} ${single ? styles.promoWide : ""}`} href={`${RU_BASE}/catalog/?sale=${encodeURIComponent(promoSlug(b.href) || "sale")}`}
+            data-analytics-id="promo_banner"
+            data-analytics-promo={promoSlug(b.href) || "sale"}
+            data-analytics-promo-name={b.title}
+            data-analytics-creative={b.image.split("/").pop() ?? ""}
+            data-analytics-slot={`home_promo_${i + 1}`}
+          >
             <span className={styles.promoMedia}>
               {/* eslint-disable-next-line @next/next/no-img-element -- баннер с сайта магазина, внешний адрес */}
               <img src={b.image} alt="" loading={i > 1 ? "lazy" : undefined} />

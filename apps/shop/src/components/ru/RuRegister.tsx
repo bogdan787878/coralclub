@@ -5,6 +5,7 @@ import { login } from "@coral/api";
 import { Button, Checkbox, FloatInput } from "@/components/ui";
 import { moveGuestCartToMember } from "@/lib/ru/cart";
 import { savedRef } from "@/lib/ru/ref";
+import { track, trackAfterLoad } from "@/lib/analytics";
 import { EMAIL_RX, checkEmail, findConsultant, registerSimple, validPassword, type Consultant } from "@/lib/ru/registration";
 import styles from "./Ru.module.css";
 
@@ -86,6 +87,7 @@ export function RuRegister({
     findConsultant({ memberId: id })
       .then((c) => {
         if (!alive) return;
+        if (!sponsor) track("consultant_prefilled", { source: "invite", result: c ? "found" : "not_found" });
         setConsultant(c);
         setFixedSponsor(Boolean(c));
       })
@@ -117,6 +119,7 @@ export function RuRegister({
     setSponsorMsg("");
     // консультанта ищем только по Coral ID (по телефону участника не ищем)
     const c = await findConsultant({ memberId: q }).catch(() => null);
+    track("consultant_search", { result: c ? "found" : "not_found" });
     setBusy("");
     if (c) setConsultant(c);
     else setSponsorMsg("Консультант не найден. Проверьте Coral ID.");
@@ -142,13 +145,17 @@ export function RuRegister({
     e.preventDefault();
     setTried(true);
     if (Object.values(errors).some(Boolean) || !consultant) {
+      const fields = Object.entries(errors).filter(([, v]) => v).map(([k]) => k);
+      track("sign_up_error", { error_type: "validation", fields: fields.join(","), registration_type: sponsor ? "by_distributor" : "self" });
       setMsg({ text: "Проверьте поля, отмеченные красным.", bad: true });
       return;
     }
     setBusy("create");
     setMsg({ text: "Регистрируем…", bad: false });
     const r = await registerSimple({ name, surname, email, phone: phoneDigits, password, consultant: consultant.id, subscribe });
+    const kind = { method: "coral_id", registration_type: sponsor ? "by_distributor" : "self", consultant_source: fixedSponsor ? "invite" : "search", subscribe: subscribe ? "yes" : "no" };
     if (!r.ok) {
+      track("sign_up_error", { ...kind, error_type: r.exists ? "exists" : "server" });
       setBusy("");
       setMsg({ text: r.error, bad: true });
       if (r.exists && !sponsor) onLogin?.(r.memberId || email.trim());
@@ -156,6 +163,7 @@ export function RuRegister({
     }
     // регистрация вручную: новый участник создан, дистрибьютор остаётся в своём аккаунте
     if (sponsor) {
+      track("sign_up", kind);
       setBusy("");
       setMsg({ text: "", bad: false });
       setPassword("");
@@ -163,6 +171,7 @@ export function RuRegister({
       return;
     }
     // аккаунт создан — сразу входим и идём дальше, без экрана «готово»
+    track("sign_up", kind);
     onLeaving?.(true);
     const signed = await login({ login: r.memberId || email.trim(), password, country: "RU", language: "ru" });
     setPassword("");
@@ -174,6 +183,7 @@ export function RuRegister({
       return;
     }
     const moved = await moveGuestCartToMember();
+    trackAfterLoad("login", { method: "coral_id", auth_context: "after_sign_up", cart_moved: moved });
     window.location.assign(`${base}${dest ? dest(moved) : "/"}`);
   };
 

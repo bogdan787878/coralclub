@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, FloatInput, Icon, Sheet } from "@/components/ui";
 import type { CitySuggestion } from "@/lib/addressSearch";
+import { track } from "@/lib/analytics";
 
 /** Поиск городов Google — по требованию (открыли выбор города), не в общем JS страницы. */
 const loadPlaces = () => import("@/lib/addressSearch");
@@ -95,7 +96,13 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
     void detectRuCity();
     let alive = true;
     // на баннер могут не ответить — через 8 с показываем вопрос; разрешат позже — город выберется, шторка закроется
-    Promise.race([autoGeolocateRuCity().catch(() => null), new Promise((r) => setTimeout(r, 8000))]).finally(
+    const auto = autoGeolocateRuCity()
+      .then((c) => {
+        if (c) track("city_select", { city: c.city, area: c.area, method: "auto_geo" });
+        return c;
+      })
+      .catch(() => null);
+    Promise.race([auto, new Promise((r) => setTimeout(r, 8000))]).finally(
       () => alive && setGeo("done"),
     );
     return () => {
@@ -114,7 +121,10 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
   }, [shownMode, mode]);
 
   useEffect(() => {
-    const open = () => setMode("pick");
+    const open = () => {
+      track("city_picker_open", {});
+      setMode("pick");
+    };
     window.addEventListener(OPEN, open);
     return () => window.removeEventListener(OPEN, open);
   }, []);
@@ -127,11 +137,12 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
   }, []);
 
   const choose = useCallback(
-    (c: RuCity) => {
+    (c: RuCity, method: string) => {
+      track("city_select", { city: c.city, area: c.area, method, changed: city && sameCity(city, c) ? "no" : "yes" });
       chooseRuCity(c);
       close();
     },
-    [close],
+    [close, city],
   );
 
   // поиск: Google Places по сессии ввода, без ключа (или если Google отказал) — список городов
@@ -190,7 +201,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
     setMsg("");
     const c = await r.pick().catch(() => null);
     setBusy("");
-    if (c) choose(c);
+    if (c) choose(c, q ? "search" : "list");
     else setMsg("Этот город не в России — выберите город России.");
   };
 
@@ -199,7 +210,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
     setMsg("");
     try {
       const c = await cityByGeolocation();
-      if (c) choose(c);
+      if (c) choose(c, "geo_button");
       else setMsg("Похоже, вы не в России. Выберите город из списка.");
     } catch (e) {
       setMsg(
@@ -234,7 +245,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
           От города зависят наличие товаров и условия доставки.
         </p>
         <div className={styles.cityActions}>
-          <Button variant="primary" block onClick={() => choose(city)}>
+          <Button variant="primary" block onClick={() => choose(city, "confirm")}>
             Да, верно
           </Button>
           <Button variant="secondary" block onClick={() => setMode("pick")}>

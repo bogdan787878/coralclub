@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { catalogProduct, guestProductDetail, type ProductDetail } from "@coral/api";
 import { Container, Heading, Section } from "@/components/ui";
+import { track, trackOnce } from "@/lib/analytics";
+import { trackRuItem } from "@/lib/ru/analytics";
 import { RU_BASE, RU_PRODUCTS, ruName, ruProduct, ruProducts, ruVariant, type RuProduct } from "@/lib/ru/shop";
 import { DETOX_PACKS, HYDRATION_PACK } from "@/lib/ru/home";
 import { useRuMember, useRuPrices } from "@/lib/ru/live";
@@ -51,6 +53,10 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
     setCode(p.variants.some((x) => x.code === v) ? v : p.code);
   }, [p]);
   const pick = (next: number) => {
+    if (p && next !== code) {
+      const v = p.variants.find((x) => x.code === next);
+      track("select_variant", { item_id: String(next), item_group_id: String(p.code), variant_pack: v?.pack ?? "", variant_option: v?.option ?? "" });
+    }
     setCode(next);
     const url = new URL(window.location.href);
     if (p && next !== p.code) url.searchParams.set("v", String(next));
@@ -58,6 +64,12 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
     window.history.replaceState(window.history.state, "", url);
   };
   const cur = p && code !== null ? code : null;
+  // просмотр товара — и каждой выбранной фасовки (свой артикул и цена); цены могут прийти позже — ждём их
+  const priced = cur !== null && prices.has(cur);
+  useEffect(() => {
+    if (cur === null || !priced) return;
+    trackOnce(`view_item:${cur}:${window.location.pathname}`, () => trackRuItem("view_item", cur));
+  }, [cur, priced]);
   const [got, setGot] = useState<{ key: string; slug: string; detail: ProductDetail | null } | null>(null);
   // наличие — со склада города: другой город, другой ответ
   const key = `${slug}:${cur}:${member ? "m" : "g"}:${city ? cityKey(city) : ""}`;

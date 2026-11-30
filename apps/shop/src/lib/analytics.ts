@@ -33,10 +33,27 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    ym?: ((...args: unknown[]) => void) & { a?: unknown[]; l?: number };
+    ymDataLayer?: unknown[];
   }
 }
 
 const inBrowser = () => typeof window !== "undefined";
+
+/**
+ * Pages outside /landing and /friend that turn tracking on themselves (the Russian shop /ru mounts its own
+ * runtime and calls enableTracking). `metrika` — a Yandex Metrica counter that receives every event too.
+ */
+let forced = false;
+let metrikaId = 0;
+/** Parameters computed at the moment of each event (page type, signed in or not). */
+let dynamic: (() => Params) | null = null;
+export function enableTracking(opts: { metrika?: number; context?: () => Params } = {}): void {
+  forced = true;
+  if (opts.metrika) metrikaId = opts.metrika;
+  if (opts.context) dynamic = opts.context;
+}
+export const METRIKA_ID = () => metrikaId;
 
 /** Which project the page belongs to — added to every event for filtering. */
 export const landingId = () =>
@@ -48,7 +65,7 @@ export const landingId = () =>
  *  and /friend/… on GitHub Pages, /landings/<name>/… on coralclub.ru. */
 export const isLandingPage = () =>
   inBrowser() &&
-  /\/(landings?|friend)(\/|$)/.test(window.location.pathname) &&
+  (forced || /\/(landings?|friend)(\/|$)/.test(window.location.pathname)) &&
   !isCardPage();
 
 /** The page where the card number is typed: no analytics, no third-party
@@ -132,6 +149,7 @@ export function track(
   const base: Params = {
     webView: webViewFlag(),
     landing: landingId(),
+    ...(dynamic ? dynamic() : {}),
     ...context,
     ...params,
   };
@@ -153,6 +171,7 @@ export function track(
         ...(gaFlag() === "on" ? { debug_mode: true } : {}),
       });
     }
+    toMetrika(event, base, ecommerce);
   } else {
     console.info(`[analytics] ${event}`, {
       ...base,
@@ -166,8 +185,110 @@ export function identify(clubId: string): void {
   if (!isLandingPage() || !clubId) return;
   ensureGtag();
   if (gaLive() && window.gtag) {
-    window.gtag("config", GA_ID, { user_id: clubId });
+    // `set` — every later hit carries it; `config` without a second page_view
+    window.gtag("set", { user_id: clubId });
+    window.gtag("config", GA_ID, { user_id: clubId, send_page_view: false });
   }
+  if (gaLive() && metrikaId && window.ym) {
+    window.ym(metrikaId, "setUserID", clubId);
+    window.ym(metrikaId, "userParams", { UserID: clubId });
+  }
+}
+
+/* ------------------------------ Yandex Metrica ------------------------------ */
+
+/** Clicks and "seen" blocks: Metrica's own click map and Webvisor cover them, goals would only add noise. */
+const METRIKA_SKIP = new Set(["link_click", "button_click", "section_view"]);
+
+type GaItem = Record<string, unknown>;
+const toProduct = (it: GaItem, list?: unknown) => ({
+  id: it.item_id,
+  name: it.item_name,
+  price: it.price,
+  brand: it.item_brand,
+  category: [it.item_category, it.item_category2].filter(Boolean).join("/"),
+  variant: it.item_variant,
+  ...(it.quantity !== undefined ? { quantity: it.quantity } : {}),
+  ...(it.index !== undefined ? { position: it.index } : {}),
+  ...(list ? { list } : {}),
+});
+
+/** The GA4 e-commerce object in Metrica's own format (ymDataLayer, counter option `ecommerce: "ymDataLayer"`). */
+function metrikaEcommerce(event: string, e: Params): Params | null {
+  const items = (Array.isArray(e.items) ? e.items : []) as GaItem[];
+  const products = items.map((it) => toProduct(it, e.item_list_name || e.item_list_id));
+  const promo = [{ id: e.promotion_id, name: e.promotion_name, creative: e.creative_name, position: e.creative_slot }];
+  switch (event) {
+    case "view_item":
+      return { detail: { products } };
+    case "add_to_cart":
+      return { add: { products } };
+    case "remove_from_cart":
+      return { remove: { products } };
+    case "view_item_list":
+      return { impressions: products };
+    case "select_item":
+      return { click: { products } };
+    case "view_promotion":
+      return { promoView: { promotions: promo } };
+    case "select_promotion":
+      return { promoClick: { promotions: promo } };
+    case "purchase":
+      return { purchase: { actionField: { id: e.transaction_id, revenue: e.value, ...(e.shipping !== undefined ? { shipping: e.shipping } : {}) }, products } };
+    default:
+      return null;
+  }
+}
+
+function toMetrika(event: string, params: Params, ecommerce?: Params): void {
+  if (!metrikaId || !inBrowser()) return;
+  if (ecommerce) {
+    const ec = metrikaEcommerce(event, ecommerce);
+    if (ec) {
+      window.ymDataLayer = window.ymDataLayer || [];
+      window.ymDataLayer.push({ ecommerce: { currencyCode: ecommerce.currency ?? "RUB", ...ec } });
+    }
+  }
+  if (METRIKA_SKIP.has(event) || !window.ym) return;
+  const flat: Params = { ...params };
+  if (ecommerce) {
+    if (ecommerce.value !== undefined) flat.value = ecommerce.value;
+    if (ecommerce.transaction_id !== undefined) flat.order_id = ecommerce.transaction_id;
+    if (Array.isArray(ecommerce.items)) flat.items_count = ecommerce.items.length;
+  }
+  window.ym(metrikaId, "reachGoal", event, flat);
+}
+
+/* ------------------------- events across a page load ------------------------- */
+
+const PENDING = "coralclub.analytics.pending";
+
+/**
+ * For an event right before a full page load (sign-in, registration): kept in the tab's storage and sent by the
+ * next page (flushPending), so it is not lost with the old page.
+ */
+export function trackAfterLoad(event: string, params: Params = {}, ecommerce?: Params): void {
+  if (!isLandingPage()) return;
+  try {
+    const list = JSON.parse(window.sessionStorage.getItem(PENDING) ?? "[]") as unknown[];
+    list.push({ event, params, ecommerce, at: Date.now() });
+    window.sessionStorage.setItem(PENDING, JSON.stringify(list.slice(-10)));
+  } catch {
+    track(event, params, ecommerce); // no storage: try now
+  }
+}
+
+/** Sends the events the previous page left (fresh ones only: older than 10 minutes are dropped). */
+export function flushPending(): void {
+  if (!inBrowser()) return;
+  let list: { event: string; params: Params; ecommerce?: Params; at: number }[] = [];
+  try {
+    list = JSON.parse(window.sessionStorage.getItem(PENDING) ?? "[]");
+    window.sessionStorage.removeItem(PENDING);
+  } catch {
+    return;
+  }
+  for (const x of list) if (Date.now() - x.at < 600_000) track(x.event, x.params, x.ecommerce);
 }
 
 /** Runs `fn` once per `key` for the lifetime of the page. */

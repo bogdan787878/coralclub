@@ -140,11 +140,15 @@ export function refresh(local = false): Promise<void> {
 }
 
 let queue: Promise<unknown> = Promise.resolve();
+/** Для аналитики (как у гостевой корзины): `coralclub:cart:change` после того, как сервер принял изменение. */
+const changed = (detail: { type: "add" | "remove"; coralId: string; qty: number }) =>
+  detail.qty > 0 && window.dispatchEvent(new CustomEvent("coralclub:cart:change", { detail }));
 /** Изменения корзины участника идут на сервер по одному; после каждого корзина перечитывается (ответ сервера и есть правда). */
-function change(job: () => Promise<boolean>) {
+function change(job: () => Promise<boolean>, done?: { type: "add" | "remove"; coralId: string; qty: number }) {
   set({ busy: true });
   queue = queue.then(async () => {
-    await job();
+    const ok = await job();
+    if (ok && done) changed(done);
     await refresh(true);
     set({ busy: false });
   });
@@ -166,7 +170,7 @@ export function add(item: number | string | Omit<LocalLine, "qty">, qty = 1): Pr
     return Promise.resolve();
   }
   const code = Number(typeof item === "object" ? item.coralId : item);
-  return Number.isFinite(code) ? change(() => addToBasket(code, qty)) : Promise.resolve();
+  return Number.isFinite(code) ? change(() => addToBasket(code, qty), { type: "add", coralId: String(code), qty }) : Promise.resolve();
 }
 export function setQty(id: string, qty: number): Promise<void> {
   const line = state.lines.find((l) => l.id === id);
@@ -182,8 +186,9 @@ export function setQty(id: string, qty: number): Promise<void> {
   }
   const code = Number(id);
   patch(id, qty); // сразу на экране, сервер подтвердит
-  if (qty <= 0) return change(() => removeFromBasket(code));
-  return change(() => (diff > 0 ? addToBasket(code, diff) : decreaseInBasket(code, -diff)));
+  const done = { type: diff > 0 ? ("add" as const) : ("remove" as const), coralId: id, qty: Math.abs(diff) };
+  if (qty <= 0) return change(() => removeFromBasket(code), done);
+  return change(() => (diff > 0 ? addToBasket(code, diff) : decreaseInBasket(code, -diff)), done);
 }
 export function remove(id: string): Promise<void> {
   return setQty(id, 0);

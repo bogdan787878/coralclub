@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { track } from "@/lib/analytics";
 import { Button, Container, Heading, Icon, OptionCard, OptionCards, Sheet } from "@/components/ui";
 import { DOMAIN_ICONS } from "@/components/organisms/domainIcons";
 import { loadRuBanners, loadRuSale, promoSlug, useRuPrices, type RuBanner } from "@/lib/ru/live";
@@ -66,8 +67,13 @@ export function RuCatalog() {
     }
   }, []);
 
+  /** Фильтр или сортировка, выбранные человеком (не из адреса). */
+  const filterEvent = (filter_type: string, filter_value: string, on = true) =>
+    track(filter_type === "sort" ? "catalog_sort" : "catalog_filter", { filter_type, filter_value, filter_on: on ? "yes" : "no" });
+
   const pick = (id: string) => {
     const next = id === domain ? "" : id;
+    filterEvent("domain", next || id, Boolean(next));
     setDomain(next);
     setForms([]);
     setFeats([]);
@@ -114,7 +120,7 @@ export function RuCatalog() {
         <div className={styles.facet}>
           <span className={styles.facetName}>Форма</span>
           {formFacet.map(([v, n]) => (
-            <button key={v} type="button" aria-pressed={forms.includes(v)} className={`${styles.chip} ${forms.includes(v) ? styles.chipOn : ""}`} onClick={() => setForms((x) => toggle(x, v))}>
+            <button key={v} type="button" aria-pressed={forms.includes(v)} className={`${styles.chip} ${forms.includes(v) ? styles.chipOn : ""}`} onClick={() => (filterEvent("form", v, !forms.includes(v)), setForms((x) => toggle(x, v)))}>
               {v} <span>{n}</span>
             </button>
           ))}
@@ -124,7 +130,7 @@ export function RuCatalog() {
         <div className={styles.facet}>
           <span className={styles.facetName}>Особенности</span>
           {featFacet.map(([v, n]) => (
-            <button key={v} type="button" aria-pressed={feats.includes(v)} className={`${styles.chip} ${feats.includes(v) ? styles.chipOn : ""}`} onClick={() => setFeats((x) => toggle(x, v))}>
+            <button key={v} type="button" aria-pressed={feats.includes(v)} className={`${styles.chip} ${feats.includes(v) ? styles.chipOn : ""}`} onClick={() => (filterEvent("feature", v, !feats.includes(v)), setFeats((x) => toggle(x, v)))}>
               {v} <span>{n}</span>
             </button>
           ))}
@@ -134,7 +140,7 @@ export function RuCatalog() {
   );
 
   const grid = shown.length ? (
-    <ul className={styles.grid} data-analytics-list={sale ? "catalog_sale" : `catalog_${domain || "all"}`}>
+    <ul className={styles.grid} data-analytics-list={sale ? "catalog_sale" : `catalog_${domain || "all"}`} data-analytics-list-name={sale ? "Акция" : title} data-analytics-list-items={shown.map((p) => p.code).join(",")}>
       {shown.map((p, i) => (
         <li key={p.code}>
           <RuCard p={p} index={i + 1} eager={i < 4} />
@@ -243,6 +249,7 @@ export function RuCatalog() {
               name="sort"
               checked={sort === x.id}
               onChange={() => {
+                filterEvent("sort", x.id);
                 setSort(x.id);
                 close();
               }}

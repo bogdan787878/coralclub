@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { cc4, login, logout } from "@coral/api";
 import { Button, FloatInput } from "@/components/ui";
+import { track, trackAfterLoad, trackOnce } from "@/lib/analytics";
 import { moveGuestCartToMember } from "@/lib/ru/cart";
 import { RU_BASE } from "@/lib/ru/shop";
 import { useRuMember } from "@/lib/ru/live";
@@ -49,6 +50,12 @@ export function RuLogin() {
   const [leaving, setLeaving] = useState(false);
   const goCheckout = raw !== "" && checkout;
 
+  // экран входа или регистрации показан гостю (из корзины — это шаг оформления)
+  useEffect(() => {
+    if (member !== false) return;
+    trackOnce(`auth_view:${tab}`, () => track(tab === "login" ? "login_view" : "sign_up_view", { auth_context: checkout ? "checkout" : "menu", via_invite: q?.get("ref") ? "yes" : "no" }));
+  }, [member, tab, checkout, q]);
+
   // уже вошёл и пришёл из корзины — сразу в оформление
   useEffect(() => {
     if (member && goCheckout && !leaving) window.location.replace(`${base}${next}`);
@@ -88,17 +95,21 @@ export function RuLogin() {
     const r = await login({ login: user.trim(), password, country: "RU", language: "ru" });
     setPassword(""); // пароль не остаётся в форме
     if (!r.ok) {
+      track("login_error", { method: "coral_id", error_type: r.step === "auth" ? "auth" : "network", auth_context: checkout ? "checkout" : "menu" });
       setBusy(false);
       setLeaving(false);
       setMsg({ text: r.step === "auth" ? `Не удалось войти: ${r.message}` : `Нет связи с Coral Club (${r.message}).`, bad: true });
       return;
     }
     const moved = await moveGuestCartToMember();
+    // событие уйдёт со следующей страницы (эта сейчас перезагрузится)
+    trackAfterLoad("login", { method: "coral_id", auth_context: checkout ? "checkout" : "menu", cart_moved: moved });
     // новая загрузка: Layout и корзина начинают работать с корзиной участника
     window.location.assign(`${base}${dest(moved)}`);
   };
 
   const signOut = async () => {
+    trackAfterLoad("logout", {});
     setBusy(true);
     await logout();
     window.location.assign(`${base}${RU_BASE}/`);
