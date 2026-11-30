@@ -301,7 +301,8 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: #a2d24a;
+  /* зелёный по умолчанию; магазин России — золотой (--card-tag-color в RuGrid.module.css) */
+  color: var(--card-tag-color, #a2d24a);
   font-family: var(--font-sans);
   font-size: 0.875rem; /* 14 */
   line-height: 1rem; /* 16 */

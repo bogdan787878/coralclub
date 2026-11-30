@@ -173,10 +173,12 @@ export async function guestProducts(codes: string[], opts: { country: string; la
       const r = await fetch(`${cc4Base()}/catalog/products?${codes.map((c) => `products[]=${encodeURIComponent(c)}`).join("&")}`, {
         headers: { accept: "application/json", authorization: `Bearer ${token}` },
       });
-      if (r.status === 401 || r.status >= 500) {
+      if (r.status === 401) {
         store(guestKey(country, language, location), null); // сессия истекла: откроем новую, один раз
         continue;
       }
+      // сбой API (5xx): новую сессию не открываем и не повторяем — во время сбоя не добавляем ему нагрузки
+      if (r.status >= 500) return [];
       const j = (await r.json().catch(() => null)) as { data?: Parameters<typeof normalizeProduct>[0][] } | null;
       return (j?.data ?? []).map(normalizeProduct).filter((p): p is Product => !!p);
     } catch {
