@@ -225,12 +225,19 @@ export function LkCheckout({
                 value={d.pickup ? "pickup" : "courier"}
                 labels={{ courier: "Доставка", pickup: "Самовывоз" }}
                 label="Как получить заказ"
+                unavailable={d.courierNone ? "courier" : undefined}
                 onChange={(id) => {
                   d.setMode(id);
                   // самовывоз — сразу карта (пункты ищутся, пока она открывается)
                   if (id === "pickup" && form.city) d.setSheetOpen(true);
                 }}
               />
+            )}
+
+            {d.courierNone && (
+              <p className={styles.hint}>
+                Курьером в {form.city || "этот город"} магазин сейчас не доставляет — только самовывоз из пункта выдачи.
+              </p>
             )}
 
             <section className={styles.section}>

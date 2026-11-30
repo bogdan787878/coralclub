@@ -480,6 +480,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     .sort((a, b) => (a.PRICE ?? 0) - (b.PRICE ?? 0));
   const pickupItems = groups.filter((g) => g.ID === "PICK_POINT").flatMap((g) => g.ITEMS);
   const pickupNone = deliveryFor === deliveryKey && pickupItems.length === 0;
+  // магазин не возит курьером сюда (или не с онлайн-оплатой): только самовывоз — «Доставка» неактивна
+  const courierNone = deliveryFor === deliveryKey && courierItems.length === 0 && pickupItems.length > 0;
   const pickup = !pickupNone && (mode === "pickup" || (courierItems.length === 0 && pickupItems.length > 0));
   const items = pickup ? pickupItems : courierItems;
   const chosenPoint = pickup ? points.find((p) => p.CODE === pointCode) : undefined;
@@ -869,7 +871,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     applyAddress, field, required,
     // delivery
     delivery: {
-      pickup, pickupNone, mode, items, activeItem, deliveryId, deliveryErr, deliveryLoading, deliveryFor, deliveryKey, point, pickupItems, points, pointsLoading, sheetOpen, setSheetOpen, mapOpen, setMapOpen, slotDays, slotDay, slotHours, setSlotDate,
+      pickup, pickupNone, courierNone, mode, items, activeItem, deliveryId, deliveryErr, deliveryLoading, deliveryFor, deliveryKey, point, pickupItems, points, pointsLoading, sheetOpen, setSheetOpen, mapOpen, setMapOpen, slotDays, slotDay, slotHours, setSlotDate,
       // the member's choices (also reported to analytics)
       setMode: (m: "courier" | "pickup") => {
         if (m !== mode) emit({ step: "delivery_mode", mode: m });

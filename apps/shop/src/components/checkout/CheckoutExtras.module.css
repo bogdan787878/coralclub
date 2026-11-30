@@ -29,6 +29,11 @@
     0 1px 1px rgba(0, 32, 34, 0.08);
 }
 
+.switchBtn:disabled {
+  color: var(--color-text-secondary, #8a9496);
+  cursor: default;
+}
+
 .switchBtn:focus-visible {
   outline: 2px solid var(--color-action);
   outline-offset: 2px;

@@ -13,11 +13,14 @@ export function DeliveryModeSwitch({
   onChange,
   labels = { courier: "Home delivery", pickup: "Pick-up" },
   label = "How to receive your order",
+  unavailable,
 }: {
   value: DeliveryMode;
   onChange: (mode: DeliveryMode) => void;
   labels?: Record<DeliveryMode, string>;
   label?: string;
+  /** a way the shop does not offer here: shown greyed out, not selectable */
+  unavailable?: DeliveryMode;
 }) {
   return (
     <div className={styles.switch} role="radiogroup" aria-label={label}>
@@ -29,6 +32,7 @@ export function DeliveryModeSwitch({
             type="button"
             role="radio"
             aria-checked={on}
+            disabled={id === unavailable}
             className={`${styles.switchBtn} ${on ? styles.switchOn : ""}`}
             data-analytics-id={`delivery_mode_${id}`}
             onClick={() => onChange(id)}
