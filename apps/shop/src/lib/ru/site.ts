@@ -1,8 +1,9 @@
 /**
- * Сайт магазина России (coralclub.ru) через шлюз чек-аута: страница на GitHub Pages не может держать сессию
- * сайта, её держит шлюз (гостевая сессия coralclub.ru). Регистрация, расчёт доставки.
+ * Сайт магазина России (coralclub.ru): регистрация, расчёт доставки. На тестовом стенде (GitHub Pages) страница не
+ * может держать сессию сайта — её держит шлюз (гостевая сессия coralclub.ru); на домене Coral Club — сам браузер.
  */
 import { gatewayUrl } from "@/lib/lk/config";
+import { ruOnDomain, siteFetch } from "./domain";
 
 const SITE = "coralclub.ru";
 const SID_KEY = "ru_reg_sid";
@@ -45,8 +46,19 @@ async function session(fresh = false): Promise<string> {
   return opening;
 }
 
-/** Запрос к сайту магазина через шлюз; JSON ответа или null. Истёкшая сессия — одна повторная попытка. */
+/**
+ * Запрос к сайту магазина; JSON ответа или null. На домене Coral Club — напрямую (куки сайта в браузере), на тестовом
+ * стенде — через шлюз (истёкшая сессия — одна повторная попытка).
+ */
 export async function shop<T>(path: string, init: { method?: "GET" | "POST"; form?: Record<string, string> } = {}): Promise<T | null> {
+  if (ruOnDomain()) {
+    const r = await siteFetch(path, {
+      method: init.method ?? "GET",
+      headers: { accept: "application/json", ...(init.form ? { "content-type": "application/x-www-form-urlencoded" } : {}) },
+      ...(init.form ? { body: new URLSearchParams(init.form).toString() } : {}),
+    });
+    return (await r.json().catch(() => null)) as T | null;
+  }
   for (let attempt = 0; attempt < 2; attempt++) {
     const sid = await session(attempt > 0);
     const r = await fetch(`${gatewayUrl()}/shop${path}`, {

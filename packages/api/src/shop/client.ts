@@ -88,6 +88,8 @@ export function qs(params: Record<string, unknown>): string {
 export type ShopTransport = ((url: string, init: RequestInit) => Promise<Response>) & {
   /** open the shop session ahead of time (the gateway: the cart page, before «Оформить заказ») */
   warm?: () => Promise<void>;
+  /** forget the shop session (it expired): the next call opens a new one */
+  reset?: () => void;
 };
 
 const sameOrigin: ShopTransport = (url, init) =>
@@ -108,6 +110,11 @@ export function setShopTransport(t: ShopTransport | null): void {
 
 export function shopFetch(url: string, init: RequestInit = {}) {
   return transport(url, init);
+}
+
+/** Forget the shop session of the current transport (the direct one on the shop's domain); the gateway has its own. */
+export function resetShopSession(): void {
+  transport.reset?.();
 }
 
 /** Open the shop session ahead of time, so the checkout does not wait for it (no-op without a gateway). */

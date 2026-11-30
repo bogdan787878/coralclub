@@ -5,9 +5,17 @@
  */
 import { cc4 } from "@coral/api";
 import { shopFetch } from "@/lib/shopApi";
+import { ruOnDomain } from "@/lib/ru/domain";
 
 /** Открыть страницу банка. Пустая строка — переход начат; иначе причина, почему не вышло. */
 export async function openBank(orderId: string, { country = "RU", paymentId = "" }: { country?: string; paymentId?: string } = {}): Promise<string> {
+  // на домене магазина (сборка для coralclub.ru) — как чек-аут самого сайта: на страницу оплаты заказа, сайт сам
+  // переводит на банк (сессия участника уже в браузере, шлюз не нужен)
+  if (ruOnDomain()) {
+    const short = country === "RU" || country.startsWith("BY") || !paymentId;
+    window.location.assign(short ? `/order/payment/${orderId}/?new_checkout=1` : `/order/payment/${orderId}/${paymentId}/?new_checkout=1`);
+    return "";
+  }
   try {
     const o = await cc4<{ data?: { paymentLink?: string } }>(`/personal-new/shop/orders/${orderId}`);
     const raw = o.json?.data?.paymentLink;

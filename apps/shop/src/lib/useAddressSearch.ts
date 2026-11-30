@@ -12,13 +12,14 @@ import {
 } from "./addressSearch";
 import { gatewayUrl } from "./lk/config";
 import { onShopDomain } from "./shopApi";
+import { ruOnDomain } from "./ru/domain";
 
 export function useAddressSearchEnabled(): boolean {
   const [on, setOn] = useState(addressSearchEnabled);
   useEffect(() => {
     if (addressSearchEnabled()) return;
     // off the shop's domain the checkout gateway keeps the Places key for us
-    if (!onShopDomain()) void loadPlacesKeyFromGateway(gatewayUrl());
+    if (!onShopDomain() && !ruOnDomain()) void loadPlacesKeyFromGateway(gatewayUrl());
     return onPlacesKeyChanged(() => setOn(addressSearchEnabled()));
   }, []);
   return on;

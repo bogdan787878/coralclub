@@ -13,6 +13,7 @@
 import { useSyncExternalStore } from "react";
 import type { SessionLocation } from "@coral/api";
 import { gatewayUrl } from "@/lib/lk/config";
+import { ruOnDomain, siteFetch } from "./domain";
 import type { AddressComponent } from "@/lib/addressSearch";
 
 /** Поиск и геокодер Google — по требованию: в общий JS каждой страницы не входят. */
@@ -250,6 +251,8 @@ const norm = (s: string) => s.toLowerCase().replace(/ё/g, "е").replace(/[\s-]+
 export async function placesReady(): Promise<boolean> {
   const g = await places();
   if (g.addressSearchEnabled()) return true;
+  // на домене ключ Google — только в сборке (NEXT_PUBLIC_GOOGLE_PLACES_KEY); нет его — список городов
+  if (ruOnDomain()) return false;
   return g.loadPlacesKeyFromGateway(gatewayUrl()).catch(() => false);
 }
 
@@ -302,6 +305,14 @@ export function detectRuCity(): Promise<void> {
   if (snapshot()) return Promise.resolve();
   detecting ??= (async () => {
     let found: RuCity | null = null;
+    // на домене Coral Club — город по IP от самого сайта (как в его шапке), без шлюза
+    if (ruOnDomain()) {
+      const loc = (await siteFetch("/restApi/v4/location/getLocation?language=ru", { headers: { accept: "application/json" } })
+        .then((r) => r.json())
+        .catch(() => null)) as { city?: string; area?: string } | null;
+      guessRuCity(loc?.city ? { city: loc.city, area: loc.area || loc.city } : DEFAULT_CITY);
+      return;
+    }
     try {
       const r = await fetch(`${gatewayUrl()}/geo`, { headers: { accept: "application/json" } });
       const g = (await r.json().catch(() => null)) as { country?: string; lat?: number; lng?: number } | null;

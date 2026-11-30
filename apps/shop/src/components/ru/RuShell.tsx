@@ -18,6 +18,7 @@ import menu from "@/components/checkout/CountryMenu.module.css";
 import { RuCityButton, RuCitySheet } from "./RuCity";
 import { RuHeaderSearch } from "./RuHeaderSearch";
 import { captureRef } from "@/lib/ru/ref";
+import { ruDomainTransport, ruOnDomain } from "@/lib/ru/domain";
 import shell from "./RuShell.module.css";
 
 /** Телефон и планшет (до 1024px) — там на странице товара своя верхняя полоса вместо шапки магазина. */
@@ -45,7 +46,8 @@ export function RuShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!member) return;
-    setShopTransport(gatewayTransport({ baseUrl: gatewayUrl(), getToken }));
+    // на домене Coral Club — напрямую к сайту (сессия участника — в браузере); на тестовом стенде — через шлюз
+    setShopTransport(ruOnDomain() ? ruDomainTransport() : gatewayTransport({ baseUrl: gatewayUrl(), getToken }));
     refreshCart();
     const stop = followLayoutCart(); // копия корзины участника для оформления
     void loadMemberCart();

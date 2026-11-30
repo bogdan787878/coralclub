@@ -57,7 +57,13 @@ const corpus = textFiles
   .join("\n")
   .replace(/"\/images\/[^"]*":"[^"]*"/g, "");
 const spellings = (rel) => new Set([rel, encodeURI(rel), rel.replaceAll(" ", "%20"), rel.split("/").map(encodeURIComponent).join("/")]);
-const isUsed = (rel) => [...spellings(rel)].some((v) => corpus.includes(v));
+// путь, собранный в коде из папки и имени (`/images/badges/${icon}.svg`): в коде есть только папка — её файлы оставляем
+// (папки второго уровня и глубже: «/images/» целиком не в счёт)
+const inUsedDir = (rel) => {
+  const dir = rel.slice(0, rel.lastIndexOf("/") + 1);
+  return dir.split("/").length > 3 && [`"${dir}`, `'${dir}`, `\`${dir}`].some((v) => corpus.includes(v));
+};
+const isUsed = (rel) => [...spellings(rel)].some((v) => corpus.includes(v)) || inUsedDir(rel);
 // картинки из манифеста Cloudflare Images сайт берёт с CDN (ресайз, WebP/AVIF) — оригиналы в архив не кладём
 const manifest = JSON.parse(readFileSync(path.join(ROOT, "src/lib/image-manifest.json"), "utf8"));
 const onCdn = (rel) => Boolean(manifest.accountHash && manifest.ids?.[rel]);
