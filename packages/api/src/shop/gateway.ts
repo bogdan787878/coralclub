@@ -55,6 +55,15 @@ export type GatewayOptions = {
   guestSite?: () => string;
 };
 
+/** A call that got no answer in this time is dropped (a phone woke the tab with a dead request): the page retries. */
+const TIMEOUT_MS = 25_000;
+const timeout = (ms: number): AbortSignal => {
+  if (typeof AbortSignal.timeout === "function") return AbortSignal.timeout(ms);
+  const c = new AbortController();
+  setTimeout(() => c.abort(new DOMException("timeout", "TimeoutError")), ms);
+  return c.signal;
+};
+
 export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOptions): ShopTransport {
   const base = baseUrl.replace(/\/+$/, "");
 
@@ -77,11 +86,12 @@ export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOption
   async function open(token: string | null, site: string, key: string): Promise<string> {
     if (!token && !site) throw new GatewayError("нужно войти", 401);
     const r = token
-      ? await fetch(`${base}/session`, { method: "POST", headers: { authorization: `Bearer ${token}` } })
+      ? await fetch(`${base}/session`, { method: "POST", headers: { authorization: `Bearer ${token}` }, signal: timeout(TIMEOUT_MS) })
       : await fetch(`${base}/session/guest`, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ site }),
+          signal: timeout(TIMEOUT_MS),
         });
     const j = (await r.json().catch(() => null)) as { sid?: string; error?: string } | null;
     if (!j?.sid) throw new GatewayError(j?.error || `шлюз ответил ${r.status}`, r.status);
@@ -92,6 +102,9 @@ export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOption
 
   const send = async (url: string, init: RequestInit, force: boolean) =>
     fetch(`${base}/shop${url}`, {
+      // тайм-аут — только у чтения: отправку (заказ, оплата) не обрываем, чтобы не создать заказ дважды;
+      // свой тайм-аут у вызова важнее общего
+      ...(!init.method || init.method === "GET" ? { signal: timeout(TIMEOUT_MS) } : {}),
       ...init,
       headers: {
         ...((init.headers as Record<string, string> | undefined) ?? {}),

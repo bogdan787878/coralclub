@@ -23,6 +23,15 @@ export function RuCheckout() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+  // Safari на iPhone утром отдаёт вкладку из памяти (bfcache) вместе с запросами, которые уже не ответят, —
+  // такую страницу оформления загружаем заново
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => {
+      if (e.persisted) window.location.reload();
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
+  }, []);
 
   useEffect(() => {
     if (member === false) router.replace(`${RU_BASE}/login/?next=${encodeURIComponent(`${RU_BASE}/checkout/`)}`);

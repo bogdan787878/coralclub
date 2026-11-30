@@ -13,6 +13,7 @@ import { refreshCart, useCart, type CartLine } from "@/lib/cart";
 import { addressSearchEnabled, splitStreet, streetLine, type ResolvedAddress } from "@/lib/addressSearch";
 import { deliverySlots, isMoscow, slotRegion, type DeliveryTimes } from "@/lib/deliverySlots";
 import { api, GatewayError, shopFetch } from "@/lib/shopApi";
+import { forgetGatewaySession } from "@/lib/gateway";
 import {
   CASHLIKE,
   num,
@@ -223,7 +224,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     if (!cartKey) return;
     let cancelled = false;
     const read = () => api<{ result?: { QUANTITY?: number | string }; error?: string }>("/order");
-    (async () => {
+    const run = async (attempt: number): Promise<void> => {
       try {
         let o = await read();
         if (cancelled) return;
@@ -274,11 +275,18 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
           window.location.assign(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${base}/login/?next=${encodeURIComponent(`${base}/checkout/`)}`);
           return;
         }
+        // первый сбой (запрос не дождался ответа, сессия сайта протухла за ночь) — ещё раз с новой сессией
+        if (attempt === 0) {
+          forgetGatewaySession();
+          return run(1);
+        }
         setReady("error");
-        const why = e instanceof GatewayError ? e.message : e instanceof TypeError ? "нет связи со шлюзом" : (e as Error)?.message || "неизвестная ошибка";
+        const timedOut = e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError");
+        const why = timedOut ? "магазин не ответил" : e instanceof GatewayError ? e.message : e instanceof TypeError ? "нет связи со шлюзом" : (e as Error)?.message || "неизвестная ошибка";
         setError(`Не удалось связаться с магазином (${why}). Обновите страницу и попробуйте снова.`);
       }
-    })();
+    };
+    void run(0);
     return () => {
       cancelled = true;
     };
