@@ -37,6 +37,64 @@ const titleCase = (s: string) =>
 
 const CITY_REGIONS = /^(москва|санкт-петербург|севастополь)$/i;
 
+/**
+ * Последний профиль доставки участника в магазине: `PROFILE_LAST` из /init (массив, первый — последний заказ; так его
+ * читает чек-аут coralclub.ru). Поля адреса — ADDRESS_INFO_FIELDS, последний выбор доставки и оплаты — LAST_CHOICES.
+ */
+type LastProfile = {
+  PROFILE_ID?: string | number;
+  ADDRESS_INFO_FIELDS?: Record<string, unknown>;
+  LAST_CHOICES?: { LAST_PAYMENT_TYPE?: { ID?: string }; LAST_DELIVERY_TYPE?: { ID?: string } };
+};
+
+/** Сохранённый адрес курьера: улица и дом — как в профиле магазина (не разбираем строку заново: «7к2», «12 стр. 1»). */
+export type SavedAddress = {
+  street: string;
+  build: string;
+  /** «улица дом» — значение поля адреса, пока его не меняли */
+  line: string;
+  /** для показа: «ул. Тверская, д. 7, корп. 2, кв. 5» и «125009 Москва» */
+  text: string;
+  place: string;
+  /** корпус, подъезд, этаж, домофон — как были в профиле */
+  extra: Record<string, string>;
+  /** есть всё для доставки (и индекс) — показываем текстом; нет — подставляем в поля, человек дописывает */
+  complete: boolean;
+};
+
+const normCity = (s: string) => s.toLowerCase().replace(/ё/g, "е").replace(/^(г\.?|город)\s+/, "").trim();
+const profileField = (f: Record<string, unknown>, k: string) => {
+  const v = String(f[k] ?? "").replace(/<\/?[^>]+(>|$)/g, "").trim();
+  return v === "0" || v === "null" ? "" : v;
+};
+const EXTRA_FIELDS: [string, string][] = [
+  ["CORPUS", "корп."],
+  ["ENTRANCE", "подъезд"],
+  ["FLOOR", "этаж"],
+  ["INTERCOM", "домофон"],
+];
+
+/** Адрес курьера из профиля (улица, дом, город); без них — null: поиск адреса. */
+export function savedAddressOf(f: Record<string, unknown>): (SavedAddress & { apartment: string; zip: string; city: string; area: string }) | null {
+  const street = profileField(f, "STREET");
+  const build = profileField(f, "BUILD");
+  const zip = profileField(f, "POSTINDEX");
+  const city = profileField(f, "CITY");
+  if (!street || !build || !city) return null;
+  const complete = zip.replace(/\D/g, "").length >= 5;
+  const apartment = profileField(f, "APARTMENT");
+  const extra = Object.fromEntries(EXTRA_FIELDS.map(([k]) => [k, profileField(f, k)]).filter(([, v]) => v));
+  const text = [
+    street,
+    /^\d/.test(build) ? `д. ${build}` : build,
+    ...EXTRA_FIELDS.filter(([k]) => extra[k]).map(([k, label]) => `${label} ${extra[k]}`),
+    apartment ? `кв. ${apartment}` : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
+  return { street, build, line: `${street} ${build}`, text, place: [zip, city].filter(Boolean).join(" "), extra, complete, apartment, zip, city, area: profileField(f, "AREA") };
+}
+
 /** `base`: the service the checkout lives in ("/lk" — the cabinet, "/ru" — the Russian shop): its sign-in page. */
 /** Строка корзины сайта магазина (страница /basket/): артикул, количество, название, для какого участника. */
 type SiteLine = { code: string; qty: number; name: string; basketId: string; member: string };
@@ -169,7 +227,11 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
   const [searchText, setSearchText] = useState("");
   const [acceptTerms, setAcceptTerms] = useState(consentByButton);
   const [agreeData, setAgreeData] = useState(consentByButton);
-  const { street, build } = splitStreet(address);
+  // адрес из прошлого заказа (профиль магазина): пока его не меняли, улица и дом — ровно как в профиле
+  const [saved, setSaved] = useState<SavedAddress | null>(null);
+  const [initDone, setInitDone] = useState(false);
+  const usingSaved = saved !== null && address === saved.line;
+  const { street, build } = usingSaved ? saved : splitStreet(address);
 
   /* ---- delivery, pick-up, payment ---- */
   const [groups, setGroups] = useState<DeliveryGroup[]>([]);
@@ -324,6 +386,59 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cartKey, base]);
 
+  /**
+   * Участник уже заказывал: адрес и способ получения из прошлого заказа (как на сайте магазина) — показываем
+   * заполненными. Только если это тот же город (город магазина в шапке — склад и доставка) и та же страна, и если
+   * человек ещё ничего не ввёл сам.
+   */
+  // ответ /init приходит позже: что человек успел ввести — по последнему рендеру, а не по замыканию эффекта
+  const now = useRef({ address, picked, manual, city });
+  useEffect(() => {
+    now.current = { address, picked, manual, city };
+  });
+  function applyLastProfile(last: LastProfile | undefined) {
+    const f = last?.ADDRESS_INFO_FIELDS;
+    if (!f) return;
+    const { address, picked, manual, city } = now.current;
+    const from = profileField(f, "COUNTRY_CODE") || profileField(f, "COUNTRY");
+    if (/^[A-Z]{2}$/.test(from) && from !== country) return;
+    const profileCity = profileField(f, "CITY");
+    const here = shopCity?.city || city;
+    if (here && profileCity && normCity(here) !== normCity(profileCity)) return;
+    // контакты — если в аккаунте их нет
+    const fio = profileField(f, "FIO");
+    if (fio) setFullName((v) => v || titleCase(fio));
+    const ph = profileField(f, "PHONE");
+    if (ph) setPhone((v) => v || ph);
+    const em = profileField(f, "EMAIL");
+    if (em) setEmail((v) => v || em);
+
+    const type = profileField(f, "DELIVERY_TYPE");
+    const pointCodeLast = profileField(f, "PICK_POINT_CODE");
+    if (type === "PICK_POINT" && pointCodeLast) {
+      setMode("pickup");
+      setPointCode((v) => v || pointCodeLast);
+      return;
+    }
+    const a = savedAddressOf(f);
+    if (!a || address || picked || manual) return;
+    setSaved(a);
+    setAddress(a.line);
+    setApartment(a.apartment);
+    setZip(a.zip);
+    if (!shopCity) {
+      setCityDraft(a.city);
+      setCity(a.city);
+    }
+    if (a.area) setRegion((v) => v || a.area);
+    if (a.complete) {
+      setSearchText(`${a.line}, ${a.place}`);
+      setPicked(true);
+    } else setManual(true); // нет индекса — поля адреса открыты, остальное уже заполнено
+    const lastDelivery = last?.LAST_CHOICES?.LAST_DELIVERY_TYPE?.ID;
+    if (lastDelivery) setDeliveryChoice((v) => v || lastDelivery);
+  }
+
   // the shop's own data once the basket is in: countries, courier schedules, how the member paid last time, a city to start from
   useEffect(() => {
     if (ready !== "ok") return;
@@ -332,18 +447,25 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
       result?: {
         COUNTRIES_FILTERED?: Record<string, string>;
         CHECKOUT_OPTIONS?: { countries?: Record<string, string>; moscowDeliveryTimes?: DeliveryTimes; spbDeliveryTimes?: DeliveryTimes };
-        PROFILE_LAST?: { LAST_CHOICES?: { LAST_PAYMENT_TYPE?: { ID?: string } } };
+        PROFILE_LAST?: LastProfile[] | LastProfile;
       };
-    }>("/init").then((d) => {
-      if (!alive) return;
-      setSlotCfg({ moscow: d.result?.CHECKOUT_OPTIONS?.moscowDeliveryTimes, spb: d.result?.CHECKOUT_OPTIONS?.spbDeliveryTimes });
-      const list = Object.entries(d.result?.COUNTRIES_FILTERED ?? d.result?.CHECKOUT_OPTIONS?.countries ?? {}).filter(([c]) => /^[A-Z]{2}$/.test(c));
-      if (list.length) rememberLkCountries(Object.fromEntries(list));
-      setLastPayment(d.result?.PROFILE_LAST?.LAST_CHOICES?.LAST_PAYMENT_TYPE?.ID ?? "");
-    });
+    }>("/init")
+      .then((d) => {
+        if (!alive) return;
+        setSlotCfg({ moscow: d.result?.CHECKOUT_OPTIONS?.moscowDeliveryTimes, spb: d.result?.CHECKOUT_OPTIONS?.spbDeliveryTimes });
+        const list = Object.entries(d.result?.COUNTRIES_FILTERED ?? d.result?.CHECKOUT_OPTIONS?.countries ?? {}).filter(([c]) => /^[A-Z]{2}$/.test(c));
+        if (list.length) rememberLkCountries(Object.fromEntries(list));
+        const raw = d.result?.PROFILE_LAST;
+        const last = Array.isArray(raw) ? raw[0] : raw;
+        setLastPayment(last?.LAST_CHOICES?.LAST_PAYMENT_TYPE?.ID ?? "");
+        applyLastProfile(last);
+      })
+      .catch(() => undefined)
+      .finally(() => alive && setInitDone(true));
     return () => {
       alive = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once the basket is in; the form is read through `now`
   }, [ready]);
 
   /* ---- what the choices give (pure derivations) ---- */
@@ -405,6 +527,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         COUNTRY_NAME: countryName,
         CITY: city,
         AREA: area,
+        ...(usingSaved ? saved.extra : {}),
         STREET: street,
         BUILD: build,
         APARTMENT: apartment.trim(),
@@ -738,6 +861,9 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     // state of the page
     ready, error, warn, order, sending, attempted,
     // form
+    // адрес из прошлого заказа, пока его не меняли (показывается текстом); пока /init не ответил — адрес ещё неизвестен
+    savedAddress: usingSaved && saved.complete ? saved : null,
+    addressLoading: ready === "ok" && !initDone,
     form: { email, setEmail, fullName, setFullName, phone, setPhone, address, setAddress, apartment, setApartment, zip, setZip, cityDraft, setCityDraft, city, region, setRegion, needsRegion, manual, setManual, picked, setPicked, searchText, setSearchText, street, build, acceptTerms, setAcceptTerms, agreeData, setAgreeData },
     applyAddress, field, required,
     // delivery

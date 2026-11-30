@@ -91,6 +91,9 @@ export function LkCheckout({
   const contactsFilled =
     form.email.trim() !== "" && !nonLatinEmail && form.fullName.trim().split(/\s+/).length >= 2 && form.phone.replace(/\D/g, "").length >= 10;
   const contactsAsText = contactsFilled && !editContacts;
+  // адрес из прошлого заказа — тоже текстом; поиск адреса одной строкой — только для тех, у кого адреса нет (или «Изменить»)
+  const [editAddress, setEditAddress] = useState(false);
+  const addressAsText = Boolean(c.savedAddress) && !editAddress;
 
   const summary = (
     <div className={styles.sum}>
@@ -231,11 +234,26 @@ export function LkCheckout({
             )}
 
             <section className={styles.section}>
-              <h2 className={styles.h2}>Доставка</h2>
+              <div className={own.headRow}>
+                <h2 className={styles.h2}>Доставка</h2>
+                {!d.pickup && addressAsText && (
+                  <button type="button" className={own.ghost} onClick={() => setEditAddress(true)}>
+                    <EditIcon />
+                    Изменить
+                  </button>
+                )}
+              </div>
               {d.pickup && d.pickupItems.length === 0 && place ? (
                 <p className={styles.hint}>
                   {d.deliveryFor === d.deliveryKey ? `Пунктов выдачи в стране «${c.countryName}» пока нет. Выберите доставку.` : "Ищем пункты выдачи…"}
                 </p>
+              ) : !d.pickup && c.addressLoading ? (
+                <Loader lines={1}>Загружаем адрес…</Loader>
+              ) : !d.pickup && addressAsText && c.savedAddress ? (
+                <div className={own.contacts}>
+                  <p>{c.savedAddress.text}</p>
+                  <p>{c.savedAddress.place}</p>
+                </div>
               ) : !d.pickup ? (
                 <>
                   {form.manual || !searchOn ? (
