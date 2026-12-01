@@ -32,7 +32,10 @@ svg { display: block; }
 
 /* ---------- шапка ---------- */
 .head { position: sticky; top: 0; z-index: 50; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px;
-  padding: 16px var(--page-padding-inline, 16px); background: var(--c-head-bg); color: var(--c-head-fg); }
+  padding: 16px var(--page-padding-inline, 16px); background-color: var(--c-head-bg);
+  /* сервис может положить поверх цвета картинку (градиент, пятна света): --cc-head-image; цвет остаётся цветом —
+     им же пишется число на значке корзины */
+  background-image: var(--cc-head-image, none); color: var(--c-head-fg); }
 .brand { justify-self: start; font-size: 1.375rem; line-height: 1.5rem; font-weight: var(--fw); letter-spacing: -.01em; }
 .brand { display: inline-flex; align-items: center; color: inherit; }
 .logo { display: block; height: 24px; width: auto; }
