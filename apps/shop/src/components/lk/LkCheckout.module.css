@@ -61,3 +61,18 @@
   font-size: var(--text-body-long-size);
   line-height: var(--text-body-long-line);
 }
+
+/* предупреждение «похоже, включён VPN» — вверху оформления, мягким жёлтым (информ, не ошибка) */
+.vpn {
+  margin: 0 0 var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-m, 16px);
+  background: #fff6d6;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.vpn strong {
+  font-weight: var(--font-weight-medium);
+}

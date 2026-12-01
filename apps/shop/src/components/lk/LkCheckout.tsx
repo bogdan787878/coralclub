@@ -20,6 +20,7 @@ import { useMemberCheckout, type CheckoutStep } from "@/lib/lk/useMemberCheckout
 import styles from "@/components/checkout/CheckoutPage.module.css";
 import extra from "@/components/checkout/CheckoutExtras.module.css";
 import own from "./LkCheckout.module.css";
+import { useVpnSuspected } from "@/lib/ru/vpn";
 
 const Chevron = () => (
   <Icon name="down" size={16} />
@@ -80,6 +81,8 @@ export function LkCheckout({
   onStep?: (e: CheckoutStep) => void;
 } = {}) {
   const c = useMemberCheckout(base, shopCity, consentByButton, onStep);
+  // VPN у покупателя из России — предупреждение вверху оформления (lib/ru/vpn)
+  const vpn = useVpnSuspected();
   // заказ создан — экран «Переходим к оплате» (или результат) короткий: показываем его с начала страницы, а не там,
   // где была кнопка оплаты внизу формы
   const orderId = c.order?.id ?? "";
@@ -221,6 +224,13 @@ export function LkCheckout({
 
           <div className={styles.main}>
             <h1 className={extra.visuallyHidden}>Оформление заказа</h1>
+
+            {vpn && (
+              <p className={own.vpn} role="status">
+                <strong>Похоже, у вас включён VPN.</strong> Выключите его, чтобы магазин работал корректно: с VPN
+                доставка, оплата и наличие могут загружаться долго или с ошибками.
+              </p>
+            )}
 
             {c.ready === "idle" && <CheckoutSkeleton />}
             {c.error && (
