@@ -372,6 +372,13 @@
   color: var(--color-malachite-70, #2e7d5b);
 }
 
+/* в строке цены справа (баллы участника): по центру строки, к правому краю */
+.priceAside {
+  align-self: center;
+  margin-left: auto;
+  display: inline-flex;
+}
+
 /* discount-size pill after the prices */
 .priceTag {
   align-self: center;

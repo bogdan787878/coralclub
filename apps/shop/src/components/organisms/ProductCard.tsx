@@ -66,6 +66,8 @@ export type ProductCardProps = {
   priceTag?: ReactNode;
   /** A second, smaller line under the prices — e.g. the member price for a guest. */
   priceNote?: ReactNode;
+  /** в строке цены, прижато к правому краю (баллы участника в магазине России) */
+  priceAside?: ReactNode;
   /** Round "sticker" over the photo's top-left corner, e.g. 5 / масок. */
   badge?: { count: string; unit: string };
   /** Product page the name links to; leave out for a card with no page. */
@@ -140,6 +142,7 @@ export function ProductCard({
   priceWas,
   priceTag,
   priceNote,
+  priceAside,
   badge,
   href,
   images = [],
@@ -357,6 +360,7 @@ export function ProductCard({
           <span className={styles.priceNow}>{price}</span>
           {priceWas && <span className={styles.priceWas}>{priceWas}</span>}
           {priceTag && <span className={styles.priceTag}>{priceTag}</span>}
+          {priceAside && <span className={styles.priceAside}>{priceAside}</span>}
         </p>
         {priceNote && <p className={styles.priceNote}>{priceNote}</p>}
       </div>
