@@ -157,12 +157,19 @@ async function uploadFromUrl(id, url) {
 }
 const ruIndex = join(ROOT, "content", "ru", "catalog.index.json");
 let remote = 0;
+// Cloudflare не всегда может забрать картинку с сайта магазина (ru.coral.club): тогда каждая из ~300 попыток падает,
+// и выкладка теряет на этом ~14 минут. После REMOTE_GIVE_UP неудач подряд — попытки по ссылкам на неделю прекращаются
+// (manifest.remoteRetryAfter), картинки остаются с сайта магазина, как и без загрузки.
+const REMOTE_GIVE_UP = 5;
+const remotePaused = manifest.remoteRetryAfter && Date.now() < Date.parse(manifest.remoteRetryAfter);
+let failedInRow = 0;
 try {
   const { products = [] } = JSON.parse(readFileSync(ruIndex, "utf8"));
   const urls = [...new Set(products.flatMap((p) => [p.preview, ...(p.pictures ?? []), ...(p.variants ?? []).map((v) => v.preview)]).filter((u) => /^https:\/\//.test(u ?? "")))];
+  if (remotePaused) console.log(`  картинки сайта магазина: загрузка по ссылкам на паузе до ${manifest.remoteRetryAfter}`);
   for (const url of urls) {
     seen.add(url);
-    if (manifest.ids[url]) continue;
+    if (manifest.ids[url] || remotePaused || failedInRow >= REMOTE_GIVE_UP) continue;
     const id = `ru-site/${sha1(Buffer.from(url)).slice(0, 20)}`;
     process.stdout.write(`  ↑ ${url} … `);
     try {
@@ -170,12 +177,18 @@ try {
       const result = await uploadFromUrl(id, url);
       manifest.ids[url] = result.id;
       remote++;
+      failedInRow = 0;
       console.log("ok");
     } catch (e) {
       // одна недоступная картинка сайта не роняет выкладку: она останется с сайта, как раньше
+      failedInRow++;
       console.log(`пропущено (${e.message})`);
     }
   }
+  if (failedInRow >= REMOTE_GIVE_UP) {
+    manifest.remoteRetryAfter = new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+    console.log(`  картинки сайта магазина: ${REMOTE_GIVE_UP} неудач подряд — загрузка по ссылкам на паузе до ${manifest.remoteRetryAfter}`);
+  } else if (!remotePaused && manifest.remoteRetryAfter) delete manifest.remoteRetryAfter;
 } catch {
   /* индекса каталога России нет — только локальные картинки */
 }
