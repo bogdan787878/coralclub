@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @coral/shop --",
-    "build": "npm run build -w @coral/shop && node -e \"const fs=require('fs');fs.rmSync('out',{recursive:true,force:true});fs.cpSync('apps/shop/out','out',{recursive:true})\"",
+    "build": "node apps/shop/scripts/build-pages.mjs",
     "images:sync": "npm run images:sync -w @coral/shop",
     "build:labspace": "npm run build:labspace -w @coral/shop",
     "lint": "eslint",
