@@ -18,6 +18,7 @@ import menu from "@/components/checkout/CountryMenu.module.css";
 import { RuCityButton, RuCitySheet } from "./RuCity";
 import { RuHeaderSearch } from "./RuHeaderSearch";
 import { RuLogo } from "./RuLogo";
+import { RuPhoneHeader } from "./RuPhoneHeader";
 import { captureRef } from "@/lib/ru/ref";
 import { ruDomainTransport, ruOnDomain } from "@/lib/ru/domain";
 import shell from "./RuShell.module.css";
@@ -152,13 +153,16 @@ export function RuShell({ children }: { children: ReactNode }) {
   const pdpPhone = (phone && path.startsWith(`${RU_BASE}/product/`)) || salePhone;
   // как на главной магазина: на главной нижнее меню появляется, когда докрутили до первого раздела после обложки
   const isHome = active === "home";
+  // телефон (кроме страницы товара, акции и поиска — у них своя верхняя полоса): своя шапка магазина — градиент,
+  // город, баллы, логотип и строка поиска; от общей шапки Layout остаётся только нижнее меню
+  const phoneHead = phone && !pdpPhone && !inSearch;
 
   return (
     <>
       <Script src={asset("/layout/layout.js")} strategy="afterInteractive" />
       {/* источник корзины Layout выбирает один раз за загрузку страницы: ждём, пока станет известно, вошёл ли участник */}
       {/* пока не известно, вошёл ли человек, шапки нет — держим её место, чтобы страница не прыгала (CLS) */}
-      {member === null && <div className={`${shell.headStub} ${path.startsWith(`${RU_BASE}/product/`) ? shell.headStubPdp : ""}`} aria-hidden="true" />}
+      {member === null && !phoneHead && <div className={`${shell.headStub} ${path.startsWith(`${RU_BASE}/product/`) ? shell.headStubPdp : ""}`} aria-hidden="true" />}
       {member !== null && (
         <cc-layout
           key={`${member ? "member" : "guest"}-${isHome ? "home" : "page"}`}
@@ -169,7 +173,7 @@ export function RuShell({ children }: { children: ReactNode }) {
           labels={JSON.stringify({ catalog: "Каталог", me: member ? "Аккаунт" : "Войти" })}
           links={links}
           active={active}
-          {...(pdpPhone ? { parts: "tabbar" } : {})}
+          {...(pdpPhone || phoneHead ? { parts: "tabbar" } : {})}
         >
           {/* логотип без «+» вместо общего */}
           <span slot="brand" style={{ display: "inline-flex" }}>
@@ -196,6 +200,7 @@ export function RuShell({ children }: { children: ReactNode }) {
           </div>
         </cc-layout>
       )}
+      {phoneHead && <RuPhoneHeader member={member} />}
       <div key={path}>{children}</div>
       <RuCitySheet isHome={isHome} />
     </>
