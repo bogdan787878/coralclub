@@ -351,10 +351,17 @@
 .price {
   margin-top: var(--space-8);
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 4px;
   font-family: var(--font-sans);
+}
+.priceMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4px;
 }
 .priceNow {
   font-size: 1rem; /* 16 */
@@ -381,12 +388,16 @@
 
 /* в строке цены (баллы участника): по центру строки; телефон — к правому краю, веб — рядом с ценой */
 .priceAside {
-  align-self: center;
+  flex: none;
+  margin-top: -2px; /* плашка баллов выше строки цены (20 px) — по центру первой строки */
   margin-left: auto;
   display: inline-flex;
 }
 /* веб: сразу за ценой */
 @media (min-width: 1024px) {
+  .priceMain {
+    flex: 0 1 auto;
+  }
   .priceAside {
     margin-left: 8px;
   }

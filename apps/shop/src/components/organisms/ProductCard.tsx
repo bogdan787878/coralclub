@@ -357,9 +357,13 @@ export function ProductCard({
         </h3>
 
         <p className={styles.price}>
-          <span className={styles.priceNow}>{price}</span>
-          {priceWas && <span className={styles.priceWas}>{priceWas}</span>}
-          {priceTag && <span className={styles.priceTag}>{priceTag}</span>}
+          {/* цена и зачёркнутая — своей группой: не помещается зачёркнутая — переносится под цену, а баллы
+              (priceAside) остаются справа в первой строке */}
+          <span className={styles.priceMain}>
+            <span className={styles.priceNow}>{price}</span>
+            {priceWas && <span className={styles.priceWas}>{priceWas}</span>}
+            {priceTag && <span className={styles.priceTag}>{priceTag}</span>}
+          </span>
           {priceAside && <span className={styles.priceAside}>{priceAside}</span>}
         </p>
         {priceNote && <p className={styles.priceNote}>{priceNote}</p>}
