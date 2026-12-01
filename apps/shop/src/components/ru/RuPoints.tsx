@@ -17,14 +17,17 @@ export function pointsWord(n: number): string {
 }
 
 /**
- * Баллы за товар — вошедшему члену клуба вместо тега скидки (цена у него и так своя): алмаз и «50 баллов».
+ * Баллы за товар — вошедшему члену клуба вместо тега скидки (цена у него и так своя): под ценой, без плашки,
+ * алмаз в салатовом кружке (как галочки преимуществ членства) и число без слова «баллов» (слово — только для экранного диктора и во всплывающей подсказке).
  * Баллы — `bonuses` товара из API кабинета; вид тега задаёт место (className), здесь — алмаз и текст.
  */
 export function RuPoints({ n, className }: { n: number; className?: string }) {
   return (
-    <span className={`${styles.points} ${className ?? ""}`} aria-label={`${fmt(n)} ${pointsWord(n)} за покупку`}>
-      <Icon name="gem" size={12} />
-      {fmt(n)} {pointsWord(n)}
+    <span className={`${styles.points} ${className ?? ""}`} aria-label={`${fmt(n)} ${pointsWord(n)} за покупку`} title={`${fmt(n)} ${pointsWord(n)} за покупку`}>
+      <span className={styles.icon}>
+        <Icon name="gem" size={12} />
+      </span>
+      {fmt(n)}
     </span>
   );
 }

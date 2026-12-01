@@ -52,8 +52,9 @@ export type SeriesFeatureProps = {
     name: string;
     now: string;
     was?: string;
-    /** под ценой: «−20%» или любой свой элемент (баллы участника в магазине России) */
-    note?: ReactNode;
+    note?: string;
+    /** под ценой, без плашки (баллы участника в магазине России) */
+    extra?: ReactNode;
     qty: number;
     /** нет — товара нет в наличии: кнопки корзины нет */
     onAdd?: () => void;
@@ -184,6 +185,7 @@ export function SeriesFeature({
                     {clubNote && (
                       <span className={styles.savings}>{clubNote}</span>
                     )}
+                    {buy?.extra}
                   </div>
 
                   {/* fixed-width slot, sized for the stepper (the widest of

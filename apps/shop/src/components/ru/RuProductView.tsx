@@ -431,10 +431,9 @@ export function RuProductView({
               <div className={styles.price}>
                 <span className={styles.now}>{price}</span>
                 {was && <span className={styles.was}>{was}</span>}
-                {member && hasPoints(d.bonuses) ? (
-                  // вошедшему члену клуба вместо скидки — баллы за товар
-                  <RuPoints n={d.bonuses} className={styles.off} />
-                ) : memberTag ? (
+                {/* вошедшему члену клуба — баллы за товар рядом с ценой (вместо тега скидки) */}
+                {member && hasPoints(d.bonuses) && <RuPoints n={d.bonuses} className={styles.points} />}
+                {memberTag ? (
                   <button type="button" className={`${styles.off} ${styles.offBtn}`} onClick={() => setPerksOpen(true)} aria-haspopup="dialog" data-analytics-id="pdp_member_price_info">
                     <Icon name="help" size={14} />
                     {offTag}

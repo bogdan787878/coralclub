@@ -49,8 +49,9 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
         name: ruTitle(p),
         now,
         was,
-        // вошедшему — баллы за набор вместо скидки
-        note: member === true && live && sold && hasPoints(live.bonuses) ? <RuPoints n={live.bonuses} /> : was ? `−${off}%` : undefined,
+        note: was ? `−${off}%` : undefined,
+        // вошедшему — баллы за набор под ценой (вместо скидки)
+        extra: member === true && live && sold && hasPoints(live.bonuses) ? <RuPoints n={live.bonuses} /> : undefined,
         qty: qtyOf(cart, p.code),
         onAdd: live && sold ? () => addRu(p, Boolean(member), rub(club as number), was) : undefined,
         onSetQty: (n) => setRuQty(p.code, n),

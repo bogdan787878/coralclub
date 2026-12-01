@@ -126,6 +126,13 @@
   line-height: 1rem;
   font-weight: var(--font-weight-medium);
 }
+/* баллы вошедшего участника — в строке цены, по её центру (RuPoints: алмаз в салатовом кружке и число) */
+.points {
+  align-self: center;
+  margin-left: 4px;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
 /* тег «Цена участника клуба −20%» с «?» — кнопка: шторка с преимуществами членства */
 .offBtn {
   display: inline-flex;

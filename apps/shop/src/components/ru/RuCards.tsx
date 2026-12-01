@@ -55,7 +55,8 @@ export function RuCard({
         labels={CARD_RU}
         price={price}
         priceWas={was}
-        priceTag={points ?? (was ? tag : undefined)}
+        priceTag={!points && was ? tag : undefined}
+        priceNote={points}
         href={ruHrefOf(p)}
         cartHref={ruHrefOf(p)}
         images={single ? p.images.slice(0, 1) : p.images /* первым всегда пэкшот на сером, и у широкой карточки */}
