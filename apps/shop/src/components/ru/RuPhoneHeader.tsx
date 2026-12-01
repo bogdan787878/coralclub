@@ -76,7 +76,7 @@ function SearchField() {
         type="search"
         inputMode="search"
         enterKeyHint="search"
-        placeholder="Название, состав или что беспокоит"
+        placeholder="Найти товары"
         aria-label="Поиск по магазину"
         value={q}
         onChange={(e) => setSearchQuery(e.target.value)}
