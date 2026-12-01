@@ -17,9 +17,11 @@ export const metadata: Metadata = {
  * лендингов (components/landing/Analytics) не подключена — она тянет в бандл каталоги «Друга клуба» и лендинга.
  */
 export default function RuLayout({ children }: { children: React.ReactNode }) {
-  // ранние соединения (до трёх, иначе выгода теряется): картинки (Cloudflare Images), цены и вход (API кабинета),
+  // ранние соединения (не больше четырёх, иначе выгода теряется): свои картинки (Cloudflare Images), фото товаров
+  // (ru.coral.club), цены и вход (API кабинета),
   // город и оформление (шлюз). API и шлюз — запросы CORS без cookies, отсюда crossOrigin: "anonymous"
   preconnect("https://imagedelivery.net");
+  preconnect("https://ru.coral.club"); // фото товаров — прямо с сайта Coral Club
   preconnect(new URL(CC4_BASE).origin, { crossOrigin: "anonymous" });
   preconnect(GATEWAY_URL, { crossOrigin: "anonymous" });
   return (

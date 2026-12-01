@@ -37,6 +37,9 @@ export default function cloudflareImageLoader({
   width,
   quality,
 }: LoaderArgs): string {
+  // фото с сайта Coral Club (ru.coral.club и др.) — прямо оттуда, без Cloudflare: сервер Coral Club в России, а
+  // Cloudflare из российских мобильных сетей бывает медленным. Через Cloudflare — только свои картинки (/images/…)
+  if (/^(https?:)?\/\//.test(src)) return src;
   const id = IDS[manifestKey(src)];
   if (!id || !HASH) return local(src);
 

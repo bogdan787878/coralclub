@@ -190,6 +190,7 @@ let known = 0;
 // и выкладка теряет на этом ~14 минут. После REMOTE_GIVE_UP неудач подряд — попытки по ссылкам на неделю прекращаются
 // (manifest.remoteRetryAfter), картинки остаются с сайта магазина, как и без загрузки.
 const REMOTE_GIVE_UP = 5;
+const REMOTE_OFF = true;
 const remotePaused = manifest.remoteRetryAfter && Date.now() < Date.parse(manifest.remoteRetryAfter);
 let failedInRow = 0;
 try {
@@ -198,7 +199,9 @@ try {
   if (remotePaused) console.log(`  картинки сайта магазина: загрузка по ссылкам на паузе до ${manifest.remoteRetryAfter}`);
   for (const url of urls) {
     seen.add(url);
-    if (manifest.ids[url] || remotePaused || failedInRow >= REMOTE_GIVE_UP) continue;
+    // фото сайта Coral Club сайт берёт прямо с ru.coral.club (cf-image-loader) — в Cloudflare их больше не копируем;
+    // уже загруженные не удаляем (seen), просто не используем
+    if (REMOTE_OFF || manifest.ids[url] || remotePaused || failedInRow >= REMOTE_GIVE_UP) continue;
     const id = `ru-site/${sha1(Buffer.from(url)).slice(0, 20)}`;
     // уже в Cloudflare (залита прошлой выкладкой) — только записать в манифест, без перезаливки
     if (inCloudflare.has(id)) {

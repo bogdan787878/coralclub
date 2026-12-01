@@ -11,7 +11,9 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const src = `${root}src/lib/image-manifest.json`;
 const out = `${root}src/lib/image-ids.generated.json`;
 const m = JSON.parse(readFileSync(src, "utf8"));
-const slim = { accountHash: m.accountHash ?? "", ids: m.ids ?? {} };
+// фото сайта Coral Club (ключи-адреса https://…) браузер берёт прямо с ru.coral.club — в таблицу для браузера не нужны
+const ids = Object.fromEntries(Object.entries(m.ids ?? {}).filter(([k]) => k.startsWith("/")));
+const slim = { accountHash: m.accountHash ?? "", ids };
 const text = JSON.stringify(slim) + "\n";
 let prev = "";
 try {
