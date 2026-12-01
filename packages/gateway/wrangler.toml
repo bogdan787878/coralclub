@@ -10,7 +10,7 @@ mode = "smart"
 
 [vars]
 # Откуда разрешены запросы (страница ЛК). Добавьте свои адреса через запятую.
-ALLOWED_ORIGINS = "https://bogdan787878.github.io,http://localhost:3300"
+ALLOWED_ORIGINS = "https://bogdan787878.github.io,https://coralclub.pro,https://www.coralclub.pro,http://localhost:3300"
 CC4_BASE = "https://api.coral.club"
 
 # Хранилище сессий магазина: создаётся командой `wrangler kv namespace create SESSIONS`, подставьте выданный id.
