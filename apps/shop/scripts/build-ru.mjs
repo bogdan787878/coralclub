@@ -77,7 +77,7 @@ for (const f of walk(BUILD)) {
   }
 }
 // папки public/, которых у магазина нет: админка CMS, ролики, гайд по картинкам товаров
-for (const dir of ["admin", "reels", "pdp-guide"]) rmSync(path.join(BUILD, dir), { recursive: true, force: true });
+for (const dir of ["admin", "reels", "pdp-guide", "speed"]) rmSync(path.join(BUILD, dir), { recursive: true, force: true }); // speed — страница замера, в общей сборке Pages
 const dropEmpty = (dir) => {
   for (const name of readdirSync(dir)) {
     const sub = path.join(dir, name);
