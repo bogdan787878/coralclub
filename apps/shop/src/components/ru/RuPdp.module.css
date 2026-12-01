@@ -126,6 +126,22 @@
   line-height: 1rem;
   font-weight: var(--font-weight-medium);
 }
+/* тег «Цена участника клуба −20%» с «?» — кнопка: шторка с преимуществами членства */
+.offBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 6px;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+.offBtn svg {
+  flex: none;
+}
+.offBtn:hover {
+  filter: brightness(0.94);
+}
 /* ---------- выбор фасовки (RuVariantPicker): карточки выбора UI kit, все в ряд, без прокрутки ---------- */
 .variants {
   display: grid;

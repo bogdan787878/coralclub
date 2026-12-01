@@ -47,6 +47,7 @@ export const NAMES = {
   logout: "log-out",
   alert: "circle-alert",
   info: "info",
+  help: "circle-help",
   copy: "copy",
   external: "external-link",
   phone: "phone",

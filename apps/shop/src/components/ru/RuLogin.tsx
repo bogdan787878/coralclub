@@ -10,6 +10,10 @@ import { RU_BASE } from "@/lib/ru/shop";
 import { useRuMember } from "@/lib/ru/live";
 import { RuInvite } from "./RuInvite";
 import { RuRegister } from "./RuRegister";
+import { PdpSubscribe } from "@/components/friend/PdpSubscribe";
+import { RU_PERK_LINES } from "@/lib/ru/perks";
+import { RuPerkCards } from "./RuPerks";
+import perks from "./RuPerks.module.css";
 import styles from "./Ru.module.css";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -181,7 +185,7 @@ export function RuLogin() {
     );
   }
 
-  return (
+  const page = (
     <main className={styles.auth}>
       {checkout && <p className={styles.authStep}>Оформление заказа</p>}
       {checkout && <h1 className={styles.authTitle}>{tab === "register" ? "Зарегистрируйтесь, чтобы оформить заказ" : "Войдите, чтобы оформить заказ"}</h1>}
@@ -208,6 +212,8 @@ export function RuLogin() {
         </form>
       ) : (
         <>
+          {/* что даёт членство: на телефоне — карточки с прокруткой вбок над формой, на вебе — карточкой справа */}
+          <RuPerkCards />
           <RuRegister
             dest={dest}
             onLeaving={setLeaving}
@@ -220,5 +226,14 @@ export function RuLogin() {
         </>
       )}
     </main>
+  );
+  if (tab !== "register") return page;
+  return (
+    <div className={perks.split}>
+      {page}
+      <aside>
+        <PdpSubscribe title="Преимущества члена клуба" tag="−20% на каждый заказ" perks={RU_PERK_LINES} label="Членство в клубе" cta={null} where="ru_register_perks_web" />
+      </aside>
+    </div>
   );
 }

@@ -19,6 +19,8 @@ import { cheapest, daysText, loadDelivery, type DeliveryOption } from "@/lib/ru/
 import { RU_BASE, rub, type RuProduct } from "@/lib/ru/shop";
 import { useRuSaleInfo } from "@/lib/ru/live";
 import { PdpSubscribe } from "@/components/friend/PdpSubscribe";
+import { RU_PERK_LINES } from "@/lib/ru/perks";
+import { RuMemberSheet } from "./RuPerks";
 import { openRuCity } from "./RuCity";
 import styles from "./RuPdp.module.css";
 
@@ -339,16 +341,6 @@ function TopBar({ title, backHref, galleryRef }: { title: string; backHref: stri
   );
 }
 
-/** Что даёт членство — из блока «Быть членом клуба» сайта Coral Club (тот же список, что у «Друга клуба»). */
-const RU_MEMBER_PERKS = [
-  "Цены участника: заметная скидка на продукцию Coral Club",
-  "Бонусы и вознаграждения за крупные покупки и рекомендации",
-  "Ранний доступ к новинкам",
-  "Закрытые распродажи: предложения только для членов клуба",
-  "VIP-мероприятия: закрытые мастер-классы и вебинары",
-  "Вознаграждения за приглашение друзей и близких",
-];
-
 /**
  * Страница товара магазина России (телефон): фото → название → краткое описание → цена участника, зачёркнутая
  * обычная, тег скидки → доставка → наличие (шторка по складам) → теги → ключевые элементы состава → форма выпуска
@@ -390,6 +382,9 @@ export function RuProductView({
   // вошедший член клуба — одна своя цена. Акция — для всех цена акции, зачёркнутая цена до акции и скидка акции.
   const was = sale ? rub(sale.was) : !member && off > 0 && d.retail ? rub(d.retail) : undefined;
   const offTag = sale ? sale.tag : !member && off > 0 ? `Цена участника клуба −${off}%` : "";
+  // «?» у цены участника (гость, не акция): шторка — что это за цена и что вступить можно при оформлении заказа
+  const memberTag = !sale && !member && off > 0;
+  const [perksOpen, setPerksOpen] = useState(false);
 
   // кнопка внизу — только когда своя кнопка под ценой ушла вверх (при первом открытии ничего не закрывает)
   useEffect(() => {
@@ -437,7 +432,14 @@ export function RuProductView({
               <div className={styles.price}>
                 <span className={styles.now}>{price}</span>
                 {was && <span className={styles.was}>{was}</span>}
-                {offTag && <span className={styles.off}>{offTag}</span>}
+                {memberTag ? (
+                  <button type="button" className={`${styles.off} ${styles.offBtn}`} onClick={() => setPerksOpen(true)} aria-haspopup="dialog" data-analytics-id="pdp_member_price_info">
+                    <Icon name="help" size={14} />
+                    {offTag}
+                  </button>
+                ) : (
+                  offTag && <span className={styles.off}>{offTag}</span>
+                )}
                 {sale?.dates && <span className={styles.saleDates}>Акция {sale.dates}</span>}
               </div>
             ) : (
@@ -453,7 +455,7 @@ export function RuProductView({
             <PdpSubscribe
               title="Преимущества члена клуба"
               tag="−20% на каждый заказ"
-              perks={RU_MEMBER_PERKS}
+              perks={RU_PERK_LINES}
               label="Членство в клубе"
               cta={null}
               where="ru_pdp_member_perks"
@@ -580,6 +582,7 @@ export function RuProductView({
         </div>
       )}
 
+      <RuMemberSheet open={perksOpen} onClose={() => setPerksOpen(false)} off={off} />
       <StockSheet p={p} open={stockOpen} onClose={() => setStockOpen(false)} here={sold} />
       <Sheet open={docsOpen} onClose={() => setDocsOpen(false)} title="Сертификаты" closeLabel="Закрыть">
         <ul className={styles.docs}>

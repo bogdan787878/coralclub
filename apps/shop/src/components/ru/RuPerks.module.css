@@ -1,0 +1,145 @@
+/* преимущества членства: зелёная (салатовая) галочка — как в карточке «Друга клуба» (PdpSubscribe) */
+.check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #c9f27a;
+  color: var(--color-text);
+}
+.check svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- карточки с прокруткой вбок (регистрация, телефон) ---------- */
+.cards {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0 calc(-1 * var(--page-padding-inline, 16px));
+  padding: 2px var(--page-padding-inline, 16px);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-padding-inline, 16px);
+  scrollbar-width: none;
+  font-family: var(--font-sans);
+}
+.cards::-webkit-scrollbar {
+  display: none;
+}
+.card {
+  flex: none;
+  width: 168px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-12);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  scroll-snap-align: start;
+}
+.card .check {
+  margin-bottom: 6px;
+}
+.card strong {
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+.card span:last-child {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- шторка «?» у цены участника ---------- */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  font-family: var(--font-sans);
+}
+.lead {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--color-text);
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  margin: 0;
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-20, #f4f5f4);
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  color: var(--color-text);
+}
+.step svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-malachite-70);
+}
+.h {
+  margin: var(--space-8) 0 0;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: var(--font-weight-medium);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  color: var(--color-text-muted);
+}
+.list .check {
+  margin-top: 1px;
+}
+.list strong {
+  display: block;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+/* ---------- регистрация: на вебе преимущества — карточкой справа от формы (как на странице товара) ---------- */
+.split > aside {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) 360px;
+    justify-content: center;
+    align-items: start;
+    column-gap: var(--space-64, 64px);
+  }
+  .split > main {
+    margin-inline: 0;
+  }
+  .split > aside {
+    display: block;
+    position: sticky;
+    top: 96px;
+    padding-top: var(--space-32);
+  }
+  .split .cards {
+    display: none;
+  }
+}
