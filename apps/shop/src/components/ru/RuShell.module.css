@@ -33,21 +33,3 @@
     height: 18px;
   }
 }
-
-/* полоса со временем на телефоне — цветом шапки (RuShell, PHONE_HEAD_COLOR): закреплённая сверху полоса во всю ширину,
-   по ней Safari 26 красит область статус-бара; при прокрутке сливается с этой областью */
-.statusTint {
-  position: fixed;
-  z-index: 1000;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: max(1px, env(safe-area-inset-top, 0px));
-  background: #004144;
-  pointer-events: none;
-}
-@media (min-width: 1024px) {
-  .statusTint {
-    display: none;
-  }
-}
