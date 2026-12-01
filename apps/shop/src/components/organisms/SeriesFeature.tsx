@@ -156,7 +156,8 @@ export function SeriesFeature({
                 {images.length > 0 ? (
                   <ImageSlider
                     images={images}
-                    sizes="100vw"
+                    // телефон — во всю ширину; веб (≥1024) — колонка не шире половины контейнера 1200
+                    sizes="(min-width: 1024px) 600px, 100vw"
                     fit="cover"
                     href={href}
                     lightDots

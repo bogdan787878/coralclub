@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
+import { preload } from "react-dom";
 import { BodyLong, Button, Heading } from "@/components/ui";
 import styles from "./Hero.module.css";
 
@@ -59,30 +60,9 @@ export function Hero({
       {/* No src yet (a hero block with a missing/not-yet-uploaded image) —
           skip <Image> entirely and let the neutral-gray .panel background
           show through, instead of passing next/image an empty src. */}
-      {renderImage && image.mobileSrc && (
-        <Image
-          className={`${styles.bg} ${styles.bgMobile}`}
-          src={image.mobileSrc}
-          alt={image.alt}
-          fill
-          priority={priority}
-          loading={priority ? undefined : "lazy"}
-          sizes="100vw"
-          quality={75}
-        />
-      )}
-      {renderImage && image.desktopSrc && (
+      {renderImage && (image.mobileSrc || image.desktopSrc) && (
         <div className={styles.mediaCol}>
-          <Image
-            className={`${styles.bg} ${styles.bgDesktop}`}
-            src={image.desktopSrc}
-            alt={image.alt}
-            fill
-            priority={priority}
-            loading={priority ? undefined : "lazy"}
-            sizes="100vw"
-          quality={75}
-          />
+          <HeroPicture image={image} priority={priority} />
         </div>
       )}
 
@@ -140,5 +120,32 @@ export function Hero({
         </div>
       </div>
     </section>
+  );
+}
+
+/** Ширина, с которой показывается кадр для компьютера (Hero.module.css: @media (min-width: 768px)). */
+const DESKTOP_MEDIA = "(min-width: 768px)";
+
+/**
+ * Фото героя — одним <picture> (art direction): кадр для телефона и для компьютера, но браузер скачивает только
+ * нужный. Раньше были два <Image>, оба с приоритетом: на телефоне скрытый кадр для компьютера отнимал канал у
+ * главной картинки (LCP). Первый слайд — предзагрузка по media и fetchpriority=high (в Next 16 `priority` его не ставит).
+ */
+function HeroPicture({ image, priority }: { image: HeroProps["image"]; priority: boolean }) {
+  const common = { alt: image.alt, fill: true as const, sizes: "100vw", quality: 75 };
+  const mobileSrc = image.mobileSrc || image.desktopSrc;
+  const art = Boolean(image.desktopSrc) && image.desktopSrc !== mobileSrc;
+  const mob = getImageProps({ ...common, src: mobileSrc, fetchPriority: priority ? "high" : "auto", loading: priority ? "eager" : "lazy" }).props;
+  const desk = art ? getImageProps({ ...common, src: image.desktopSrc }).props : null;
+  if (priority) {
+    preload(mob.src, { as: "image", imageSrcSet: mob.srcSet, imageSizes: mob.sizes, fetchPriority: "high", ...(desk ? { media: "(max-width: 767px)" } : {}) });
+    if (desk) preload(desk.src, { as: "image", imageSrcSet: desk.srcSet, imageSizes: desk.sizes, fetchPriority: "high", media: DESKTOP_MEDIA });
+  }
+  return (
+    <picture>
+      {desk && <source media={DESKTOP_MEDIA} srcSet={desk.srcSet} sizes={desk.sizes} />}
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt в props (getImageProps) */}
+      <img {...mob} className={styles.bg} />
+    </picture>
   );
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { preconnect } from "react-dom";
+import { CC4_BASE, GATEWAY_URL } from "@coral/api";
 import { RuShell } from "@/components/ru/RuShell";
 import { RuFooter } from "@/components/ru/RuFooter";
 import { RuAnalytics } from "@/components/ru/RuAnalytics";
@@ -15,6 +17,11 @@ export const metadata: Metadata = {
  * лендингов (components/landing/Analytics) не подключена — она тянет в бандл каталоги «Друга клуба» и лендинга.
  */
 export default function RuLayout({ children }: { children: React.ReactNode }) {
+  // ранние соединения (до трёх, иначе выгода теряется): картинки (Cloudflare Images), цены и вход (API кабинета),
+  // город и оформление (шлюз). API и шлюз — запросы CORS без cookies, отсюда crossOrigin: "anonymous"
+  preconnect("https://imagedelivery.net");
+  preconnect(new URL(CC4_BASE).origin, { crossOrigin: "anonymous" });
+  preconnect(GATEWAY_URL, { crossOrigin: "anonymous" });
   return (
     <>
       <div className={`appShell ${grid.ru}`}>

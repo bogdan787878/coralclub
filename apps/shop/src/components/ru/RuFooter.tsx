@@ -92,7 +92,7 @@ export function RuFooter() {
 
         <div className={styles.bottom}>
           <div className={styles.brand}>
-            <img className={styles.logo} src={icon("coralclub-icon.svg")} alt="Coral Club" width={129} height={29} />
+            <img className={styles.logo} src={icon("coralclub-icon.svg")} alt="Coral Club" width={129} height={29} loading="lazy" decoding="async" />
             <p className={styles.copy}>1999 - {new Date().getFullYear()} © Coral Club. Все права защищены</p>
             <a className={styles.phone} href={`tel:${PHONE.replace(/\s|-/g, "")}`}>
               {PHONE}
@@ -108,7 +108,7 @@ export function RuFooter() {
               {SOCIALS.map((s) => (
                 <li key={s.label}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-                    <img src={icon(s.icon)} alt="" width={32} height={32} />
+                    <img src={icon(s.icon)} alt="" width={32} height={32} loading="lazy" decoding="async" />
                   </a>
                 </li>
               ))}
@@ -121,7 +121,7 @@ export function RuFooter() {
                 {APPS.map((a) => (
                   <li key={a.label}>
                     <a className={styles.app} href={a.url} target="_blank" rel="noopener noreferrer" aria-label={a.label}>
-                      <img src={icon(a.icon)} alt="" width={32} height={32} />
+                      <img src={icon(a.icon)} alt="" width={32} height={32} loading="lazy" decoding="async" />
                     </a>
                   </li>
                 ))}
