@@ -1,8 +1,8 @@
 {
   "title": "Coral Club — гайд по картинкам галереи карточки товара (PDP)",
-  "site": "https://bogdan787878.github.io/coralclub/pdp-guide/",
-  "updated": "2026-11-26",
-  "how_to_use": "Ты делаешь картинки для галереи карточки товара Coral Club.\n1. Прочитай гайд: https://bogdan787878.github.io/coralclub/pdp-guide/guide.md (или данные https://bogdan787878.github.io/coralclub/pdp-guide/spec.json).\n2. Найди продукт и номер карточки. Возьми промт этой карточки целиком.\n3. Скачай и приложи все референсы из списка «Приложить к промту» этой карточки: фото продукта, интерьер, стакан-мерку, линейку масштаба, пример карточки.\n4. Упаковку не рисуй заново — бери её с фото продукта, этикетку не меняй.\n5. Соблюдай реальный размер упаковки из гайда и главное правило кадра продукта.\n6. Текст на карточке — только из гайда, на русском, без ошибок. Если не уверен в кириллице — сделай версию без текста.\n7. Формат: квадрат 1:1, 2000 × 2000 px.",
+  "site": "https://coralclub.pro/pdp-guide/",
+  "updated": "2026-12-01",
+  "how_to_use": "Ты делаешь картинки для галереи карточки товара Coral Club.\n1. Прочитай гайд: https://coralclub.pro/pdp-guide/guide.md (или данные https://coralclub.pro/pdp-guide/spec.json).\n2. Найди продукт и номер карточки. Возьми промт этой карточки целиком.\n3. Скачай и приложи все референсы из списка «Приложить к промту» этой карточки: фото продукта, интерьер, стакан-мерку, линейку масштаба, пример карточки.\n4. Упаковку не рисуй заново — бери её с фото продукта, этикетку не меняй.\n5. Соблюдай реальный размер упаковки из гайда и главное правило кадра продукта.\n6. Текст на карточке — только из гайда, на русском, без ошибок. Если не уверен в кириллице — сделай версию без текста.\n7. Формат: квадрат 1:1, 2000 × 2000 px.",
   "gallery": [
     {
       "n": 1,
@@ -100,31 +100,31 @@
         {
           "n": 1,
           "label": "Упаковка",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
           "needs_fix": "Один пакет — это артикул 2201 (10 саше). Для 2200 (3 × 10 саше) в кадре нужны три пакета."
         },
         {
           "n": 2,
           "label": "Объём",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
           "needs_fix": "Один пакет и одно саше: объём покупки (30 саше) не считывается. Нужны 10 саше веером у открытого пакета и ещё 2 пакета сзади."
         },
         {
           "n": 3,
           "label": "Claims",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg",
           "needs_fix": null
         },
         {
           "n": 4,
           "label": "Применение",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
           "needs_fix": "Не хватает главного: саше не вскрывают, вода готова через 5 минут, упаковки хватит на 30 дней."
         },
         {
           "n": 5,
           "label": "Состав",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg",
           "needs_fix": null
         }
       ]
@@ -135,31 +135,31 @@
         {
           "n": 1,
           "label": "Коробка",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/01-packshot-grey.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/01-packshot-grey.jpg",
           "needs_fix": null
         },
         {
           "n": 2,
           "label": "Что внутри",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/02-interior-contents.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/02-interior-contents.jpg",
           "needs_fix": null
         },
         {
           "n": 3,
           "label": "Claims",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/03-claims.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/03-claims.jpg",
           "needs_fix": "В заголовке опечатка «гидротация» — правильно «гидратация»."
         },
         {
           "n": 4,
           "label": "Применение",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/04-how-to-use.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/04-how-to-use.jpg",
           "needs_fix": "Схема «с вечера Корал-Майн в графин» неверна: по сайту вода с Корал-Майн готова через 5 минут. Тексты и порядок — в карточке 4 ниже."
         },
         {
           "n": 5,
           "label": "Состав: Корал-Майн",
-          "image": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/05-composition-coral-mine.jpg",
+          "image": "https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/05-composition-coral-mine.jpg",
           "needs_fix": null
         },
         {
@@ -207,37 +207,37 @@
     "scale": "Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across.",
     "text_rule": "Render the Russian text exactly as written, letter by letter, in the given order; no other text anywhere in the image."
   },
-  "scale_reference": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+  "scale_reference": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
   "interiors": [
     {
       "id": "oak-table",
       "title": "Дубовый стол, солнечный свет",
       "use": "Тёплый дуб, стакан на травертиновой подложке, ваза с оливковой веткой, реечная панель. Основная сцена для карточки «Объём».",
-      "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg"
+      "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg"
     },
     {
       "id": "marble-counter",
       "title": "Мраморная столешница у окна",
       "use": "Светлый мрамор, стакан на прозрачной подставке, тень от окна. Для карточки с claims.",
-      "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg"
+      "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg"
     },
     {
       "id": "travertine-olive",
       "title": "Травертин и оливковые ветви",
       "use": "Травертиновая столешница, поднос, сложенное полотенце, ваза с оливой. Спокойная сцена, много воздуха.",
-      "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/03-travertine-olive.jpg"
+      "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/03-travertine-olive.jpg"
     },
     {
       "id": "tray-closeup",
       "title": "Стакан на подносе, крупный план",
       "use": "Близкий план: стакан на вытянутом белом подносе, сухие цветы. Для шагов «Как применять».",
-      "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg"
+      "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg"
     },
     {
       "id": "wood-ceramic-linen",
       "title": "Дерево, керамика и лён",
       "use": "Пустой дубовый стол, ваза с одним цветком, льняное полотенце, белая тарелка. Хорошо для капсул и таблеток.",
-      "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg"
+      "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg"
     }
   ],
   "props": [
@@ -245,25 +245,25 @@
       "id": "ribbed-glass",
       "title": "Рифлёный стакан",
       "size": "≈ 9 см высота, Ø 8 см, около 300 мл",
-      "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg"
+      "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg"
     },
     {
       "id": "travertine-tray",
       "title": "Травертиновая подложка-поднос",
       "size": "≈ Ø 28 см",
-      "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/travertine-tray.jpg"
+      "url": "https://coralclub.pro/pdp-guide/img/refs/props/travertine-tray.jpg"
     },
     {
       "id": "vase-with-flower",
       "title": "Керамическая ваза с цветком",
       "size": "≈ 12 см высота",
-      "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/vase-with-flower.jpg"
+      "url": "https://coralclub.pro/pdp-guide/img/refs/props/vase-with-flower.jpg"
     },
     {
       "id": "linen-towel",
       "title": "Льняное полотенце",
       "size": "≈ 30 × 20 см в сложенном виде",
-      "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/linen-towel.jpg"
+      "url": "https://coralclub.pro/pdp-guide/img/refs/props/linen-towel.jpg"
     }
   ],
   "products": [
@@ -311,9 +311,9 @@
       "contents": null,
       "frame_rule": "Саше — это закрытый пакетик. В кадре из него никогда ничего не высыпается: нет порошка, гранул, надрывов и открытых краёв. Саше опускают в воду целиком.",
       "product_photos": [
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg"
+        "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
+        "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+        "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg"
       ],
       "cards": [
         {
@@ -325,19 +325,19 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -351,31 +351,31 @@
           "badge": "30 саше · 30 дней",
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg",
               "what": "интерьер: Дубовый стол, солнечный свет"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -396,31 +396,31 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg",
               "what": "интерьер: Мраморная столешница у окна"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -442,31 +442,31 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
               "what": "интерьер: Стакан на подносе, крупный план"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -505,7 +505,7 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg",
               "what": "пример оформления состава (стиль, не данные)"
             }
           ]
@@ -564,7 +564,7 @@
       "contents": null,
       "frame_rule": "Таблетку растворяют в маленьком объёме — 60 мл (четверть стакана), а не в полном стакане. Пузырьки есть, пены через край нет.",
       "product_photos": [
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg"
+        "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg"
       ],
       "cards": [
         {
@@ -576,11 +576,11 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -594,23 +594,23 @@
           "badge": "20 таблеток · 10 дней",
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg",
               "what": "интерьер: Дерево, керамика и лён"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -631,23 +631,23 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg",
               "what": "интерьер: Дубовый стол, солнечный свет"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -668,23 +668,23 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
               "what": "интерьер: Стакан на подносе, крупный план"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -732,7 +732,7 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg",
               "what": "пример оформления состава (стиль, не данные)"
             }
           ]
@@ -791,9 +791,9 @@
       "contents": null,
       "frame_rule": "Стик надорван сверху, белый порошок сыплется тонкой струйкой прямо в воду, мимо не просыпается.",
       "product_photos": [
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg"
+        "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+        "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
+        "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg"
       ],
       "cards": [
         {
@@ -805,19 +805,19 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -831,31 +831,31 @@
           "badge": "15 стиков · 15 дней",
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/03-travertine-olive.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/03-travertine-olive.jpg",
               "what": "интерьер: Травертин и оливковые ветви"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -876,31 +876,31 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg",
               "what": "интерьер: Мраморная столешница у окна"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -922,31 +922,31 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
               "what": "интерьер: Стакан на подносе, крупный план"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -993,7 +993,7 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg",
               "what": "пример оформления состава (стиль, не данные)"
             }
           ]
@@ -1035,7 +1035,7 @@
       "contents": null,
       "frame_rule": "Капсулы целые, ничего из них не высыпается. В кадре 1–2 капсулы рядом с банкой, не горсть.",
       "product_photos": [
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg"
+        "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg"
       ],
       "cards": [
         {
@@ -1047,11 +1047,11 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -1065,23 +1065,23 @@
           "badge": "60 капсул · 30 дней",
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg",
               "what": "интерьер: Дубовый стол, солнечный свет"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -1102,23 +1102,23 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg",
               "what": "интерьер: Дерево, керамика и лён"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -1139,23 +1139,23 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
               "what": "интерьер: Стакан на подносе, крупный план"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -1186,7 +1186,7 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg",
               "what": "пример оформления состава (стиль, не данные)"
             }
           ]
@@ -1222,12 +1222,12 @@
       ],
       "frame_rule": "В кадре «Состав набора» ровно то, что в коробке: 3 пакета Корал-Майн, 3 тубы ПентоКан, 1 коробка Оушенмин, 1 банка H-500. Ничего лишнего и ничего не теряем.",
       "product_photos": [
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg",
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
-        "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg"
+        "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
+        "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
+        "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+        "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg",
+        "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+        "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg"
       ],
       "cards": [
         {
@@ -1239,31 +1239,31 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/01-packshot-grey.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/01-packshot-grey.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -1277,43 +1277,43 @@
           "badge": "30 дней · 4 продукта",
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg",
               "what": "интерьер: Дубовый стол, солнечный свет"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/02-interior-contents.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/02-interior-contents.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -1334,43 +1334,43 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/03-travertine-olive.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/03-travertine-olive.jpg",
               "what": "интерьер: Травертин и оливковые ветви"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/03-claims.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/03-claims.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -1392,43 +1392,43 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg",
               "what": "фото продукта — точная упаковка"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg",
               "what": "интерьер: Стакан на подносе, крупный план"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg",
               "what": "стакан 9 см — мерка масштаба"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg",
               "what": "линейка масштаба упаковок"
             },
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/04-how-to-use.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/04-how-to-use.jpg",
               "what": "пример этой карточки (стиль и композиция)"
             }
           ]
@@ -1467,7 +1467,7 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg",
               "what": "пример оформления состава (стиль, не данные)"
             }
           ]
@@ -1515,7 +1515,7 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg",
               "what": "пример оформления состава (стиль, не данные)"
             }
           ]
@@ -1546,7 +1546,7 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg",
               "what": "пример оформления состава (стиль, не данные)"
             }
           ]
@@ -1593,7 +1593,7 @@
           "badge": null,
           "attach": [
             {
-              "url": "https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg",
+              "url": "https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg",
               "what": "пример оформления состава (стиль, не данные)"
             }
           ]

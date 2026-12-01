@@ -9,8 +9,9 @@ const lanHosts = Object.values(networkInterfaces())
   .map((n) => n!.address);
 
 // Two deployments of the same code:
-//  - GitHub Pages (GITHUB_PAGES=true): https://bogdan787878.github.io/coralclub/
-//    — a sub-path, so asset and route URLs need the "/coralclub" prefix.
+//  - GitHub Pages (GITHUB_PAGES=true): свой домен https://coralclub.pro/ — сайт в корне домена, без префикса
+//    (раньше — https://bogdan787878.github.io/coralclub/ с префиксом "/coralclub"; GitHub перенаправляет оттуда
+//    на домен с тем же путём).
 //  - coralclub.ru (DEPLOY_TARGET=coralclub): ONLY the "Система красоты" landing,
 //    at https://coralclub.ru/landings/labspace/. Its pages are the
 //    `*.labspace.tsx` files in src/app (the root of the base path is the
@@ -20,16 +21,13 @@ const lanHosts = Object.values(networkInterfaces())
 //    src/app (главная, товар, корзина, вход, оформление) в корне сайта; base path — RU_BASE_PATH (по
 //    умолчанию корень домена). Сборка: `npm run build:ru` → dist/ru (см. scripts/build-ru.mjs).
 // Local dev / any other host: no prefix.
-const isGithubPages = process.env.GITHUB_PAGES === "true";
 const isLabspace = process.env.DEPLOY_TARGET === "coralclub";
 const isRu = process.env.DEPLOY_TARGET === "ru";
 const basePath = isLabspace
   ? "/landings/labspace"
   : isRu
     ? (process.env.RU_BASE_PATH ?? "")
-    : isGithubPages
-      ? "/coralclub"
-      : "";
+    : "";
 
 const nextConfig: NextConfig = {
   // Static HTML export — no Node server on GitHub Pages / on the shop's host.

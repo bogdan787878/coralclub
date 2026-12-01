@@ -1,11 +1,11 @@
 # Coral Club — гайд по картинкам галереи карточки товара (PDP)
 
-Сайт: https://bogdan787878.github.io/coralclub/pdp-guide/ · данные: https://bogdan787878.github.io/coralclub/pdp-guide/spec.json · обновлено 2026-11-26
+Сайт: https://coralclub.pro/pdp-guide/ · данные: https://coralclub.pro/pdp-guide/spec.json · обновлено 2026-12-01
 
 ## Как сделать картинку
 
 Ты делаешь картинки для галереи карточки товара Coral Club.
-1. Прочитай гайд: https://bogdan787878.github.io/coralclub/pdp-guide/guide.md (или данные https://bogdan787878.github.io/coralclub/pdp-guide/spec.json).
+1. Прочитай гайд: https://coralclub.pro/pdp-guide/guide.md (или данные https://coralclub.pro/pdp-guide/spec.json).
 2. Найди продукт и номер карточки. Возьми промт этой карточки целиком.
 3. Скачай и приложи все референсы из списка «Приложить к промту» этой карточки: фото продукта, интерьер, стакан-мерку, линейку масштаба, пример карточки.
 4. Упаковку не рисуй заново — бери её с фото продукта, этикетку не меняй.
@@ -22,8 +22,8 @@
 5. **Состав** — Полный состав таблицей, как на упаковке.
 
 Примеры:
-- Корал-Майн Сильвер: [1 Упаковка](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg) · [2 Объём](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg) · [3 Claims](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg) · [4 Применение](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg) · [5 Состав](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg)
-- Гидрамакс Плюс: [1 Коробка](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/01-packshot-grey.jpg) · [2 Что внутри](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/02-interior-contents.jpg) · [3 Claims](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/03-claims.jpg) · [4 Применение](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/04-how-to-use.jpg) · [5 Состав: Корал-Майн](https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/05-composition-coral-mine.jpg) · 6 Состав: ПентоКан · 7 Состав: H-500 · 8 Состав: Оушенмин
+- Корал-Майн Сильвер: [1 Упаковка](https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg) · [2 Объём](https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg) · [3 Claims](https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg) · [4 Применение](https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg) · [5 Состав](https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg)
+- Гидрамакс Плюс: [1 Коробка](https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/01-packshot-grey.jpg) · [2 Что внутри](https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/02-interior-contents.jpg) · [3 Claims](https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/03-claims.jpg) · [4 Применение](https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/04-how-to-use.jpg) · [5 Состав: Корал-Майн](https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/05-composition-coral-mine.jpg) · 6 Состав: ПентоКан · 7 Состав: H-500 · 8 Состав: Оушенмин
 
 ## Требования к каждой картинке
 
@@ -117,17 +117,17 @@
 
 ## Реальный размер
 
-Референс: https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg
+Референс: https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg
 
 - Корал-Майн Сильвер: Zip-пакет ≈ 8 × 11 см; одно саше ≈ 2,5 × 9 см
 - ПентоКан: Туба ≈ Ø 3 × 14,5 см; таблетка ≈ Ø 2,5 см, толщина ≈ 5 мм
 - Оушенмин: Коробка ≈ 9 × 13 см; стик ≈ 2 × 10 см (оценка, сверить)
 - H-500: Банка (60 капсул) ≈ Ø 5 × 8,5 см; капсула ≈ 2 см (оценка, сверить)
 - Гидрамакс Плюс: Коробка ≈ 29 × 17 см спереди (глубину сверить)
-- Рифлёный стакан: ≈ 9 см высота, Ø 8 см, около 300 мл — https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg
-- Травертиновая подложка-поднос: ≈ Ø 28 см — https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/travertine-tray.jpg
-- Керамическая ваза с цветком: ≈ 12 см высота — https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/vase-with-flower.jpg
-- Льняное полотенце: ≈ 30 × 20 см в сложенном виде — https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/linen-towel.jpg
+- Рифлёный стакан: ≈ 9 см высота, Ø 8 см, около 300 мл — https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg
+- Травертиновая подложка-поднос: ≈ Ø 28 см — https://coralclub.pro/pdp-guide/img/refs/props/travertine-tray.jpg
+- Керамическая ваза с цветком: ≈ 12 см высота — https://coralclub.pro/pdp-guide/img/refs/props/vase-with-flower.jpg
+- Льняное полотенце: ≈ 30 × 20 см в сложенном виде — https://coralclub.pro/pdp-guide/img/refs/props/linen-towel.jpg
 
 ## Базовые промты
 
@@ -143,11 +143,11 @@ Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm w
 
 ## Интерьеры
 
-- Дубовый стол, солнечный свет — Тёплый дуб, стакан на травертиновой подложке, ваза с оливковой веткой, реечная панель. Основная сцена для карточки «Объём». https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg
-- Мраморная столешница у окна — Светлый мрамор, стакан на прозрачной подставке, тень от окна. Для карточки с claims. https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg
-- Травертин и оливковые ветви — Травертиновая столешница, поднос, сложенное полотенце, ваза с оливой. Спокойная сцена, много воздуха. https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/03-travertine-olive.jpg
-- Стакан на подносе, крупный план — Близкий план: стакан на вытянутом белом подносе, сухие цветы. Для шагов «Как применять». https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg
-- Дерево, керамика и лён — Пустой дубовый стол, ваза с одним цветком, льняное полотенце, белая тарелка. Хорошо для капсул и таблеток. https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg
+- Дубовый стол, солнечный свет — Тёплый дуб, стакан на травертиновой подложке, ваза с оливковой веткой, реечная панель. Основная сцена для карточки «Объём». https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg
+- Мраморная столешница у окна — Светлый мрамор, стакан на прозрачной подставке, тень от окна. Для карточки с claims. https://coralclub.pro/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg
+- Травертин и оливковые ветви — Травертиновая столешница, поднос, сложенное полотенце, ваза с оливой. Спокойная сцена, много воздуха. https://coralclub.pro/pdp-guide/img/refs/interiors/03-travertine-olive.jpg
+- Стакан на подносе, крупный план — Близкий план: стакан на вытянутом белом подносе, сухие цветы. Для шагов «Как применять». https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg
+- Дерево, керамика и лён — Пустой дубовый стол, ваза с одним цветком, льняное полотенце, белая тарелка. Хорошо для капсул и таблеток. https://coralclub.pro/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg
 
 ## Корал-Майн Сильвер (Coral-Mine Silver)
 
@@ -158,7 +158,7 @@ Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm w
 - Хватает на: 1 саше в день: 3 × 10 саше — на 30 дней, 10 саше — на 10 дней
 - Страна: Япония; срок годности: 5 лет
 - Правило кадра: Саше — это закрытый пакетик. В кадре из него никогда ничего не высыпается: нет порошка, гранул, надрывов и открытых краёв. Саше опускают в воду целиком.
-- Фото продукта: https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg
+- Фото продукта: https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg
 
 Состав (на 1 саше):
 
@@ -174,10 +174,10 @@ Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm w
 Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Studio e-commerce packshot: three Coral-Mine Silver zip pouches standing side by side, front view (the 3 × 10 sachets pack). Flat seamless light grey background #EFEFEF, no gradient, no props. The product is centered and fills about 70% of the frame height. Soft natural contact shadow under it, no reflections, even soft light, true colors. Real size: the zip pouch is about 8 × 11 cm (slightly taller than the 9 cm glass), one sachet is about 2.5 × 9 cm (about as long as the glass is tall). Square 1:1, 2000 × 2000 px. No text, no watermarks.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
 
 ### Корал-Майн Сильвер — картинка 2. Упаковка в интерьере и что внутри
 
@@ -187,13 +187,13 @@ Use the attached product photos as the exact product: keep its shape, proportion
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a warm oak dining table in low sunlight, ribbed glass of water on a round travertine tray, ceramic vase with an olive branch, vertical slatted oak wall panel. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Show the purchased quantity clearly: one Coral-Mine Silver zip pouch standing upright and open, its 10 sealed white sachets fanned out neatly on the table in front of it, two more closed pouches behind it — 3 pouches × 10 sachets; a ribbed glass of water on a travertine tray next to them. Real size: the zip pouch is about 8 × 11 cm (slightly taller than the 9 cm glass), one sachet is about 2.5 × 9 cm (about as long as the glass is tall). Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. The sachet is a sealed porous tea-bag-like white pouch with coral granules visible through it. It always stays whole and sealed and goes into the water whole. Nothing ever pours out of it: no powder, no granules, no spill, no torn edge, never opened or cut. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg — интерьер: Дубовый стол, солнечный свет
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg — интерьер: Дубовый стол, солнечный свет
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg — пример этой карточки (стиль и композиция)
 
 ### Корал-Майн Сильвер — картинка 3. Killer claims
 
@@ -205,13 +205,13 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a light warm marble counter by a window, ribbed glass of water on a clear acrylic coaster, strong window-frame shadows on the wall. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. A ribbed glass of water on a clear acrylic coaster; a hand enters from the top right and lowers one whole sealed white sachet into the water. Real size: the zip pouch is about 8 × 11 cm (slightly taller than the 9 cm glass), one sachet is about 2.5 × 9 cm (about as long as the glass is tall). Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. The sachet is a sealed porous tea-bag-like white pouch with coral granules visible through it. It always stays whole and sealed and goes into the water whole. Nothing ever pours out of it: no powder, no granules, no spill, no torn edge, never opened or cut. Keep the left half of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg — интерьер: Мраморная столешница у окна
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg — интерьер: Мраморная столешница у окна
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg — пример этой карточки (стиль и композиция)
 
 ### Корал-Майн Сильвер — картинка 4. Как применять
 
@@ -223,13 +223,13 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a close-up of a ribbed glass of water on a long white ceramic tray on an oak table, dried flowers in the corner. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. A 2 × 2 grid of four photos in one image, same light and angle: 1) filtered water poured into a 1.5 l glass carafe; 2) a hand lowering one whole sealed white sachet into the carafe; 3) the carafe with the sachet resting at the bottom, a small kitchen timer showing 5 minutes; 4) a hand holding a full ribbed glass of this water. Real size: the zip pouch is about 8 × 11 cm (slightly taller than the 9 cm glass), one sachet is about 2.5 × 9 cm (about as long as the glass is tall). Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. The sachet is a sealed porous tea-bag-like white pouch with coral granules visible through it. It always stays whole and sealed and goes into the water whole. Nothing ever pours out of it: no powder, no granules, no spill, no torn edge, never opened or cut. Keep the bottom third of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-3x10-pouches.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-sachet-in-hand.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
 
 ### Корал-Майн Сильвер — картинка 5. Состав
 
@@ -237,7 +237,7 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background #F8EFE6, all text #3F2006. Title centered at the top in an elegant italic serif: «Состав». Below it a clean table in a sans-serif, thick black rule above and below the header row, thin rules between rows. Header: «Название ингредиента» | «Количество на 1 саше». Rows: «Измельчённый коралл, мг» | «994»; «L-аскорбиновая кислота, мг» | «5»; «Серебро, мг» | «1». Small footnotes at the bottom, one per line: «Страна производства: Япония. Срок годности: 5 лет.», «БАД. Не является лекарственным средством.». Render the Russian text exactly as written, letter by letter, in the given order; no other text anywhere in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
 
 ## ПентоКан (PentoKan)
 
@@ -248,7 +248,7 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 - Хватает на: 2 таблетки в день: туба на 10 дней
 - Страна: Германия; срок годности: 2 года
 - Правило кадра: Таблетку растворяют в маленьком объёме — 60 мл (четверть стакана), а не в полном стакане. Пузырьки есть, пены через край нет.
-- Фото продукта: https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg
+- Фото продукта: https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg
 
 Состав (на 1 таблетку):
 
@@ -269,8 +269,8 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Studio e-commerce packshot: one PentoKan tube standing upright, front view. Flat seamless light grey background #EFEFEF, no gradient, no props. The product is centered and fills about 70% of the frame height. Soft natural contact shadow under it, no reflections, even soft light, true colors. Real size: the tube is about 3 cm wide and 14.5 cm tall (about 1.6 times the 9 cm glass); one tablet is a flat white disc about 2.5 cm across and 5 mm thick. Square 1:1, 2000 × 2000 px. No text, no watermarks.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
 
 ### ПентоКан — картинка 2. Упаковка в интерьере и что внутри
 
@@ -280,11 +280,11 @@ Use the attached product photos as the exact product: keep its shape, proportion
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: an oak table with a small ceramic vase holding one dried flower, a folded textured linen towel and a white ceramic plate. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Show the purchased quantity clearly: the PentoKan tube standing upright with the cap off and four flat white effervescent tablets stacked in front of it on a white ceramic plate, a ribbed glass of water beside them. Real size: the tube is about 3 cm wide and 14.5 cm tall (about 1.6 times the 9 cm glass); one tablet is a flat white disc about 2.5 cm across and 5 mm thick. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. One flat round white effervescent tablet dissolving with fine bubbles in a small amount of water — about 60 ml, a quarter of the 9 cm glass. No overflowing foam. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg — интерьер: Дерево, керамика и лён
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg — интерьер: Дерево, керамика и лён
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg — пример этой карточки (стиль и композиция)
 
 ### ПентоКан — картинка 3. Killer claims
 
@@ -296,11 +296,11 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a warm oak dining table in low sunlight, ribbed glass of water on a round travertine tray, ceramic vase with an olive branch, vertical slatted oak wall panel. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. A ribbed glass with about 60 ml of water and one white tablet fizzing in it, the PentoKan tube lying on its side next to the glass on the oak table, a vase with a dried flower out of focus behind. Real size: the tube is about 3 cm wide and 14.5 cm tall (about 1.6 times the 9 cm glass); one tablet is a flat white disc about 2.5 cm across and 5 mm thick. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. One flat round white effervescent tablet dissolving with fine bubbles in a small amount of water — about 60 ml, a quarter of the 9 cm glass. No overflowing foam. Keep the left half of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg — интерьер: Дубовый стол, солнечный свет
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg — интерьер: Дубовый стол, солнечный свет
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg — пример этой карточки (стиль и композиция)
 
 ### ПентоКан — картинка 4. Как применять
 
@@ -312,11 +312,11 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a close-up of a ribbed glass of water on a long white ceramic tray on an oak table, dried flowers in the corner. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. A hand dropping one flat white effervescent tablet into a ribbed glass holding about 60 ml of water (a quarter full), fine bubbles rising; a breakfast plate at the edge of the frame. Real size: the tube is about 3 cm wide and 14.5 cm tall (about 1.6 times the 9 cm glass); one tablet is a flat white disc about 2.5 cm across and 5 mm thick. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. One flat round white effervescent tablet dissolving with fine bubbles in a small amount of water — about 60 ml, a quarter of the 9 cm glass. No overflowing foam. Keep the bottom third of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
 
 ### ПентоКан — картинка 5. Состав
 
@@ -324,7 +324,7 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background #F8EFE6, all text #3F2006. Title centered at the top in an elegant italic serif: «Состав». Below it a clean table in a sans-serif, thick black rule above and below the header row, thin rules between rows. Header: «Название ингредиента» | «Количество на 1 таблетку» | «% РУСП*». Rows: «Калий (калия гидрокарбонат), мг» | «420» | «12%»; «Витамин C (L-аскорбиновая кислота), мг» | «100» | «166,7%**»; «Инулин (из корня цикория), мг» | «87,5» | «3,5%»; «D-рибоза, мг» | «20» | «10%». Small footnotes at the bottom, one per line: «Вспомогательные компоненты: лимонная кислота, декстрин кукурузный, сорбит из зёрен кукурузы и пшеницы***, крахмал картофельный.», «* Рекомендуемый уровень суточного потребления.», «** Не превышает верхний допустимый уровень потребления.», «*** При чрезмерном потреблении может оказывать слабительное действие.», «Страна производства: Германия. Срок годности: 2 года.», «БАД. Не является лекарственным средством.». Render the Russian text exactly as written, letter by letter, in the given order; no other text anywhere in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
 
 ## Оушенмин (Oceanmin)
 
@@ -335,7 +335,7 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 - Хватает на: 1 стик в день: упаковка на 15 дней
 - Страна: Тайвань; срок годности: 3 года
 - Правило кадра: Стик надорван сверху, белый порошок сыплется тонкой струйкой прямо в воду, мимо не просыпается.
-- Фото продукта: https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg
+- Фото продукта: https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg
 
 Состав (на 1 стик (1 г)):
 
@@ -355,10 +355,10 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Studio e-commerce packshot: one Oceanmin box standing upright, front view. Flat seamless light grey background #EFEFEF, no gradient, no props. The product is centered and fills about 70% of the frame height. Soft natural contact shadow under it, no reflections, even soft light, true colors. Real size: the box is about 9 × 13 cm (about 1.4 times the 9 cm glass); one stick pack is about 2 × 10 cm. Square 1:1, 2000 × 2000 px. No text, no watermarks.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
 
 ### Оушенмин — картинка 2. Упаковка в интерьере и что внутри
 
@@ -368,13 +368,13 @@ Use the attached product photos as the exact product: keep its shape, proportion
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a beige travertine counter with a round travertine tray, a folded linen towel and a ceramic vase with olive branches. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Show the purchased quantity clearly: the Oceanmin box standing upright with the lid open, 15 blue stick packs fanned out on the travertine counter in front of it, a 750 ml glass bottle of water beside them. Real size: the box is about 9 × 13 cm (about 1.4 times the 9 cm glass); one stick pack is about 2 × 10 cm. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. The stick pack is torn open at the top and fine white powder pours in a thin stream straight into the water; nothing spills on the table. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/03-travertine-olive.jpg — интерьер: Травертин и оливковые ветви
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/03-travertine-olive.jpg — интерьер: Травертин и оливковые ветви
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg — пример этой карточки (стиль и композиция)
 
 ### Оушенмин — картинка 3. Killer claims
 
@@ -386,13 +386,13 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a light warm marble counter by a window, ribbed glass of water on a clear acrylic coaster, strong window-frame shadows on the wall. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. One Oceanmin stick pack lying on a folded linen towel next to a tall 750 ml glass bottle of water, the Oceanmin box behind, window shadows across the marble. Real size: the box is about 9 × 13 cm (about 1.4 times the 9 cm glass); one stick pack is about 2 × 10 cm. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. The stick pack is torn open at the top and fine white powder pours in a thin stream straight into the water; nothing spills on the table. Keep the left half of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg — интерьер: Мраморная столешница у окна
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/02-marble-counter-window.jpg — интерьер: Мраморная столешница у окна
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg — пример этой карточки (стиль и композиция)
 
 ### Оушенмин — картинка 4. Как применять
 
@@ -404,13 +404,13 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a close-up of a ribbed glass of water on a long white ceramic tray on an oak table, dried flowers in the corner. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. A hand pouring the powder from a torn Oceanmin stick pack in a thin stream into a 750 ml glass bottle of water, a long spoon next to it for stirring. Real size: the box is about 9 × 13 cm (about 1.4 times the 9 cm glass); one stick pack is about 2 × 10 cm. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. The stick pack is torn open at the top and fine white powder pours in a thin stream straight into the water; nothing spills on the table. Keep the bottom third of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-stick-pouring.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
 
 ### Оушенмин — картинка 5. Состав
 
@@ -418,7 +418,7 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background #F8EFE6, all text #3F2006. Title centered at the top in an elegant italic serif: «Состав». Below it a clean table in a sans-serif, thick black rule above and below the header row, thin rules between rows. Header: «Название ингредиента» | «Количество на 1 стик (1 г)» | «% РУСП*». Rows: «Магний, мг» | «120» | «30%»; «Натрий, мг» | «90» | «—»; «Калий, мг» | «35» | «1%»; «Кальций, мг» | «0,9» | «0%». Small footnotes at the bottom, one per line: «Состав: магния хлорид, магния сульфат, натрия хлорид, иные микроэлементы в виде солей неорганических кислот (получены из морской воды, отобранной с большой глубины), калия хлорид, кальция хлорид, кальция сульфат.», «Масса нетто: 15 г.», «* Рекомендуемый уровень суточного потребления; «—» — не определён.», «Страна производства: Тайвань. Срок годности: 3 года.», «БАД. Не является лекарственным средством.». Render the Russian text exactly as written, letter by letter, in the given order; no other text anywhere in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
 
 ## H-500 (H-500)
 
@@ -429,7 +429,7 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 - Хватает на: 2 капсулы в день: 60 капсул — на 30 дней, 120 — на 60 дней
 - Страна: США; срок годности: 2 года
 - Правило кадра: Капсулы целые, ничего из них не высыпается. В кадре 1–2 капсулы рядом с банкой, не горсть.
-- Фото продукта: https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg
+- Фото продукта: https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg
 
 Состав (на 1 капсулу):
 
@@ -445,8 +445,8 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Studio e-commerce packshot: one H-500 bottle standing upright, front view. Flat seamless light grey background #EFEFEF, no gradient, no props. The product is centered and fills about 70% of the frame height. Soft natural contact shadow under it, no reflections, even soft light, true colors. Real size: the bottle is about 5 cm wide and 8.5 cm tall (almost as tall as the 9 cm glass); one capsule is about 2 cm long. Square 1:1, 2000 × 2000 px. No text, no watermarks.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
 
 ### H-500 — картинка 2. Упаковка в интерьере и что внутри
 
@@ -456,11 +456,11 @@ Use the attached product photos as the exact product: keep its shape, proportion
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a warm oak dining table in low sunlight, ribbed glass of water on a round travertine tray, ceramic vase with an olive branch, vertical slatted oak wall panel. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Show the purchased quantity clearly: the H-500 bottle with the cap off, a small neat group of about ten capsules on a travertine tray in front of it, a ribbed glass of water beside them. Real size: the bottle is about 5 cm wide and 8.5 cm tall (almost as tall as the 9 cm glass); one capsule is about 2 cm long. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. Capsules are whole and closed, nothing pours out of them. Show one or two capsules next to the bottle, not a pile. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg — интерьер: Дубовый стол, солнечный свет
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg — интерьер: Дубовый стол, солнечный свет
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/02-interior-volume.jpg — пример этой карточки (стиль и композиция)
 
 ### H-500 — картинка 3. Killer claims
 
@@ -472,11 +472,11 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: an oak table with a small ceramic vase holding one dried flower, a folded textured linen towel and a white ceramic plate. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Two capsules on a white ceramic plate next to a ribbed glass of water, the H-500 bottle standing beside them, a folded linen towel and a vase with one flower out of focus. Real size: the bottle is about 5 cm wide and 8.5 cm tall (almost as tall as the 9 cm glass); one capsule is about 2 cm long. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. Capsules are whole and closed, nothing pours out of them. Show one or two capsules next to the bottle, not a pile. Keep the left half of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg — интерьер: Дерево, керамика и лён
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/03-claims.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/05-wood-ceramic-linen.jpg — интерьер: Дерево, керамика и лён
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/03-claims.jpg — пример этой карточки (стиль и композиция)
 
 ### H-500 — картинка 4. Как применять
 
@@ -488,11 +488,11 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a close-up of a ribbed glass of water on a long white ceramic tray on an oak table, dried flowers in the corner. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. An open palm holding one capsule next to a ribbed glass of water on a breakfast table, morning light. Real size: the bottle is about 5 cm wide and 8.5 cm tall (almost as tall as the 9 cm glass); one capsule is about 2 cm long. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. Capsules are whole and closed, nothing pours out of them. Show one or two capsules next to the bottle, not a pile. Keep the bottom third of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
 
 ### H-500 — картинка 5. Состав
 
@@ -500,7 +500,7 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background #F8EFE6, all text #3F2006. Title centered at the top in an elegant italic serif: «Состав». Below it a clean table in a sans-serif, thick black rule above and below the header row, thin rules between rows. Header: «Название ингредиента» | «Количество на 1 капсулу» | «% РУСП*». Rows: «Смесь H-500 (калия цитрат, магния цитрат, калия аскорбат, натрия борат, кремния диоксид), мг» | «300» | «—». Small footnotes at the bottom, one per line: «Вспомогательные компоненты: желатин (капсула).», «* Рекомендуемый уровень суточного потребления; «—» — не определён.», «Страна производства: США. Срок годности: 2 года.», «БАД. Не является лекарственным средством.». Render the Russian text exactly as written, letter by letter, in the given order; no other text anywhere in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
 
 ## Гидрамакс Плюс (Hydramax Plus)
 
@@ -511,7 +511,7 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 - Хватает на: Программа на 30 дней
 - Страна: Япония, США, Тайвань, Германия; срок годности: 2 года
 - Правило кадра: В кадре «Состав набора» ровно то, что в коробке: 3 пакета Корал-Майн, 3 тубы ПентоКан, 1 коробка Оушенмин, 1 банка H-500. Ничего лишнего и ничего не теряем.
-- Фото продукта: https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg
+- Фото продукта: https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg
 
 ### Гидрамакс Плюс — картинка 1. Коробка на сером фоне
 
@@ -519,13 +519,13 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Studio e-commerce packshot: the closed Hydramax Plus box, front view. Flat seamless light grey background #EFEFEF, no gradient, no props. The product is centered and fills about 70% of the frame height. Soft natural contact shadow under it, no reflections, even soft light, true colors. Real size: the box is about 29 × 17 cm from the front — wider than three 9 cm glasses side by side; the PentoKan tubes are about 14.5 cm tall, the Coral-Mine pouches about 8 × 11 cm, the Oceanmin box about 9 × 13 cm, the H-500 bottle about 5 × 8.5 cm. Square 1:1, 2000 × 2000 px. No text, no watermarks.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/01-packshot-grey.jpg — пример этой карточки (стиль и композиция)
 
 ### Гидрамакс Плюс — картинка 2. Коробка и всё, что внутри
 
@@ -535,16 +535,16 @@ Use the attached product photos as the exact product: keep its shape, proportion
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a warm oak dining table in low sunlight, ribbed glass of water on a round travertine tray, ceramic vase with an olive branch, vertical slatted oak wall panel. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. Show the purchased quantity clearly: the Hydramax Plus box on the left and, lined up in front of it, exactly: three PentoKan tubes, three Coral-Mine Silver pouches, one Oceanmin box and one H-500 bottle; a ribbed glass of water on a travertine tray at the right edge. Real size: the box is about 29 × 17 cm from the front — wider than three 9 cm glasses side by side; the PentoKan tubes are about 14.5 cm tall, the Coral-Mine pouches about 8 × 11 cm, the Oceanmin box about 9 × 13 cm, the H-500 bottle about 5 × 8.5 cm. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. Show exactly what is in the box: 3 Coral-Mine pouches, 3 PentoKan tubes, 1 Oceanmin box, 1 H-500 bottle. Nothing extra, nothing missing. The Coral-Mine sachets stay sealed — nothing pours out of them. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg — интерьер: Дубовый стол, солнечный свет
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/02-interior-contents.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/01-oak-table-sunlight.jpg — интерьер: Дубовый стол, солнечный свет
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/02-interior-contents.jpg — пример этой карточки (стиль и композиция)
 
 ### Гидрамакс Плюс — картинка 3. Killer claims набора
 
@@ -556,16 +556,16 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a beige travertine counter with a round travertine tray, a folded linen towel and a ceramic vase with olive branches. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. The closed Hydramax Plus box standing on the travertine counter, a ribbed glass of water on a travertine tray beside it, a vase with an olive branch behind. Real size: the box is about 29 × 17 cm from the front — wider than three 9 cm glasses side by side; the PentoKan tubes are about 14.5 cm tall, the Coral-Mine pouches about 8 × 11 cm, the Oceanmin box about 9 × 13 cm, the H-500 bottle about 5 × 8.5 cm. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. Show exactly what is in the box: 3 Coral-Mine pouches, 3 PentoKan tubes, 1 Oceanmin box, 1 H-500 bottle. Nothing extra, nothing missing. The Coral-Mine sachets stay sealed — nothing pours out of them. Keep the left half of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/03-travertine-olive.jpg — интерьер: Травертин и оливковые ветви
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/03-claims.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/03-travertine-olive.jpg — интерьер: Травертин и оливковые ветви
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/03-claims.jpg — пример этой карточки (стиль и композиция)
 
 ### Гидрамакс Плюс — картинка 4. Как принимать
 
@@ -577,16 +577,16 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. Golden-hour hard window light from the side, long crisp shadows with soft leaf and window-frame patterns. Materials: natural oak wood, beige travertine or light warm marble, warm beige walls, a vertical slatted oak panel in the background, a ceramic vase with a dried flower or olive branch. Calm, airy and realistic, true-to-life colors, shallow depth of field, 50–85 mm lens look. Square 1:1, 2000 × 2000 px. No watermarks, no extra logos, no invented text. Scene: a close-up of a ribbed glass of water on a long white ceramic tray on an oak table, dried flowers in the corner. Use the attached product photos as the exact product: keep its shape, proportions, colors, label, logo and every printed word unchanged. Do not redraw, translate or invent label text. A calm morning table: a 1.5 l glass carafe of water with one sealed sachet at the bottom, a small glass with a fizzing tablet, one capsule on a plate, a 750 ml bottle of water with an Oceanmin stick pack beside it. Real size: the box is about 29 × 17 cm from the front — wider than three 9 cm glasses side by side; the PentoKan tubes are about 14.5 cm tall, the Coral-Mine pouches about 8 × 11 cm, the Oceanmin box about 9 × 13 cm, the H-500 bottle about 5 × 8.5 cm. Keep everything to real scale: the ribbed drinking glass is 9 cm tall and 8 cm wide (about 300 ml), an adult hand is about 18 cm long, the round travertine tray is about 28 cm across. Show exactly what is in the box: 3 Coral-Mine pouches, 3 PentoKan tubes, 1 Oceanmin box, 1 H-500 bottle. Nothing extra, nothing missing. The Coral-Mine sachets stay sealed — nothing pours out of them. Keep the bottom third of the frame calm and empty for a text overlay added later. No text in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/hydramax-plus/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
+- https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/hydramax-plus-contents.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/coral-mine-pouch.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/pentokan-tube.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/oceanmin-box.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/forms/h500-bottle.jpg — фото продукта — точная упаковка
+- https://coralclub.pro/pdp-guide/img/refs/interiors/04-glass-on-tray-closeup.jpg — интерьер: Стакан на подносе, крупный план
+- https://coralclub.pro/pdp-guide/img/refs/props/ribbed-glass.jpg — стакан 9 см — мерка масштаба
+- https://coralclub.pro/pdp-guide/img/refs/scale/hydration-lineup-cm.jpg — линейка масштаба упаковок
+- https://coralclub.pro/pdp-guide/img/examples/hydramax-plus/04-how-to-use.jpg — пример этой карточки (стиль и композиция)
 
 ### Гидрамакс Плюс — картинка 5. Состав: Корал-Майн Сильвер
 
@@ -594,7 +594,7 @@ Premium wellness e-commerce photography in a warm, sunlit, minimalist interior. 
 Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background #F8EFE6, all text #3F2006. Title centered at the top in an elegant italic serif: «Состав: Корал-Майн Сильвер». Below it a clean table in a sans-serif, thick black rule above and below the header row, thin rules between rows. Header: «Название ингредиента» | «Количество на 1 саше». Rows: «Измельчённый коралл, мг» | «994»; «L-аскорбиновая кислота, мг» | «5»; «Серебро, мг» | «1». Small footnotes at the bottom, one per line: «Страна производства: Япония. Срок годности: 5 лет.», «БАД. Не является лекарственным средством.». Render the Russian text exactly as written, letter by letter, in the given order; no other text anywhere in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
 
 ### Гидрамакс Плюс — картинка 6. Состав: ПентоКан
 
@@ -602,7 +602,7 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background #F8EFE6, all text #3F2006. Title centered at the top in an elegant italic serif: «Состав: ПентоКан». Below it a clean table in a sans-serif, thick black rule above and below the header row, thin rules between rows. Header: «Название ингредиента» | «Количество на 1 таблетку» | «% РУСП*». Rows: «Калий (калия гидрокарбонат), мг» | «420» | «12%»; «Витамин C (L-аскорбиновая кислота), мг» | «100» | «166,7%**»; «Инулин (из корня цикория), мг» | «87,5» | «3,5%»; «D-рибоза, мг» | «20» | «10%». Small footnotes at the bottom, one per line: «Вспомогательные компоненты: лимонная кислота, декстрин кукурузный, сорбит из зёрен кукурузы и пшеницы***, крахмал картофельный.», «* Рекомендуемый уровень суточного потребления.», «** Не превышает верхний допустимый уровень потребления.», «*** При чрезмерном потреблении может оказывать слабительное действие.», «Страна производства: Германия. Срок годности: 2 года.», «БАД. Не является лекарственным средством.». Render the Russian text exactly as written, letter by letter, in the given order; no other text anywhere in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
 
 ### Гидрамакс Плюс — картинка 7. Состав: H-500
 
@@ -610,7 +610,7 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background #F8EFE6, all text #3F2006. Title centered at the top in an elegant italic serif: «Состав: H-500». Below it a clean table in a sans-serif, thick black rule above and below the header row, thin rules between rows. Header: «Название ингредиента» | «Количество на 1 капсулу» | «% РУСП*». Rows: «Смесь H-500 (калия цитрат, магния цитрат, калия аскорбат, натрия борат, кремния диоксид), мг» | «300» | «—». Small footnotes at the bottom, one per line: «Вспомогательные компоненты: желатин (капсула).», «* Рекомендуемый уровень суточного потребления; «—» — не определён.», «Страна производства: США. Срок годности: 2 года.», «БАД. Не является лекарственным средством.». Render the Russian text exactly as written, letter by letter, in the given order; no other text anywhere in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
 
 ### Гидрамакс Плюс — картинка 8. Состав: Оушенмин
 
@@ -618,4 +618,4 @@ Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background
 Typographic product card, no photo. Square 1:1, 2000 × 2000 px. Flat background #F8EFE6, all text #3F2006. Title centered at the top in an elegant italic serif: «Состав: Оушенмин». Below it a clean table in a sans-serif, thick black rule above and below the header row, thin rules between rows. Header: «Название ингредиента» | «Количество на 1 стик (1 г)» | «% РУСП*». Rows: «Магний, мг» | «120» | «30%»; «Натрий, мг» | «90» | «—»; «Калий, мг» | «35» | «1%»; «Кальций, мг» | «0,9» | «0%». Small footnotes at the bottom, one per line: «Состав: магния хлорид, магния сульфат, натрия хлорид, иные микроэлементы в виде солей неорганических кислот (получены из морской воды, отобранной с большой глубины), калия хлорид, кальция хлорид, кальция сульфат.», «Масса нетто: 15 г.», «* Рекомендуемый уровень суточного потребления; «—» — не определён.», «Страна производства: Тайвань. Срок годности: 3 года.», «БАД. Не является лекарственным средством.». Render the Russian text exactly as written, letter by letter, in the given order; no other text anywhere in the image.
 ```
 Приложить:
-- https://bogdan787878.github.io/coralclub/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)
+- https://coralclub.pro/pdp-guide/img/examples/coral-mine/05-composition.jpg — пример оформления состава (стиль, не данные)

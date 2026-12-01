@@ -6,7 +6,7 @@
  * Размеры упаковок — оценка по пропорциям официального фото набора (туба ПентоКан Ø ≈ 3 см), помечены «≈».
  */
 
-export const BASE = "https://bogdan787878.github.io/coralclub/pdp-guide/";
+export const BASE = "https://coralclub.pro/pdp-guide/";
 export const img = (p) => `${BASE}img/${p}.jpg`;
 
 /* ---------- общий стиль ---------- */

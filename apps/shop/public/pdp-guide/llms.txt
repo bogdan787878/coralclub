@@ -3,6 +3,6 @@
 > Раскадровка галереи карточки товара (упаковка на сером фоне, объём, killer claims, как применять, состав), требования к каждой картинке, реальные размеры упаковок, факты о продуктах и готовые промты с прямыми ссылками на референсы.
 
 ## Документы
-- [Гайд целиком (Markdown)](https://bogdan787878.github.io/coralclub/pdp-guide/guide.md)
-- [Данные и промты (JSON)](https://bogdan787878.github.io/coralclub/pdp-guide/spec.json): products[].cards[].prompt и attach[]
-- [Сайт](https://bogdan787878.github.io/coralclub/pdp-guide/)
+- [Гайд целиком (Markdown)](https://coralclub.pro/pdp-guide/guide.md)
+- [Данные и промты (JSON)](https://coralclub.pro/pdp-guide/spec.json): products[].cards[].prompt и attach[]
+- [Сайт](https://coralclub.pro/pdp-guide/)
