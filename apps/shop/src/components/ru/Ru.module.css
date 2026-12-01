@@ -35,8 +35,13 @@
 .promo:hover .promoMedia img:not(.promoLogo) {
   transform: scale(1.03);
 }
-/* фото — по центру кадра (cover), логотип акции — точно в центре кадра по обеим осям */
+/* фото: широкий баннер приложения (≈2:1) в вертикальной карточке — кадр сдвинут вправо: товар и герой у баннеров
+   справа (слева место под текст в приложении), 75% держит их в кадре; баннер на всю ширину (одна акция) — по центру.
+   Логотип акции — точно в центре кадра по обеим осям */
 .promoMedia img:not(.promoLogo) {
+  object-position: 75% 50%;
+}
+.promoWide .promoMedia img:not(.promoLogo) {
   object-position: 50% 50%;
 }
 .promoMedia .promoLogo {
@@ -62,15 +67,36 @@
   }
 }
 
+/* заголовок акции — целиком, без обрезки */
 .promoTitle {
   margin-top: var(--space-8);
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.25rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+}
+/* скидка (золотой тег, как в карточках товаров), сроки и пометки акции */
+.promoInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-family: var(--font-sans);
+}
+.promoOff {
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-special);
+  color: #ffffff;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+.promoNote {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
 }
 
 .promoCta {

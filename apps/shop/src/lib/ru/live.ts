@@ -93,7 +93,10 @@ export function ruPriceNow(code: number): Product | undefined {
 
 /* ------------------------- главная сайта: акции и хиты ------------------------- */
 
-export type RuBanner = { image: string; title: string; button: string; href: string; logo?: string };
+/** Значок акции из баннера: скидка («−10%»), сроки («16.11 – 15.12»), пометка («Годен до: 03.27»). */
+export type RuBannerBadge = { text: string; kind: "off" | "dates" | "note" };
+const BADGE_ORDER: Record<RuBannerBadge["kind"], number> = { off: 0, dates: 1, note: 2 };
+export type RuBanner = { image: string; title: string; button: string; href: string; logo?: string; badges: RuBannerBadge[] };
 
 /** Акция по ссылке баннера: последняя часть адреса («…/promo/healthy-friday/» → «healthy-friday»). */
 export const promoSlug = (href: string) => href.replace(/[?#].*$/, "").split("/").filter(Boolean).pop() ?? "";
@@ -111,10 +114,10 @@ type HomeBlock = {
     text?: string;
     buttonText?: string;
     buttonLink?: string;
+    badges?: { text?: string; type?: string }[];
     code?: number;
     clubAmount?: number;
     originalAmount?: number;
-    badges?: { text?: string }[];
   }[];
 };
 
@@ -159,10 +162,22 @@ export async function loadRuBanners(): Promise<RuBanner[]> {
       const known = KNOWN.find((k) => k.test.test(link));
       return {
         image: it.imageUrl as string,
-        title: it.text?.trim() || known?.title || "Акция",
+        // заголовок сайта с переносами строк («…обновленная \nсхема…») — одной строкой, целиком
+        title: it.text?.replace(/\s+/g, " ").trim() || known?.title || "Акция",
         button: it.buttonText?.trim() || "Подробнее",
         href: /^https?:/.test(link) ? link : `${RU_SITE}${link.startsWith("/") ? link : `/${link}`}`,
         logo: it.text?.trim() ? undefined : known?.logo,
+        badges: (it.badges ?? [])
+          .map((b): RuBannerBadge | null => {
+            const text = b.text?.trim().replace(/^-(?=\d)/, "−").replace(/\s*-\s*/g, " – ");
+            if (!text) return null;
+            if (/%/.test(text)) return { text, kind: "off" };
+            if (b.type === "badgeExp") return { text, kind: "note" };
+            return { text, kind: "dates" };
+          })
+          .filter((b): b is RuBannerBadge => b !== null)
+          // всегда в одном порядке: скидка, сроки, пометки
+          .sort((x, y) => BADGE_ORDER[x.kind] - BADGE_ORDER[y.kind]),
       };
     });
 }

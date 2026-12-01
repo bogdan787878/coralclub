@@ -51,7 +51,17 @@ export function RuPromo({ title }: { title?: ReactNode } = {}) {
                 <img className={styles.promoLogo} src={b.logo} alt="" />
               )}
             </span>
+            {/* текст акции целиком: заголовок, скидка, сроки, пометки (срок годности) */}
             <span className={styles.promoTitle}>{b.title}</span>
+            {b.badges.length > 0 && (
+              <span className={styles.promoInfo}>
+                {b.badges.map((x) => (
+                  <span key={x.text} className={x.kind === "off" ? styles.promoOff : styles.promoNote}>
+                    {x.kind === "dates" ? `Акция ${x.text}` : x.text}
+                  </span>
+                ))}
+              </span>
+            )}
           </Link>
         ) : (
           <span key={i} className={styles.promo} aria-hidden="true">
