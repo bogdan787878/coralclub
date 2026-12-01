@@ -1,6 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { Icon } from "@/components/ui";
 import { clubTag, promoTag } from "@/lib/ru/pricing";
 import styles from "./RuPriceTags.module.css";
@@ -8,7 +7,7 @@ import styles from "./RuPriceTags.module.css";
 /**
  * Скидки товара строкой под ценой: «Клубная −20%» (золотой) + «Акция −10%» (салатовый, как галочки преимуществ).
  * Гостю — обе (если товар в акции), участнику — только акция. `onClubInfo` — клубный тег кнопкой с «?» (страница товара:
- * шторка с преимуществами), `full` — полные подписи («Цена участника клуба −20%»), `after` — после тегов (сроки акции).
+ * шторка с преимуществами), `full` — полные подписи («Цена участника клуба −20%»), `dates` — сроки акции серым тегом.
  */
 export function RuPriceTags({
   clubOff,
@@ -16,7 +15,7 @@ export function RuPriceTags({
   size = "s",
   full = false,
   onClubInfo,
-  after,
+  dates,
   className,
 }: {
   clubOff: number;
@@ -24,7 +23,8 @@ export function RuPriceTags({
   size?: "s" | "m";
   full?: boolean;
   onClubInfo?: () => void;
-  after?: ReactNode;
+  /** сроки акции («01–31.12») — серым тегом после «Акция −10%» */
+  dates?: string;
   className?: string;
 }) {
   if (!clubOff && !promoOff) return null;
@@ -46,7 +46,7 @@ export function RuPriceTags({
         </span>
       )}
       {promoOff > 0 && <span className={`${pill} ${styles.promo}`}>{promoTag(promoOff)}</span>}
-      {after}
+      {promoOff > 0 && dates && <span className={`${pill} ${styles.dates}`}>{dates}</span>}
     </span>
   );
 }

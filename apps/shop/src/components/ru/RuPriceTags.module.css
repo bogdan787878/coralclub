@@ -30,6 +30,11 @@
   background: #c9f27a;
   color: var(--color-text);
 }
+/* сроки акции — серый тег */
+.dates {
+  background: var(--color-neutral-20, #f4f5f4);
+  color: var(--color-text-muted);
+}
 .plus {
   font-size: 0.8125rem;
   line-height: 1rem;
