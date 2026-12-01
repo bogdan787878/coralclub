@@ -110,16 +110,16 @@ export function RuPhoneHeader({ member, searching = false, onCloseSearch }: { me
     <header className={styles.head}>
       <div className={styles.top}>
         <button type="button" className={styles.city} onClick={openRuCity} aria-label={city ? `Город: ${city.city}. Изменить` : "Выбрать город"}>
-          <Icon name="pin" size={18} />
+          <Icon name="pin" size={16} />
           <span className={styles.cityName}>{city?.city ?? "Выберите город"}</span>
           <span className={styles.chev} aria-hidden="true">
-            <Icon name="next" size={12} />
+            <Icon name="next" size={10} />
           </span>
         </button>
         {member && points !== null && (
           <span className={styles.points} aria-label={`${fmt(points)} ${pointsWord(points)} в этом месяце`} title={`Личный объём в этом месяце: ${fmt(points)} ${pointsWord(points)}`}>
             <span className={styles.gem}>
-              <Icon name="gem" size={14} />
+              <Icon name="gem" size={12} />
             </span>
             {fmt(points)}
           </span>

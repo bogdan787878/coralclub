@@ -23,6 +23,9 @@ import { captureRef } from "@/lib/ru/ref";
 import { ruDomainTransport, ruOnDomain } from "@/lib/ru/domain";
 import shell from "./RuShell.module.css";
 
+/** Верх шапки магазина на телефоне (RuPhoneHeader.module.css, начало градиента) — им же красим полосу со временем. */
+const PHONE_HEAD_COLOR = "#004144";
+
 /** Телефон и планшет (до 1024px) — там на странице товара своя верхняя полоса вместо шапки магазина. */
 const PHONE = "(max-width: 1023px)";
 function usePhone(): boolean {
@@ -174,9 +177,25 @@ export function RuShell({ children }: { children: ReactNode }) {
     return () => mo.disconnect();
   }, [isHome, path]);
   const revealHome = isHome && phasesAt === path;
+
   // телефон (кроме страницы товара и акции — у них своя верхняя полоса): своя шапка магазина — градиент, город,
   // баллы, логотип и строка поиска (в поиске — «назад» и поле ввода); от общей шапки Layout — только нижнее меню
   const phoneHead = phone && !pdpPhone;
+
+  // полоса со временем на телефоне — цветом шапки, чтобы шапка продолжалась до края экрана: тег theme-color (Safari
+  // до iOS 18, Chrome на Android), фон страницы сверху (оттягивание вниз; новый Safari берёт цвет полосы со страницы)
+  // и тонкая полоса во всю ширину, закреплённая сверху (Safari 26 красит полосу по закреплённому элементу у края).
+  // Где своей шапки нет (страница товара и акции на телефоне, веб) — белая, как верх этих страниц.
+  useEffect(() => {
+    let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.name = "theme-color";
+      document.head.appendChild(meta);
+    }
+    meta.content = phoneHead ? PHONE_HEAD_COLOR : "#ffffff";
+    document.documentElement.style.backgroundColor = phoneHead ? PHONE_HEAD_COLOR : "";
+  }, [phoneHead]);
 
   return (
     <>
@@ -221,6 +240,7 @@ export function RuShell({ children }: { children: ReactNode }) {
           </div>
         </cc-layout>
       )}
+      {phoneHead && <div className={shell.statusTint} aria-hidden="true" />}
       {phoneHead && <RuPhoneHeader member={member} searching={inSearch} onCloseSearch={closeSearch} />}
       <div key={path}>{children}</div>
       <RuCitySheet isHome={isHome} />
