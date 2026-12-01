@@ -17,6 +17,7 @@ import { useRuMember } from "@/lib/ru/live";
 import menu from "@/components/checkout/CountryMenu.module.css";
 import { RuCityButton, RuCitySheet } from "./RuCity";
 import { RuHeaderSearch } from "./RuHeaderSearch";
+import { RuLogo } from "./RuLogo";
 import { captureRef } from "@/lib/ru/ref";
 import { ruDomainTransport, ruOnDomain } from "@/lib/ru/domain";
 import shell from "./RuShell.module.css";
@@ -147,6 +148,10 @@ export function RuShell({ children }: { children: ReactNode }) {
           active={active}
           {...(pdpPhone ? { parts: "tabbar" } : {})}
         >
+          {/* логотип без «+» вместо общего */}
+          <span slot="brand" style={{ display: "inline-flex" }}>
+            <RuLogo />
+          </span>
           {/* веб: поиск — сразу поле в шапке; на телефоне — иконка в углу */}
           <div slot="search">
             <RuHeaderSearch />

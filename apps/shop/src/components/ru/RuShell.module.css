@@ -52,3 +52,15 @@
     display: none;
   }
 }
+
+/* логотип шапки без «+» (RuLogo): высота букв как у общего логотипа (24 и 28 px у кадра 34 → кадр 22) */
+.logo {
+  display: block;
+  height: 15.5px;
+  width: auto;
+}
+@media (min-width: 1024px) {
+  .logo {
+    height: 18px;
+  }
+}

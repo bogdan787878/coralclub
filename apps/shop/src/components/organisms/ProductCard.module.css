@@ -372,11 +372,17 @@
   color: var(--color-malachite-70, #2e7d5b);
 }
 
-/* в строке цены справа (баллы участника): по центру строки, к правому краю */
+/* в строке цены (баллы участника): по центру строки; телефон — к правому краю, веб — рядом с ценой */
 .priceAside {
   align-self: center;
   margin-left: auto;
   display: inline-flex;
+}
+/* веб: сразу за ценой */
+@media (min-width: 1024px) {
+  .priceAside {
+    margin-left: 8px;
+  }
 }
 
 /* discount-size pill after the prices */
