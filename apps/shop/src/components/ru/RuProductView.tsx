@@ -363,7 +363,7 @@ export function RuProductView({
   member: boolean;
   backHref: string;
   more?: ReactNode;
-  /** выбор фасовки (под кнопкой «В корзину») */
+  /** выбор фасовки (под описанием, над ценой) */
   picker?: ReactNode;
 }) {
   const gallery = useRef<HTMLDivElement>(null);
@@ -426,6 +426,7 @@ export function RuProductView({
           <section className={styles.head}>
             <Heading className={styles.title}>{title}</Heading>
             {(d.description || p.lead) && <BodyLong muted>{d.description || p.lead}</BodyLong>}
+            {picker}
             {sold ? (
               <div className={styles.price}>
                 <span className={styles.now}>{price}</span>
@@ -448,7 +449,6 @@ export function RuProductView({
             <div ref={buyRef} className={styles.buy}>
               {sold && <Qty p={p} member={member} price={price} was={was} />}
             </div>
-            {picker}
           </section>
 
           {/* доставка и наличие */}
@@ -620,12 +620,12 @@ export function RuProductSkeleton({
           <section className={styles.head}>
             <Heading className={styles.title}>{title}</Heading>
             {p.lead && <BodyLong muted>{p.lead}</BodyLong>}
+            {picker}
             <div className={styles.price}>
               {bar("96px", 28)}
               {bar("64px", 20)}
             </div>
             <div className={styles.buy}>{bar("100%", 48, 999)}</div>
-            {picker}
           </section>
           <section className={styles.rows}>
             {[0, 1].map((i) => (
