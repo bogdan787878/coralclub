@@ -441,6 +441,10 @@
 .regGapS {
   margin-top: var(--space-8);
 }
+/* приглашение над полями — отделено от них чуть больше, чем поля друг от друга */
+.regInvite {
+  margin-bottom: var(--space-8);
+}
 .regConsent a {
   color: inherit;
   text-decoration: underline;

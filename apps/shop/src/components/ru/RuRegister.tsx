@@ -189,6 +189,21 @@ export function RuRegister({
 
   return (
     <form className={styles.authForm} onSubmit={submit} noValidate autoComplete="on">
+      {/* по приглашению — над полями: сразу видно, чей это клуб; иначе консультанта ищут ниже, после полей */}
+      {fixedSponsor && consultant && (
+        <div className={`${styles.regSponsor} ${styles.regInvite}`}>
+          {consultant.avatar && (
+            // eslint-disable-next-line @next/next/no-img-element -- аватар с сайта магазина
+            <img src={consultant.avatar} alt="" width={40} height={40} />
+          )}
+          <span>
+            <small>{sponsor ? "Консультант — вы" : "По приглашению"}</small>
+            <strong>
+              {consultant.name} {consultant.id}
+            </strong>
+          </span>
+        </div>
+      )}
       <FloatInput name="name" label="Имя и фамилия" value={fullName} onChange={setFullName} autoComplete="name" error={bad("fullName")} hint={hint("fullName")} />
       <FloatInput
         name="tel"
@@ -228,20 +243,7 @@ export function RuRegister({
         hint={hint("password") ?? "Не менее 6 символов, хотя бы одна цифра или символ"}
       />
 
-      {fixedSponsor && consultant ? (
-        <div className={`${styles.regSponsor} ${styles.regGap}`}>
-          {consultant.avatar && (
-            // eslint-disable-next-line @next/next/no-img-element -- аватар с сайта магазина
-            <img src={consultant.avatar} alt="" width={40} height={40} />
-          )}
-          <span>
-            <small>{sponsor ? "Консультант — вы" : "По приглашению"}</small>
-            <strong>
-              {consultant.name} {consultant.id}
-            </strong>
-          </span>
-        </div>
-      ) : (
+      {!(fixedSponsor && consultant) && (
         // консультант — серым блоком, как сводка заказа; «Найти» — внутри поля (и по Enter)
         <div className={`${styles.regBox} ${styles.regGap}`}>
           <p className={styles.regBoxText}>Консультант — участник клуба, который вас пригласил.</p>
