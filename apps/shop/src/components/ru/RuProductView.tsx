@@ -20,7 +20,8 @@ import { RU_BASE, rub, type RuProduct } from "@/lib/ru/shop";
 import { useRuSaleInfo } from "@/lib/ru/live";
 import { RuMemberSheet } from "./RuPerks";
 import { RuPoints, hasPoints } from "./RuPoints";
-import { clubTag, promoTag, ruPriceView } from "@/lib/ru/pricing";
+import { ruPriceView } from "@/lib/ru/pricing";
+import { RuPriceTags } from "./RuPriceTags";
 import { openRuCity } from "./RuCity";
 import styles from "./RuPdp.module.css";
 
@@ -438,18 +439,21 @@ export function RuProductView({
                 {was && <span className={styles.was}>{was}</span>}
                 {/* вошедшему члену клуба — баллы за товар рядом с ценой (вместо тега скидки) */}
                 {member && hasPoints(d.bonuses) && <RuPoints n={d.bonuses} className={styles.points} />}
-                {view?.promoOff ? <span className={styles.off}>{promoTag(view.promoOff)}</span> : null}
-                {view?.promoOff && sale?.dates ? <span className={styles.saleDates}>{sale.dates}</span> : null}
               </div>
             ) : (
               <p className={styles.soldOut}>Нет в наличии</p>
             )}
-            {/* тег цены участника (гостю) — всегда строкой под ценой; «?» — шторка с преимуществами */}
-            {sold && memberTag && (
-              <button type="button" className={`${styles.off} ${styles.offBtn}`} onClick={() => setPerksOpen(true)} aria-haspopup="dialog" data-analytics-id="pdp_member_price_info">
-                <Icon name="help" size={14} />
-                {clubTag(off, true)}
-              </button>
+            {/* скидки — строкой под ценой: «Цена участника клуба −20%» с «?» (шторка с преимуществами) + «Акция −10%» и сроки */}
+            {sold && view && (
+              <RuPriceTags
+                clubOff={view.clubOff}
+                promoOff={view.promoOff}
+                size="m"
+                full
+                onClubInfo={memberTag ? () => setPerksOpen(true) : undefined}
+                after={view.promoOff && sale?.dates ? <span className={styles.saleDates}>{sale.dates}</span> : undefined}
+                className={styles.tags}
+              />
             )}
             <div ref={buyRef} className={styles.buy}>
               {sold && <Qty p={p} member={member} price={price} was={was} />}

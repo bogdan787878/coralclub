@@ -1,0 +1,50 @@
+/* скидки под ценой: клубная — золотой (--color-special), акция — салатовый (как галочки преимуществ членства) */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  font-size: 0.6875rem; /* 11 — как тег в карточке */
+  line-height: 1.125rem;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+.m {
+  padding: 2px var(--space-8);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.club {
+  background: var(--color-special);
+  color: #ffffff;
+}
+.promo {
+  background: #c9f27a;
+  color: var(--color-text);
+}
+.plus {
+  font-size: 0.8125rem;
+  line-height: 1rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+.btn {
+  border: 0;
+  padding-left: 6px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn svg {
+  flex: none;
+}
+.btn:hover {
+  filter: brightness(0.94);
+}

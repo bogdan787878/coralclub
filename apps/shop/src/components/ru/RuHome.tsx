@@ -16,7 +16,8 @@ import { ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } fro
 import { RuCard, RuCards } from "./RuCards";
 import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
-import { clubTag, promoTag, ruPriceView } from "@/lib/ru/pricing";
+import { ruPriceView } from "@/lib/ru/pricing";
+import { RuPriceTags } from "./RuPriceTags";
 import styles from "./Ru.module.css";
 
 const SERIES_RU = { add: "В корзину", removeOne: "Убрать одну", addOne: "Добавить ещё", inside: "что входит" };
@@ -36,7 +37,7 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
   const view = live && sold && club !== null ? ruPriceView({ club, retail, original: live.original }, member === true) : null;
   const now = !live ? <RuPriceSkeleton /> : !sold ? "Нет в наличии" : rub(club as number);
   const was = view?.was ? rub(view.was) : undefined;
-  const note = view ? [view.clubOff ? clubTag(view.clubOff) : "", view.promoOff ? promoTag(view.promoOff) : ""].filter(Boolean).join(" · ") : "";
+
   const images = (pack.images?.length ? pack.images : p.images.map((i) => i.src)).map((src) => ({ src, alt: p.name }));
   const parts = ruProducts(pack.parts);
 
@@ -52,9 +53,13 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
         name: ruTitle(p),
         now,
         was,
-        note: note || undefined,
-        // вошедшему — баллы за набор под ценой (вместо скидки)
-        extra: member === true && live && sold && hasPoints(live.bonuses) ? <RuPoints n={live.bonuses} /> : undefined,
+        // под ценой: скидки («Клубная −20%» + «Акция −10%») и вошедшему — баллы за набор
+        extra: (
+          <>
+            {view && <RuPriceTags clubOff={view.clubOff} promoOff={view.promoOff} />}
+            {member === true && live && sold && hasPoints(live.bonuses) && <RuPoints n={live.bonuses} />}
+          </>
+        ),
         qty: qtyOf(cart, p.code),
         onAdd: live && sold ? () => addRu(p, Boolean(member), rub(club as number), was) : undefined,
         onSetQty: (n) => setRuQty(p.code, n),

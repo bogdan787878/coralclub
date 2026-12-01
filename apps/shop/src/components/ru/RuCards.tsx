@@ -9,7 +9,8 @@ import { ruHrefOf, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { useRuMember, useRuPrices, useRuSaleInfo } from "@/lib/ru/live";
 import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
-import { clubTag, promoTag, ruPriceView } from "@/lib/ru/pricing";
+import { ruPriceView } from "@/lib/ru/pricing";
+import { RuPriceTags } from "./RuPriceTags";
 
 /** Карточка товара магазина России: цена участника, зачёркнутая обычная и тег скидки — для гостя и участника. */
 export function RuCard({
@@ -42,7 +43,8 @@ export function RuCard({
   const view = live && sold && club !== null ? ruPriceView({ club, retail, original: live.original ?? sale?.was ?? null }, member === true) : null;
   const price = !live ? <RuPriceSkeleton /> : !sold ? "Нет в наличии" : rub(club as number);
   const was = view?.was ? rub(view.was) : undefined;
-  const tags = view ? [view.clubOff ? clubTag(view.clubOff) : "", view.promoOff ? promoTag(view.promoOff) : ""].filter(Boolean) : [];
+  // скидки — строкой под ценой: «Клубная −20%» + «Акция −10%»
+  const tags = view && (view.clubOff || view.promoOff) ? <RuPriceTags clubOff={view.clubOff} promoOff={view.promoOff} /> : undefined;
   // вошедшему члену клуба вместо скидки — баллы за товар
   const points = member === true && live && sold && hasPoints(live.bonuses) ? <RuPoints n={live.bonuses} /> : undefined;
 
@@ -57,7 +59,7 @@ export function RuCard({
         labels={CARD_RU}
         price={price}
         priceWas={was}
-        priceTags={tags}
+        priceNote={tags}
         priceAside={points}
         href={ruHrefOf(p)}
         cartHref={ruHrefOf(p)}

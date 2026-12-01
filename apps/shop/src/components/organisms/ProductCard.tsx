@@ -64,8 +64,6 @@ export type ProductCardProps = {
   priceWas?: ReactNode;
   /** Small pill after the prices — e.g. the discount size "−20%". */
   priceTag?: ReactNode;
-  /** Several pills after the prices (e.g. «Клубная −20%» and «Акция −10%») — each the same as priceTag. */
-  priceTags?: ReactNode[];
   /** A second, smaller line under the prices — e.g. the member price for a guest. */
   priceNote?: ReactNode;
   /** в строке цены, прижато к правому краю (баллы участника в магазине России) */
@@ -143,7 +141,6 @@ export function ProductCard({
   price,
   priceWas,
   priceTag,
-  priceTags,
   priceNote,
   priceAside,
   badge,
@@ -363,11 +360,6 @@ export function ProductCard({
           <span className={styles.priceNow}>{price}</span>
           {priceWas && <span className={styles.priceWas}>{priceWas}</span>}
           {priceTag && <span className={styles.priceTag}>{priceTag}</span>}
-          {priceTags?.map((t, i) => (
-            <span key={i} className={styles.priceTag}>
-              {t}
-            </span>
-          ))}
           {priceAside && <span className={styles.priceAside}>{priceAside}</span>}
         </p>
         {priceNote && <p className={styles.priceNote}>{priceNote}</p>}
