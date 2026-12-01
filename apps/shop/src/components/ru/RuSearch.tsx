@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createSearch, type Search, type SearchDoc } from "@coral/search";
-import { Container, Icon } from "@/components/ui";
+import { Container } from "@/components/ui";
 import { useRuPrices } from "@/lib/ru/live";
 import { track, trackOnce } from "@/lib/analytics";
 import { searchQueryNow, setSearchQuery, useSearchQuery } from "@/lib/ru/searchQuery";
@@ -59,7 +59,6 @@ export function RuSearch() {
   // запрос — общий с полем в шапке (веб)
   const q = useSearchQuery();
   const setQ = setSearchQuery;
-  const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let alive = true;
@@ -68,10 +67,8 @@ export function RuSearch() {
     // из адреса — если в поле ещё нет этого (в шапке могли успеть допечатать)
     if (fromUrl) {
       const cur = searchQueryNow();
-      if (!cur.startsWith(fromUrl)) setQ(fromUrl);
+      if (!cur.startsWith(fromUrl)) setSearchQuery(fromUrl);
     }
-    // на телефоне — сразу в поле страницы; на вебе ввод уже в шапке
-    if (window.matchMedia("(max-width: 1023px)").matches) input.current?.focus();
     return () => {
       alive = false;
     };
@@ -122,35 +119,7 @@ export function RuSearch() {
   return (
     <main className={styles.page} data-analytics-location="search">
       <Container>
-        <form
-          className={styles.form}
-          role="search"
-          onSubmit={(e) => {
-            e.preventDefault();
-            input.current?.blur();
-          }}
-        >
-          <svg className={styles.icon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <input
-            ref={input}
-            className={styles.input}
-            type="search"
-            inputMode="search"
-            enterKeyHint="search"
-            placeholder="Название, артикул, состав или беспокоит"
-            aria-label="Поиск по магазину"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-          />
-          {q && (
-            <button type="button" className={styles.clear} onClick={() => (setQ(""), input.current?.focus())} aria-label="Очистить">
-              <Icon name="close" size={18} />
-            </button>
-          )}
-        </form>
+        {/* поле поиска — в шапке (на телефоне — шапка магазина RuPhoneHeader, на вебе — шапка Layout): запрос общий */}
 
         {!q.trim() && (
           <section className={styles.block}>

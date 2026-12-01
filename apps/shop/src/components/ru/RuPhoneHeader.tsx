@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cc4 } from "@coral/api";
 import { Icon } from "@/components/ui";
 import { RU_BASE } from "@/lib/ru/shop";
 import { useRuCity } from "@/lib/ru/city";
+import { setSearchQuery, useSearchQuery } from "@/lib/ru/searchQuery";
 import { openRuCity } from "./RuCity";
 import { RuLogo } from "./RuLogo";
 import { pointsWord } from "./RuPoints";
@@ -54,11 +55,55 @@ function useMemberPoints(member: boolean | null): number | null {
   return points;
 }
 
+/** Поле поиска в шапке на странице поиска: запрос общий со страницей (выдача обновляется на лету), сразу в фокусе. */
+function SearchField() {
+  const q = useSearchQuery();
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => input.current?.focus(), []);
+  return (
+    <form
+      className={styles.search}
+      role="search"
+      onSubmit={(e) => {
+        e.preventDefault();
+        input.current?.blur();
+      }}
+    >
+      <Icon name="search" size={20} />
+      <input
+        ref={input}
+        className={styles.input}
+        type="search"
+        inputMode="search"
+        enterKeyHint="search"
+        placeholder="Название, состав или что беспокоит"
+        aria-label="Поиск по магазину"
+        value={q}
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
+      {q && (
+        <button
+          type="button"
+          className={styles.clear}
+          aria-label="Очистить"
+          onClick={() => {
+            setSearchQuery("");
+            input.current?.focus();
+          }}
+        >
+          <Icon name="close" size={18} />
+        </button>
+      )}
+    </form>
+  );
+}
+
 /**
- * Шапка магазина на телефоне (эксперимент): мягкий зелёный градиент, низ прямой. Сверху — город
- * (открывает выбор) и баллы участника из кабинета; ниже — логотип и строка поиска (ведёт на страницу поиска).
+ * Шапка магазина на телефоне: мягкий зелёный градиент, низ прямой. Сверху — город (открывает выбор) и баллы
+ * участника из кабинета; ниже — логотип и строка поиска (ведёт на страницу поиска). На странице поиска вместо
+ * логотипа — «назад» (туда, откуда пришли), а строка поиска — само поле ввода.
  */
-export function RuPhoneHeader({ member }: { member: boolean | null }) {
+export function RuPhoneHeader({ member, searching = false, onCloseSearch }: { member: boolean | null; searching?: boolean; onCloseSearch?: () => void }) {
   const city = useRuCity();
   const points = useMemberPoints(member);
   return (
@@ -81,13 +126,24 @@ export function RuPhoneHeader({ member }: { member: boolean | null }) {
         )}
       </div>
       <div className={styles.row}>
-        <Link href={`${RU_BASE}/`} className={styles.logo} aria-label="Coral Club — на главную">
-          <RuLogo />
-        </Link>
-        <Link href={`${RU_BASE}/search/`} className={styles.search}>
-          <Icon name="search" size={20} />
-          <span>Найти товары</span>
-        </Link>
+        {searching ? (
+          <>
+            <button type="button" className={styles.back} onClick={onCloseSearch} aria-label="Закрыть поиск">
+              <Icon name="back" size={24} />
+            </button>
+            <SearchField />
+          </>
+        ) : (
+          <>
+            <Link href={`${RU_BASE}/`} className={styles.logo} aria-label="Coral Club — на главную">
+              <RuLogo />
+            </Link>
+            <Link href={`${RU_BASE}/search/`} className={styles.search}>
+              <Icon name="search" size={20} />
+              <span>Найти товары</span>
+            </Link>
+          </>
+        )}
       </div>
     </header>
   );

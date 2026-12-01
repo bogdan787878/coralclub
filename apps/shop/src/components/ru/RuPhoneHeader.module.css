@@ -116,3 +116,56 @@
   flex: none;
   color: var(--color-text);
 }
+
+/* страница поиска: «назад» вместо логотипа, в строке — поле ввода */
+.back {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: -8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  cursor: pointer;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem; /* 16 px — iOS не увеличивает страницу при фокусе */
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+/* у поля одна обводка — ничего: фокус видно по курсору (общее кольцо фокуса поверх белой плашки было второй рамкой) */
+.input:focus-visible {
+  outline: none;
+}
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+.clear {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}

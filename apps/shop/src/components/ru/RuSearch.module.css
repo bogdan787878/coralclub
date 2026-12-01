@@ -6,22 +6,13 @@
   color: var(--color-text);
 }
 
-/* появление: поле поиска опускается на место, остальное проявляется следом — без рывка */
-.form {
-  animation: searchIn 0.32s var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)) both;
-}
-.page > div > *:not(form) {
+/* появление: содержимое страницы проявляется (поле поиска — в шапке) */
+.page > div > * {
   animation: searchFade 0.36s 0.08s var(--ease-standard, cubic-bezier(0.2, 0, 0, 1)) both;
 }
 /* выдача меняется при наборе — мягко, без мигания */
 .results {
   animation: searchFade 0.2s ease-out both;
-}
-@keyframes searchIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
 }
 @keyframes searchFade {
   from {
@@ -30,59 +21,10 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .form,
-  .page > div > *:not(form),
+  .page > div > *,
   .results {
     animation: none;
   }
-}
-.form {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin-bottom: var(--space-16);
-}
-.icon {
-  position: absolute;
-  left: var(--space-16);
-  color: var(--color-text-muted);
-  pointer-events: none;
-}
-.input {
-  width: 100%;
-  min-height: 52px;
-  padding: 0 48px 0 48px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: var(--color-neutral-30);
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--text-button-size);
-  outline: none;
-  -webkit-appearance: none;
-  appearance: none;
-}
-.input:focus {
-  border-color: var(--color-text);
-  background: var(--color-bg);
-}
-.input::-webkit-search-cancel-button {
-  display: none;
-}
-.clear {
-  position: absolute;
-  right: var(--space-8);
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text-muted);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
 }
 .block {
   display: grid;
@@ -147,10 +89,6 @@
 @media (min-width: 1024px) {
   .page {
     padding-top: var(--space-32);
-  }
-  /* на вебе поиск — поле в шапке, своё поле страницы не нужно */
-  .form {
-    display: none;
   }
   ul.results {
     grid-template-columns: repeat(4, minmax(0, 1fr));

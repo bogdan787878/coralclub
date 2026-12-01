@@ -153,9 +153,9 @@ export function RuShell({ children }: { children: ReactNode }) {
   const pdpPhone = (phone && path.startsWith(`${RU_BASE}/product/`)) || salePhone;
   // как на главной магазина: на главной нижнее меню появляется, когда докрутили до первого раздела после обложки
   const isHome = active === "home";
-  // телефон (кроме страницы товара, акции и поиска — у них своя верхняя полоса): своя шапка магазина — градиент,
-  // город, баллы, логотип и строка поиска; от общей шапки Layout остаётся только нижнее меню
-  const phoneHead = phone && !pdpPhone && !inSearch;
+  // телефон (кроме страницы товара и акции — у них своя верхняя полоса): своя шапка магазина — градиент, город,
+  // баллы, логотип и строка поиска (в поиске — «назад» и поле ввода); от общей шапки Layout — только нижнее меню
+  const phoneHead = phone && !pdpPhone;
 
   return (
     <>
@@ -200,7 +200,7 @@ export function RuShell({ children }: { children: ReactNode }) {
           </div>
         </cc-layout>
       )}
-      {phoneHead && <RuPhoneHeader member={member} />}
+      {phoneHead && <RuPhoneHeader member={member} searching={inSearch} onCloseSearch={closeSearch} />}
       <div key={path}>{children}</div>
       <RuCitySheet isHome={isHome} />
     </>
