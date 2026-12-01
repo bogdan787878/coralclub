@@ -21,6 +21,8 @@ export type RuItem = {
   item_brand: string;
   item_category: string;
   item_category2?: string;
+  /** фаза системы: «Гидратация», «Очищение», «Персонализация» — для отчётов по товарам гидратации */
+  item_category3?: string;
   item_variant?: string;
   price: number;
   quantity?: number;
@@ -30,6 +32,18 @@ export type RuItem = {
 };
 
 const round = (n: number) => Math.round(n * 100) / 100;
+
+/** Фаза системы у товара (каталог: phase) — первая из hydration / reset / personalization. */
+const PHASE_NAME: Record<string, string> = { hydration: "Гидратация", reset: "Очищение", personalization: "Персонализация" };
+export function ruPhase(code: number | string): string | undefined {
+  const base = ruProductByCode(Number(code));
+  return base?.phase.find((x) => x in PHASE_NAME);
+}
+/** Параметр события `product_phase` (hydration / reset / personalization) — фильтр воронок по фазе в GA4 и цели Метрики. */
+export const phaseParam = (code: number | string): Params => {
+  const ph = ruPhase(code);
+  return ph ? { product_phase: ph } : {};
+};
 
 /** Товар по артикулу (любой фасовке). `price` — если известна (строка корзины), иначе цена участника из загруженных. */
 export function ruItem(code: number | string, price?: number | null): RuItem | null {
@@ -45,6 +59,7 @@ export function ruItem(code: number | string, price?: number | null): RuItem | n
     item_brand: "Coral Club",
     item_category: base.set ? "Наборы" : (domain && (DOMAIN_NAME[domain] ?? domain)) || "Каталог",
     ...(base.release || base.formGroup ? { item_category2: base.release || base.formGroup } : {}),
+    ...(ruPhase(n) ? { item_category3: PHASE_NAME[ruPhase(n) as string] } : {}),
     ...(p.form ? { item_variant: p.form } : {}),
     price: round(price ?? live?.club ?? 0),
   };
@@ -82,7 +97,7 @@ export function trackRuItem(event: string, code: number | string, params: Params
   const it = ruItem(code);
   if (!it) return;
   const items = [{ ...it, ...(qty ? { quantity: qty } : {}) }];
-  track(event, params, { currency: RU_CURRENCY, value: round(it.price * (qty || 1)), items });
+  track(event, { ...phaseParam(code), ...params }, { currency: RU_CURRENCY, value: round(it.price * (qty || 1)), items });
 }
 
 /** `purchase` — один раз на заказ, даже если страницу перезагрузят. */

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ensureMember, getToken } from "@coral/api";
 import { getStore } from "@coral/cart/store";
 import { GA_ID, METRIKA_ID, enableTracking, ensureGtag, flushPending, gaLive, identify, track, trackOnce, webViewFlag } from "@/lib/analytics";
-import { RU_CURRENCY, RU_METRIKA_ID, ruCartSummary, ruItem, ruPageType } from "@/lib/ru/analytics";
+import { RU_CURRENCY, RU_METRIKA_ID, phaseParam, ruCartSummary, ruItem, ruPageType } from "@/lib/ru/analytics";
 import { savedRef } from "@/lib/ru/ref";
 
 /**
@@ -137,7 +137,7 @@ function onClick(e: MouseEvent) {
     if (it) {
       const index = Number(card.getAttribute("data-analytics-index")) || undefined;
       const l = listOf(list);
-      track("select_item", {}, { ...l, items: [{ ...it, ...l, index }] });
+      track("select_item", phaseParam(it.item_id), { ...l, items: [{ ...it, ...l, index }] });
     }
   }
 
@@ -160,7 +160,7 @@ function onCartChange(e: Event) {
   const recent = Date.now() - lastClick.at < 15_000;
   track(
     type === "add" ? "add_to_cart" : "remove_from_cart",
-    recent ? { cart_source: lastClick.location, ...(lastClick.list ? { item_list_id: lastClick.list } : {}) } : {},
+    { ...phaseParam(coralId), ...(recent ? { cart_source: lastClick.location, ...(lastClick.list ? { item_list_id: lastClick.list } : {}) } : {}) },
     { currency: RU_CURRENCY, value: Math.round(it.price * qty * 100) / 100, items: [{ ...it, quantity: qty }] },
   );
 }

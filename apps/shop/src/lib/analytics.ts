@@ -257,7 +257,13 @@ function toMetrika(event: string, params: Params, ecommerce?: Params): void {
     if (Array.isArray(ecommerce.items)) flat.items_count = ecommerce.items.length;
   }
   window.ym(metrikaId, "reachGoal", event, flat);
+  // товар фазы (гидратация, очищение): ещё цель с фазой — `view_item_hydration`, `add_to_cart_hydration`; из них
+  // в Метрике собирается воронка по товарам гидратации (параметры целей в воронке не фильтруются)
+  if (typeof params.product_phase === "string" && params.product_phase !== "personalization" && PHASE_GOALS.has(event)) {
+    window.ym(metrikaId, "reachGoal", `${event}_${params.product_phase}`, flat);
+  }
 }
+const PHASE_GOALS = new Set(["view_item", "add_to_cart", "select_item"]);
 
 /* ------------------------- events across a page load ------------------------- */
 
