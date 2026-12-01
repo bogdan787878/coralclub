@@ -5,8 +5,8 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { ensureMember, getToken } from "@coral/api";
 import { getStore } from "@coral/cart/store";
-import { GA_ID, METRIKA_ID, enableTracking, ensureGtag, flushPending, gaLive, identify, track, trackOnce, webViewFlag } from "@/lib/analytics";
-import { RU_CURRENCY, RU_METRIKA_ID, phaseParam, ruCartSummary, ruItem, ruPageType } from "@/lib/ru/analytics";
+import { GA_ID, METRIKA_ID, METRIKA_IDS, enableTracking, ensureGtag, flushPending, gaLive, identify, track, trackOnce, webViewFlag } from "@/lib/analytics";
+import { RU_CURRENCY, RU_METRIKA_ID, RU_METRIKA_OWN, RU_METRIKA_WEBVISOR, phaseParam, ruCartSummary, ruItem, ruPageType } from "@/lib/ru/analytics";
 import { savedRef } from "@/lib/ru/ref";
 
 /**
@@ -28,7 +28,7 @@ const ZONES = ["header", "tabbar", "footer", "home", "catalog", "catalog_sale", 
 // включаем до первого рендера: события экранов (их эффекты идут раньше эффектов этого компонента) не теряются
 if (typeof window !== "undefined") {
   enableTracking({
-    metrika: RU_METRIKA_ID,
+    metrika: [RU_METRIKA_OWN, RU_METRIKA_ID],
     context: () => ({
       landing: "ru_shop",
       page_type: ruPageType(window.location.pathname),
@@ -267,8 +267,7 @@ export function RuAnalytics() {
     window.gtag!("js", new Date());
     window.gtag!("set", { webView: webViewFlag(), landing: "ru_shop" });
     window.gtag!("config", GA_ID);
-    const id = METRIKA_ID();
-    if (id) {
+    if (METRIKA_IDS().length) {
       window.ym =
         window.ym ||
         Object.assign(
@@ -279,7 +278,9 @@ export function RuAnalytics() {
         );
       window.ymDataLayer = window.ymDataLayer || [];
       // defer: просмотры страниц отправляем сами (приложение меняет страницы без перезагрузки)
-      window.ym(id, "init", { defer: true, clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: true, ecommerce: "ymDataLayer" });
+      // электронная коммерция обоих счётчиков — из ymDataLayer (в dataLayer — формат GA4); Вебвизор — в одном
+      for (const mid of METRIKA_IDS())
+        window.ym(mid, "init", { defer: true, clickmap: true, trackLinks: true, accurateTrackBounce: true, webvisor: mid === RU_METRIKA_WEBVISOR, ecommerce: "ymDataLayer" });
     }
   }, []);
 
@@ -308,9 +309,8 @@ export function RuAnalytics() {
 
   // просмотр страницы в Метрике (GA4 считает переходы по истории сам) и корзина
   useEffect(() => {
-    const id = METRIKA_ID();
     const href = window.location.href;
-    if (gaLive() && id && window.ym && href !== prevHref) window.ym(id, "hit", href, { title: document.title, referer: prevHref || document.referrer });
+    if (gaLive() && window.ym && href !== prevHref) for (const mid of METRIKA_IDS()) window.ym(mid, "hit", href, { title: document.title, referer: prevHref || document.referrer });
     prevHref = href;
     if (/\/cart(\/|$)/.test(pathname)) return watchCartPage();
   }, [pathname]);

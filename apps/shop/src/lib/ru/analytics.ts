@@ -12,8 +12,11 @@ import { ruPriceNow } from "./live";
 import { DOMAIN_NAME, ruName, ruProductByCode, ruVariant } from "./shop";
 
 export const RU_CURRENCY = "RUB";
-/** Резервный счётчик: Яндекс Метрика. */
+/** Яндекс Метрика: счётчик Coral Club (coralclub.ru, доступ на просмотр) и свой счётчик coralclub.pro (полные права). */
 export const RU_METRIKA_ID = 76261912;
+export const RU_METRIKA_OWN = 114808382;
+/** Вебвизор — только в своём счётчике: два Вебвизора — двойная запись страницы в браузере. */
+export const RU_METRIKA_WEBVISOR = RU_METRIKA_OWN;
 
 export type RuItem = {
   item_id: string;

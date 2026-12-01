@@ -45,15 +45,17 @@ const inBrowser = () => typeof window !== "undefined";
  * runtime and calls enableTracking). `metrika` — a Yandex Metrica counter that receives every event too.
  */
 let forced = false;
-let metrikaId = 0;
+/** Счётчики Метрики: каждое событие уходит во все (общий tag.js — второй счётчик скрипт не догружает). */
+let metrikaIds: number[] = [];
 /** Parameters computed at the moment of each event (page type, signed in or not). */
 let dynamic: (() => Params) | null = null;
-export function enableTracking(opts: { metrika?: number; context?: () => Params } = {}): void {
+export function enableTracking(opts: { metrika?: number | number[]; context?: () => Params } = {}): void {
   forced = true;
-  if (opts.metrika) metrikaId = opts.metrika;
+  if (opts.metrika) metrikaIds = (Array.isArray(opts.metrika) ? opts.metrika : [opts.metrika]).filter(Boolean);
   if (opts.context) dynamic = opts.context;
 }
-export const METRIKA_ID = () => metrikaId;
+export const METRIKA_ID = () => metrikaIds[0] ?? 0;
+export const METRIKA_IDS = () => metrikaIds;
 
 /** Which project the page belongs to — added to every event for filtering. */
 export const landingId = () =>
@@ -204,9 +206,11 @@ export function identify(clubId: string): void {
     window.gtag("set", { user_id: clubId });
     window.gtag("config", GA_ID, { user_id: clubId, send_page_view: false });
   }
-  if (gaLive() && metrikaId && window.ym) {
-    window.ym(metrikaId, "setUserID", clubId);
-    window.ym(metrikaId, "userParams", { UserID: clubId });
+  if (gaLive() && metrikaIds.length && window.ym) {
+    for (const id of metrikaIds) {
+      window.ym(id, "setUserID", clubId);
+      window.ym(id, "userParams", { UserID: clubId });
+    }
   }
 }
 
@@ -256,7 +260,7 @@ function metrikaEcommerce(event: string, e: Params): Params | null {
 }
 
 function toMetrika(event: string, params: Params, ecommerce?: Params): void {
-  if (!metrikaId || !inBrowser()) return;
+  if (!metrikaIds.length || !inBrowser()) return;
   if (ecommerce) {
     const ec = metrikaEcommerce(event, ecommerce);
     if (ec) {
@@ -271,16 +275,18 @@ function toMetrika(event: string, params: Params, ecommerce?: Params): void {
     if (ecommerce.transaction_id !== undefined) flat.order_id = ecommerce.transaction_id;
     if (Array.isArray(ecommerce.items)) flat.items_count = ecommerce.items.length;
   }
-  window.ym(metrikaId, "reachGoal", event, flat);
+  const ym = window.ym;
+  const each = (...args: unknown[]) => metrikaIds.forEach((id) => ym(id, ...args));
+  each("reachGoal", event, flat);
   // товар фазы (гидратация, очищение): ещё цель с фазой — `view_item_hydration`, `add_to_cart_hydration`; из них
   // в Метрике собирается воронка по товарам гидратации (параметры целей в воронке не фильтруются)
   const phaseEvent = phaseEventName(event, params);
-  if (phaseEvent) window.ym(metrikaId, "reachGoal", phaseEvent, flat);
+  if (phaseEvent) each("reachGoal", phaseEvent, flat);
   // то же событие — параметром визита: отчёт «Параметры визитов» не требует ни целей, ни сегментов (их заводит только
   // редактор счётчика), в нём видно, в скольких визитах было событие. Дерево: «Магазин России» → домен (coralclub.pro,
   // coralclub.ru…) → имя события → фаза товара / тип страницы
   const leaf = typeof params.product_phase === "string" ? params.product_phase : typeof params.page_type === "string" ? params.page_type : "—";
-  window.ym(metrikaId, "params", { "Магазин России": { [window.location.hostname]: { [event]: { [leaf]: 1 } } } });
+  each("params", { "Магазин России": { [window.location.hostname]: { [event]: { [leaf]: 1 } } } });
 }
 
 /* ------------------------- events across a page load ------------------------- */
