@@ -15,6 +15,7 @@ import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_PHASES, type RuPack, t
 import { ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { RuCard, RuCards } from "./RuCards";
 import { RuPoints, hasPoints } from "./RuPoints";
+import { RuPriceSkeleton } from "./RuPriceSkeleton";
 import styles from "./Ru.module.css";
 
 const SERIES_RU = { add: "В корзину", removeOne: "Убрать одну", addOne: "Добавить ещё", inside: "что входит" };
@@ -31,7 +32,7 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
   const retail = live?.retail ?? null;
   const sold = live ? live.available && club !== null : true;
   const off = club !== null && retail && retail > club ? Math.round((1 - club / retail) * 100) : 0;
-  const now = !live ? "…" : !sold ? "Нет в наличии" : rub(club as number);
+  const now = !live ? <RuPriceSkeleton /> : !sold ? "Нет в наличии" : rub(club as number);
   // вошедший член клуба — одна своя цена; гостю — зачёркнутая обычная и скидка участника
   const was = live && sold && off > 0 && member !== true ? rub(retail as number) : undefined;
   const images = (pack.images?.length ? pack.images : p.images.map((i) => i.src)).map((src) => ({ src, alt: p.name }));

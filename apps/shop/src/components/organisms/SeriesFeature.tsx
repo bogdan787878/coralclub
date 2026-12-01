@@ -50,7 +50,8 @@ export type SeriesFeatureProps = {
   buy?: {
     href: string;
     name: string;
-    now: string;
+    /** цена; пока грузится — свой элемент (скелетон) */
+    now: ReactNode;
     was?: string;
     note?: string;
     /** под ценой, без плашки (баллы участника в магазине России) */

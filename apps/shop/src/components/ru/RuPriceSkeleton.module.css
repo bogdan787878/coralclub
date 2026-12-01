@@ -1,0 +1,23 @@
+/* скелетон цены: высота строки цены, ширина — как у «1 806 ₽» */
+.skel {
+  display: inline-block;
+  vertical-align: middle;
+  width: 4.5em;
+  height: 0.9em;
+  border-radius: 6px;
+  background: var(--color-neutral-30, #eef0ee);
+  animation: priceSkel 1.2s ease-in-out infinite alternate;
+}
+@keyframes priceSkel {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}
