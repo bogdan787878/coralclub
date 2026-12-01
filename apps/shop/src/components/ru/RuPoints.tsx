@@ -24,9 +24,7 @@ export function pointsWord(n: number): string {
 export function RuPoints({ n, className }: { n: number; className?: string }) {
   return (
     <span className={`${styles.points} ${className ?? ""}`} aria-label={`${fmt(n)} ${pointsWord(n)} за покупку`} title={`${fmt(n)} ${pointsWord(n)} за покупку`}>
-      <span className={styles.icon}>
-        <Icon name="gem" size={12} />
-      </span>
+      <Icon name="gem" size={12} />
       {fmt(n)}
     </span>
   );
