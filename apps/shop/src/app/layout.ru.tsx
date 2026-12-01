@@ -6,9 +6,19 @@ import { FontFaces } from "@/components/app/FontFaces";
 // Корневой layout отдельной сборки магазина России (DEPLOY_TARGET=ru): в сборке только страницы *.ru.tsx —
 // главная, товар, корзина, вход и оформление — в корне сайта. Сами страницы те же, что /ru в общем сайте.
 export const metadata: Metadata = {
+  metadataBase: new URL("https://coralclub.pro"),
   title: "Coral Club — магазин",
   description: "Система здоровья Coral Club: гидратация, красота и баланс.",
   robots: { index: false, follow: false },
+  // превью ссылки в мессенджерах (Telegram, WhatsApp, VK): картинка «Понять себя. Выбрать свой путь.»; заголовок —
+  // заголовок страницы (og:title не задаём: у товара — название товара)
+  openGraph: {
+    type: "website",
+    siteName: "Coral Club",
+    locale: "ru_RU",
+    images: [{ url: "/og/coralclub-share.jpg", width: 1200, height: 1500, alt: "Coral Club — понять себя, выбрать свой путь" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og/coralclub-share.jpg"] },
 };
 
 export const viewport: Viewport = {
