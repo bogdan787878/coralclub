@@ -207,7 +207,9 @@
 .salePage {
   padding-top: calc(60px + env(safe-area-inset-top, 0px));
 }
-.saleHero {
+/* .salePage .saleHero — сильнее общего правила баннера акции (Ru.module.css .promoMedia, 216:256): в боевой сборке
+   CSS склеен в другом порядке, и без этого баннер на вебе сжимался до 270 px по ширине */
+.salePage .saleHero {
   aspect-ratio: 16 / 9;
   margin-top: var(--space-8);
 }
@@ -272,8 +274,9 @@
     padding-top: 0;
   }
   /* веб: баннер не во всю ширину по высоте (раньше 3:1 на 1200 px — огромный и мыльный) — 320 px, фото справа */
-  .saleHero {
+  .salePage .saleHero {
     aspect-ratio: auto;
+    width: 100%;
     height: 320px;
   }
   /* сильнее общего правила картинки акции (Ru.module.css .promoMedia img) */
