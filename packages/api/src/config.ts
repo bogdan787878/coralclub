@@ -3,7 +3,9 @@
  * Для разработки адреса меняются ключами sessionStorage `lk_cc4_base`, `lk_gateway` (сборка для продакшена их не читает).
  */
 export const CC4_BASE = "https://api.coral.club/api/v1";
-export const GATEWAY_URL = "https://coral-lk-checkout.bogdan787878.workers.dev";
+// шлюз чек-аута — Яндекс Cloud Functions (Россия: без замедлений Cloudflare в мобильных сетях, рядом с сайтом магазина);
+// запасной — Cloudflare Worker https://coral-lk-checkout.bogdan787878.workers.dev (packages/gateway)
+export const GATEWAY_URL = "https://functions.yandexcloud.net/d4ea1l9nn2kdch6g1576";
 /** Адрес магазина и кабинета на Next (GitHub Pages). */
 export const PAGES_URL = "https://bogdan787878.github.io/coralclub";
 /** Вход участника: кабинет на Next (токен общий через sessionStorage, пока сервисы на одном origin). */
