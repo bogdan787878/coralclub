@@ -12,6 +12,7 @@
  * Only a typed address and Google's own session token leave the page, and
  * only after the shopper has typed a few characters.
  */
+import { gatewayEndpoint } from "@coral/api";
 import { MARKET, NUMBER_FIRST, REGIONS } from "./market";
 import { placesLanguageFor } from "./shopSites";
 
@@ -43,7 +44,7 @@ let keyLoad: Promise<boolean> | null = null;
 export function loadPlacesKeyFromGateway(base: string): Promise<boolean> {
   keyLoad ??= (async () => {
     try {
-      const r = await fetch(`${base.replace(/\/+$/, "")}/config`, {
+      const r = await fetch(gatewayEndpoint("/config", base), {
         headers: { accept: "application/json" },
       });
       const j = (await r.json().catch(() => null)) as

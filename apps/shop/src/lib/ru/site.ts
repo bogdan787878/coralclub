@@ -2,7 +2,7 @@
  * Сайт магазина России (coralclub.ru): регистрация, расчёт доставки. На тестовом стенде (GitHub Pages) страница не
  * может держать сессию сайта — её держит шлюз (гостевая сессия coralclub.ru); на домене Coral Club — сам браузер.
  */
-import { gatewayUrl } from "@/lib/lk/config";
+import { gatewayEndpoint, nextGatewaySid } from "@/lib/lk/config";
 import { ruOnDomain, siteFetch } from "./domain";
 
 const SITE = "coralclub.ru";
@@ -29,7 +29,7 @@ let opening: Promise<string> | null = null;
 async function session(fresh = false): Promise<string> {
   const have = fresh ? null : read();
   if (have) return have;
-  opening ??= fetch(`${gatewayUrl()}/session/guest`, {
+  opening ??= fetch(gatewayEndpoint("/session/guest"), {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ site: SITE }),
@@ -61,7 +61,7 @@ export async function shop<T>(path: string, init: { method?: "GET" | "POST"; for
   }
   for (let attempt = 0; attempt < 2; attempt++) {
     const sid = await session(attempt > 0);
-    const r = await fetch(`${gatewayUrl()}/shop${path}`, {
+    const r = await fetch(gatewayEndpoint(`/shop${path}`), {
       method: init.method ?? "GET",
       headers: {
         "x-lk-sid": sid,
@@ -74,6 +74,9 @@ export async function shop<T>(path: string, init: { method?: "GET" | "POST"; for
       save(null);
       continue;
     }
+    // Яндекс: обновлённый ключ сессии (куки магазина изменились или продление)
+    const next = nextGatewaySid(r);
+    if (next) save(next);
     const text = await r.text();
     try {
       return JSON.parse(text) as T;

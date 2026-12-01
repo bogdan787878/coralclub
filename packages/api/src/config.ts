@@ -32,3 +32,14 @@ const devOverride = (key: string): string | null => {
 };
 export const cc4Base = (): string => devOverride("lk_cc4_base") ?? CC4_BASE;
 export const gatewayUrl = (): string => devOverride("lk_gateway") ?? (env.gateway || GATEWAY_URL);
+/**
+ * Адрес вызова шлюза: `path` — путь шлюза с параметрами («/shop/sv-api/init?language=ru»). У Cloudflare Worker и
+ * локального шлюза — обычный путь; у функции Яндекс Cloud Functions (functions.yandexcloud.net/<id>) путей нет —
+ * путь уходит параметром `u` (packages/gateway/src/yandex.mjs).
+ */
+export function gatewayEndpoint(path: string, base: string = gatewayUrl()): string {
+  const b = base.replace(/\/+$/, "");
+  return /functions\.yandexcloud\.net/.test(b) ? `${b}?u=${encodeURIComponent(path)}` : `${b}${path}`;
+}
+/** Шлюз отдал обновлённый ключ сессии (Яндекс: сессия зашифрована в самом ключе) — его и хранить дальше. */
+export const nextGatewaySid = (r: Response): string | null => r.headers.get("x-lk-sid");

@@ -12,7 +12,7 @@
  */
 import { useSyncExternalStore } from "react";
 import type { SessionLocation } from "@coral/api";
-import { gatewayUrl } from "@/lib/lk/config";
+import { gatewayEndpoint, gatewayUrl } from "@/lib/lk/config";
 import { ruOnDomain, siteFetch } from "./domain";
 import type { AddressComponent } from "@/lib/addressSearch";
 
@@ -314,7 +314,8 @@ export function detectRuCity(): Promise<void> {
       return;
     }
     try {
-      const r = await fetch(`${gatewayUrl()}/geo`, { headers: { accept: "application/json" } });
+      // не дольше 3 с: от города зависят цены и наличие — без ответа ставим Москву и спрашиваем город
+      const r = await fetch(gatewayEndpoint("/geo"), { headers: { accept: "application/json" }, signal: AbortSignal.timeout(3000) });
       const g = (await r.json().catch(() => null)) as { country?: string; lat?: number; lng?: number } | null;
       if (g?.country === "RU" && typeof g.lat === "number" && typeof g.lng === "number") found = await cityAt(g.lat, g.lng);
     } catch {

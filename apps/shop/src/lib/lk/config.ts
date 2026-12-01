@@ -7,4 +7,4 @@ configureApi({
   gateway: process.env.NEXT_PUBLIC_GATEWAY_URL ?? "",
 });
 
-export { CC4_BASE, GATEWAY_URL, LEGACY_LK_URL, LOGIN_URL, cc4Base, gatewayUrl } from "@coral/api";
+export { CC4_BASE, GATEWAY_URL, LEGACY_LK_URL, LOGIN_URL, cc4Base, gatewayEndpoint, gatewayUrl, nextGatewaySid } from "@coral/api";

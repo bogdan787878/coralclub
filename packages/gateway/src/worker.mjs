@@ -11,12 +11,14 @@
 //   GET /config            →  { placesKey }   (секрет GOOGLE_PLACES_KEY, если задан)
 //   GET /geo               →  { country, lat, lng }   (примерное место посетителя по IP, из request.cf; не логируется)
 //
+// Где хранится сессия магазина — sessions.mjs: Cloudflare — KV (SESSIONS), Яндекс Cloud Functions — без хранилища,
+// зашифрованным ключом у покупателя (SESSION_KEY); обновлённый ключ — в заголовке ответа x-lk-sid.
 // Привязки: SESSIONS (KV), ALLOWED_ORIGINS (через запятую, например https://bogdan787878.github.io), CC4_BASE (по умолчанию
 // https://api.coral.club). Токены, ссылки и значения кук нигде не логируются.
 import { cookieHeader, follow, openShopSession, storeCookies } from "./bootstrap.mjs";
 import { isPaymentLink, resolveFrom, resolvePayment } from "./payment.mjs";
+import { sessionsFor, TTL } from "./sessions.mjs";
 
-const TTL = 3600; // сессия магазина живёт час с последнего обращения
 const GET_OK = [
   /^\/sv-api\/(init|delivery|payments|pickpoints|profiles|receivers|promo|getOrder|order|checkLocality|getProfilePrice)$/,
   /^\/shop\/shop_basket\.php$/,
@@ -46,6 +48,7 @@ function cors(request, env) {
     h["access-control-allow-origin"] = o;
     h["access-control-allow-headers"] = "authorization, content-type, x-lk-sid";
     h["access-control-allow-methods"] = "GET, POST, OPTIONS";
+    h["access-control-expose-headers"] = "x-lk-sid";
     h["access-control-max-age"] = "86400";
   }
   return h;
@@ -61,11 +64,6 @@ function stripScript(text) {
   return rest.startsWith("{") || rest.startsWith("[") ? rest : text;
 }
 
-const newSid = () => {
-  const b = crypto.getRandomValues(new Uint8Array(24));
-  return [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
-};
-
 async function createSession(request, env) {
   const auth = request.headers.get("authorization") ?? "";
   if (!/^Bearer \S{10,}$/.test(auth)) return reply(request, env, 401, { error: "Нужен токен API кабинета" });
@@ -80,8 +78,7 @@ async function createSession(request, env) {
   const opened = await openShopSession(data);
   console.log(`session ${opened.jar ? `→ ${opened.host}` : `✗ ${opened.error ?? "магазин не открыл сессию"}`} · web_views ${r.status}`);
   if (!opened.jar) return reply(request, env, 502, { error: opened.error ?? "Магазин не открыл сессию" });
-  const sid = newSid();
-  await env.SESSIONS.put(sid, JSON.stringify({ jar: [...opened.jar], host: opened.host }), { expirationTtl: TTL });
+  const sid = await sessionsFor(env).create({ jar: [...opened.jar], host: opened.host });
   return reply(request, env, 200, { sid, expiresIn: TTL });
 }
 
@@ -96,18 +93,22 @@ async function createGuestSession(request, env) {
   const host = GUEST_SITE.test(final.hostname) ? final.origin : `https://${site}`;
   console.log(`guest → ${site}${host.endsWith(site) ? "" : ` (${final.hostname})`} · ${res?.status ?? "нет ответа"} · ${jar.has("PHPSESSID") ? "сессия есть" : "без PHPSESSID"}`);
   if (!res) return reply(request, env, 502, { error: "Магазин не ответил" });
-  const sid = newSid();
-  await env.SESSIONS.put(sid, JSON.stringify({ jar: [...jar], host, guest: true }), { expirationTtl: TTL });
+  const sid = await sessionsFor(env).create({ jar: [...jar], host, guest: true });
   return reply(request, env, 200, { sid, expiresIn: TTL });
 }
 
 async function shopCall(request, env, rest, url) {
   const sid = request.headers.get("x-lk-sid") ?? "";
-  if (!/^[0-9a-f]{48}$/.test(sid)) return reply(request, env, 401, { error: "session" });
-  const stored = await env.SESSIONS.get(sid);
+  const store = sessionsFor(env);
+  const stored = await store.read(sid);
   if (!stored) return reply(request, env, 401, { error: "session" });
-  const { jar: pairs, host, guest = false } = JSON.parse(stored);
+  const { jar: pairs, host, guest = false } = stored;
   const jar = new Map(pairs);
+  // сессия изменилась (куки магазина) или пора продлить — сохранить; хранилище без памяти отдаёт новый ключ
+  const keep = async () => {
+    const next = await store.write(sid, { ...stored, jar: [...jar], host, guest }, JSON.stringify(pairs) !== JSON.stringify([...jar]));
+    return next ? { "x-lk-sid": next } : {};
+  };
   // ссылка оплаты заказа из API кабинета (paymentLink): проходим её до банка и отдаём адрес банка
   if (request.method === "POST" && rest === "/pay") {
     const body = await request.json().catch(() => null);
@@ -133,8 +134,8 @@ async function shopCall(request, env, rest, url) {
       /* как есть */
     }
     const r = await resolvePayment({ jar, origin: host, path: rest + url.search, method });
-    await env.SESSIONS.put(sid, JSON.stringify({ jar: [...jar], host, guest }), { expirationTtl: TTL });
-    return r.target ? reply(request, env, 200, { target: r.target }) : reply(request, env, 502, { error: r.error, hops: r.hops });
+    const extra = await keep();
+    return r.target ? reply(request, env, 200, { target: r.target }, extra) : reply(request, env, 502, { error: r.error, hops: r.hops }, extra);
   }
   const init = { method: request.method, redirect: "manual", headers: { accept: "application/json, text/html, */*", cookie: cookieHeader(jar) } };
   if (request.method === "POST") {
@@ -144,13 +145,11 @@ async function shopCall(request, env, rest, url) {
   }
   const up = await fetch(`${host}${rest}${url.search}`, init);
   storeCookies(jar, up);
-  // пишем в KV только если куки изменились: бесплатный тариф даёт мало записей в сутки
-  const after = JSON.stringify({ jar: [...jar], host, guest });
-  if (after !== JSON.stringify({ jar: pairs, host, guest })) await env.SESSIONS.put(sid, after, { expirationTtl: TTL });
+  const extra = await keep();
   const text = stripScript(await up.text());
   // переход магазина (например, после наполнения корзины) браузеру не отдаём: fetch на чужой 302 без адреса обрывается
   const status = up.status >= 300 && up.status < 400 ? 200 : up.status;
-  return new Response(text, { status, headers: { "content-type": up.headers.get("content-type") ?? "text/plain", ...cors(request, env) } });
+  return new Response(text, { status, headers: { "content-type": up.headers.get("content-type") ?? "text/plain", ...cors(request, env), ...extra } });
 }
 
 const gateway = {
@@ -164,6 +163,7 @@ const gateway = {
       if (url.pathname === "/config" && request.method === "GET") return reply(request, env, 200, { placesKey: env.GOOGLE_PLACES_KEY ?? "" });
       if (url.pathname === "/geo" && request.method === "GET") {
         // город магазина России по IP: страна и координаты города, которые Cloudflare знает о запросе
+        // (в Яндекс Cloud Functions этих данных нет: пустой ответ — магазин ставит Москву и спрашивает город)
         const cf = request.cf ?? {};
         const lat = Number(cf.latitude);
         const lng = Number(cf.longitude);

@@ -11,6 +11,7 @@
  * cabinet token (web_views link + x-access-token header).
  */
 import type { ShopTransport } from "./client";
+import { gatewayEndpoint, nextGatewaySid } from "../config";
 
 const SID_KEY = "lk_shop_sid";
 /** A guest's shop session is kept per shop site (each site is its own basket and currency). */
@@ -86,8 +87,8 @@ export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOption
   async function open(token: string | null, site: string, key: string): Promise<string> {
     if (!token && !site) throw new GatewayError("нужно войти", 401);
     const r = token
-      ? await fetch(`${base}/session`, { method: "POST", headers: { authorization: `Bearer ${token}` }, signal: timeout(TIMEOUT_MS) })
-      : await fetch(`${base}/session/guest`, {
+      ? await fetch(gatewayEndpoint("/session", base), { method: "POST", headers: { authorization: `Bearer ${token}` }, signal: timeout(TIMEOUT_MS) })
+      : await fetch(gatewayEndpoint("/session/guest", base), {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ site }),
@@ -100,17 +101,26 @@ export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOption
     return sid;
   }
 
-  const send = async (url: string, init: RequestInit, force: boolean) =>
-    fetch(`${base}/shop${url}`, {
+  // ключ хранилища сессии этого запроса: участник или гость сайта
+  const sidKey = () => (getToken() ? SID_KEY : guestKey(guestSite?.() ?? ""));
+  const send = async (url: string, init: RequestInit, force: boolean) => {
+    const sid = await session(force);
+    const key = sidKey();
+    const r = await fetch(gatewayEndpoint(`/shop${url}`, base), {
       // тайм-аут — только у чтения: отправку (заказ, оплата) не обрываем, чтобы не создать заказ дважды;
       // свой тайм-аут у вызова важнее общего
       ...(!init.method || init.method === "GET" ? { signal: timeout(TIMEOUT_MS) } : {}),
       ...init,
       headers: {
         ...((init.headers as Record<string, string> | undefined) ?? {}),
-        "x-lk-sid": await session(force),
+        "x-lk-sid": sid,
       },
     });
+    // Яндекс: сессия в самом ключе — шлюз отдал обновлённый (новые куки магазина или продление)
+    const next = nextGatewaySid(r);
+    if (next) saveSid(next, key);
+    return r;
+  };
 
   const transport: ShopTransport = async (url, init) => {
     let r = await send(url, init, false);
