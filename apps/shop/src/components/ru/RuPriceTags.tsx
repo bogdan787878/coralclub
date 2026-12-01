@@ -5,7 +5,7 @@ import { clubTag, promoTag } from "@/lib/ru/pricing";
 import styles from "./RuPriceTags.module.css";
 
 /**
- * Скидки товара строкой под ценой: «Клубная цена −20%» (золотой) + «Акция −10%» (салатовый, как галочки преимуществ).
+ * Скидки товара строкой под ценой: «Клубная цена −20%» (золотой) и «Акция −10%» (салатовый, как галочки преимуществ).
  * Гостю — обе (если товар в акции), участнику — только акция. `onClubInfo` — клубный тег кнопкой с «?» (страница товара:
  * шторка с преимуществами), `full` — полные подписи («Цена участника клуба −20%»), `dates` — сроки акции серым тегом.
  */
@@ -26,7 +26,7 @@ export function RuPriceTags({
   onClubInfo?: () => void;
   /** сроки акции («01–31.12») — серым тегом после «Акция −10%» */
   dates?: string;
-  /** «+ Акция −10% · сроки» — всегда отдельной строкой под клубным тегом (страница товара) */
+  /** «+ Акция −10% · сроки» — всегда отдельной строкой под клубным тегом (страница товара); без stack — без «+» */
   stack?: boolean;
   className?: string;
 }) {
@@ -44,7 +44,8 @@ export function RuPriceTags({
           <span className={`${pill} ${styles.club}`}>{clubTag(clubOff, full)}</span>
         ))}
       {stack && clubOff > 0 && promoOff > 0 && <span className={styles.break} aria-hidden="true" />}
-      {clubOff > 0 && promoOff > 0 && (
+      {/* «+» между тегами — только на странице товара (stack); в карточках (карусели, каталог) теги просто рядом */}
+      {stack && clubOff > 0 && promoOff > 0 && (
         <span className={styles.plus} aria-hidden="true">
           +
         </span>
