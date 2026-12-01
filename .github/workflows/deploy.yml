@@ -33,6 +33,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: "true"
+          FONTS_KEY: ${{ secrets.FONTS_KEY }}
 
       - name: Persist refreshed image manifest
         if: ${{ env.CF_IMAGES_TOKEN != '' }}
