@@ -4,7 +4,7 @@
 import "@/lib/lk/config";
 import { useEffect, useSyncExternalStore } from "react";
 import { cc4Base, fetchProducts, getToken, guestProducts, guestToken, type Product } from "@coral/api";
-import { RU_PRODUCTS, RU_SITE, ruProductByCode } from "./shop";
+import { RU_PRODUCTS, RU_SITE, ruProductByCode, ruVariant } from "./shop";
 import { cityKey, useRuCity, type RuCity } from "./city";
 
 /* ---------------------------------- вход ---------------------------------- */
@@ -199,7 +199,14 @@ export function ruBannerTarget(b: RuBanner): RuBannerTarget {
   if (!shop) return { kind: "external", url: u.href };
   const offer = Number(u.searchParams.get("offer"));
   const p = (offer && ruProductByCode(offer)) || RU_PRODUCTS.find((x) => x.slug === shop[1]);
-  return p ? { kind: "product", slug: p.slug, code: p.code } : { kind: "all" };
+  // акция — на конкретную фасовку (offer = её артикул): её и показываем, не основную
+  return p ? { kind: "product", slug: p.slug, code: offer && p.variants.some((v) => v.code === offer) ? offer : p.code } : { kind: "all" };
+}
+
+/** Артикул из подборки сайта → товар в этой фасовке (акция бывает на одну фасовку: цена, теги и ссылка — её). */
+export function ruProductAt(code: number): import("./shop").RuProduct | null {
+  const base = ruProductByCode(code);
+  return base ? ruVariant(base, code) : null;
 }
 
 /** Подборка товаров главной сайта России по названию блока: артикулы по порядку сайта. */

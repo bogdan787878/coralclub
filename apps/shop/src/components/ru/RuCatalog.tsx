@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { TopBar } from "./RuProductView";
 import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { Button, Container, Heading, Icon, OptionCard, OptionCards, Sheet } from "@/components/ui";
 import { DOMAIN_ICONS } from "@/components/organisms/domainIcons";
-import { loadRuBanners, loadRuSale, promoSlug, ruBannerTarget, useRuPrices, type RuBanner, type RuBannerTarget } from "@/lib/ru/live";
-import { RU_BASE, RU_DOMAINS, RU_PRODUCTS, ruProductByCode, type RuProduct } from "@/lib/ru/shop";
+import { loadRuBanners, loadRuSale, promoSlug, ruBannerTarget, ruProductAt, useRuPrices, type RuBanner, type RuBannerTarget } from "@/lib/ru/live";
+import { RU_BASE, RU_DOMAINS, RU_PRODUCTS, type RuProduct } from "@/lib/ru/shop";
 import { RuCard } from "./RuCards";
 import promo from "./Ru.module.css";
 import styles from "./RuCatalog.module.css";
@@ -67,7 +66,7 @@ export function RuCatalog() {
         setSale([
           ...new Map(
             pick
-              .map((c) => ruProductByCode(c))
+              .map((c) => ruProductAt(c))
               .filter((p): p is RuProduct => Boolean(p))
               .map((p) => [p.code, p]),
           ).values(),
@@ -182,19 +181,13 @@ export function RuCatalog() {
                     ))}
                   </div>
                 )}
-                {target?.kind === "external" ? (
+                {/* кнопка — только у акции без товаров (челлендж LIŪMI): иначе туда не попасть; у акции на товары
+                    товары и так под баннером */}
+                {target?.kind === "external" && (
                   <a className={styles.saleBtn} href={target.url} data-analytics-id="sale_banner_cta">
                     {banner.button}
                   </a>
-                ) : target?.kind === "product" ? (
-                  <Link className={styles.saleBtn} href={`${RU_BASE}/product/${target.slug}/`} data-analytics-id="sale_banner_cta">
-                    {banner.button}
-                  </Link>
-                ) : target ? (
-                  <a className={styles.saleBtn} href="#sale-grid" data-analytics-id="sale_banner_cta">
-                    {banner.button}
-                  </a>
-                ) : null}
+                )}
               </div>
             )}
             {banner && (

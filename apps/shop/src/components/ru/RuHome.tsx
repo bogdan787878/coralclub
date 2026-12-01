@@ -9,7 +9,7 @@ import { DomainCarousel } from "@/components/organisms/DomainCarousel";
 import home from "@/components/organisms/HomeView.module.css";
 import phasesCss from "@/components/organisms/PhasesSection.module.css";
 import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
-import { loadRuHits, useRuMember, useRuPrices } from "@/lib/ru/live";
+import { loadRuHits, useRuMember, useRuPrices, ruProductAt } from "@/lib/ru/live";
 import { RuPromo } from "./RuPromo";
 import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_PHASES, type RuPack, type RuPhaseId } from "@/lib/ru/home";
 import { ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
@@ -83,7 +83,8 @@ function SiteRow({ id, load, lead, accent }: { id: string; load: () => Promise<n
     };
   }, [load]);
   // фасовки одного товара (2200 и 2201) — одна карточка
-  const products = [...new Map((codes ?? []).map((c) => ruProductByCode(c)).filter((p): p is RuProduct => Boolean(p)).map((p) => [p.code, p])).values()].slice(0, 12);
+  // артикул подборки — фасовка (у акции — та, на которую акция): карточка в этой фасовке
+  const products = [...new Map((codes ?? []).map((c) => ruProductAt(c)).filter((p): p is RuProduct => Boolean(p)).map((p) => [p.code, p])).values()].slice(0, 12);
   if (!products.length) return null;
   return (
     <Section tone="surface" data-analytics-section={id}>
