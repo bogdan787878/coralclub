@@ -95,9 +95,37 @@ async function uploadImage(id, buf, filename) {
   return json.result; // { id, variants: ["https://imagedelivery.net/<hash>/<id>/public", ...] }
 }
 
+/**
+ * Какие картинки уже лежат в Cloudflare Images (их id). Фото сайта магазина получают постоянный id из адреса, поэтому
+ * уже загруженное узнаём по списку и не перезаливаем, даже если манифест с прошлой выкладки не сохранился (выкладка
+ * упала или её коммит манифеста отклонён) — иначе каждая выкладка ~10–14 минут заново заливала ~300 фото.
+ * Список не получен — пустой набор (заливаем, как раньше).
+ */
+async function existingIds() {
+  const ids = new Set();
+  const v2 = API.replace(/\/v1$/, "/v2");
+  let token = "";
+  try {
+    for (let page = 0; page < 50; page++) {
+      const res = await fetch(`${v2}?per_page=10000${token ? `&continuation_token=${encodeURIComponent(token)}` : ""}`, { headers: authHeader });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error(`HTTP ${res.status}`);
+      for (const im of json.result?.images ?? []) if (im?.id) ids.add(im.id);
+      token = json.result?.continuation_token ?? "";
+      if (!token) break;
+    }
+  } catch (e) {
+    console.log(`  список картинок Cloudflare не получен (${e.message}) — заливаем как раньше`);
+    return new Set();
+  }
+  return ids;
+}
+
 // ---------------------------------------------------------------------------
 
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, "utf8"));
+const inCloudflare = await existingIds();
+console.log(`  в Cloudflare Images уже ${inCloudflare.size} картинок`);
 manifest.ids ??= {};
 manifest.digests ??= {};
 
@@ -157,6 +185,7 @@ async function uploadFromUrl(id, url) {
 }
 const ruIndex = join(ROOT, "content", "ru", "catalog.index.json");
 let remote = 0;
+let known = 0;
 // Cloudflare не всегда может забрать картинку с сайта магазина (ru.coral.club): тогда каждая из ~300 попыток падает,
 // и выкладка теряет на этом ~14 минут. После REMOTE_GIVE_UP неудач подряд — попытки по ссылкам на неделю прекращаются
 // (manifest.remoteRetryAfter), картинки остаются с сайта магазина, как и без загрузки.
@@ -171,6 +200,12 @@ try {
     seen.add(url);
     if (manifest.ids[url] || remotePaused || failedInRow >= REMOTE_GIVE_UP) continue;
     const id = `ru-site/${sha1(Buffer.from(url)).slice(0, 20)}`;
+    // уже в Cloudflare (залита прошлой выкладкой) — только записать в манифест, без перезаливки
+    if (inCloudflare.has(id)) {
+      manifest.ids[url] = id;
+      known++;
+      continue;
+    }
     process.stdout.write(`  ↑ ${url} … `);
     try {
       await deleteImage(id);
@@ -212,7 +247,7 @@ writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n");
 
 console.log(
   `\naccountHash: ${manifest.accountHash || "(none yet)"}` +
-    `\nuploaded ${uploaded}, from site ${remote}, skipped ${skipped}, pruned ${pruned}` +
+    `\nuploaded ${uploaded}, from site ${remote}, already in Cloudflare ${known}, skipped ${skipped}, pruned ${pruned}` +
     `\nmanifest → ${relative(ROOT, MANIFEST_PATH)}`,
 );
 if (!manifest.accountHash) {
