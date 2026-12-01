@@ -126,8 +126,9 @@
   line-height: 1rem;
   font-weight: var(--font-weight-medium);
 }
-/* баллы вошедшего участника — в строке цены, по её центру (RuPoints: салатовый кружок с алмазом и числом) */
-.points {
+/* баллы вошедшего участника — в строке цены, по её центру (RuPoints: салатовый кружок с алмазом и числом);
+   через .price — сильнее собственного align-self: flex-start у RuPoints */
+.price .points {
   align-self: center;
   margin-left: 4px;
 }
