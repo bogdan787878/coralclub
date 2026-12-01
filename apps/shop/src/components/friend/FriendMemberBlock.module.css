@@ -27,19 +27,6 @@
   }
 }
 
-/* без кнопки (только преимущества): заголовок и список — без пустой строки под кнопку */
-.noBtn {
-  grid-template-areas:
-    "intro"
-    "perks";
-}
-@media (min-width: 768px) {
-  .noBtn {
-    grid-template-rows: auto;
-    grid-template-areas: "intro perks";
-  }
-}
-
 .intro {
   grid-area: intro;
   display: flex;

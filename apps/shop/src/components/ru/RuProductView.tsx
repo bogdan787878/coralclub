@@ -18,7 +18,7 @@ import { WAREHOUSES, inStock } from "@/lib/ru/stock";
 import { cheapest, daysText, loadDelivery, type DeliveryOption } from "@/lib/ru/delivery";
 import { RU_BASE, rub, type RuProduct } from "@/lib/ru/shop";
 import { useRuSaleInfo } from "@/lib/ru/live";
-import { FriendMemberBlock } from "@/components/friend/FriendMemberBlock";
+import { PdpSubscribe } from "@/components/friend/PdpSubscribe";
 import { openRuCity } from "./RuCity";
 import styles from "./RuPdp.module.css";
 
@@ -448,6 +448,18 @@ export function RuProductView({
             </div>
           </section>
 
+          {/* гостю — что даёт членство (без кнопки: вход и регистрация — при оформлении заказа) */}
+          {!member && (
+            <PdpSubscribe
+              title="Преимущества члена клуба"
+              tag="−20% на каждый заказ"
+              perks={RU_MEMBER_PERKS}
+              label="Членство в клубе"
+              cta={null}
+              where="ru_pdp_member_perks"
+            />
+          )}
+
           {/* доставка и наличие */}
           <section className={styles.rows}>
             <Delivery price={d.club} />
@@ -465,19 +477,6 @@ export function RuProductView({
 
       {/* всё остальное — под фото и покупкой (на телефоне — той же лентой; на вебе — во всю ширину, сеткой) */}
       <div className={styles.details}>
-        {/* гостю — что даёт членство (без кнопки: вход и регистрация — при оформлении заказа) */}
-        {!member && (
-          <div className={styles.dWide}>
-            <FriendMemberBlock
-              title="Преимущества члена клуба"
-              tag="ДО −20% НА КАЖДЫЙ ЗАКАЗ"
-              perks={RU_MEMBER_PERKS}
-              label="Членство в клубе"
-              cta={null}
-              where="ru_pdp"
-            />
-          </div>
-        )}
         {/* теги и ключевые элементы — компоненты основного магазина */}
         {badges.length > 0 && (
           <div className={`${styles.dWide} ${styles.d1}`}>

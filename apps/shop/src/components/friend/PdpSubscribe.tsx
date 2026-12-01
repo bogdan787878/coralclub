@@ -22,22 +22,38 @@ const Check = () => (
  * sign-up (the shop's own, opened as an invitation from the friend). Joining
  * is optional, the purchase works without it.
  */
-export function PdpSubscribe() {
+export function PdpSubscribe({
+  title = "Subscribe and Save",
+  tag = "−20% on every order",
+  perks = PERKS,
+  cta = "Become a club member",
+  label = "Club membership",
+  where = "pdp_subscribe",
+}: {
+  title?: string;
+  tag?: string;
+  perks?: readonly string[];
+  /** Button text; `null` — benefits only, without the sign-up button. */
+  cta?: string | null;
+  label?: string;
+  /** Where the block sits — goes to analytics. */
+  where?: string;
+} = {}) {
   const { friend } = useFriend();
   const href = friend ? registrationUrl(friend) : undefined;
 
   return (
     <section
       className={styles.card}
-      aria-label="Club membership"
-      data-analytics-section="pdp_subscribe"
+      aria-label={label}
+      data-analytics-section={where}
     >
       <div className={styles.head}>
-        <h2 className={styles.title}>Subscribe and Save</h2>
-        <span className={styles.tag}>−20% on every order</span>
+        <h2 className={styles.title}>{title}</h2>
+        {tag && <span className={styles.tag}>{tag}</span>}
       </div>
       <ul className={styles.perks}>
-        {PERKS.map((t) => (
+        {perks.map((t) => (
           <li key={t} className={styles.perk}>
             <span className={styles.check}>
               <Check />
@@ -46,19 +62,21 @@ export function PdpSubscribe() {
           </li>
         ))}
       </ul>
-      <a
-        className={styles.btn}
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-disabled={!href}
-        data-analytics-id="pdp_subscribe_cta"
-        onClick={() =>
-          track("friend_register_click", { cta_location: "pdp_subscribe" })
-        }
-      >
-        Become a club member
-      </a>
+      {cta !== null && (
+        <a
+          className={styles.btn}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-disabled={!href}
+          data-analytics-id={`${where}_cta`}
+          onClick={() =>
+            track("friend_register_click", { cta_location: where })
+          }
+        >
+          {cta}
+        </a>
+      )}
     </section>
   );
 }
