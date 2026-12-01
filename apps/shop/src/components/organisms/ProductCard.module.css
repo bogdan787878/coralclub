@@ -366,7 +366,7 @@
 .priceNow {
   font-size: 1rem; /* 16 */
   line-height: 1.25rem; /* 20 */
-  font-weight: 600; /* semibold */
+  font-weight: var(--font-weight-medium); /* medium */
   color: var(--color-text);
 }
 .priceWas {

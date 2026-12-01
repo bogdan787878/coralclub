@@ -101,11 +101,11 @@
   gap: var(--space-8);
   margin-top: var(--space-8);
 }
-/* цена — как в блоке покупки основного магазина (BuyBox): цена жирным, старая зачёркнута, тег скидки */
+/* цена — как в блоке покупки основного магазина (BuyBox): цена медиумом, старая зачёркнута, тег скидки */
 .now {
   font-size: 1.5rem;
   line-height: 1.75rem;
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text);
   white-space: nowrap;
 }
@@ -493,7 +493,7 @@ button.row {
 .stickyPrice strong {
   font-size: 1.125rem;
   line-height: 1.5rem;
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-medium);
 }
 .stickyPrice s {
   font-size: 0.75rem;
