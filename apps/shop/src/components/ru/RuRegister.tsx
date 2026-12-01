@@ -229,7 +229,7 @@ export function RuRegister({
       />
 
       {fixedSponsor && consultant ? (
-        <div className={styles.regSponsor}>
+        <div className={`${styles.regSponsor} ${styles.regGap}`}>
           {consultant.avatar && (
             // eslint-disable-next-line @next/next/no-img-element -- аватар с сайта магазина
             <img src={consultant.avatar} alt="" width={40} height={40} />
@@ -243,7 +243,7 @@ export function RuRegister({
         </div>
       ) : (
         // консультант — серым блоком, как сводка заказа; «Найти» — внутри поля (и по Enter)
-        <div className={styles.regBox}>
+        <div className={`${styles.regBox} ${styles.regGap}`}>
           <p className={styles.regBoxText}>Консультант — участник клуба, который вас пригласил.</p>
           <FloatInput
             name="sponsor"
@@ -279,11 +279,14 @@ export function RuRegister({
         </div>
       )}
 
-      <Checkbox name="subscribe" checked={subscribe} onChange={setSubscribe}>
-        Я хочу получать новости, специальные предложения и другую информацию о товарах и услугах Coral Club по электронной почте, в смс и через мессенджеры
-      </Checkbox>
+      {/* воздух между частями формы: поля → приглашение → подписка → кнопка и согласие */}
+      <div className={styles.regGapS}>
+        <Checkbox name="subscribe" checked={subscribe} onChange={setSubscribe}>
+          Я хочу получать новости, специальные предложения и другую информацию о товарах и услугах Coral Club по электронной почте, в смс и через мессенджеры
+        </Checkbox>
+      </div>
 
-      <Button variant="primary" block type="submit" disabled={busy === "create"}>
+      <Button className={styles.regGap} variant="primary" block type="submit" disabled={busy === "create"}>
         {busy === "create" ? "Регистрируем…" : sponsor ? "Зарегистрировать участника" : "Стать членом клуба"}
       </Button>
       {/* согласие — как на сайте магазина: нажатием кнопки, текстом под ней */}

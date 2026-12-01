@@ -424,12 +424,22 @@
 
 /* согласие при регистрации — текстом под кнопкой, как на сайте магазина */
 .regConsent {
-  margin: 0;
+  margin: var(--space-4, 4px) 0 0;
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   line-height: 1.25rem;
   text-align: center;
+  color: var(--color-text-muted);
+}
+.regConsent a {
   color: var(--color-text);
+}
+/* регистрация: воздух между частями формы (к общему зазору формы 12 px) — приглашение и кнопка +12, подписка +8 */
+.regGap {
+  margin-top: var(--space-12);
+}
+.regGapS {
+  margin-top: var(--space-8);
 }
 .regConsent a {
   color: inherit;
