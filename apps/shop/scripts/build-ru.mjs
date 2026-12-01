@@ -108,6 +108,10 @@ const exists = (rel) => {
   return existsSync(path.join(p, "index.html"));
 };
 const missing = new Set();
+// лицензионные шрифты в сборке только при ключе FONTS_KEY (scripts/fonts.mjs); без него сайт на запасных шрифтах —
+// ссылки на них не ошибка сборки, а предупреждение
+const fontsHere = existsSync(path.join(ROOT, "public/fonts")) && readdirSync(path.join(ROOT, "public/fonts")).some((x) => x.endsWith(".woff2"));
+let noFonts = 0;
 for (const f of walk(OUT).filter((x) => x.endsWith(".html"))) {
   const html = readFileSync(path.join(OUT, f), "utf8");
   for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
@@ -123,7 +127,10 @@ for (const f of walk(OUT).filter((x) => x.endsWith(".html"))) {
     } catch {
       /* как есть */
     }
-    if (!exists(rel)) missing.add(`${f}: ${url}`);
+    if (!exists(rel)) {
+      if (!fontsHere && rel.startsWith("/fonts/")) noFonts++;
+      else missing.add(`${f}: ${url}`);
+    }
   }
 }
 const pages = walk(OUT)
@@ -136,6 +143,7 @@ if (extra.length) {
   console.error(`ЛИШНИЕ СТРАНИЦЫ:\n${extra.join("\n")}`);
   process.exitCode = 1;
 }
+if (noFonts) console.warn(`шрифты: в сборке нет лицензионных шрифтов (нет FONTS_KEY) — ${noFonts} ссылок на них пропущено, сайт на запасных шрифтах`);
 if (missing.size) {
   console.error("НЕТ В СБОРКЕ:\n" + [...missing].slice(0, 40).join("\n"));
   process.exitCode = 1;
