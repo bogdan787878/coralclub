@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { TopBar } from "./RuProductView";
 import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { Button, Container, Heading, Icon, OptionCard, OptionCards, Sheet } from "@/components/ui";
 import { DOMAIN_ICONS } from "@/components/organisms/domainIcons";
-import { loadRuBanners, loadRuSale, promoSlug, useRuPrices, type RuBanner } from "@/lib/ru/live";
+import { loadRuBanners, loadRuSale, promoSlug, ruBannerTarget, useRuPrices, type RuBanner, type RuBannerTarget } from "@/lib/ru/live";
 import { RU_BASE, RU_DOMAINS, RU_PRODUCTS, ruProductByCode, type RuProduct } from "@/lib/ru/shop";
 import { RuCard } from "./RuCards";
 import promo from "./Ru.module.css";
@@ -42,6 +43,7 @@ export function RuCatalog() {
   // ?sale=<акция> — товары по акции (блок «Акции» главной сайта) под картинкой акции; null — не режим акций
   const [sale, setSale] = useState<RuProduct[] | null>(null);
   const [banner, setBanner] = useState<RuBanner | null | undefined>(undefined);
+  const [target, setTarget] = useState<RuBannerTarget | null>(null);
   // фильтры и сортировка — в шторках (на вебе фильтры — колонкой слева)
   const [sheet, setSheet] = useState<"" | "filters" | "sort">("");
 
@@ -54,17 +56,23 @@ export function RuCatalog() {
     const promoId = params.get("sale") ?? "";
     if (promoId) {
       setSale([]);
-      loadRuBanners().then((list) => setBanner(list.find((b) => promoSlug(b.href) === promoId) ?? list[0] ?? null));
-      loadRuSale().then((codes) =>
+      // товары акции — по кнопке баннера: товар магазина → он; лендинг (челлендж) → без товаров; товара нет у нас →
+      // все акционные (блок «Акции» главной сайта)
+      Promise.all([loadRuBanners(), loadRuSale()]).then(([list, codes]) => {
+        const b = list.find((x) => promoSlug(x.href) === promoId) ?? list[0] ?? null;
+        setBanner(b);
+        const t: RuBannerTarget = b ? ruBannerTarget(b) : { kind: "all" };
+        setTarget(t);
+        const pick = t.kind === "product" ? [t.code] : t.kind === "external" ? [] : codes;
         setSale([
           ...new Map(
-            codes
+            pick
               .map((c) => ruProductByCode(c))
               .filter((p): p is RuProduct => Boolean(p))
               .map((p) => [p.code, p]),
           ).values(),
-        ]),
-      );
+        ]);
+      });
     }
   }, []);
 
@@ -161,7 +169,34 @@ export function RuCatalog() {
               название акции — поверх баннера (сверху слева: внизу слева у баннеров надпись «БАД…») */}
           <TopBar title="Акции" backHref={`${RU_BASE}/`} solid />
           <div className={`${promo.promoMedia} ${styles.saleHero} ${banner ? "" : promo.promoSkeleton}`}>
-            {banner && <h1 className={styles.saleTitle}>{banner.title}</h1>}
+            {banner && (
+              <div className={styles.saleInfo}>
+                <h1 className={styles.saleTitle}>{banner.title}</h1>
+                {/* как на сайте Coral Club: скидка и сроки акции, кнопка с текстом баннера */}
+                {banner.badges.length > 0 && (
+                  <div className={styles.saleBadges}>
+                    {banner.badges.map((x) => (
+                      <span key={x.text} className={x.kind === "off" ? styles.saleOff : styles.saleNote}>
+                        {x.kind === "off" ? `Акция ${x.text}` : x.text}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {target?.kind === "external" ? (
+                  <a className={styles.saleBtn} href={target.url} data-analytics-id="sale_banner_cta">
+                    {banner.button}
+                  </a>
+                ) : target?.kind === "product" ? (
+                  <Link className={styles.saleBtn} href={`${RU_BASE}/product/${target.slug}/`} data-analytics-id="sale_banner_cta">
+                    {banner.button}
+                  </Link>
+                ) : target ? (
+                  <a className={styles.saleBtn} href="#sale-grid" data-analytics-id="sale_banner_cta">
+                    {banner.button}
+                  </a>
+                ) : null}
+              </div>
+            )}
             {banner && (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element -- баннер с сайта магазина, внешний адрес */}
@@ -173,7 +208,11 @@ export function RuCatalog() {
               </>
             )}
           </div>
-          <div className={styles.saleGrid}>{grid}</div>
+          {target?.kind !== "external" && (
+            <div className={styles.saleGrid} id="sale-grid">
+              {grid}
+            </div>
+          )}
         </Container>
       </main>
     );

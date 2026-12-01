@@ -4,7 +4,7 @@
 import "@/lib/lk/config";
 import { useEffect, useSyncExternalStore } from "react";
 import { cc4Base, fetchProducts, getToken, guestProducts, guestToken, type Product } from "@coral/api";
-import { RU_PRODUCTS, RU_SITE } from "./shop";
+import { RU_PRODUCTS, RU_SITE, ruProductByCode } from "./shop";
 import { cityKey, useRuCity, type RuCity } from "./city";
 
 /* ---------------------------------- вход ---------------------------------- */
@@ -180,6 +180,26 @@ export async function loadRuBanners(): Promise<RuBanner[]> {
           .sort((x, y) => BADGE_ORDER[x.kind] - BADGE_ORDER[y.kind]),
       };
     });
+}
+
+/**
+ * Куда ведёт баннер акции (кнопка на сайте Coral Club): на товар магазина (/shop/<slug>.html?offer=<артикул>) — его и
+ * показываем в разделе акции; на другую страницу (лендинг челленджа) — товаров нет, кнопка ведёт туда; товара нет в
+ * нашем каталоге — все акционные товары (блок «Акции» главной).
+ */
+export type RuBannerTarget = { kind: "product"; slug: string; code: number } | { kind: "external"; url: string } | { kind: "all" };
+export function ruBannerTarget(b: RuBanner): RuBannerTarget {
+  let u: URL;
+  try {
+    u = new URL(b.href);
+  } catch {
+    return { kind: "all" };
+  }
+  const shop = u.pathname.match(/^\/shop\/([^/]+)\.html$/);
+  if (!shop) return { kind: "external", url: u.href };
+  const offer = Number(u.searchParams.get("offer"));
+  const p = (offer && ruProductByCode(offer)) || RU_PRODUCTS.find((x) => x.slug === shop[1]);
+  return p ? { kind: "product", slug: p.slug, code: p.code } : { kind: "all" };
 }
 
 /** Подборка товаров главной сайта России по названию блока: артикулы по порядку сайта. */

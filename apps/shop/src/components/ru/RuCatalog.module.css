@@ -207,36 +207,96 @@
 .salePage {
   padding-top: calc(60px + env(safe-area-inset-top, 0px));
 }
-/* название акции поверх баннера, сверху слева, на затемнении — читается на светлом и тёмном фото */
-.saleTitle {
+.saleHero {
+  aspect-ratio: 16 / 9;
+  margin-top: var(--space-8);
+}
+/* поверх баннера, сверху слева (внизу слева у баннеров надпись «БАД…»), на затемнении: название акции, скидка и
+   сроки, кнопка с текстом баннера — как на сайте Coral Club */
+.saleInfo {
   position: absolute;
   z-index: 1;
   inset: 0 0 auto 0;
-  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
   padding: var(--space-16) var(--space-16) var(--space-40);
-  background: linear-gradient(180deg, rgba(0, 20, 22, 0.55) 0%, rgba(0, 20, 22, 0) 100%);
-  color: #ffffff;
+  background: linear-gradient(180deg, rgba(0, 20, 22, 0.6) 0%, rgba(0, 20, 22, 0.25) 70%, rgba(0, 20, 22, 0) 100%);
   font-family: var(--font-sans);
+}
+.saleTitle {
+  margin: 0;
+  color: #ffffff;
   font-size: 1.25rem;
   line-height: 1.5rem;
   font-weight: var(--font-weight-medium);
   text-wrap: balance;
 }
+.saleBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.saleOff,
+.saleNote {
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+.saleOff {
+  background: #c9f27a;
+  color: var(--color-text);
+}
+.saleNote {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-text);
+}
+.saleBtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
 @media (min-width: 1024px) {
   .salePage {
     padding-top: 0;
   }
-  /* веб: название акции крупнее */
+  /* веб: баннер не во всю ширину по высоте (раньше 3:1 на 1200 px — огромный и мыльный) — 320 px, фото справа */
+  .saleHero {
+    aspect-ratio: auto;
+    height: 320px;
+  }
+  /* сильнее общего правила картинки акции (Ru.module.css .promoMedia img) */
+  .salePage .saleHero > img:not(.noop) {
+    object-position: 75% 50%;
+  }
+  .saleInfo {
+    inset: 0 auto 0 0;
+    width: 55%;
+    justify-content: center;
+    gap: var(--space-12);
+    padding: var(--space-32) var(--space-40);
+    background: linear-gradient(90deg, rgba(0, 20, 22, 0.65) 0%, rgba(0, 20, 22, 0.35) 70%, rgba(0, 20, 22, 0) 100%);
+  }
   .saleTitle {
-    /* затемнение во всю ширину, текст — в левых 60% (справа на баннерах товар) */
-    padding: var(--space-32) 40% var(--space-56, 56px) var(--space-32);
     font-size: 2rem;
     line-height: 2.5rem;
   }
-}
-.saleHero {
-  aspect-ratio: 16 / 9;
-  margin-top: var(--space-8);
+  .saleBtn {
+    min-height: 44px;
+    padding: 0 var(--space-24);
+    font-size: 1rem;
+  }
 }
 .saleGrid {
   margin-top: var(--space-24);
@@ -326,9 +386,6 @@
   }
   .filterBtn {
     display: none;
-  }
-  .saleHero {
-    aspect-ratio: 3 / 1;
   }
   .filters {
     display: grid;
