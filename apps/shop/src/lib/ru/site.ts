@@ -33,6 +33,8 @@ async function session(fresh = false): Promise<string> {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ site: SITE }),
+    // не висеть: телефон в плохой сети (или с VPN) иначе ждёт без конца
+    signal: AbortSignal.timeout(10_000),
   })
     .then(async (r) => {
       const j = (await r.json().catch(() => null)) as { sid?: string; error?: string } | null;
@@ -69,6 +71,7 @@ export async function shop<T>(path: string, init: { method?: "GET" | "POST"; for
         ...(init.form ? { "content-type": "application/x-www-form-urlencoded" } : {}),
       },
       ...(init.form ? { body: new URLSearchParams(init.form).toString() } : {}),
+      signal: AbortSignal.timeout(10_000),
     });
     if (r.status === 401) {
       save(null);
