@@ -154,15 +154,6 @@
 .authBad {
   color: #8a1c14;
 }
-.authStep {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-malachite-70);
-}
 .authTabs {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -187,7 +187,6 @@ export function RuLogin() {
 
   const page = (
     <main className={styles.auth}>
-      {checkout && <p className={styles.authStep}>Оформление заказа</p>}
       {checkout && <h1 className={styles.authTitle}>{tab === "register" ? "Зарегистрируйтесь, чтобы оформить заказ" : "Войдите, чтобы оформить заказ"}</h1>}
 
       <div className={styles.authTabs} role="tablist" aria-label="Вход или регистрация">
