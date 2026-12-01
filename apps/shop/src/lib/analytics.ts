@@ -276,6 +276,10 @@ function toMetrika(event: string, params: Params, ecommerce?: Params): void {
   // в Метрике собирается воронка по товарам гидратации (параметры целей в воронке не фильтруются)
   const phaseEvent = phaseEventName(event, params);
   if (phaseEvent) window.ym(metrikaId, "reachGoal", phaseEvent, flat);
+  // то же событие — параметром визита: отчёт «Параметры визитов» не требует целей (их заводит только редактор
+  // счётчика), в нём видно, в скольких визитах было событие. Дерево: «События» → имя события → фаза товара / тип страницы
+  const leaf = typeof params.product_phase === "string" ? params.product_phase : typeof params.page_type === "string" ? params.page_type : "—";
+  window.ym(metrikaId, "params", { События: { [event]: { [leaf]: 1 } } });
 }
 
 /* ------------------------- events across a page load ------------------------- */
