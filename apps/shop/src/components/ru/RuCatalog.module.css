@@ -218,13 +218,14 @@
 .saleInfo {
   position: absolute;
   z-index: 1;
-  inset: 0 0 auto 0;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-8);
-  padding: var(--space-16) var(--space-16) var(--space-40);
-  background: linear-gradient(180deg, rgba(0, 20, 22, 0.6) 0%, rgba(0, 20, 22, 0.25) 70%, rgba(0, 20, 22, 0) 100%);
+  padding: var(--space-16);
+  /* затемнение — под названием сверху, к низу сходит на нет */
+  background: linear-gradient(180deg, rgba(0, 20, 22, 0.6) 0%, rgba(0, 20, 22, 0.25) 40%, rgba(0, 20, 22, 0) 65%);
   font-family: var(--font-sans);
 }
 .saleTitle {
@@ -257,7 +258,9 @@
   background: rgba(255, 255, 255, 0.9);
   color: var(--color-text);
 }
+/* кнопка — по низу карточки (название и теги — сверху) */
 .saleBtn {
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
   min-height: 36px;
