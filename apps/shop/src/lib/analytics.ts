@@ -161,6 +161,12 @@ export function track(
     ...(ecommerce ? { ecommerce } : {}),
   });
 
+  // товар фазы (гидратация, очищение): ещё отдельное событие `view_item_hydration`, `add_to_cart_hydration` — его
+  // видно в отчёте событий GA4 без регистрации параметра product_phase (нужны права редактора), и из таких событий
+  // строится воронка по товарам фазы. Без items — e-commerce метрики не задваиваются.
+  const phaseEvent = phaseEventName(event, base);
+  const phaseFields: Params = phaseEvent && ecommerce ? { value: ecommerce.value, currency: ecommerce.currency } : {};
+
   if (gaFlag() === "off") return;
   if (gaLive()) {
     if (FORWARD_TO_GTAG && window.gtag) {
@@ -170,6 +176,7 @@ export function track(
         ...(ecommerce ?? {}),
         ...(gaFlag() === "on" ? { debug_mode: true } : {}),
       });
+      if (phaseEvent) window.gtag("event", phaseEvent, { ...base, ...phaseFields, ...(gaFlag() === "on" ? { debug_mode: true } : {}) });
     }
     toMetrika(event, base, ecommerce);
   } else {
@@ -177,7 +184,15 @@ export function track(
       ...base,
       ...(ecommerce ? { ecommerce } : {}),
     });
+    if (phaseEvent) console.info(`[analytics] ${phaseEvent}`, { ...base, ...phaseFields });
   }
+}
+
+const PHASE_GOALS = new Set(["view_item", "add_to_cart", "select_item"]);
+/** `view_item_hydration` и т. п. — для товара гидратации или очищения (параметр product_phase), иначе null. */
+function phaseEventName(event: string, params: Params): string | null {
+  const ph = params.product_phase;
+  return typeof ph === "string" && ph !== "personalization" && PHASE_GOALS.has(event) ? `${event}_${ph}` : null;
 }
 
 /** Ties the session to the club number (spec 1.2: user_ID → user_id). */
@@ -259,11 +274,9 @@ function toMetrika(event: string, params: Params, ecommerce?: Params): void {
   window.ym(metrikaId, "reachGoal", event, flat);
   // товар фазы (гидратация, очищение): ещё цель с фазой — `view_item_hydration`, `add_to_cart_hydration`; из них
   // в Метрике собирается воронка по товарам гидратации (параметры целей в воронке не фильтруются)
-  if (typeof params.product_phase === "string" && params.product_phase !== "personalization" && PHASE_GOALS.has(event)) {
-    window.ym(metrikaId, "reachGoal", `${event}_${params.product_phase}`, flat);
-  }
+  const phaseEvent = phaseEventName(event, params);
+  if (phaseEvent) window.ym(metrikaId, "reachGoal", phaseEvent, flat);
 }
-const PHASE_GOALS = new Set(["view_item", "add_to_cart", "select_item"]);
 
 /* ------------------------- events across a page load ------------------------- */
 
