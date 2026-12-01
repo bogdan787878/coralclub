@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   AddressSearch,
@@ -80,6 +80,12 @@ export function LkCheckout({
   onStep?: (e: CheckoutStep) => void;
 } = {}) {
   const c = useMemberCheckout(base, shopCity, consentByButton, onStep);
+  // заказ создан — экран «Переходим к оплате» (или результат) короткий: показываем его с начала страницы, а не там,
+  // где была кнопка оплаты внизу формы
+  const orderId = c.order?.id ?? "";
+  useEffect(() => {
+    if (orderId) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [orderId]);
   const searchOn = useAddressSearchEnabled();
   const { form, delivery: d, payment: p, promoState: pr, bonusState: b, lines, money, field, attempted } = c;
   const place = Boolean(form.city);
