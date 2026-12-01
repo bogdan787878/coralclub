@@ -352,11 +352,11 @@
   margin-top: var(--space-8);
   display: flex;
   align-items: flex-start;
-  gap: 4px;
+  gap: 8px; /* цена — баллы */
   font-family: var(--font-sans);
 }
 .priceMain {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
@@ -386,21 +386,10 @@
   color: var(--color-malachite-70, #2e7d5b);
 }
 
-/* в строке цены (баллы участника): по центру строки; телефон — к правому краю, веб — рядом с ценой */
+/* в строке цены (баллы участника): сразу за ценой, через 8 px (и на телефоне, и на вебе) */
 .priceAside {
   flex: none;
-  margin-top: -2px; /* плашка баллов выше строки цены (20 px) — по центру первой строки */
-  margin-left: auto;
   display: inline-flex;
-}
-/* веб: сразу за ценой */
-@media (min-width: 1024px) {
-  .priceMain {
-    flex: 0 1 auto;
-  }
-  .priceAside {
-    margin-left: 8px;
-  }
 }
 
 /* discount-size pill after the prices */
