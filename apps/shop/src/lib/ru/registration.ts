@@ -50,7 +50,7 @@ export type SimpleRegForm = {
   /** 10 цифр номера без +7 */
   phone: string;
   password: string;
-  /** Coral ID консультанта */
+  /** Coral ID консультанта; пусто — автораспределение (консультанта подбирает Coral Club, consultant.autofit) */
   consultant: string;
   subscribe: boolean;
 };
@@ -66,7 +66,11 @@ export async function registerSimple(f: SimpleRegForm): Promise<SimpleRegResult>
   const body = {
     personalData: { surname: f.surname.trim(), name: f.name.trim(), email: f.email.trim(), phone: `+7${f.phone.replace(/\D/g, "")}` },
     location: { country: "RU" },
-    consultant: { id: /^\d+$/.test(f.consultant) ? Number(f.consultant) : f.consultant, privacy: true, language: "ru", communication: "ru" },
+    // без пригласительной ссылки консультанта не вводят — автораспределение: флаг autofit схемы /account/register
+    // (consultant.autofit, как в форме сайта; id в схеме обязателен — пустой)
+    consultant: f.consultant
+      ? { id: /^\d+$/.test(f.consultant) ? Number(f.consultant) : f.consultant, privacy: true, language: "ru", communication: "ru" }
+      : { id: "", autofit: true, privacy: true, language: "ru", communication: "ru" },
     password: f.password,
     subscribeAgree: f.subscribe,
   };

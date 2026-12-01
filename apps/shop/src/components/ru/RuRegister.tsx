@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { login } from "@coral/api";
 import { Button, Checkbox, FloatInput } from "@/components/ui";
 import { moveGuestCartToMember } from "@/lib/ru/cart";
@@ -39,8 +39,9 @@ function maskRuPhone(next: string, prev: string): string {
 
 /**
  * Регистрация магазина России — упрощённая, как на coralclub.ru для России: имя, фамилия, телефон, e-mail, пароль,
- * согласие (и подписка по желанию). Консультант: по пригласительной ссылке он уже известен, иначе — поиск по
- * Coral ID. Аккаунт — POST /account/register API кабинета (lib/ru/registration: registerSimple),
+ * согласие (и подписка по желанию). Консультант: по пригласительной ссылке он уже известен, без ссылки — не вводят,
+ * Coral Club подбирает его сам (автораспределение). Поиск по Coral ID — только запасной путь: если автораспределение
+ * не прошло. Аккаунт — POST /account/register API кабинета (lib/ru/registration: registerSimple),
  * создаётся только по нажатию. После регистрации — сразу вход, перенос корзины и переход дальше, без экрана «готово».
  */
 export function RuRegister({
@@ -70,6 +71,10 @@ export function RuRegister({
   const [sponsorMsg, setSponsorMsg] = useState("");
   // консультант пришёл по ссылке или это ручная регистрация — поиск не показываем
   const [fixedSponsor, setFixedSponsor] = useState(Boolean(sponsor));
+  // поиск консультанта по Coral ID — только если автораспределение не прошло (запасной путь, не тупик)
+  const [askSponsor, setAskSponsor] = useState(false);
+  // консультант по ссылке ещё ищется — отправка формы его дождётся (иначе ушла бы на автораспределение)
+  const refLookup = useRef<Promise<Consultant | null> | null>(null);
 
   const [subscribe, setSubscribe] = useState(false);
 
@@ -84,14 +89,14 @@ export function RuRegister({
     let alive = true;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- ref известен только в браузере
     setSponsorQuery(id);
-    findConsultant({ memberId: id })
-      .then((c) => {
-        if (!alive) return;
-        if (!sponsor) track("consultant_prefilled", { source: "invite", result: c ? "found" : "not_found" });
-        setConsultant(c);
-        setFixedSponsor(Boolean(c));
-      })
-      .catch(() => undefined);
+    const lookup = findConsultant({ memberId: id }).catch(() => null);
+    refLookup.current = lookup;
+    lookup.then((c) => {
+      if (!alive) return;
+      if (!sponsor) track("consultant_prefilled", { source: "invite", result: c ? "found" : "not_found" });
+      setConsultant(c);
+      setFixedSponsor(Boolean(c));
+    });
     return () => {
       alive = false;
     };
@@ -106,7 +111,8 @@ export function RuRegister({
     phone: phoneDigits.length !== 10 && "Введите номер полностью: +7 (900) 000-00-00",
     email: (!EMAIL_RX.test(email.trim()) && "Введите корректный e-mail") || emailTaken,
     password: !validPassword(password) && "Не короче 6 символов, хотя бы одна цифра или символ",
-    consultant: !consultant && "Найдите консультанта по Coral ID",
+    // консультант обязателен только при ручной регистрации и в запасном пути (автораспределение не прошло)
+    consultant: (Boolean(sponsor) || askSponsor) && !consultant && "Найдите консультанта по Coral ID",
   };
   const bad = (k: keyof typeof errors) => tried && Boolean(errors[k]);
   const hint = (k: keyof typeof errors) => (bad(k) ? String(errors[k]) : undefined);
@@ -144,7 +150,10 @@ export function RuRegister({
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setTried(true);
-    if (Object.values(errors).some(Boolean) || !consultant) {
+    // по ссылке консультант ещё ищется — дождаться (иначе анкета ушла бы на автораспределение)
+    let chosen = consultant;
+    if (!chosen && refLookup.current && !askSponsor) chosen = await refLookup.current;
+    if (Object.values(errors).some(Boolean)) {
       const fields = Object.entries(errors).filter(([, v]) => v).map(([k]) => k);
       track("sign_up_error", { error_type: "validation", fields: fields.join(","), registration_type: sponsor ? "by_distributor" : "self" });
       setMsg({ text: "Проверьте поля, отмеченные красным.", bad: true });
@@ -152,13 +161,23 @@ export function RuRegister({
     }
     setBusy("create");
     setMsg({ text: "Регистрируем…", bad: false });
-    const r = await registerSimple({ name, surname, email, phone: phoneDigits, password, consultant: consultant.id, subscribe });
-    const kind = { method: "coral_id", registration_type: sponsor ? "by_distributor" : "self", consultant_source: fixedSponsor ? "invite" : "search", subscribe: subscribe ? "yes" : "no" };
+    const r = await registerSimple({ name, surname, email, phone: phoneDigits, password, consultant: chosen?.id ?? "", subscribe });
+    const kind = { method: "coral_id", registration_type: sponsor ? "by_distributor" : "self", consultant_source: chosen ? (fixedSponsor || refLookup.current ? "invite" : "search") : "auto", subscribe: subscribe ? "yes" : "no" };
     if (!r.ok) {
       track("sign_up_error", { ...kind, error_type: r.exists ? "exists" : "server" });
       setBusy("");
+      if (r.exists && !sponsor) {
+        setMsg({ text: r.error, bad: true });
+        onLogin?.(r.memberId || email.trim());
+        return;
+      }
+      // автораспределение не прошло — не тупик: открываем поиск консультанта по Coral ID
+      if (!chosen) {
+        setAskSponsor(true);
+        setMsg({ text: `Не удалось подобрать консультанта автоматически (${r.error}). Укажите Coral ID консультанта, если он у вас есть, и нажмите ещё раз.`, bad: true });
+        return;
+      }
       setMsg({ text: r.error, bad: true });
-      if (r.exists && !sponsor) onLogin?.(r.memberId || email.trim());
       return;
     }
     // регистрация вручную: новый участник создан, дистрибьютор остаётся в своём аккаунте
@@ -243,7 +262,7 @@ export function RuRegister({
         hint={hint("password") ?? "Не менее 6 символов, хотя бы одна цифра или символ"}
       />
 
-      {!(fixedSponsor && consultant) && (
+      {!(fixedSponsor && consultant) && (Boolean(sponsor) || askSponsor) && (
         // консультант — серым блоком, как сводка заказа; «Найти» — внутри поля (и по Enter)
         <div className={`${styles.regBox} ${styles.regGap}`}>
           <p className={styles.regBoxText}>Консультант — участник клуба, который вас пригласил.</p>
