@@ -184,7 +184,7 @@ export function ProductCard({
           </span>
         )}
         <div
-          className={styles.track}
+          className={`${styles.track}${multi ? "" : ` ${styles.trackStatic}`}`}
           ref={trackRef}
           onScroll={multi ? onScroll : undefined}
         >

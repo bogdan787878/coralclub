@@ -63,6 +63,13 @@
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
+/* одно фото (карусели): прокрутки внутри карточки нет — свайп по фото листает саму карусель, а не упирается в
+   пустую прокрутку карточки (overscroll-behavior: contain не отдавал жест родителю) */
+.trackStatic {
+  overflow: hidden;
+  overscroll-behavior-x: auto;
+  scroll-snap-type: none;
+}
 .track::-webkit-scrollbar {
   display: none;
 }
