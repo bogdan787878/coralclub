@@ -5,7 +5,10 @@
  * регистрация магазина, консультант уже подставлен. ref запоминается в браузере (с любой страницы магазина), так
  * что человек может сначала посмотреть товары и зарегистрироваться позже.
  */
+import { useEffect, useState } from "react";
+import { ensureMember } from "@coral/api";
 import { RU_BASE } from "./shop";
+import { useRuMember } from "./live";
 
 const KEY = "coralclub.ru.ref";
 
@@ -33,4 +36,38 @@ export function savedRef(): string {
 export function inviteUrl(memberId: string): string {
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   return `${window.location.origin}${base}${RU_BASE}/login/?tab=register&ref=${encodeURIComponent(memberId)}`;
+}
+
+/**
+ * Чей Coral ID ставить в ссылку «Поделиться» (любая страница магазина): вошедший участник — свой (кто рассылает
+ * ссылки по чатам, к тому и попадают новые участники), гость — того, кто его пригласил (ссылка дальше по цепочке
+ * ведёт в ту же структуру). Пусто — некого. Узнаём заранее: «Поделиться» в Safari открывается только сразу по нажатию.
+ */
+export function useShareRef(): string {
+  const member = useRuMember();
+  const [ref, setRef] = useState("");
+  useEffect(() => {
+    if (member === null) return;
+    let alive = true;
+    if (member) {
+      ensureMember()
+        .then((id) => alive && setRef(id ? String(id) : ""))
+        .catch(() => undefined);
+    } else {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- ref гостя известен только в браузере
+      setRef(savedRef());
+    }
+    return () => {
+      alive = false;
+    };
+  }, [member]);
+  return ref;
+}
+
+/** Адрес этой страницы с ?ref=<Coral ID> (старый ref в адресе заменяется). */
+export function withRef(href: string, ref: string): string {
+  if (!ref) return href;
+  const u = new URL(href);
+  u.searchParams.set("ref", ref);
+  return u.toString();
 }

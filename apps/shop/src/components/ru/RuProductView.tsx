@@ -23,6 +23,7 @@ import { RuPoints, hasPoints } from "./RuPoints";
 import { ruPriceView } from "@/lib/ru/pricing";
 import { RuPriceTags } from "./RuPriceTags";
 import { openRuCity } from "./RuCity";
+import { useShareRef, withRef } from "@/lib/ru/ref";
 import styles from "./RuPdp.module.css";
 
 /* ------------------------------- описание ------------------------------- */
@@ -321,6 +322,8 @@ function StockSheet({ p, open, onClose, here }: { p: RuProduct; open: boolean; o
 export function TopBar({ title, backHref, galleryRef, solid: always = false }: { title: string; backHref: string; galleryRef?: React.RefObject<HTMLDivElement | null>; solid?: boolean }) {
   const [scrolled, setSolid] = useState(false);
   const solid = always || scrolled;
+  // «Поделиться» — ссылка с ?ref=: кто перешёл по ней и зарегистрировался, попадает в структуру поделившегося
+  const shareRef = useShareRef();
   useEffect(() => {
     if (always || !galleryRef) return;
     const sync = () => {
@@ -341,7 +344,7 @@ export function TopBar({ title, backHref, galleryRef, solid: always = false }: {
       <p className={styles.topTitle} aria-hidden={!solid}>
         {title}
       </p>
-      <ShareButton className={shop.circleBtn} title={title} />
+      <ShareButton className={shop.circleBtn} title={title} getUrl={() => withRef(window.location.href, shareRef)} />
     </div>
   );
 }
