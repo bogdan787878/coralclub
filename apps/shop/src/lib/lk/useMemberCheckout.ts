@@ -259,6 +259,11 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
   const [groups, setGroups] = useState<DeliveryGroup[]>([]);
   const [mode, setMode] = useState<"courier" | "pickup">("courier");
   const [deliveryChoice, setDeliveryChoice] = useState("");
+  /** способ получения из последнего заказа (служба доставки, пункт выдачи) — применяется, когда магазин отдал
+   *  способы доставки по городу (см. эффект ниже); покупатель сам переключил способ — не вмешиваемся */
+  const lastWay = useRef<{ id: string; pickup: boolean; point: string } | null>(null);
+  const modeTouched = useRef(false);
+  const [lastWayAt, setLastWayAt] = useState(0); // профиль пришёл позже способов доставки — применить ещё раз
   const [points, setPoints] = useState<PickPoint[]>([]);
   const [pointsFor, setPointsFor] = useState("");
   const [pointCode, setPointCode] = useState("");
@@ -439,6 +444,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
 
     const type = profileField(f, "DELIVERY_TYPE");
     const pointCodeLast = profileField(f, "PICK_POINT_CODE");
+    lastWay.current = { id: String(last?.LAST_CHOICES?.LAST_DELIVERY_TYPE?.ID ?? ""), pickup: /PICK|PVZ/i.test(type), point: pointCodeLast };
+    setLastWayAt(Date.now());
     if (type === "PICK_POINT" && pointCodeLast) {
       setMode("pickup");
       setPointCode((v) => v || pointCodeLast);
@@ -516,6 +523,26 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
       ? deliveryChoice
       : (courierItems[0]?.ID ?? "");
   const activeItem = items.find((i) => i.ID === deliveryId);
+
+  // способ получения из последнего заказа — когда способы доставки по городу пришли: служба доставки прошлого заказа
+  // есть среди самовывоза (или в профиле — пункт выдачи) → самовывоз и тот же пункт; есть среди курьеров → курьер и
+  // та же служба; иначе — курьер (если возят). Один раз и только пока покупатель сам не выбрал способ.
+  const deliveryReady = deliveryFor === deliveryKey && (courierItems.length > 0 || pickupItems.length > 0);
+  useEffect(() => {
+    const w = lastWay.current;
+    if (!w || modeTouched.current || !deliveryReady) return;
+    lastWay.current = null;
+    const inPickup = pickupItems.some((i) => i.ID === w.id);
+    const inCourier = courierItems.some((i) => i.ID === w.id);
+    if ((inPickup || (w.pickup && !inCourier)) && pickupItems.length) {
+      setMode("pickup");
+      if (w.point) setPointCode((v) => v || w.point);
+    } else if (courierItems.length) {
+      setMode("courier");
+      if (inCourier) setDeliveryChoice(w.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- списки способов пересчитываются каждый рендер; важен момент «пришли»
+  }, [deliveryReady, deliveryKey, lastWayAt]);
   const point = chosenPoint;
   const pickPointParam = point ? point.CODE : false;
   const slotArea = country === "RU" && !pickup ? slotRegion(city, deliveryId) : null;
@@ -908,6 +935,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
       pickup, pickupNone, courierNone, mode, items, activeItem, deliveryId, deliveryErr, deliveryLoading, deliveryFor, deliveryKey, point, pickupItems, points, pointsLoading, sheetOpen, setSheetOpen, mapOpen, setMapOpen, slotDays, slotDay, slotHours, setSlotDate,
       // the member's choices (also reported to analytics)
       setMode: (m: "courier" | "pickup") => {
+        modeTouched.current = true;
         if (m !== mode) emit({ step: "delivery_mode", mode: m });
         setMode(m);
       },

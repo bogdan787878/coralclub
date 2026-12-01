@@ -219,6 +219,7 @@ export function RuRegister({
       <FloatInput
         name="new-password"
         type="password"
+        reveal={{ show: "Показать пароль", hide: "Скрыть пароль" }}
         label="Придумайте пароль"
         value={password}
         onChange={setPassword}

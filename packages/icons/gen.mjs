@@ -49,6 +49,8 @@ export const NAMES = {
   info: "info",
   help: "circle-help",
   gem: "gem",
+  eye: "eye",
+  eyeOff: "eye-off",
   copy: "copy",
   external: "external-link",
   phone: "phone",

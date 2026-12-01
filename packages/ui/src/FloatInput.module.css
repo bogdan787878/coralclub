@@ -57,6 +57,18 @@
   font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
+/* «глаз» пароля: квадратная кнопка с иконкой */
+.trailing > .eye {
+  width: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+.trailing > .eye[aria-pressed="true"] {
+  color: var(--color-text);
+}
 .trailing > button:hover:not(:disabled) {
   background: var(--color-neutral-30);
 }

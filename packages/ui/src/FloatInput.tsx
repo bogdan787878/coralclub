@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
+import { Icon } from "./Icon";
 import styles from "./FloatInput.module.css";
 
 /**
@@ -23,6 +24,7 @@ export function FloatInput({
   type,
   trailing,
   onEnter,
+  reveal,
 }: {
   name?: string;
   shake?: boolean;
@@ -43,12 +45,29 @@ export function FloatInput({
   trailing?: ReactNode;
   /** Enter in the field (instead of submitting the form) — e.g. the same as the trailing button */
   onEnter?: () => void;
+  /** password field: an eye button at the right shows / hides the password (its accessible labels) */
+  reveal?: { show: string; hide: string };
 }) {
   const id = useId();
+  const [shown, setShown] = useState(false);
+  const eye =
+    type === "password" && reveal ? (
+      <button
+        type="button"
+        className={styles.eye}
+        onClick={() => setShown((v) => !v)}
+        aria-label={shown ? reveal.hide : reveal.show}
+        aria-pressed={shown}
+        aria-controls={id}
+      >
+        <Icon name={shown ? "eyeOff" : "eye"} size={20} />
+      </button>
+    ) : null;
+  const end = trailing ?? eye;
   return (
     <div className={`${styles.float} ${shake ? styles.shake : ""}`} data-field={name}>
       <div
-        className={`${styles.floatBox} ${attention ? styles.floatBoxActive : ""} ${error ? styles.errorBox : ""} ${trailing ? styles.withTrailing : ""}`}
+        className={`${styles.floatBox} ${attention ? styles.floatBoxActive : ""} ${error ? styles.errorBox : ""} ${end ? styles.withTrailing : ""}`}
       >
         <input
           id={id}
@@ -59,7 +78,7 @@ export function FloatInput({
           inputMode={inputMode}
           autoComplete={autoComplete}
           maxLength={maxLength}
-          type={type}
+          type={type === "password" && shown ? "text" : type}
           onKeyDown={
             onEnter
               ? (e) => {
@@ -73,7 +92,7 @@ export function FloatInput({
         <label htmlFor={id} className={styles.floatLabel}>
           {label}
         </label>
-        {trailing && <span className={styles.trailing}>{trailing}</span>}
+        {end && <span className={styles.trailing}>{end}</span>}
       </div>
       {hint && (
         <p
