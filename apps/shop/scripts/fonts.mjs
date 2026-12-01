@@ -48,9 +48,18 @@ function unpack() {
   if (!process.env.FONTS_KEY) return console.warn("шрифты: нет FONTS_KEY — сборка без лицензионных шрифтов (запасные)");
   if (!existsSync(enc)) return console.warn("шрифты: нет fonts.enc");
   const raw = readFileSync(enc);
-  const d = createDecipheriv("aes-256-gcm", keyFrom(process.env.FONTS_KEY), raw.subarray(0, 12));
-  d.setAuthTag(raw.subarray(12, 28));
-  const files = JSON.parse(Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString("utf8"));
+  // неверный ключ (секрет FONTS_KEY вставлен не тот) — не роняем выкладку: сайт выйдет на запасных шрифтах
+  let files;
+  try {
+    const d = createDecipheriv("aes-256-gcm", keyFrom(process.env.FONTS_KEY), raw.subarray(0, 12));
+    d.setAuthTag(raw.subarray(12, 28));
+    files = JSON.parse(Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString("utf8"));
+  } catch (e) {
+    const k = String(process.env.FONTS_KEY).trim();
+    // без значения ключа — только длина и годится ли он как hex
+    console.warn(`шрифты: FONTS_KEY не подошёл (${e.message}; длина ${k.length}, ${/^[0-9a-f]+$/i.test(k) ? "hex" : "не hex"}) — сборка без лицензионных шрифтов`);
+    return;
+  }
   mkdirSync(dir, { recursive: true });
   for (const [name, b64] of Object.entries(files)) if (isFont(name)) writeFileSync(join(dir, name), Buffer.from(b64, "base64"));
   console.log(`шрифты: расшифровано ${Object.keys(files).length} файлов в public/fonts`);
