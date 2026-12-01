@@ -8,7 +8,7 @@
 /* место шапки до её появления (высота шапки Layout: 76 px, на вебе 72 px) */
 .headStub {
   height: 76px;
-  background: var(--color-malachite-90, #004144);
+  background: var(--cc-head-bg, #0c2527);
 }
 @media (min-width: 1024px) {
   .headStub {
