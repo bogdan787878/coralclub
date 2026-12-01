@@ -433,18 +433,18 @@ export function RuProductView({
                 {was && <span className={styles.was}>{was}</span>}
                 {/* вошедшему члену клуба — баллы за товар рядом с ценой (вместо тега скидки) */}
                 {member && hasPoints(d.bonuses) && <RuPoints n={d.bonuses} className={styles.points} />}
-                {memberTag ? (
-                  <button type="button" className={`${styles.off} ${styles.offBtn}`} onClick={() => setPerksOpen(true)} aria-haspopup="dialog" data-analytics-id="pdp_member_price_info">
-                    <Icon name="help" size={14} />
-                    {offTag}
-                  </button>
-                ) : (
-                  offTag && <span className={styles.off}>{offTag}</span>
-                )}
+                {!memberTag && offTag && <span className={styles.off}>{offTag}</span>}
                 {sale?.dates && <span className={styles.saleDates}>Акция {sale.dates}</span>}
               </div>
             ) : (
               <p className={styles.soldOut}>Нет в наличии</p>
+            )}
+            {/* тег цены участника (гостю) — всегда строкой под ценой; «?» — шторка с преимуществами */}
+            {sold && memberTag && (
+              <button type="button" className={`${styles.off} ${styles.offBtn}`} onClick={() => setPerksOpen(true)} aria-haspopup="dialog" data-analytics-id="pdp_member_price_info">
+                <Icon name="help" size={14} />
+                {offTag}
+              </button>
             )}
             <div ref={buyRef} className={styles.buy}>
               {sold && <Qty p={p} member={member} price={price} was={was} />}

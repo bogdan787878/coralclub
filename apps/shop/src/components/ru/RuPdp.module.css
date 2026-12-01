@@ -134,6 +134,11 @@
 }
 /* тег «Цена участника клуба −20%» с «?» — кнопка: шторка с преимуществами членства */
 .offBtn {
+  /* своей строкой под ценой, по ширине текста (родитель — сетка или колонка) */
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+  margin-top: 4px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
