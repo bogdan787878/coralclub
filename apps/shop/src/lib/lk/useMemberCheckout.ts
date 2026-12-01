@@ -162,10 +162,28 @@ function basketDiff(site: SiteLine[], want: Map<string, number>, names: Map<stri
   return [extra.length ? `в корзине сайта лишнее: ${extra.join(", ")}` : "", missing.length ? `не хватает: ${missing.join(", ")}` : ""].filter(Boolean).join("; ");
 }
 
-/**
- * consentByButton — согласия даются нажатием кнопки оплаты (текстом под ней, как на сайте магазина России), без
- * галочек: оферта и обработка персональных данных приняты сразу.
- */
+/** Заказ, по которому покупатель ушёл на страницу банка (для возврата «назад»): номер, раздел, время. */
+export const PENDING_ORDER_KEY = "coralclub.pendingOrder";
+export type PendingOrder = { id: string; base: string; at: number };
+function rememberPendingOrder(id: string, base: string): void {
+  try {
+    window.sessionStorage.setItem(PENDING_ORDER_KEY, JSON.stringify({ id, base, at: Date.now() } satisfies PendingOrder));
+  } catch {
+    /* без хранилища — просто без возврата на страницу заказа */
+  }
+}
+/** Заказ, с которым ушли к банку в этой вкладке за последние 2 часа (и забыть его, если `take`). */
+export function pendingOrder(base: string, take = false): PendingOrder | null {
+  try {
+    const raw = window.sessionStorage.getItem(PENDING_ORDER_KEY);
+    const p = raw ? (JSON.parse(raw) as PendingOrder) : null;
+    if (take) window.sessionStorage.removeItem(PENDING_ORDER_KEY);
+    return p && p.base === base && Date.now() - p.at < 2 * 3600_000 ? p : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Шаги оформления для аналитики (её подключает тот, кто показывает оформление: магазин России). Только действия
  * человека и результаты — автовыбор доставки и оплаты не сообщается.
@@ -185,6 +203,10 @@ export type CheckoutStep =
   | { step: "order_error"; message: string }
   | { step: "pay_error"; id: string; message: string };
 
+/**
+ * consentByButton — согласия даются нажатием кнопки оплаты (текстом под ней, как на сайте магазина России), без
+ * галочек: оферта и обработка персональных данных приняты сразу.
+ */
 export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area: string }, consentByButton = false, onStep?: (e: CheckoutStep) => void) {
   const stepRef = useRef(onStep);
   useEffect(() => {
@@ -269,7 +291,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
   const shakeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [sending, setSending] = useState(false);
   const [memberId, setMemberId] = useState<number | null>(null);
-  const [order, setOrder] = useState<{ id: string; paymentName: string; failed: string } | null>(null);
+  /** заказ создан: `cash` — оплата при получении (банка нет), `failed` — страницу банка открыть не удалось */
+  const [order, setOrder] = useState<{ id: string; paymentName: string; failed: string; cash: boolean } | null>(null);
 
   // город магазина (магазин России: город из шапки, от него склад) — он и город доставки и пунктов выдачи
   const shopCityKey = shopCity ? `${shopCity.city}|${shopCity.area}` : "";
@@ -807,7 +830,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         const name = payments.find((x) => x.ID === paymentId)?.NAME ?? "";
         const id = String(data.result);
         announceCartChanged(); // корзина после заказа пуста: Layout перечитает её в общем меню
-        setOrder({ id, paymentName: name, failed: "" });
+        const cash = CASHLIKE.test(name);
+        setOrder({ id, paymentName: name, failed: "", cash });
         emit({
           step: "order",
           id,
@@ -821,10 +845,20 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
           promo,
           bonus,
         });
+        if (cash) {
+          setSending(false);
+          return;
+        }
+        // заказ ждёт оплаты: вернувшись со страницы банка (назад), покупатель попадёт на страницу заказа, а не в
+        // пустое оформление
+        rememberPendingOrder(id, base);
         const failed = await goToPayment(id, name);
-        if (failed) emit({ step: "pay_error", id, message: failed });
-        setOrder({ id, paymentName: name, failed });
-        setSending(false);
+        if (failed) {
+          emit({ step: "pay_error", id, message: failed });
+          setOrder({ id, paymentName: name, failed, cash });
+          setSending(false);
+        }
+        // переход к банку начат: экран остаётся «Переходим к оплате…», пока браузер не уйдёт со страницы
         return;
       }
       setError(data.error || "Магазин не принял заказ. Проверьте данные.");
@@ -904,7 +938,16 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     bonusState: { walletHave, walletLimit, bonus, bonusOpen, setBonusOpen, bonusDraft, setBonusDraft, setBonusTo },
     // money
     money, goodsSum, deliveryPrice, memberSaving, totalSaving, promoOff, shownTotal, totals, totalsLoading,
-    canOrder, submit, retryPayment: () => (order ? goToPayment(order.id, order.paymentName).then((failed) => setOrder({ ...order, failed })) : undefined),
+    canOrder,
+    submit,
+    retryPayment: () => {
+      if (!order) return undefined;
+      setSending(true);
+      return goToPayment(order.id, order.paymentName).then((failed) => {
+        setOrder({ ...order, failed });
+        if (failed) setSending(false);
+      });
+    },
   };
 }
 

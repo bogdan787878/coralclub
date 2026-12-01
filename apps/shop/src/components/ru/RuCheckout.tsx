@@ -9,6 +9,7 @@ import { RU_BASE } from "@/lib/ru/shop";
 import { useRuMember } from "@/lib/ru/live";
 import { useRuCity } from "@/lib/ru/city";
 import { trackRuCheckout } from "@/lib/ru/analytics";
+import { pendingOrder } from "@/lib/lk/useMemberCheckout";
 
 /**
  * Оформление магазина России — только для участника (механика регистрации): гостя отправляем на вход, а после
@@ -24,11 +25,19 @@ export function RuCheckout() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+  // вернулись «назад» со страницы банка (заказ уже создан) — на страницу заказа, а не в пустое оформление
+  useEffect(() => {
+    const p = pendingOrder(RU_BASE);
+    if (p) router.replace(`${RU_BASE}/checkout/done/?order=${p.id}`);
+  }, [router]);
   // Safari на iPhone утром отдаёт вкладку из памяти (bfcache) вместе с запросами, которые уже не ответят, —
-  // такую страницу оформления загружаем заново
+  // такую страницу оформления загружаем заново (а после банка — страницу заказа)
   useEffect(() => {
     const onShow = (e: PageTransitionEvent) => {
-      if (e.persisted) window.location.reload();
+      if (!e.persisted) return;
+      const p = pendingOrder(RU_BASE);
+      if (p) window.location.replace(`${RU_BASE}/checkout/done/?order=${p.id}`);
+      else window.location.reload();
     };
     window.addEventListener("pageshow", onShow);
     return () => window.removeEventListener("pageshow", onShow);

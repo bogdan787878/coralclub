@@ -144,32 +144,38 @@ export function LkCheckout({
   const barTotal = c.shownTotal ?? c.goodsSum;
 
   if (c.order) {
+    // переход к банку: только загрузка — заказ «оформлен», когда оплачен (страница заказа после банка), а не сейчас
+    if (c.sending) {
+      return (
+        <main className={styles.page}>
+          <div className={styles.empty} role="status" aria-live="polite">
+            <h1 className={styles.title}>Переходим к оплате</h1>
+            <Loader lines={3}>Открываем страницу оплаты, не закрывайте вкладку</Loader>
+          </div>
+        </main>
+      );
+    }
     return (
       <main className={styles.page}>
         <div className={styles.empty}>
-          <h1 className={styles.title}>Заказ № {c.order.id} оформлен</h1>
-          {c.sending ? (
+          {c.order.failed ? (
             <>
-              <p className={styles.host}>Переходим к оплате…</p>
-              <Loader lines={3}>Переходим к оплате</Loader>
+              <h1 className={styles.title}>Не удалось открыть оплату</h1>
+              <p className={styles.host}>Заказ № {c.order.id} создан и ждёт оплаты ({c.order.failed}). Попробуйте перейти к оплате ещё раз.</p>
+              <button type="button" className={styles.pay} onClick={() => void c.retryPayment()}>
+                Перейти к оплате
+              </button>
             </>
           ) : (
             <>
-              <p className={styles.host}>
-                {c.order.failed
-                  ? `Страницу оплаты открыть не удалось (${c.order.failed}). Заказ создан и ждёт оплаты, можно повторить переход.`
-                  : "Заказ создан."}
-              </p>
-              {c.order.failed && (
-                <button type="button" className={styles.pay} onClick={() => void c.retryPayment()}>
-                  Повторить переход к оплате
-                </button>
-              )}
-              <Link href={doneLink.href} className={own.link}>
-                {doneLink.label}
-              </Link>
+              {/* оплата при получении: заказ оформлен сразу */}
+              <h1 className={styles.title}>Заказ № {c.order.id} оформлен</h1>
+              <p className={styles.host}>Оплата при получении.</p>
             </>
           )}
+          <Link href={doneLink.href} className={own.link}>
+            {doneLink.label}
+          </Link>
         </div>
       </main>
     );
