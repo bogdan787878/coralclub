@@ -452,6 +452,7 @@ export function RuProductView({
                 full
                 onClubInfo={memberTag ? () => setPerksOpen(true) : undefined}
                 dates={sale?.dates}
+                stack
                 className={styles.tags}
               />
             )}

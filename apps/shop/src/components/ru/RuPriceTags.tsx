@@ -16,6 +16,7 @@ export function RuPriceTags({
   full = false,
   onClubInfo,
   dates,
+  stack = false,
   className,
 }: {
   clubOff: number;
@@ -25,6 +26,8 @@ export function RuPriceTags({
   onClubInfo?: () => void;
   /** сроки акции («01–31.12») — серым тегом после «Акция −10%» */
   dates?: string;
+  /** «+ Акция −10% · сроки» — всегда отдельной строкой под клубным тегом (страница товара) */
+  stack?: boolean;
   className?: string;
 }) {
   if (!clubOff && !promoOff) return null;
@@ -40,6 +43,7 @@ export function RuPriceTags({
         ) : (
           <span className={`${pill} ${styles.club}`}>{clubTag(clubOff, full)}</span>
         ))}
+      {stack && clubOff > 0 && promoOff > 0 && <span className={styles.break} aria-hidden="true" />}
       {clubOff > 0 && promoOff > 0 && (
         <span className={styles.plus} aria-hidden="true">
           +

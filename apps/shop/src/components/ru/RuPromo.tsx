@@ -56,8 +56,9 @@ export function RuPromo({ title }: { title?: ReactNode } = {}) {
             {b.badges.length > 0 && (
               <span className={styles.promoInfo}>
                 {b.badges.map((x) => (
-                  <span key={x.text} className={x.kind === "off" ? styles.promoOff : styles.promoNote}>
-                    {x.kind === "dates" ? `Акция ${x.text}` : x.text}
+                  // скидка — тегом, сроки — серым тегом (как на странице товара), пометки — текстом
+                  <span key={x.text} className={x.kind === "off" ? styles.promoOff : x.kind === "dates" ? styles.promoDates : styles.promoNote}>
+                    {x.text}
                   </span>
                 ))}
               </span>

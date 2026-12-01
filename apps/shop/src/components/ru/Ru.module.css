@@ -92,6 +92,17 @@
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }
+/* сроки акции — серый тег, как на странице товара (RuPriceTags) */
+.promoDates {
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  background: var(--color-neutral-20, #f4f5f4);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
 .promoNote {
   font-size: 0.8125rem;
   line-height: 1.25rem;

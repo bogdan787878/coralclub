@@ -30,6 +30,11 @@
   background: #c9f27a;
   color: var(--color-text);
 }
+/* перенос строки во flex: «+ Акция …» — под клубным тегом */
+.break {
+  flex-basis: 100%;
+  height: 0;
+}
 /* сроки акции — серый тег */
 .dates {
   background: var(--color-neutral-20, #f4f5f4);

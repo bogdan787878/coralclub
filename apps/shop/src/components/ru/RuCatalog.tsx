@@ -157,11 +157,11 @@ export function RuCatalog() {
     return (
       <main className={`${styles.page} ${styles.salePage}`} data-analytics-location="catalog_sale">
         <Container>
-          {/* телефон: полоса как на странице товара — «назад», название акции, «поделиться» (шапки магазина нет);
-              веб: название акции заголовком над баннером */}
-          <TopBar title={banner?.title ?? "Акция"} backHref={`${RU_BASE}/`} solid />
-          <h1 className={styles.saleTitle}>{banner?.title ?? "Акция"}</h1>
+          {/* телефон: полоса как на странице товара — «назад», «Акции», «поделиться» (шапки магазина нет);
+              название акции — поверх баннера (сверху слева: внизу слева у баннеров надпись «БАД…») */}
+          <TopBar title="Акции" backHref={`${RU_BASE}/`} solid />
           <div className={`${promo.promoMedia} ${styles.saleHero} ${banner ? "" : promo.promoSkeleton}`}>
+            {banner && <h1 className={styles.saleTitle}>{banner.title}</h1>}
             {banner && (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element -- баннер с сайта магазина, внешний адрес */}

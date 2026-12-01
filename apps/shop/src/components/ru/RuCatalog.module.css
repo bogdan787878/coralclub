@@ -203,25 +203,35 @@
 }
 
 /* ---------- акция: сверху её картинка, под ней — её товары ---------- */
-/* телефон: шапки магазина нет, сверху — полоса «назад · название акции · поделиться» (fixed, 60 px) */
+/* телефон: шапки магазина нет, сверху — полоса «назад · Акции · поделиться» (fixed, 60 px) */
 .salePage {
   padding-top: calc(60px + env(safe-area-inset-top, 0px));
 }
+/* название акции поверх баннера, сверху слева, на затемнении — читается на светлом и тёмном фото */
 .saleTitle {
-  display: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto 0;
+  margin: 0;
+  padding: var(--space-16) var(--space-16) var(--space-40);
+  background: linear-gradient(180deg, rgba(0, 20, 22, 0.55) 0%, rgba(0, 20, 22, 0) 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1.5rem;
+  font-weight: var(--font-weight-medium);
+  text-wrap: balance;
 }
 @media (min-width: 1024px) {
   .salePage {
     padding-top: 0;
   }
-  /* веб: шапка магазина на месте — название акции заголовком над баннером */
+  /* веб: название акции крупнее */
   .saleTitle {
-    display: block;
-    margin: var(--space-24) 0 var(--space-8);
-    font-family: var(--font-sans);
-    font-size: var(--text-h2-size, 2rem);
-    line-height: var(--text-h2-line, 2.5rem);
-    font-weight: var(--font-weight-medium);
+    /* затемнение во всю ширину, текст — в левых 60% (справа на баннерах товар) */
+    padding: var(--space-32) 40% var(--space-56, 56px) var(--space-32);
+    font-size: 2rem;
+    line-height: 2.5rem;
   }
 }
 .saleHero {
