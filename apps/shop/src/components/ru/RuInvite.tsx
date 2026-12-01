@@ -9,8 +9,8 @@ import { Button, Icon, Sheet } from "@/components/ui";
 import styles from "./RuInvite.module.css";
 
 /**
- * Пригласить в клуб — для вошедшего участника (дистрибьютора). Ссылка ведёт в этот магазин на регистрацию с ним
- * в консультантах (lib/ru/ref.ts: …/login/?tab=register&ref=<Coral ID>); из кабинета — только Coral ID (/account).
+ * Пригласить в клуб — для вошедшего участника (дистрибьютора). Ссылка ведёт на главную этого магазина и запоминает
+ * его как консультанта до регистрации (lib/ru/ref.ts: …/?ref=<Coral ID>); из кабинета — только Coral ID (/account).
  *   «Зарегистрировать вручную» — регистрация нового участника под собой (форма магазина, консультант — вы);
  *   «Ссылка» — как «Поделиться» на странице товара: системное меню «Поделиться» (или скопировать ссылку);
  *   «QR-код» — QR ссылки: показать, поделиться картинкой или сохранить.
@@ -135,7 +135,7 @@ export function RuInvite({ memberId, accountWhy = "", onManual }: { memberId: st
         <div className={styles.qrBody}>
           {/* eslint-disable-next-line @next/next/no-img-element -- QR из data: URL, нарисован на странице */}
           {qr && <img className={styles.qr} src={qr} alt="QR-код вашей пригласительной ссылки" width={280} height={280} />}
-          <p className={styles.note}>Наведите камеру телефона — откроется регистрация в клубе под вами.</p>
+          <p className={styles.note}>Наведите камеру телефона — откроется магазин; при регистрации человек попадёт в клуб под вами.</p>
           <Button variant="primary" block onClick={shareQr}>
             Поделиться QR-кодом
           </Button>

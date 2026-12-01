@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Пригласительная ссылка магазина России: /ru/login/?tab=register&ref=<Coral ID дистрибьютора>. По ней открывается
- * регистрация магазина, консультант уже подставлен. ref запоминается в браузере (с любой страницы магазина), так
- * что человек может сначала посмотреть товары и зарегистрироваться позже.
+ * Пригласительная ссылка магазина России: главная магазина с ?ref=<Coral ID дистрибьютора> — человек начинает с
+ * витрины, а не с анкеты. ref запоминается в браузере (с любой страницы магазина) и подставляется при регистрации
+ * (после корзины): новый участник попадает в структуру пригласившего.
  */
 import { useEffect, useState } from "react";
 import { ensureMember } from "@coral/api";
@@ -32,10 +32,10 @@ export function savedRef(): string {
   }
 }
 
-/** Личная пригласительная ссылка дистрибьютора в магазин России. */
+/** Личная пригласительная ссылка дистрибьютора в магазин России: на главную, ref запоминается до регистрации. */
 export function inviteUrl(memberId: string): string {
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  return `${window.location.origin}${base}${RU_BASE}/login/?tab=register&ref=${encodeURIComponent(memberId)}`;
+  return `${window.location.origin}${base}${RU_BASE}/?ref=${encodeURIComponent(memberId)}`;
 }
 
 /**
