@@ -1,4 +1,5 @@
-import manifest from "./image-manifest.json";
+// облегчённая таблица (без контрольных сумм) — scripts/gen-image-ids.mjs из image-manifest.json
+import manifest from "./image-ids.generated.json";
 
 /**
  * next/image loader — routes raster images through Cloudflare Images.

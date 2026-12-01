@@ -470,9 +470,11 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     if (lastDelivery) setDeliveryChoice((v) => v || lastDelivery);
   }
 
-  // the shop's own data once the basket is in: countries, courier schedules, how the member paid last time, a city to start from
+  // the shop's own data: countries, courier schedules, how the member paid last time, a city to start from. Не ждёт
+  // корзину: /init от неё не зависит — идёт параллельно с синхронизацией корзины (на телефоне минус один круг
+  // «телефон → шлюз → сайт» перед показом адреса и способа доставки)
   useEffect(() => {
-    if (ready !== "ok") return;
+    if (!cartKey) return;
     let alive = true;
     api<{
       result?: {
@@ -496,8 +498,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     return () => {
       alive = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once the basket is in; the form is read through `now`
-  }, [ready]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as soon as there is a basket (a session); the form is read through `now`
+  }, [Boolean(cartKey)]);
 
   /* ---- what the choices give (pure derivations) ---- */
   const place = city ? `${country}|${city}|${region}` : "";

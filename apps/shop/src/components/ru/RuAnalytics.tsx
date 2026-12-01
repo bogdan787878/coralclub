@@ -343,8 +343,10 @@ export function RuAnalytics() {
 
   return live ? (
     <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-      {METRIKA_ID() ? <Script src="https://mc.yandex.ru/metrika/tag.js" strategy="afterInteractive" /> : null}
+      {/* счётчики — после полной загрузки страницы (lazyOnload): ~100 КБ кода не спорят на телефоне с картинками и
+          кодом магазина; события до этого копятся в очереди (dataLayer, ym.a) и уходят, когда счётчики загрузятся */}
+      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
+      {METRIKA_ID() ? <Script src="https://mc.yandex.ru/metrika/tag.js" strategy="lazyOnload" /> : null}
     </>
   ) : null;
 }

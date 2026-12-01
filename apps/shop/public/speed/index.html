@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Замер скорости — Coral Club</title>
+<style>
+  body { font: 15px/1.4 -apple-system, system-ui, sans-serif; margin: 16px; color: #002022; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p { margin: 0 0 12px; color: #5b6b6c; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+  td, th { padding: 8px 4px; border-bottom: 1px solid #e3e7e7; text-align: left; vertical-align: top; }
+  th { font-size: 12px; color: #5b6b6c; font-weight: 500; }
+  td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bad { color: #c0392b; font-weight: 600; } .ok { color: #1e7d4f; font-weight: 600; } .mid { color: #b9770e; font-weight: 600; }
+  button { font: inherit; padding: 12px 16px; border-radius: 999px; border: 0; background: #004144; color: #fff; width: 100%; margin-top: 8px; }
+  small { color: #5b6b6c; }
+</style>
+</head>
+<body>
+<h1>Замер скорости до серверов магазина</h1>
+<p>Откройте на телефоне через мобильный интернет (без VPN и Wi‑Fi), дождитесь «Готово» и пришлите скриншот.</p>
+<div id="net"></div>
+<table>
+  <thead><tr><th>Сервер</th><th>1-й запрос</th><th>повторно</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<p id="state">Меряем…</p>
+<button id="again" type="button">Повторить замер</button>
+<p><small>Первый запрос — с установкой соединения (как при первом заходе), повторно — по уже открытому соединению. Меряется время ответа, без самих данных магазина.</small></p>
+<script>
+// цели: где лежит сайт, картинки, шлюз оформления, API цен и сайт Coral Club (оригиналы фото)
+const T = [
+  { name: "Сайт coralclub.pro (GitHub)", url: "/favicon.ico" },
+  { name: "Картинки (Cloudflare Images)", url: "https://imagedelivery.net/0C7mt7wGZILhDD0yl7K0IA/ru-site/6566eb36f2e86e602316/w=360,q=90,format=auto" },
+  { name: "Шлюз оформления (Cloudflare Workers)", url: "https://coral-lk-checkout.bogdan787878.workers.dev/config" },
+  { name: "API цен (api.coral.club)", url: "https://api.coral.club/api/v4/catalog/products?products[]=2150" },
+  { name: "Фото на сайте Coral Club (ru.coral.club)", url: "https://ru.coral.club/upload/iblock/4c7/zs7uowjjiga3dtw1j995h732ck3hiptd.webp" },
+];
+const fmt = (ms) => ms == null ? "ошибка" : ms >= 1000 ? (ms / 1000).toFixed(1) + " с" : Math.round(ms) + " мс";
+const cls = (ms) => ms == null || ms > 1500 ? "bad" : ms > 600 ? "mid" : "ok";
+async function hit(url) {
+  const sep = url.includes("?") ? "&" : "?";
+  const t0 = performance.now();
+  try {
+    await fetch(url + sep + "t=" + Date.now() + Math.random().toString(36).slice(2), { mode: "no-cors", cache: "no-store", credentials: "omit" });
+    return performance.now() - t0;
+  } catch { return null; }
+}
+async function run() {
+  const rows = document.getElementById("rows"), state = document.getElementById("state");
+  const c = navigator.connection;
+  document.getElementById("net").innerHTML = c ? `<p>Сеть по оценке браузера: ${c.effectiveType || "?"}${c.downlink ? ", ~" + c.downlink + " Мбит/с" : ""}${c.rtt ? ", задержка ~" + c.rtt + " мс" : ""}</p>` : "";
+  rows.innerHTML = T.map((t, i) => `<tr><td>${t.name}</td><td class="n" id="a${i}">…</td><td class="n" id="b${i}">…</td></tr>`).join("");
+  state.textContent = "Меряем…";
+  for (let i = 0; i < T.length; i++) {
+    const a = await hit(T[i].url), b = await hit(T[i].url);
+    const ea = document.getElementById("a" + i), eb = document.getElementById("b" + i);
+    ea.textContent = fmt(a); ea.className = "n " + cls(a);
+    eb.textContent = fmt(b); eb.className = "n " + cls(b);
+  }
+  state.textContent = "Готово · " + new Date().toLocaleTimeString("ru-RU");
+}
+document.getElementById("again").onclick = run;
+run();
+</script>
+</body>
+</html>
