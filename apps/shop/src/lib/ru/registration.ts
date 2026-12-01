@@ -66,13 +66,16 @@ export async function registerSimple(f: SimpleRegForm): Promise<SimpleRegResult>
   const body = {
     personalData: { surname: f.surname.trim(), name: f.name.trim(), email: f.email.trim(), phone: `+7${f.phone.replace(/\D/g, "")}` },
     location: { country: "RU" },
-    // без пригласительной ссылки консультанта не вводят — автораспределение: флаг autofit схемы /account/register
-    // (consultant.autofit, как в форме сайта; id в схеме обязателен — пустой)
+    // без пригласительной ссылки консультанта не вводят — автораспределение: флаг autofit схемы /account/register.
+    // id обязателен даже так (пустой не проходит проверку: «The consultant.id field is required») — 0
     consultant: f.consultant
       ? { id: /^\d+$/.test(f.consultant) ? Number(f.consultant) : f.consultant, privacy: true, language: "ru", communication: "ru" }
-      : { id: "", autofit: true, privacy: true, language: "ru", communication: "ru" },
+      : { id: 0, autofit: true, privacy: true, language: "ru", communication: "ru" },
     password: f.password,
     subscribeAgree: f.subscribe,
+    // часовой пояс обязателен («The time zone field is required»): как в форме сайта — смещение от UTC в минутах
+    // (Москва — 180)
+    timeZone: -new Date().getTimezoneOffset(),
   };
   for (let attempt = 0; attempt < 2; attempt++) {
     const token = await guestToken("RU", "ru");
