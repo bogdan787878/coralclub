@@ -18,6 +18,7 @@ import { WAREHOUSES, inStock } from "@/lib/ru/stock";
 import { cheapest, daysText, loadDelivery, type DeliveryOption } from "@/lib/ru/delivery";
 import { RU_BASE, rub, type RuProduct } from "@/lib/ru/shop";
 import { useRuSaleInfo } from "@/lib/ru/live";
+import { FriendMemberBlock } from "@/components/friend/FriendMemberBlock";
 import { openRuCity } from "./RuCity";
 import styles from "./RuPdp.module.css";
 
@@ -338,6 +339,16 @@ function TopBar({ title, backHref, galleryRef }: { title: string; backHref: stri
   );
 }
 
+/** Что даёт членство — из блока «Быть членом клуба» сайта Coral Club (тот же список, что у «Друга клуба»). */
+const RU_MEMBER_PERKS = [
+  "Цены участника: заметная скидка на продукцию Coral Club",
+  "Бонусы и вознаграждения за крупные покупки и рекомендации",
+  "Ранний доступ к новинкам",
+  "Закрытые распродажи: предложения только для членов клуба",
+  "VIP-мероприятия: закрытые мастер-классы и вебинары",
+  "Вознаграждения за приглашение друзей и близких",
+];
+
 /**
  * Страница товара магазина России (телефон): фото → название → краткое описание → цена участника, зачёркнутая
  * обычная, тег скидки → доставка → наличие (шторка по складам) → теги → ключевые элементы состава → форма выпуска
@@ -375,8 +386,10 @@ export function RuProductView({
   const sale = useRuSaleInfo().get(p.code);
   const off = d.club !== null && d.retail && d.retail > d.club ? Math.round((1 - d.club / d.retail) * 100) : 0;
   const price = d.club !== null ? rub(d.club) : "";
-  const was = sale ? rub(sale.was) : off > 0 && d.retail ? rub(d.retail) : undefined;
-  const offTag = sale ? sale.tag : off > 0 ? `−${off}%` : "";
+  // гость (новый участник) — две цены: цена участника клуба и зачёркнутая обычная, тег «Цена участника клуба −20%»;
+  // вошедший член клуба — одна своя цена. Акция — для всех цена акции, зачёркнутая цена до акции и скидка акции.
+  const was = sale ? rub(sale.was) : !member && off > 0 && d.retail ? rub(d.retail) : undefined;
+  const offTag = sale ? sale.tag : !member && off > 0 ? `Цена участника клуба −${off}%` : "";
 
   // кнопка внизу — только когда своя кнопка под ценой ушла вверх (при первом открытии ничего не закрывает)
   useEffect(() => {
@@ -452,6 +465,19 @@ export function RuProductView({
 
       {/* всё остальное — под фото и покупкой (на телефоне — той же лентой; на вебе — во всю ширину, сеткой) */}
       <div className={styles.details}>
+        {/* гостю — что даёт членство (без кнопки: вход и регистрация — при оформлении заказа) */}
+        {!member && (
+          <div className={styles.dWide}>
+            <FriendMemberBlock
+              title="Преимущества члена клуба"
+              tag="ДО −20% НА КАЖДЫЙ ЗАКАЗ"
+              perks={RU_MEMBER_PERKS}
+              label="Членство в клубе"
+              cta={null}
+              where="ru_pdp"
+            />
+          </div>
+        )}
         {/* теги и ключевые элементы — компоненты основного магазина */}
         {badges.length > 0 && (
           <div className={`${styles.dWide} ${styles.d1}`}>

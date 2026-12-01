@@ -30,27 +30,36 @@ export function FriendMemberBlock({
   title = "Become a club member",
   cta = "Sign up",
   where = "pdp",
+  tag = "SAVE 20% ON EVERY ORDER",
+  perks = PERKS,
+  label = "Club membership",
+  className,
 }: {
   title?: string;
-  cta?: string;
+  /** Button text; `null` — the block without a button (benefits only). */
+  cta?: string | null;
   /** Where the block sits — goes to analytics. */
   where?: string;
+  tag?: string;
+  perks?: readonly string[];
+  label?: string;
+  className?: string;
 } = {}) {
   const { friend } = useFriend();
   const href = friend ? registrationUrl(friend) : undefined;
 
   return (
     <section
-      className={styles.box}
-      aria-label="Club membership"
+      className={[styles.box, cta === null ? styles.noBtn : "", className ?? ""].filter(Boolean).join(" ")}
+      aria-label={label}
       data-analytics-section={`${where}_member_block`}
     >
       <div className={styles.intro}>
         <h2 className={styles.title}>{title}</h2>
-        <span className={styles.tag}>SAVE 20% ON EVERY ORDER</span>
+        {tag && <span className={styles.tag}>{tag}</span>}
       </div>
       <ul className={styles.perks}>
-        {PERKS.map((t) => (
+        {perks.map((t) => (
           <li key={t}>
             <span className={styles.check}>
               <Check />
@@ -59,17 +68,19 @@ export function FriendMemberBlock({
           </li>
         ))}
       </ul>
-      <a
-        className={styles.btn}
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-disabled={!href}
-        data-analytics-id={`${where}_register_cta`}
-        onClick={() => track("friend_register_click", { cta_location: where })}
-      >
-        {cta}
-      </a>
+      {cta !== null && (
+        <a
+          className={styles.btn}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-disabled={!href}
+          data-analytics-id={`${where}_register_cta`}
+          onClick={() => track("friend_register_click", { cta_location: where })}
+        >
+          {cta}
+        </a>
+      )}
     </section>
   );
 }

@@ -33,12 +33,12 @@ export function RuCard({
   const sold = live ? live.available && club !== null : true;
   const title = ruTitle(p);
 
-  // для всех одинаково: цена участника, зачёркнутая обычная и тег скидки (вход — при оформлении заказа);
-  // товар в акции — цена акции, зачёркнутая цена до акции и скидка акции
+  // гость: цена участника, зачёркнутая обычная и тег скидки (вход — при оформлении заказа); вошедший член клуба —
+  // одна своя цена; товар в акции — для всех цена акции, зачёркнутая цена до акции и скидка акции
   const sale = useRuSaleInfo().get(p.code);
   const off = club !== null && retail && retail > club ? Math.round((1 - club / retail) * 100) : 0;
   const price = !live ? "…" : !sold ? "Нет в наличии" : rub(club as number);
-  const was = live && sold && sale ? rub(sale.was) : live && sold && off > 0 ? rub(retail as number) : undefined;
+  const was = live && sold && sale ? rub(sale.was) : live && sold && off > 0 && member !== true ? rub(retail as number) : undefined;
   const tag = sale ? sale.tag : `−${off}%`;
 
   return (
