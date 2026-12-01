@@ -35,5 +35,5 @@ export function ruPriceView(p: { club: number; retail: number | null; original?:
 }
 
 /** Подписи тегов: короткие в карточках, полные на странице товара. */
-export const clubTag = (off: number, full = false) => `${full ? "Цена участника клуба" : "Клубная"} −${off}%`;
+export const clubTag = (off: number, full = false) => `${full ? "Цена участника клуба" : "Клубная цена"} −${off}%`;
 export const promoTag = (off: number) => `Акция −${off}%`;

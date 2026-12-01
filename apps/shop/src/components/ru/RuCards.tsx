@@ -37,13 +37,13 @@ export function RuCard({
   const sold = live ? live.available && club !== null : true;
   const title = ruTitle(p);
 
-  // цены и скидки — lib/ru/pricing: гостю зачёркнутая обычная и теги «Клубная −20%» и «Акция −10%» отдельно;
+  // цены и скидки — lib/ru/pricing: гостю зачёркнутая обычная и теги «Клубная цена −20%» и «Акция −10%» отдельно;
   // вошедшему члену клуба — своя цена (в акции — зачёркнутая своя до акции и «Акция −10%») и баллы
   const sale = useRuSaleInfo().get(p.code);
   const view = live && sold && club !== null ? ruPriceView({ club, retail, original: live.original ?? sale?.was ?? null }, member === true) : null;
   const price = !live ? <RuPriceSkeleton /> : !sold ? "Нет в наличии" : rub(club as number);
   const was = view?.was ? rub(view.was) : undefined;
-  // скидки — строкой под ценой: «Клубная −20%» + «Акция −10%»
+  // скидки — строкой под ценой: «Клубная цена −20%» + «Акция −10%»
   const tags = view && (view.clubOff || view.promoOff) ? <RuPriceTags clubOff={view.clubOff} promoOff={view.promoOff} /> : undefined;
   // вошедшему члену клуба вместо скидки — баллы за товар
   const points = member === true && live && sold && hasPoints(live.bonuses) ? <RuPoints n={live.bonuses} /> : undefined;

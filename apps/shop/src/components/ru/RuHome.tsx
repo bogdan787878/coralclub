@@ -53,7 +53,7 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
         name: ruTitle(p),
         now,
         was,
-        // под ценой: скидки («Клубная −20%» + «Акция −10%») и вошедшему — баллы за набор
+        // под ценой: скидки («Клубная цена −20%» + «Акция −10%») и вошедшему — баллы за набор
         extra: (
           <>
             {view && <RuPriceTags clubOff={view.clubOff} promoOff={view.promoOff} />}
