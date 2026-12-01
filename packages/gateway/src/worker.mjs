@@ -47,7 +47,7 @@ function cors(request, env) {
   const h = { vary: "Origin", "cache-control": "no-store" };
   if (o && origins(env).includes(o)) {
     h["access-control-allow-origin"] = o;
-    h["access-control-allow-headers"] = "authorization, content-type, x-lk-sid";
+    h["access-control-allow-headers"] = "authorization, content-type, x-lk-sid, x-lk-token";
     h["access-control-allow-methods"] = "GET, POST, OPTIONS";
     h["access-control-expose-headers"] = "x-lk-sid";
     h["access-control-max-age"] = "86400";
@@ -66,7 +66,10 @@ function stripScript(text) {
 }
 
 async function createSession(request, env) {
-  const auth = request.headers.get("authorization") ?? "";
+  // токен кабинета — в x-lk-token (Яндекс Cloud Functions считает Authorization своим ключом вызова и отвечает 403
+  // сам); Authorization — для старых страниц и Cloudflare
+  const lk = request.headers.get("x-lk-token") ?? "";
+  const auth = lk ? `Bearer ${lk}` : (request.headers.get("authorization") ?? "");
   if (!/^Bearer \S{10,}$/.test(auth)) return reply(request, env, 401, { error: "Нужен токен API кабинета" });
   const base = env.CC4_BASE ?? "https://api.coral.club";
   const r = await fetch(`${base}/api/v1/web_views/checkout_new`, { headers: { authorization: auth, accept: "application/json" } });

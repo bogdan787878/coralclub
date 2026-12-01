@@ -87,7 +87,8 @@ export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOption
   async function open(token: string | null, site: string, key: string): Promise<string> {
     if (!token && !site) throw new GatewayError("нужно войти", 401);
     const r = token
-      ? await fetch(gatewayEndpoint("/session", base), { method: "POST", headers: { authorization: `Bearer ${token}` }, signal: timeout(TIMEOUT_MS) })
+      ? // токен — в x-lk-token: Authorization у функции Яндекса — её собственный ключ вызова (иначе 403 от Яндекса)
+        await fetch(gatewayEndpoint("/session", base), { method: "POST", headers: { "x-lk-token": token }, signal: timeout(TIMEOUT_MS) })
       : await fetch(gatewayEndpoint("/session/guest", base), {
           method: "POST",
           headers: { "content-type": "application/json" },
