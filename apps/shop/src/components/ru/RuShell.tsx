@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "@/components/ui";
 import { asset } from "@/lib/asset";
@@ -99,29 +99,45 @@ export function RuShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("cc:auth:expired", onExpired);
   }, []);
 
-  // переходы как в iOS: ссылки магазина (и в шапке, и в нижнем меню Layout — они в его shadow DOM) открываются
-  // внутри приложения, без перезагрузки; новая страница въезжает справа, «назад» — слева
-  const [dir, setDir] = useState<1 | -1>(1);
+  // ссылки магазина (и в шапке, и в нижнем меню Layout — они в его shadow DOM) открываются внутри приложения, без
+  // перезагрузки. Анимации перехода нет: сдвиг с проявлением всей страницы на телефоне рвался (браузеру надо
+  // отрисовать страницу целиком, пока она же монтируется и грузит данные). Вместо неё — скорость: страницу
+  // (код и данные) начинаем загружать уже при касании или наведении, к отпусканию пальца она обычно готова.
   useEffect(() => {
     const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+    const inApp = (e: Event): string | null => {
+      const a = e.composedPath().find((n): n is HTMLAnchorElement => n instanceof HTMLAnchorElement);
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return null;
+      const url = new URL(a.href, window.location.href);
+      if (url.origin !== window.location.origin || !url.pathname.startsWith(`${basePath}${RU_BASE}/`)) return null;
+      return url.pathname.slice(basePath.length) + url.search + url.hash;
+    };
+    const prefetched = new Set<string>();
+    const onIntent = (e: Event) => {
+      const to = inApp(e);
+      if (!to) return;
+      const key = to.split("#")[0];
+      if (prefetched.has(key)) return;
+      prefetched.add(key);
+      router.prefetch(key);
+    };
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = e.composedPath().find((n): n is HTMLAnchorElement => n instanceof HTMLAnchorElement);
-      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
-      const url = new URL(a.href, window.location.href);
-      if (url.origin !== window.location.origin || !url.pathname.startsWith(`${basePath}${RU_BASE}/`)) return;
+      const to = inApp(e);
+      if (!to) return;
       // якорь на этой же странице — пусть браузер прокрутит сам
-      if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+      const url = new URL(to, window.location.href);
+      if (url.pathname === window.location.pathname.slice(basePath.length) && url.search === window.location.search && url.hash) return;
       e.preventDefault();
-      setDir(1);
-      router.push(url.pathname.slice(basePath.length) + url.search + url.hash);
+      router.push(to);
     };
-    const onPop = () => setDir(-1);
+    document.addEventListener("pointerdown", onIntent, { passive: true });
+    document.addEventListener("mouseover", onIntent, { passive: true });
     document.addEventListener("click", onClick);
-    window.addEventListener("popstate", onPop);
     return () => {
+      document.removeEventListener("pointerdown", onIntent);
+      document.removeEventListener("mouseover", onIntent);
       document.removeEventListener("click", onClick);
-      window.removeEventListener("popstate", onPop);
     };
   }, [router]);
   // страница товара на телефоне: без шапки (кнопки «назад» и «поделиться» — над фото, как у маркетплейсов)
@@ -180,9 +196,7 @@ export function RuShell({ children }: { children: ReactNode }) {
           </div>
         </cc-layout>
       )}
-      <div key={path} className={`${shell.page} ${dir > 0 ? shell.forward : shell.back}`}>
-        {children}
-      </div>
+      <div key={path}>{children}</div>
       <RuCitySheet isHome={isHome} />
     </>
   );
