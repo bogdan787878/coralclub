@@ -9,6 +9,7 @@ import { ruHrefOf, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { useRuMember, useRuPrices, useRuSaleInfo } from "@/lib/ru/live";
 import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
+import { clubTag, promoTag, ruPriceView } from "@/lib/ru/pricing";
 
 /** Карточка товара магазина России: цена участника, зачёркнутая обычная и тег скидки — для гостя и участника. */
 export function RuCard({
@@ -35,13 +36,13 @@ export function RuCard({
   const sold = live ? live.available && club !== null : true;
   const title = ruTitle(p);
 
-  // гость: цена участника, зачёркнутая обычная и тег скидки (вход — при оформлении заказа); вошедший член клуба —
-  // одна своя цена; товар в акции — для всех цена акции, зачёркнутая цена до акции и скидка акции
+  // цены и скидки — lib/ru/pricing: гостю зачёркнутая обычная и теги «Клубная −20%» и «Акция −10%» отдельно;
+  // вошедшему члену клуба — своя цена (в акции — зачёркнутая своя до акции и «Акция −10%») и баллы
   const sale = useRuSaleInfo().get(p.code);
-  const off = club !== null && retail && retail > club ? Math.round((1 - club / retail) * 100) : 0;
+  const view = live && sold && club !== null ? ruPriceView({ club, retail, original: live.original ?? sale?.was ?? null }, member === true) : null;
   const price = !live ? <RuPriceSkeleton /> : !sold ? "Нет в наличии" : rub(club as number);
-  const was = live && sold && sale ? rub(sale.was) : live && sold && off > 0 && member !== true ? rub(retail as number) : undefined;
-  const tag = sale ? sale.tag : `−${off}%`;
+  const was = view?.was ? rub(view.was) : undefined;
+  const tags = view ? [view.clubOff ? clubTag(view.clubOff) : "", view.promoOff ? promoTag(view.promoOff) : ""].filter(Boolean) : [];
   // вошедшему члену клуба вместо скидки — баллы за товар
   const points = member === true && live && sold && hasPoints(live.bonuses) ? <RuPoints n={live.bonuses} /> : undefined;
 
@@ -56,7 +57,7 @@ export function RuCard({
         labels={CARD_RU}
         price={price}
         priceWas={was}
-        priceTag={!points && was ? tag : undefined}
+        priceTags={tags}
         priceAside={points}
         href={ruHrefOf(p)}
         cartHref={ruHrefOf(p)}

@@ -1,11 +1,12 @@
 "use client";
 
+import { TopBar } from "./RuProductView";
 import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { Button, Container, Heading, Icon, OptionCard, OptionCards, Sheet } from "@/components/ui";
 import { DOMAIN_ICONS } from "@/components/organisms/domainIcons";
 import { loadRuBanners, loadRuSale, promoSlug, useRuPrices, type RuBanner } from "@/lib/ru/live";
-import { RU_DOMAINS, RU_PRODUCTS, ruProductByCode, type RuProduct } from "@/lib/ru/shop";
+import { RU_BASE, RU_DOMAINS, RU_PRODUCTS, ruProductByCode, type RuProduct } from "@/lib/ru/shop";
 import { RuCard } from "./RuCards";
 import promo from "./Ru.module.css";
 import styles from "./RuCatalog.module.css";
@@ -154,9 +155,12 @@ export function RuCatalog() {
   // акция: сверху только картинка акции, под ней — её товары
   if (sale) {
     return (
-      <main className={styles.page} data-analytics-location="catalog_sale">
+      <main className={`${styles.page} ${styles.salePage}`} data-analytics-location="catalog_sale">
         <Container>
-          <h1 className={styles.visuallyHidden}>{banner?.title ?? "Акция"}</h1>
+          {/* телефон: полоса как на странице товара — «назад», название акции, «поделиться» (шапки магазина нет);
+              веб: название акции заголовком над баннером */}
+          <TopBar title={banner?.title ?? "Акция"} backHref={`${RU_BASE}/`} solid />
+          <h1 className={styles.saleTitle}>{banner?.title ?? "Акция"}</h1>
           <div className={`${promo.promoMedia} ${styles.saleHero} ${banner ? "" : promo.promoSkeleton}`}>
             {banner && (
               <>

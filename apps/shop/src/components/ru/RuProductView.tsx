@@ -20,6 +20,7 @@ import { RU_BASE, rub, type RuProduct } from "@/lib/ru/shop";
 import { useRuSaleInfo } from "@/lib/ru/live";
 import { RuMemberSheet } from "./RuPerks";
 import { RuPoints, hasPoints } from "./RuPoints";
+import { clubTag, promoTag, ruPriceView } from "@/lib/ru/pricing";
 import { openRuCity } from "./RuCity";
 import styles from "./RuPdp.module.css";
 
@@ -314,9 +315,13 @@ function StockSheet({ p, open, onClose, here }: { p: RuProduct; open: boolean; o
 
 /** Верх страницы на телефоне — как у маркетплейсов: над фото только круглые «назад» и «поделиться»; когда фото
  *  уехало, появляется белая полоса с названием. Шапки магазина на этой странице на телефоне нет. */
-function TopBar({ title, backHref, galleryRef }: { title: string; backHref: string; galleryRef: React.RefObject<HTMLDivElement | null> }) {
-  const [solid, setSolid] = useState(false);
+/** Верхняя полоса телефона: «назад», название, «поделиться». Над фото — прозрачная (белая, когда фото ушло вверх);
+ *  `solid` — всегда белая (страница акции в каталоге). */
+export function TopBar({ title, backHref, galleryRef, solid: always = false }: { title: string; backHref: string; galleryRef?: React.RefObject<HTMLDivElement | null>; solid?: boolean }) {
+  const [scrolled, setSolid] = useState(false);
+  const solid = always || scrolled;
   useEffect(() => {
+    if (always || !galleryRef) return;
     const sync = () => {
       const g = galleryRef.current;
       setSolid(g ? g.getBoundingClientRect().bottom < 72 : window.scrollY > 300);
@@ -328,7 +333,7 @@ function TopBar({ title, backHref, galleryRef }: { title: string; backHref: stri
       window.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
     };
-  }, [galleryRef]);
+  }, [galleryRef, always]);
   return (
     <div className={`${styles.topBar} ${solid ? styles.topBarSolid : ""}`}>
       <BackButton className={shop.circleBtn} fallbackHref={backHref} />
@@ -373,16 +378,16 @@ export function RuProductView({
   const [docsOpen, setDocsOpen] = useState(false);
 
   const sold = d.available && d.club !== null;
-  // товар в акции — цена до акции зачёркнута, тег — скидка акции и её сроки
+  // цены и скидки — lib/ru/pricing: гостю — цена, зачёркнутая обычная (в акции — обычная до акции), под ценой
+  // «Цена участника клуба −20%» с «?» и отдельно «Акция −10%» со сроками; вошедшему члену клуба — своя цена (в акции —
+  // зачёркнутая своя до акции и «Акция −10%») и баллы. Сроки акции — из блока «Акции» главной сайта
   const sale = useRuSaleInfo().get(p.code);
-  const off = d.club !== null && d.retail && d.retail > d.club ? Math.round((1 - d.club / d.retail) * 100) : 0;
+  const view = d.club !== null ? ruPriceView({ club: d.club, retail: d.retail, original: d.original ?? sale?.was ?? null }, member) : null;
+  const off = view?.clubOff ?? 0;
   const price = d.club !== null ? rub(d.club) : "";
-  // гость (новый участник) — две цены: цена участника клуба и зачёркнутая обычная, тег «Цена участника клуба −20%»;
-  // вошедший член клуба — одна своя цена. Акция — для всех цена акции, зачёркнутая цена до акции и скидка акции.
-  const was = sale ? rub(sale.was) : !member && off > 0 && d.retail ? rub(d.retail) : undefined;
-  const offTag = sale ? sale.tag : !member && off > 0 ? `Цена участника клуба −${off}%` : "";
-  // «?» у цены участника (гость, не акция): шторка — что это за цена и что вступить можно при оформлении заказа
-  const memberTag = !sale && !member && off > 0;
+  const was = view?.was ? rub(view.was) : undefined;
+  // «?» у цены участника (гость): шторка — что это за цена и что вступить можно при оформлении заказа
+  const memberTag = off > 0;
   const [perksOpen, setPerksOpen] = useState(false);
 
   // кнопка внизу — только когда своя кнопка под ценой ушла вверх (при первом открытии ничего не закрывает)
@@ -433,8 +438,8 @@ export function RuProductView({
                 {was && <span className={styles.was}>{was}</span>}
                 {/* вошедшему члену клуба — баллы за товар рядом с ценой (вместо тега скидки) */}
                 {member && hasPoints(d.bonuses) && <RuPoints n={d.bonuses} className={styles.points} />}
-                {!memberTag && offTag && <span className={styles.off}>{offTag}</span>}
-                {sale?.dates && <span className={styles.saleDates}>Акция {sale.dates}</span>}
+                {view?.promoOff ? <span className={styles.off}>{promoTag(view.promoOff)}</span> : null}
+                {view?.promoOff && sale?.dates ? <span className={styles.saleDates}>{sale.dates}</span> : null}
               </div>
             ) : (
               <p className={styles.soldOut}>Нет в наличии</p>
@@ -443,7 +448,7 @@ export function RuProductView({
             {sold && memberTag && (
               <button type="button" className={`${styles.off} ${styles.offBtn}`} onClick={() => setPerksOpen(true)} aria-haspopup="dialog" data-analytics-id="pdp_member_price_info">
                 <Icon name="help" size={14} />
-                {offTag}
+                {clubTag(off, true)}
               </button>
             )}
             <div ref={buyRef} className={styles.buy}>

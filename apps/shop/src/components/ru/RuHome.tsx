@@ -16,6 +16,7 @@ import { ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } fro
 import { RuCard, RuCards } from "./RuCards";
 import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
+import { clubTag, promoTag, ruPriceView } from "@/lib/ru/pricing";
 import styles from "./Ru.module.css";
 
 const SERIES_RU = { add: "В корзину", removeOne: "Убрать одну", addOne: "Добавить ещё", inside: "что входит" };
@@ -31,10 +32,11 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
   const club = live?.club ?? null;
   const retail = live?.retail ?? null;
   const sold = live ? live.available && club !== null : true;
-  const off = club !== null && retail && retail > club ? Math.round((1 - club / retail) * 100) : 0;
+  // цены и скидки — lib/ru/pricing (клубная и скидка акции раздельно)
+  const view = live && sold && club !== null ? ruPriceView({ club, retail, original: live.original }, member === true) : null;
   const now = !live ? <RuPriceSkeleton /> : !sold ? "Нет в наличии" : rub(club as number);
-  // вошедший член клуба — одна своя цена; гостю — зачёркнутая обычная и скидка участника
-  const was = live && sold && off > 0 && member !== true ? rub(retail as number) : undefined;
+  const was = view?.was ? rub(view.was) : undefined;
+  const note = view ? [view.clubOff ? clubTag(view.clubOff) : "", view.promoOff ? promoTag(view.promoOff) : ""].filter(Boolean).join(" · ") : "";
   const images = (pack.images?.length ? pack.images : p.images.map((i) => i.src)).map((src) => ({ src, alt: p.name }));
   const parts = ruProducts(pack.parts);
 
@@ -50,7 +52,7 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
         name: ruTitle(p),
         now,
         was,
-        note: was ? `−${off}%` : undefined,
+        note: note || undefined,
         // вошедшему — баллы за набор под ценой (вместо скидки)
         extra: member === true && live && sold && hasPoints(live.bonuses) ? <RuPoints n={live.bonuses} /> : undefined,
         qty: qtyOf(cart, p.code),

@@ -3,6 +3,7 @@
  * гость — корзина в браузере (coralclub.cart.ru), участник — его корзина на сервере (API кабинета).
  * Здесь: чтение для экранов, добавление товара и перенос корзины гостя к участнику после входа.
  */
+import { ruPriceView } from "./pricing";
 import { useSyncExternalStore } from "react";
 import { addToBasket } from "@coral/api";
 import { getStore, type CartState, type LocalLine } from "@coral/cart/store";
@@ -39,7 +40,7 @@ export function addRu(p: RuProduct, member: boolean, price: string, was?: string
  * Корзина гостя по текущим ценам: цена участника и зачёркнутая обычная (строки, положенные раньше, могли быть
  * по обычной цене). Пишет в браузер, только если что-то поменялось, и обновляет хранилище.
  */
-export function repriceGuestCart(prices: ReadonlyMap<number, { club: number | null; retail: number | null }>, fmt: (n: number) => string): void {
+export function repriceGuestCart(prices: ReadonlyMap<number, { club: number | null; retail: number | null; original?: number | null }>, fmt: (n: number) => string): void {
   let lines: LocalLine[];
   try {
     const raw: unknown = JSON.parse(window.localStorage.getItem(RU_CART_KEY) ?? "[]");
@@ -53,7 +54,9 @@ export function repriceGuestCart(prices: ReadonlyMap<number, { club: number | nu
     const p = prices.get(Number(l.coralId));
     if (!p || p.club === null) return l;
     const price = fmt(p.club);
-    const was = p.retail && p.retail > p.club ? fmt(p.retail) : undefined;
+    // зачёркнутая — как в карточках (lib/ru/pricing): обычная, у товара в акции — обычная до акции
+    const v = ruPriceView({ club: p.club, retail: p.retail, original: p.original }, false);
+    const was = v.was ? fmt(v.was) : undefined;
     if (l.price === price && l.was === was) return l;
     changed = true;
     const { was: _old, ...rest } = l;

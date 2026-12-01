@@ -203,6 +203,27 @@
 }
 
 /* ---------- акция: сверху её картинка, под ней — её товары ---------- */
+/* телефон: шапки магазина нет, сверху — полоса «назад · название акции · поделиться» (fixed, 60 px) */
+.salePage {
+  padding-top: calc(60px + env(safe-area-inset-top, 0px));
+}
+.saleTitle {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .salePage {
+    padding-top: 0;
+  }
+  /* веб: шапка магазина на месте — название акции заголовком над баннером */
+  .saleTitle {
+    display: block;
+    margin: var(--space-24) 0 var(--space-8);
+    font-family: var(--font-sans);
+    font-size: var(--text-h2-size, 2rem);
+    line-height: var(--text-h2-line, 2.5rem);
+    font-weight: var(--font-weight-medium);
+  }
+}
 .saleHero {
   aspect-ratio: 16 / 9;
   margin-top: var(--space-8);

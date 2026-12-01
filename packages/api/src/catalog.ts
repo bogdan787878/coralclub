@@ -11,6 +11,8 @@ export type Product = {
   club: number | null;
   /** обычная цена, зачёркивается, если выше цены участника */
   retail: number | null;
+  /** цена участника до акции (товар в акции: clubAmount — уже со скидкой акции); нет акции — null */
+  original: number | null;
   currency: string;
   available: boolean;
   bonuses: number | null;
@@ -44,6 +46,7 @@ export function normalizeProduct(raw: Raw): Product | null {
     image: raw.previewPicture ?? "",
     club,
     retail: raw.retailAmount ?? null,
+    original: raw.clubAmount != null && raw.originalAmount != null && raw.originalAmount > raw.clubAmount + 0.5 ? raw.originalAmount : null,
     currency: raw.currency ?? "RUB",
     available: raw.isAvailable !== false,
     bonuses: raw.bonuses ?? null,
