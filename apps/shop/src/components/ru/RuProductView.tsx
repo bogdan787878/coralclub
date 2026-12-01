@@ -18,8 +18,6 @@ import { WAREHOUSES, inStock } from "@/lib/ru/stock";
 import { cheapest, daysText, loadDelivery, type DeliveryOption } from "@/lib/ru/delivery";
 import { RU_BASE, rub, type RuProduct } from "@/lib/ru/shop";
 import { useRuSaleInfo } from "@/lib/ru/live";
-import { PdpSubscribe } from "@/components/friend/PdpSubscribe";
-import { RU_PERK_LINES } from "@/lib/ru/perks";
 import { RuMemberSheet } from "./RuPerks";
 import { openRuCity } from "./RuCity";
 import styles from "./RuPdp.module.css";
@@ -449,18 +447,6 @@ export function RuProductView({
               {sold && <Qty p={p} member={member} price={price} was={was} />}
             </div>
           </section>
-
-          {/* гостю — что даёт членство (без кнопки: вход и регистрация — при оформлении заказа) */}
-          {!member && (
-            <PdpSubscribe
-              title="Преимущества члена клуба"
-              tag="−20% на каждый заказ"
-              perks={RU_PERK_LINES}
-              label="Членство в клубе"
-              cta={null}
-              where="ru_pdp_member_perks"
-            />
-          )}
 
           {/* доставка и наличие */}
           <section className={styles.rows}>
