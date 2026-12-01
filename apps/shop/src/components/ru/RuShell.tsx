@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import Link from "next/link";
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "@/components/ui";
 import { asset } from "@/lib/asset";
@@ -153,6 +153,27 @@ export function RuShell({ children }: { children: ReactNode }) {
   const pdpPhone = (phone && path.startsWith(`${RU_BASE}/product/`)) || salePhone;
   // как на главной магазина: на главной нижнее меню появляется, когда докрутили до первого раздела после обложки
   const isHome = active === "home";
+  // меню прячется до раздела после обложки (#phases): Layout ищет его один раз — когда встаёт на страницу. При переходе
+  // на главную внутри сайта меню пересоздавалось раньше, чем появлялся раздел, не находило его и висело на обложке.
+  // Поэтому «главная» для меню — только когда раздел уже на странице (до отрисовки кадра — без мигания меню).
+  const [phasesAt, setPhasesAt] = useState("");
+  useLayoutEffect(() => {
+    if (!isHome) return;
+    const found = () => Boolean(document.getElementById("phases"));
+    if (found()) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- раздел виден только в DOM, после отрисовки страницы
+      setPhasesAt(path);
+      return;
+    }
+    const mo = new MutationObserver(() => {
+      if (!found()) return;
+      mo.disconnect();
+      setPhasesAt(path);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, [isHome, path]);
+  const revealHome = isHome && phasesAt === path;
   // телефон (кроме страницы товара и акции — у них своя верхняя полоса): своя шапка магазина — градиент, город,
   // баллы, логотип и строка поиска (в поиске — «назад» и поле ввода); от общей шапки Layout — только нижнее меню
   const phoneHead = phone && !pdpPhone;
@@ -165,8 +186,8 @@ export function RuShell({ children }: { children: ReactNode }) {
       {member === null && !phoneHead && <div className={`${shell.headStub} ${path.startsWith(`${RU_BASE}/product/`) ? shell.headStubPdp : ""}`} aria-hidden="true" />}
       {member !== null && (
         <cc-layout
-          key={`${member ? "member" : "guest"}-${isHome ? "home" : "page"}`}
-          {...(isHome ? { "reveal-after": "phases" } : {})}
+          key={`${member ? "member" : "guest"}-${revealHome ? "home" : "page"}`}
+          {...(revealHome ? { "reveal-after": "phases" } : {})}
           locale="ru"
           {...(member ? {} : { cart: "local", "cart-key": RU_CART_KEY })}
           tabs="home catalog cart me"
