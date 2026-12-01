@@ -91,6 +91,15 @@ export function RuShell({ children }: { children: ReactNode }) {
   // пригласительная ссылка (?ref=Coral ID) — запомнить, с какой бы страницы магазина ни пришли
   useEffect(() => captureRef(), [path]);
 
+  // метка перезагрузки после выкладки (?_fresh=…, layout.ru.tsx) — убрать из адреса, когда роутер уже на месте
+  // (до него адрес возвращается обратно)
+  useEffect(() => {
+    const u = new URL(window.location.href);
+    if (!u.searchParams.has("_fresh")) return;
+    u.searchParams.delete("_fresh");
+    window.history.replaceState(window.history.state, "", u.pathname + u.search + u.hash);
+  }, []);
+
   // вход истёк (API ответил 401 — например, за ночь): токен уже забыт; корзина и цены выбираются один раз за
   // загрузку страницы — перезагружаем её гостем (корзина в браузере, цены гостя). На оформлении — ко входу.
   useEffect(() => {
