@@ -78,6 +78,7 @@ export function FloatInput({
           inputMode={inputMode}
           autoComplete={autoComplete}
           maxLength={maxLength}
+          aria-invalid={error || undefined}
           type={type === "password" && shown ? "text" : type}
           onKeyDown={
             onEnter

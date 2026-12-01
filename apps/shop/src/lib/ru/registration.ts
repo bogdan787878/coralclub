@@ -83,6 +83,8 @@ export async function registerSimple(f: SimpleRegForm): Promise<SimpleRegResult>
         method: "POST",
         headers: { accept: "application/json", "content-type": "application/json", authorization: `Bearer ${token}` },
         body: JSON.stringify(body),
+        // не висеть бесконечно: нет ответа за 25 с — «нет связи», человек нажмёт ещё раз
+        signal: AbortSignal.timeout(25_000),
       });
     } catch {
       return { ok: false, error: "Нет связи с Coral Club. Проверьте интернет и попробуйте ещё раз." };

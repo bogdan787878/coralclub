@@ -149,18 +149,46 @@ export function RuRegister({
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (busy === "create") return;
     setTried(true);
-    // по ссылке консультант ещё ищется — дождаться (иначе анкета ушла бы на автораспределение)
-    let chosen = consultant;
-    if (!chosen && refLookup.current && !askSponsor) chosen = await refLookup.current;
     if (Object.values(errors).some(Boolean)) {
       const fields = Object.entries(errors).filter(([, v]) => v).map(([k]) => k);
       track("sign_up_error", { error_type: "validation", fields: fields.join(","), registration_type: sponsor ? "by_distributor" : "self" });
       setMsg({ text: "Проверьте поля, отмеченные красным.", bad: true });
+      // первое поле с ошибкой — на экран (сообщение внизу формы на телефоне легко не заметить)
+      requestAnimationFrame(() => {
+        const first = (e.target as HTMLFormElement).querySelector<HTMLElement>('[aria-invalid="true"]');
+        first?.scrollIntoView({ block: "center", behavior: "smooth" });
+        first?.focus({ preventScroll: true });
+      });
       return;
     }
+    // нажатие видно сразу: кнопка «Регистрируем…», даже пока ждём консультанта по ссылке
     setBusy("create");
     setMsg({ text: "Регистрируем…", bad: false });
+    try {
+      await create();
+    } catch {
+      setBusy("");
+      onLeaving?.(false);
+      setMsg({ text: "Не получилось отправить анкету. Проверьте интернет и нажмите ещё раз.", bad: true });
+    }
+  };
+
+  const create = async () => {
+    // по ссылке консультант ещё ищется — дождаться (иначе анкета ушла бы на автораспределение и пригласивший
+    // потерялся бы), но не дольше 6 с: повисший запрос — сообщение и повтор, а не тишина
+    let chosen = consultant;
+    if (!chosen && refLookup.current && !askSponsor) {
+      const late = Symbol("late");
+      const got = await Promise.race([refLookup.current, new Promise<typeof late>((r) => setTimeout(() => r(late), 6000))]);
+      if (got === late) {
+        setBusy("");
+        setMsg({ text: "Не дождались ответа о консультанте, который вас пригласил. Нажмите ещё раз.", bad: true });
+        return;
+      }
+      chosen = got;
+    }
     const r = await registerSimple({ name, surname, email, phone: phoneDigits, password, consultant: chosen?.id ?? "", subscribe });
     const kind = { method: "coral_id", registration_type: sponsor ? "by_distributor" : "self", consultant_source: chosen ? (fixedSponsor || refLookup.current ? "invite" : "search") : "auto", subscribe: subscribe ? "yes" : "no" };
     if (!r.ok) {
@@ -307,6 +335,12 @@ export function RuRegister({
         </Checkbox>
       </div>
 
+      {/* сообщение формы — над кнопкой: под согласием внизу на телефоне его закрывало нижнее меню */}
+      {msg.text && (
+        <p className={`${styles.authMsg} ${msg.bad ? styles.authBad : ""}`} role="status">
+          {msg.text}
+        </p>
+      )}
       <Button className={styles.regGap} variant="primary" block type="submit" disabled={busy === "create"}>
         {busy === "create" ? "Регистрируем…" : sponsor ? "Зарегистрировать участника" : "Стать членом клуба"}
       </Button>
@@ -325,9 +359,6 @@ export function RuRegister({
           Условия регистрации
         </a>{" "}
         и {sponsor ? "подтверждает" : "подтверждаю"}, что {sponsor ? "ему" : "мне"} исполнилось 18 лет
-      </p>
-      <p className={`${styles.authMsg} ${msg.bad ? styles.authBad : ""}`} role="status">
-        {msg.text}
       </p>
     </form>
   );
