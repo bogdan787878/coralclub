@@ -27,6 +27,9 @@
     --container-gutter: 0px;
     /* высота липкой шапки: под неё встают липкие элементы страниц */
     --ru-sticky-top: 72px;
+    /* подборки главной на вебе — сеткой (Carousel): воздух между карточками как в каталоге (32 по вертикали, 16 вбок) */
+    --carousel-row-gap: var(--space-32);
+    --carousel-col-gap: var(--space-16);
   }
   .ru cc-layout {
     position: sticky;
