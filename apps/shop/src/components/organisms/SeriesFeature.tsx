@@ -52,7 +52,8 @@ export type SeriesFeatureProps = {
     name: string;
     now: string;
     was?: string;
-    note?: string;
+    /** под ценой: «−20%» или любой свой элемент (баллы участника в магазине России) */
+    note?: ReactNode;
     qty: number;
     /** нет — товара нет в наличии: кнопки корзины нет */
     onAdd?: () => void;

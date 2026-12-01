@@ -7,6 +7,7 @@ import { CARD_RU } from "@/components/organisms/ProductCard";
 import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
 import { ruHrefOf, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { useRuMember, useRuPrices, useRuSaleInfo } from "@/lib/ru/live";
+import { RuPoints, hasPoints } from "./RuPoints";
 
 /** Карточка товара магазина России: цена участника, зачёркнутая обычная и тег скидки — для гостя и участника. */
 export function RuCard({
@@ -40,6 +41,8 @@ export function RuCard({
   const price = !live ? "…" : !sold ? "Нет в наличии" : rub(club as number);
   const was = live && sold && sale ? rub(sale.was) : live && sold && off > 0 && member !== true ? rub(retail as number) : undefined;
   const tag = sale ? sale.tag : `−${off}%`;
+  // вошедшему члену клуба вместо скидки — баллы за товар
+  const points = member === true && live && sold && hasPoints(live.bonuses) ? <RuPoints n={live.bonuses} /> : undefined;
 
   return (
     <div data-analytics-item={p.code} data-analytics-index={index} style={{ display: "contents" }}>
@@ -52,7 +55,7 @@ export function RuCard({
         labels={CARD_RU}
         price={price}
         priceWas={was}
-        priceTag={was ? tag : undefined}
+        priceTag={points ?? (was ? tag : undefined)}
         href={ruHrefOf(p)}
         cartHref={ruHrefOf(p)}
         images={single ? p.images.slice(0, 1) : p.images /* первым всегда пэкшот на сером, и у широкой карточки */}

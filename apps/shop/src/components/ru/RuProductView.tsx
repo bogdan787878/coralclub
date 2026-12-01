@@ -19,6 +19,7 @@ import { cheapest, daysText, loadDelivery, type DeliveryOption } from "@/lib/ru/
 import { RU_BASE, rub, type RuProduct } from "@/lib/ru/shop";
 import { useRuSaleInfo } from "@/lib/ru/live";
 import { RuMemberSheet } from "./RuPerks";
+import { RuPoints, hasPoints } from "./RuPoints";
 import { openRuCity } from "./RuCity";
 import styles from "./RuPdp.module.css";
 
@@ -430,7 +431,10 @@ export function RuProductView({
               <div className={styles.price}>
                 <span className={styles.now}>{price}</span>
                 {was && <span className={styles.was}>{was}</span>}
-                {memberTag ? (
+                {member && hasPoints(d.bonuses) ? (
+                  // вошедшему члену клуба вместо скидки — баллы за товар
+                  <RuPoints n={d.bonuses} className={styles.off} />
+                ) : memberTag ? (
                   <button type="button" className={`${styles.off} ${styles.offBtn}`} onClick={() => setPerksOpen(true)} aria-haspopup="dialog" data-analytics-id="pdp_member_price_info">
                     <Icon name="help" size={14} />
                     {offTag}

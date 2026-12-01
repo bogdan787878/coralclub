@@ -1,0 +1,10 @@
+/* баллы участника: алмаз и число — на месте тега скидки, того же размера */
+.points {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.points svg {
+  flex: none;
+}

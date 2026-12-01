@@ -14,6 +14,7 @@ import { RuPromo } from "./RuPromo";
 import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_PHASES, type RuPack, type RuPhaseId } from "@/lib/ru/home";
 import { ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { RuCard, RuCards } from "./RuCards";
+import { RuPoints, hasPoints } from "./RuPoints";
 import styles from "./Ru.module.css";
 
 const SERIES_RU = { add: "В корзину", removeOne: "Убрать одну", addOne: "Добавить ещё", inside: "что входит" };
@@ -31,7 +32,8 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
   const sold = live ? live.available && club !== null : true;
   const off = club !== null && retail && retail > club ? Math.round((1 - club / retail) * 100) : 0;
   const now = !live ? "…" : !sold ? "Нет в наличии" : rub(club as number);
-  const was = live && sold && off > 0 ? rub(retail as number) : undefined;
+  // вошедший член клуба — одна своя цена; гостю — зачёркнутая обычная и скидка участника
+  const was = live && sold && off > 0 && member !== true ? rub(retail as number) : undefined;
   const images = (pack.images?.length ? pack.images : p.images.map((i) => i.src)).map((src) => ({ src, alt: p.name }));
   const parts = ruProducts(pack.parts);
 
@@ -47,7 +49,8 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
         name: ruTitle(p),
         now,
         was,
-        note: was ? `−${off}%` : undefined,
+        // вошедшему — баллы за набор вместо скидки
+        note: member === true && live && sold && hasPoints(live.bonuses) ? <RuPoints n={live.bonuses} /> : was ? `−${off}%` : undefined,
         qty: qtyOf(cart, p.code),
         onAdd: live && sold ? () => addRu(p, Boolean(member), rub(club as number), was) : undefined,
         onSetQty: (n) => setRuQty(p.code, n),

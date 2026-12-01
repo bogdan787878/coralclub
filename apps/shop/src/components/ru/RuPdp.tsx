@@ -114,7 +114,7 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
   const fresh = got?.key === key;
   // другая фасовка ещё грузится — цена и наличие сразу её, из цен каталога (они есть у всех фасовок)
   const live = prices.get(pv.code);
-  const shown = fresh || !live ? detail : { ...detail, club: live.club, retail: live.retail, available: live.available };
+  const shown = fresh || !live ? detail : { ...detail, club: live.club, retail: live.retail, available: live.available, bonuses: live.bonuses ?? detail.bonuses };
   const images =
     pv.gallery ?? [...pv.images, ...(fresh ? detail.pictures : []).map((src) => ({ src, alt: title }))].filter((i) => !seen.has(i.src) && seen.add(i.src));
   const { heading, list } = moreFor(p);

@@ -48,6 +48,7 @@ export const NAMES = {
   alert: "circle-alert",
   info: "info",
   help: "circle-help",
+  gem: "gem",
   copy: "copy",
   external: "external-link",
   phone: "phone",
