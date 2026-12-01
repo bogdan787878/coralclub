@@ -284,8 +284,10 @@ function toMetrika(event: string, params: Params, ecommerce?: Params): void {
   if (phaseEvent) each("reachGoal", phaseEvent, flat);
   // то же событие — параметром визита: отчёт «Параметры визитов» не требует ни целей, ни сегментов (их заводит только
   // редактор счётчика), в нём видно, в скольких визитах было событие. Дерево: «Магазин России» → домен (coralclub.pro,
-  // coralclub.ru…) → имя события → фаза товара / тип страницы
-  const leaf = typeof params.product_phase === "string" ? params.product_phase : typeof params.page_type === "string" ? params.page_type : "—";
+  // coralclub.ru…) → имя события → фаза товара / тип страницы; у поиска — сам запрос (view_search_results — нашлось,
+  // search_no_results — не нашлось, search_suggestion_click — чип «Часто ищут»)
+  const term = typeof params.search_term === "string" ? params.search_term.trim().toLowerCase().slice(0, 100) : "";
+  const leaf = term || (typeof params.product_phase === "string" ? params.product_phase : typeof params.page_type === "string" ? params.page_type : "—");
   each("params", { "Магазин России": { [window.location.hostname]: { [event]: { [leaf]: 1 } } } });
 }
 
