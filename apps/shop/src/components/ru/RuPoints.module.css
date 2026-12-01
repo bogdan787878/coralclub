@@ -1,27 +1,15 @@
-/* баллы участника: под ценой, без плашки — алмаз в салатовом кружке, как галочки преимуществ членства
-   (RuPerks, PdpSubscribe), и число. Салатовый текстом на белом не читается — число тёмное. */
+/* баллы участника: без плашки и кружка — светло-зелёным (зелёный меток карточек #a2d24a), алмаз и число */
 .points {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: var(--color-text);
+  gap: 4px;
+  color: #a2d24a;
   font-family: var(--font-sans);
   font-size: 0.875rem;
   line-height: 1.25rem;
   font-weight: var(--font-weight-medium);
   white-space: nowrap;
 }
-.icon {
+.points svg {
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #c9f27a;
-  color: var(--color-text);
-}
-.icon svg {
-  width: 12px;
-  height: 12px;
 }
