@@ -17,8 +17,11 @@ PLACES="${GOOGLE_PLACES_KEY:-}"
 if [ -z "$PLACES" ] && [ -f ../../apps/shop/.env.local ]; then
   PLACES=$(grep -E '^NEXT_PUBLIC_GOOGLE_PLACES_KEY=' ../../apps/shop/.env.local | head -1 | cut -d= -f2- | tr -d '"' || true)
 fi
-ORIGINS="https://coralclub.pro,https://www.coralclub.pro,http://localhost:3100,http://localhost:3400"
+# адреса через «;»: запятая в --environment разделяет сами переменные
+ORIGINS="https://coralclub.pro;https://www.coralclub.pro;http://localhost:3100;http://localhost:3400"
 
+TMP_ERR=$(mktemp)
+trap 'rm -f "$TMP_ERR"' EXIT
 node build-yandex.mjs
 yc serverless function get --name "$NAME" >/dev/null 2>&1 || yc serverless function create --name "$NAME" --description "Шлюз чек-аута магазина coralclub.pro" >/dev/null
 yc serverless function version create \
@@ -28,7 +31,10 @@ yc serverless function version create \
   --memory 128m \
   --execution-timeout 60s \
   --source-path dist/yandex.zip \
-  --environment "ALLOWED_ORIGINS=$ORIGINS,CC4_BASE=https://api.coral.club,SESSION_KEY=$(cat "$KEY_FILE"),GOOGLE_PLACES_KEY=$PLACES" >/dev/null
+  --environment "ALLOWED_ORIGINS=$ORIGINS" \
+  --environment "CC4_BASE=https://api.coral.club" \
+  --environment "SESSION_KEY=$(cat "$KEY_FILE")" \
+  --environment "GOOGLE_PLACES_KEY=$PLACES" >/dev/null 2>"$TMP_ERR" || { echo "yc не создал версию функции:"; sed -E 's/(SESSION_KEY|GOOGLE_PLACES_KEY)=[^ ",]+/\1=•••/g' "$TMP_ERR"; exit 1; }
 yc serverless function allow-unauthenticated-invoke "$NAME" >/dev/null
 ID=$(yc serverless function get --name "$NAME" --format json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).id))")
 echo "готово: https://functions.yandexcloud.net/$ID"

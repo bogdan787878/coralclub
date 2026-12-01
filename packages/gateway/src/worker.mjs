@@ -40,7 +40,8 @@ const GUEST_GET_OK = [...GET_OK, ...REG_GET];
 // сайты магазина, на которых открывается гостевая сессия
 const GUEST_SITE = /^([a-z]{2,3}\.)?coral\.club$|^(www\.)?coralclub\.(ru|us)$/;
 
-const origins = (env) => String(env.ALLOWED_ORIGINS ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+// через запятую, точку с запятой или пробел (в Яндексе запятая разделяет сами переменные окружения)
+const origins = (env) => String(env.ALLOWED_ORIGINS ?? "").split(/[,;\s]+/).map((s) => s.trim()).filter(Boolean);
 function cors(request, env) {
   const o = request.headers.get("origin");
   const h = { vary: "Origin", "cache-control": "no-store" };
