@@ -66,15 +66,16 @@
   inset: 0;
 }
 /* softTopBlur (phone): a blurred copy of the photo over the whole panel, solid at the top and faded out by a plain
-   mask (works everywhere, unlike a mask on backdrop-filter). Slightly scaled so the blur's soft edges stay outside. */
+   mask (works everywhere, unlike a mask on backdrop-filter). Slightly scaled so the blur's soft edges stay outside.
+   The page may set its own mask shape: --hero-soft-blur-mask (e.g. a radial one only under the title). */
 .softBlur {
   position: absolute;
   inset: 0;
   z-index: 1;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 var(--hero-soft-blur-solid, 20%), transparent var(--hero-soft-blur-end, 42%));
-  mask-image: linear-gradient(to bottom, #000 0%, #000 var(--hero-soft-blur-solid, 20%), transparent var(--hero-soft-blur-end, 42%));
+  -webkit-mask-image: var(--hero-soft-blur-mask, linear-gradient(to bottom, #000 0%, #000 20%, transparent 42%));
+  mask-image: var(--hero-soft-blur-mask, linear-gradient(to bottom, #000 0%, #000 20%, transparent 42%));
 }
 .softBlur .bg {
   filter: blur(var(--hero-soft-blur, 10px));
