@@ -1,6 +1,7 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Accent, Section } from "@/components/ui";
 import { HeroCarousel } from "@/components/organisms/HeroCarousel";
 import { PhaseSwitcherPills } from "@/components/organisms/PhaseSwitcherPills";
@@ -12,7 +13,7 @@ import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
 import { loadRuHits, useRuMember, useRuPrices, ruProductAt } from "@/lib/ru/live";
 import { RuPromo } from "./RuPromo";
 import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_PHASES, type RuPack, type RuPhaseId } from "@/lib/ru/home";
-import { ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
+import { RU_BASE, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { RuCard, RuCards } from "./RuCards";
 import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
@@ -167,6 +168,30 @@ export function RuHome() {
     setPrev(phase);
   }
   const toPhase = () => document.getElementById("phases")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  // переключатель фаз прилип к верху экрана (прокрутили обложку) — рядом круг поиска: шапка с поиском уже уехала
+  const switcher = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = switcher.current;
+      if (!el) return;
+      const top = parseFloat(getComputedStyle(el).top) || 0;
+      setStuck(window.scrollY > 40 && el.getBoundingClientRect().top <= top + 1);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
     <main data-analytics-location="home">
@@ -198,14 +223,23 @@ export function RuHome() {
       </div>
 
       {/* на телефоне шапка не липкая — переключатель у самого верха экрана; на вебе — под липкой шапкой (RuGrid) */}
-      <div className={`${home.phaseSwitcherSticky} ${styles.phaseOnImage}`} style={{ top: "calc(var(--ru-sticky-top, 0px) + env(safe-area-inset-top, 0px) + 12px)" }}>
-        <PhaseSwitcherPills
-          phases={RU_PHASES.map((p) => ({ id: p.id, name: p.name }))}
-          value={phase}
-          onChange={(id) => setPhase(id as RuPhaseId)}
-          label="Выберите фазу"
-          short={{}}
-        />
+      <div ref={switcher} className={`${home.phaseSwitcherSticky} ${styles.phaseOnImage}`} style={{ top: "calc(var(--ru-sticky-top, 0px) + env(safe-area-inset-top, 0px) + 12px)" }}>
+        <div className={styles.phaseRow}>
+          <PhaseSwitcherPills
+            phases={RU_PHASES.map((p) => ({ id: p.id, name: p.name }))}
+            value={phase}
+            onChange={(id) => setPhase(id as RuPhaseId)}
+            label="Выберите фазу"
+            short={{}}
+          />
+          {/* телефон, при прокрутке: отдельный стеклянный круг поиска справа от переключателя (переключатель не сдвигается) */}
+          <Link href={`${RU_BASE}/search/`} className={`${styles.glassSearch} ${stuck ? styles.glassSearchOn : ""}`} aria-label="Поиск" tabIndex={stuck ? 0 : -1} aria-hidden={!stuck}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </Link>
+        </div>
       </div>
 
       <div id="phases" className={styles.phase}>

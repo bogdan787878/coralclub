@@ -488,3 +488,46 @@
     justify-content: center;
   }
 }
+
+/* главная: переключатель фаз и круг поиска. Круг в потоке: появляется — растёт из 0 в 44 px, и пара «переключатель +
+   круг» остаётся по центру (переключатель плавно сдвигается влево), ничего не вылезает за край экрана */
+.phaseRow {
+  display: inline-flex;
+  align-items: center;
+}
+/* стеклянный круг поиска — то же «жидкое стекло», что у переключателя фаз (PhaseSwitcherPills .track) */
+.glassSearch {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 0;
+  height: 44px;
+  margin-left: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(14, 14, 14, 0.2);
+  box-shadow: 0.5px 0.5px 0 0 rgba(255, 255, 255, 0.5) inset;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.6);
+  transition:
+    width 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    margin-left 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.2s var(--ease-standard, ease),
+    transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.glassSearchOn {
+  width: 44px;
+  margin-left: 8px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+@media (min-width: 1024px) {
+  .glassSearch {
+    display: none;
+  }
+}
