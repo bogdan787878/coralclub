@@ -13,7 +13,7 @@ import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
 import { loadRuHits, useRuMember, useRuPrices, ruProductAt } from "@/lib/ru/live";
 import { RuPromo } from "./RuPromo";
 import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_PHASES, type RuPack, type RuPhaseId } from "@/lib/ru/home";
-import { RU_BASE, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
+import { RU_BASE, RU_PRODUCTS, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { RuCard, RuCards } from "./RuCards";
 import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
@@ -108,7 +108,19 @@ function SiteRow({ id, load, lead, accent }: { id: string; load: () => Promise<n
   );
 }
 
-/** Акции (баннеры сайта, по нажатию — каталог с акционными товарами) и хиты — под каждой фазой. */
+/** Наборы сайта (Промарин + маски, «… & Корал-Майн» и т. п.) — в порядке сайта; каталог собирает их сам (sync). */
+const KITS = RU_PRODUCTS.filter((p) => p.kit > 0).sort((a, b) => a.kit - b.kit);
+
+function Kits() {
+  if (!KITS.length) return null;
+  return (
+    <Section tone="surface" data-analytics-section="kits">
+      <RuCards products={KITS.slice(0, 12)} listId="kits" label="Наборы" availableFirst title="Наборы" />
+    </Section>
+  );
+}
+
+/** Акции (баннеры сайта, по нажатию — каталог с акционными товарами), хиты и наборы — под каждой фазой. */
 function Tail() {
   return (
     <>
@@ -116,6 +128,7 @@ function Tail() {
         <RuPromo title="Акции" />
       </Section>
       <SiteRow id="hits" load={loadRuHits} lead="Хиты" accent="продаж" />
+      <Kits />
     </>
   );
 }

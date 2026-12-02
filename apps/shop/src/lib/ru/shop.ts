@@ -25,6 +25,7 @@ type Raw = {
   primary: string;
   beauty: string[];
   set: boolean;
+  kit?: number;
   parts: number[];
   codes: number[];
   /** в индексе нет: лид передаётся странице товара при сборке (ruLead) */
@@ -70,6 +71,8 @@ export type RuProduct = {
   domains: string[];
   beauty: string[];
   set: boolean;
+  /** набор сайта (Промарин + маски и т. п.): место в блоке «Наборы» главной, 0 — не набор сайта */
+  kit: number;
   /** что входит в набор (артикулы) */
   parts: number[];
   lead: string;
@@ -213,6 +216,25 @@ const GALLERY_AFTER_PACKSHOT: Record<string, Img[]> = {
 /** «Корал-Майн Cильвер» (латинская C в названии сайта) → кириллица; лишние пробелы. */
 const fixName = (s: string) => s.replace(/C(?=[а-яё])/g, "С").replace(/\s+/g, " ").trim();
 
+/**
+ * Название набора сайта — короче, чтобы в карточке было видно, чем наборы отличаются: «Набор Промарин Трипептиды
+ * коллагена (курс на 1 месяц) & маски для лица биоцеллюлозные Hydro Boost (5 саше)» → «Трипептиды коллагена + маски
+ * Hydro Boost». Что это набор — пишет тег карточки.
+ */
+const kitName = (s: string) => {
+  const masks = s.match(/^Набор масок для лица:\s*(.+)$/i);
+  if (masks) return `Маски для лица: ${masks[1].split(/\s*\+\s*/).join(", ")}`;
+  const short = s
+    .replace(/^Набор\s+/i, "")
+    .replace(/^Промарин\s+/i, "")
+    .replace(/\s*\((курс на 1 месяц|5 саше)\)/gi, "")
+    .replace(/маски для лица биоцеллюлозные/i, "маски")
+    .replace(/HydroBoost/g, "Hydro Boost")
+    .replace(/\s*&\s*/g, " + ")
+    .trim();
+  return short.charAt(0).toUpperCase() + short.slice(1);
+};
+
 /** Подписи фасовок сайта — понятнее («25 мл (5 саше*3)» → «3 коробки по 5 саше»). */
 const PACK_LABEL: Record<string, string> = {
   "3x10 саше": "3 упаковки по 10 саше",
@@ -232,7 +254,7 @@ function tagOf(r: Raw): string {
 
 function fromRaw(r: Raw): RuProduct {
   const own = OWN_COPY[r.code] ?? {};
-  const name = own.name ?? fixName(r.name);
+  const name = own.name ?? (r.kit ? kitName(fixName(r.name)) : fixName(r.name));
   // наши пэкшоты: первый — квадрат на сером, второй — сцена (как на главной магазина); иначе фото сайта
   const mine = r.own.map((src, i) => (i === 0 && FIRST_SHOT[r.slug] ? FIRST_SHOT[r.slug] : i === 1 && SQUARE_SHOT[r.slug] ? SQUARE_SHOT[r.slug] : src));
   // первым всегда пэкшот на сером: свой или карточка каталога сайта, за ним сцена
@@ -252,6 +274,7 @@ function fromRaw(r: Raw): RuProduct {
     domains: r.domains,
     beauty: r.beauty,
     set: r.set,
+    kit: r.kit ?? 0,
     parts: r.parts,
     lead: r.lead ?? "",
     feat: r.feat ?? [],

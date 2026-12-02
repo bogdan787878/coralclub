@@ -98,7 +98,12 @@ export function RuSearch() {
       const l = prices.get(p.code);
       return !l || (l.available && l.club !== null);
     };
-    return [...list.filter(sold), ...list.filter((p) => !sold(p))];
+    // в наличии — выше; среди них сначала отдельные товары, наборы — после (в остальном порядок поиска)
+    const rank = (p: RuProduct) => (sold(p) ? 0 : 2) + (p.set ? 1 : 0);
+    return list
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+      .map((x) => x.p);
   }, [result, prices]);
 
   // запрос — `search` и `view_search_results` (или `search_no_results`), когда человек перестал печатать

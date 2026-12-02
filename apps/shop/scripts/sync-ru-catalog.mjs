@@ -112,8 +112,22 @@ try {
   console.warn(`! главная сайта не ответила (${e.message}) — каталог без новых акционных товаров`);
 }
 
+// ── наборы сайта (поиск API по «Набор»): Промарин + маски, Коло-Вада + Корал-Майн и т. п. Их нет в каноне — в каталог
+//    сами, в порядке сайта (блок «Наборы» на главной). Нет в продаже — не берём: появятся при следующей синхронизации.
+const kits = new Map(); // артикул → слаг страницы сайта (без хвоста «-<артикул>»)
+try {
+  const found = await json(`${API}/catalog/search?q=${encodeURIComponent("Набор")}`, { headers: auth });
+  for (const it of found.data ?? []) {
+    const code = Number(it.code);
+    if (code > 0 && it.isAvailable !== false) kits.set(code, String(it.slug ?? "").replace(new RegExp(`-${code}$`), ""));
+  }
+  console.log(`наборы сайта (поиск «Набор»): ${kits.size} в продаже`);
+} catch (e) {
+  console.warn(`! поиск наборов не ответил (${e.message}) — каталог без новых наборов`);
+}
+
 // все фасовки канона: у товара главная та, что продаётся (маска — коробка 5 саше, а не одно саше)
-const codes = [...new Set([...canon.products.flatMap((p) => [p.code, ...(p.codes ?? [])].map(Number)), ...EXTRA, ...fromSite.keys()])];
+const codes = [...new Set([...canon.products.flatMap((p) => [p.code, ...(p.codes ?? [])].map(Number)), ...EXTRA, ...fromSite.keys(), ...kits.keys()])];
 const listed = new Map();
 for (let i = 0; i < codes.length; i += 40) {
   const part = codes.slice(i, i + 40);
@@ -132,7 +146,7 @@ for (const c of canon.products) {
 }
 // артикулы не из канона (EXTRA и новые с главной сайта): отдельным товаром, если это не фасовка товара канона
 const inCanon = (x) => [...entries.entries()].some(([main, c]) => main === x || (c?.codes ?? []).map(Number).includes(x)) || byCode.has(x);
-for (const x of [...EXTRA, ...fromSite.keys()]) if (listed.has(x) && !inCanon(x) && !entries.has(x)) entries.set(x, null);
+for (const x of [...EXTRA, ...fromSite.keys(), ...kits.keys()]) if (listed.has(x) && !inCanon(x) && !entries.has(x)) entries.set(x, null);
 
 const detail = new Map();
 const queue = [...entries.keys()];
@@ -156,19 +170,36 @@ const slugOf = (code, c) => {
   if (own && !NO_OWN.has(code)) return own;
   const site = c?.site ? path.basename(new URL(c.site).pathname, ".html") : "";
   // новый товар с главной сайта — слаг его страницы на сайте («parashield-k»)
-  return site || fromSite.get(code) || `p-${code}`;
+  return site || fromSite.get(code) || kits.get(code) || `p-${code}`;
 };
 
 const clean = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
 const used = new Set();
 const products = [];
 const MERCH = /одежд|аксессуар|сувенир|мерч|канцел|брендированн|юбилейн/i;
+// состав набора — ссылки на товары в описании (components: «[Promarine Collagen Tripeptides](…/shop/<слаг>.html)»)
+const codeBySite = new Map();
+for (const [main, c] of entries) {
+  if (c?.site) codeBySite.set(path.basename(new URL(c.site).pathname, ".html"), main);
+  // и страница товара на сайте по API («promarine-collagen-tripeptides-2270» → без хвоста артикула)
+  const site = String(detail.get(main)?.slug ?? "").replace(new RegExp(`-${main}$`), "");
+  if (site && !codeBySite.has(site)) codeBySite.set(site, main);
+}
+const kitOrder = [...kits.keys()];
+const kitParts = (d) =>
+  [...new Set([...String(d.components ?? "").matchAll(/\/shop\/([^/)\s?#]+)\.html/g)].map((m) => codeBySite.get(m[1])).filter(Boolean))];
 for (const [code, c0] of entries) {
   const item = listed.get(code);
   const c = c0 ?? byCode.get(code);
   const d = detail.get(code) ?? {};
   // новые с главной сайта — только товары здоровья: мерч из блока «Акции» (одежда, аксессуары) магазину не нужен
-  if (!c && fromSite.has(code) && MERCH.test(String(d.breadCrumbs ?? ""))) continue;
+  if (!c && (fromSite.has(code) || kits.has(code)) && MERCH.test(String(d.breadCrumbs ?? ""))) continue;
+  // набор сайта — товар из нескольких (в описании ссылки на товары), «… & Корал-Майн», «Пэк» или из «Комплексных
+  // решений»; остальное, что нашлось по слову «набор» (косметичка, «Набор трав» в капсулах, комплекты Коло-Вада), — нет
+  const found = !c && kits.has(code) && !EXTRA.includes(code);
+  const isKit = found && (kitParts(d).length > 0 || /&|\+|пэк/i.test(String(item.name)) || /комплексн/i.test(String(d.breadCrumbs ?? "")));
+  if (found && !isKit && !fromSite.has(code)) continue;
+  const kit = isKit ? kitOrder.indexOf(code) + 1 : 0;
   let slug = slugOf(code, c);
   if (used.has(slug)) slug = `${slug}-${code}`;
   used.add(slug);
@@ -186,8 +217,10 @@ for (const [code, c0] of entries) {
     domains: c?.dom ?? [],
     primary: c?.prim ?? "",
     beauty: c?.beauty ?? [],
-    set: Boolean(c?.set),
-    parts: (c?.parts ?? []).map((id) => Number(canonById.get(id)?.code)).filter(Boolean),
+    set: Boolean(c?.set) || kit > 0,
+    // набор сайта: место в блоке «Наборы» (по порядку сайта), 0 — не набор сайта
+    ...(kit ? { kit } : {}),
+    parts: kit ? kitParts(d) : (c?.parts ?? []).map((id) => Number(canonById.get(id)?.code)).filter(Boolean),
     codes: [...new Set(variants)],
     lead: clean(c?.lead),
     // теги страницы товара («Без сои», «Халяль») и форма выпуска («Капсулы») — из канона
