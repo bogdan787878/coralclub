@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   AddressSearch,
@@ -59,6 +59,20 @@ function CheckoutSkeleton() {
   );
 }
 
+/** Телефон и планшет (до 1024 px): способы оплаты — каруселью вбок. */
+const PHONE_MQ = "(max-width: 1023px)";
+function usePhone(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia(PHONE_MQ);
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(PHONE_MQ).matches,
+    () => false,
+  );
+}
+
 export function LkCheckout({
   base = "/lk",
   doneLink = { href: "/lk/", label: "В личный кабинет" },
@@ -84,6 +98,7 @@ export function LkCheckout({
   const c = useMemberCheckout(base, shopCity, consentByButton, onStep);
   // VPN у покупателя из России — предупреждение вверху оформления (lib/ru/vpn)
   const vpn = useVpnSuspected();
+  const phone = usePhone();
   // наличные курьеру — банка нет: «Оформить заказ», а не «Перейти к оплате»
   const payName = c.payment.payments.find((m) => m.ID === c.payment.paymentId)?.NAME ?? "";
   const payLabel = CASHLIKE.test(payName) ? "Оформить заказ" : "Перейти к оплате";
@@ -497,8 +512,9 @@ export function LkCheckout({
               ) : p.payments.length === 1 ? (
                 <OptionInfo title={p.payments[0].NAME} />
               ) : (
-                // способы оплаты — друг под другом в одном блоке: логотип, название, радиокнопка справа
-                <OptionCards label="Способ оплаты" layout="group">
+                // способы оплаты: на телефоне — карточки каруселью вбок (как доставка), на вебе — друг под другом в одном
+                // блоке: логотип, название, радиокнопка справа
+                <OptionCards label="Способ оплаты" layout={phone ? "row" : "group"}>
                   {p.payments.map((m) => (
                     <OptionCard
                       key={m.ID}
