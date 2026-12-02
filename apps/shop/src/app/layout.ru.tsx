@@ -3,6 +3,8 @@ import RuLayout from "./ru/layout";
 import "./globals.css";
 import { FontFaces } from "@/components/app/FontFaces";
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 // Корневой layout отдельной сборки магазина России (DEPLOY_TARGET=ru): в сборке только страницы *.ru.tsx —
 // главная, товар, корзина, вход и оформление — в корне сайта. Сами страницы те же, что /ru в общем сайте.
 export const metadata: Metadata = {
@@ -19,12 +21,24 @@ export const metadata: Metadata = {
     images: [{ url: "/og/coralclub-share.jpg", width: 1200, height: 1500, alt: "Coral Club — понять себя, выбрать свой путь" }],
   },
   twitter: { card: "summary_large_image", images: ["/og/coralclub-share.jpg"] },
+  // PWA: «На экран Домой» — манифест (public/manifest.webmanifest), иконки (public/pwa, scripts/pwa/make-icons.py),
+  // на iPhone — свой заголовок и иконка. Фавиконка — app/favicon.ico (оттуда же)
+  applicationName: "Coral Club",
+  manifest: `${BASE}/manifest.webmanifest`,
+  icons: {
+    icon: [{ url: `${BASE}/pwa/icon-192.png`, type: "image/png", sizes: "192x192" }],
+    apple: [{ url: `${BASE}/pwa/apple-touch-icon.png`, sizes: "180x180" }],
+  },
+  appleWebApp: { capable: true, title: "Coral Club", statusBarStyle: "default" },
+  other: { "apple-mobile-web-app-capable": "yes" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // по умолчанию белая; на телефоне с тёмной шапкой RuShell перекрашивает её в цвет шапки
+  themeColor: "#ffffff",
 };
 
 /**
