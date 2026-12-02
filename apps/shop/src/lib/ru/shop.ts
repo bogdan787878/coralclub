@@ -172,6 +172,44 @@ const GALLERY: Record<string, Img[]> = {
   ]),
 };
 
+/**
+ * Свои кадры галереи без своего пэкшота: первым — пэкшот товара (наш или сайта), за ним эти (файлы <слаг>-2…5:
+ * объём и интерьер, claims, применение, состав).
+ */
+const m = (slug: string, alts: string[]) => alts.map((alt, i) => ({ src: `/images/products/ru/pdp/${slug}-${i + 2}.webp`, alt }));
+const GALLERY_AFTER_PACKSHOT: Record<string, Img[]> = {
+  "advanced-collagen-biocellulose-facial-mask": m("advanced-collagen-biocellulose-facial-mask", [
+    "Advanced Collagen: коробка и пять саше",
+    "Advanced Collagen: биоцеллюлоза повторяет контуры лица, трипептиды коллагена, морские минералы",
+    "Как применять маску Advanced Collagen: 15–20 минут, 2–3 раза в неделю",
+    "Состав биоцеллюлозной маски Advanced Collagen",
+  ]),
+  "hydro-boost-biocellulose-facial-mask": m("hydro-boost-biocellulose-facial-mask", [
+    "Hydro Boost: коробка и пять саше",
+    "Hydro Boost: 3D-гиалуроновая кислота удерживает влагу, морская вода и экстракты водорослей",
+    "Как применять маску Hydro Boost: 15–20 минут, 2–3 раза в неделю",
+    "Состав биоцеллюлозной маски Hydro Boost",
+  ]),
+  "skin-harmony-biocellulose-facial-mask": m("skin-harmony-biocellulose-facial-mask", [
+    "Skin Harmony: коробка и пять саше",
+    "Skin Harmony: успокаивает кожу, метабиотики, церамиды укрепляют барьер",
+    "Как применять маску Skin Harmony: 15–20 минут, 2–3 раза в неделю",
+    "Состав биоцеллюлозной маски Skin Harmony",
+  ]),
+  "promarine-collagen": m("promarine-collagen", [
+    "Промарин Пептиды Коллагена: коробка и десять флаконов",
+    "Промарин: морской коллаген I и III типов, витамины C, B6 и биотин",
+    "Как принимать Промарин: 1 флакон в день во время еды, упаковки хватит на 10 дней",
+    "Состав Промарин Пептиды Коллагена на 1 флакон",
+  ]),
+  "promarine-collagen-tripeptides-pack": m("promarine-collagen-tripeptides-pack", [
+    "Промарин Трипептиды Коллагена: коробка и десять флаконов",
+    "Промарин: рыбный коллаген с трипептидами, витамин C, экстракты гибискуса и белой смородины",
+    "Как принимать Промарин Трипептиды: 1 флакон в день во время еды, курс 10–30 дней",
+    "Состав Промарин Трипептиды Коллагена на 1 флакон",
+  ]),
+};
+
 /** «Корал-Майн Cильвер» (латинская C в названии сайта) → кириллица; лишние пробелы. */
 const fixName = (s: string) => s.replace(/C(?=[а-яё])/g, "С").replace(/\s+/g, " ").trim();
 
@@ -222,7 +260,7 @@ function fromRaw(r: Raw): RuProduct {
     images,
     // превью и запасной кадр сайта (полные фото — на странице товара из API)
     pictures: r.preview ? [r.preview, ...r.pictures.filter((x) => x !== r.preview)] : r.pictures,
-    gallery: GALLERY[r.slug],
+    gallery: GALLERY[r.slug] ?? (GALLERY_AFTER_PACKSHOT[r.slug] && images[0] ? [images[0], ...GALLERY_AFTER_PACKSHOT[r.slug]] : undefined),
     variants,
   };
 }
