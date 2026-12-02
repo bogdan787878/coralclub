@@ -34,6 +34,8 @@ export type HeroProps = {
   wide?: boolean;
   /** wide: how the photo is framed (object-position), e.g. "50% 70%" */
   widePosition?: string;
+  /** Phone: blur of the top bands, strongest first (default 20/14/8/3 px) — softer on a short hero. */
+  topBlur?: number[];
 };
 
 /**
@@ -51,6 +53,7 @@ export function Hero({
   align = "top",
   wide = false,
   widePosition,
+  topBlur = [20, 14, 8, 3],
 }: HeroProps) {
   return (
     <section
@@ -75,7 +78,7 @@ export function Hero({
           `backdrop-filter` declaration down to just `-webkit-` and drops
           the unprefixed one, which some browsers need instead. */}
       <div className={styles.topBlur} aria-hidden="true">
-        {[20, 14, 8, 3].map((blur, i) => (
+        {topBlur.map((blur, i) => (
           <span
             key={i}
             className={styles.topBlurLayer}

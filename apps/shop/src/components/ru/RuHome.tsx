@@ -254,6 +254,8 @@ export function RuHome() {
           // веб: фото на весь блок, текст поверх
           wide: true,
           widePosition: p.hero.widePosition,
+          // телефон: обложка-карточка невысокая — размытие под заголовком вдвое мягче, предметы на фото не «мылятся»
+          topBlur: [10, 7, 4, 1.5],
           cta: { label: p.hero.cta, onClick: toPhase },
         }))}
       />
@@ -280,7 +282,7 @@ export function RuHome() {
       </div>
 
       {/* акции — сразу под обложкой и переключателем, без заголовка (баннеры сайта; по нажатию — каталог акции) */}
-      <Section tone="surface" data-analytics-section="promo">
+      <Section tone="surface" className={styles.promoTop} data-analytics-section="promo">
         <RuPromo />
       </Section>
 
