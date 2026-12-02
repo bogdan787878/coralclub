@@ -147,6 +147,7 @@ const FIRST_SHOT: Record<string, string> = {
 const OWN_COPY: Record<number, { form?: string; tag?: string; name?: string }> = {
   80720: { form: "набор на 30 дней", tag: "Набор на 30 дней" },
   2200: { form: "3×10 саше", tag: "Минерализация", name: "Корал-Майн Сильвер" },
+  2220: { form: "3×10 саше", tag: "Минерализация" },
   2141: { form: "20 шипучих таблеток", tag: "Калий и магний" },
   225115: { form: "15 стиков", tag: "Магний" },
   91800: { form: "60 капсул", tag: "Антиоксидант" },

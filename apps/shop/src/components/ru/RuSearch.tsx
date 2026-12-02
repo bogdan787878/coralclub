@@ -98,13 +98,18 @@ export function RuSearch() {
       const l = prices.get(p.code);
       return !l || (l.available && l.club !== null);
     };
-    // в наличии — выше; среди них сначала отдельные товары, наборы — после (в остальном порядок поиска)
-    const rank = (p: RuProduct) => (sold(p) ? 0 : 2) + (p.set ? 1 : 0);
+    // запрос целиком в названии («корал майн», «коралмайн» → Корал-Майн, Корал-Майн Сильвер) — выше всего, даже если
+    // товара нет в наличии: иначе точное совпадение уходит под непохожие наборы. Дальше: отдельные товары — до
+    // наборов, в наличии — до отсутствующих (в остальном порядок поиска)
+    const compact = (t: string) => t.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9]+/g, "");
+    const words = q.toLowerCase().replace(/ё/g, "е").split(/[^a-zа-я0-9]+/).filter((w) => w.length >= 2);
+    const named = (p: RuProduct) => words.length > 0 && words.every((w) => compact(p.name).includes(w));
+    const rank = (p: RuProduct) => (named(p) ? 0 : 4) + (p.set ? 2 : 0) + (sold(p) ? 0 : 1);
     return list
       .map((p, i) => ({ p, i }))
       .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
       .map((x) => x.p);
-  }, [result, prices]);
+  }, [result, prices, q]);
 
   // запрос — `search` и `view_search_results` (или `search_no_results`), когда человек перестал печатать
   const term = q.trim();
