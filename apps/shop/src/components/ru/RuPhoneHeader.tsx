@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { cc4 } from "@coral/api";
+import { tz } from "@/lib/lk/cabinet/format";
 import { Icon } from "@/components/ui";
 import { RU_BASE } from "@/lib/ru/shop";
 import { useRuCity } from "@/lib/ru/city";
@@ -13,13 +14,13 @@ import { pointsWord } from "./RuPoints";
 import styles from "./RuPhoneHeader.module.css";
 
 const fmt = (n: number) => n.toLocaleString("ru-RU", { maximumFractionDigits: 1 });
-const CACHE = "ru_lo_points";
+const CACHE = "ru_transfer_points";
 const TTL = 5 * 60_000;
 
 /**
- * Баллы участника из кабинета — личный объём (ЛО) текущего месяца: `volumePersonal` из GET /account/dashboard
- * (то же, что в кабинете, плитка рангов). Запоминаем во вкладке на 5 минут: шапка живёт между переходами, а при
- * перезагрузке страницы не дёргаем кабинет заново.
+ * Баллы участника из кабинета — трансферный счёт: баллы текущего (последнего) месяца, `balanceMonth` из
+ * GET /personal-new/transfer/month (то же, что «Трансферный счёт» в кабинете, useCabinet). Запоминаем во вкладке
+ * на 5 минут: шапка живёт между переходами, а при перезагрузке страницы не дёргаем кабинет заново.
  */
 function useMemberPoints(member: boolean | null): number | null {
   const [points, setPoints] = useState<number | null>(null);
@@ -36,10 +37,13 @@ function useMemberPoints(member: boolean | null): number | null {
       /* нет хранилища — спросим кабинет */
     }
     let alive = true;
-    cc4<{ data?: { volumePersonal?: unknown } }>("/account/dashboard")
+    cc4<{ data?: { item?: { month: string | number; balanceMonth?: number | string }[] } }>(`/personal-new/transfer/month?timeZone=${encodeURIComponent(tz())}`)
       .then((r) => {
-        const v = Number(String(r?.json?.data?.volumePersonal ?? "").replace(/\s/g, "").replace(",", "."));
-        if (!alive || !r?.ok || !Number.isFinite(v)) return;
+        if (!alive || !r?.ok) return;
+        // последний месяц — первым (как в кабинете); месяцев нет — 0
+        const last = [...(r.json?.data?.item ?? [])].sort((a, b) => (String(a.month) < String(b.month) ? 1 : -1))[0];
+        const v = Number(String(last?.balanceMonth ?? 0).replace(/\s/g, "").replace(",", "."));
+        if (!Number.isFinite(v)) return;
         setPoints(v);
         try {
           sessionStorage.setItem(CACHE, JSON.stringify({ v, at: Date.now() }));
@@ -117,7 +121,7 @@ export function RuPhoneHeader({ member, searching = false, onCloseSearch }: { me
           </span>
         </button>
         {member && points !== null && (
-          <span className={styles.points} aria-label={`${fmt(points)} ${pointsWord(points)} в этом месяце`} title={`Личный объём в этом месяце: ${fmt(points)} ${pointsWord(points)}`}>
+          <span className={styles.points} aria-label={`Трансферный счёт: ${fmt(points)} ${pointsWord(points)}`} title={`Трансферный счёт: ${fmt(points)} ${pointsWord(points)}`}>
             <span className={styles.gem}>
               <Icon name="gem" size={12} />
             </span>
