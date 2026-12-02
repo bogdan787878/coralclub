@@ -608,10 +608,9 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     let cancelled = false;
     api<{ result?: DeliveryGroup[]; error?: string }>("/delivery", { COUNTRY: country, CITY: city, AREA: area }).then((d) => {
       if (cancelled) return;
-      // the shop says which payments each service allows: only cash (pay the courier) is not offered here
-      const hasOnline = (i: DeliveryGroup["ITEMS"][number]) => !Array.isArray(i.PAYSYSTEMS) || i.PAYSYSTEMS.length === 0 || onlineOnly(i.PAYSYSTEMS).length > 0;
+      // все службы, что дал магазин, — и те, где оплата только наличными курьеру (как на сайте магазина)
       const list = (Array.isArray(d.result) ? d.result : [])
-        .map((g) => ({ ...g, ITEMS: (Array.isArray(g.ITEMS) ? g.ITEMS : []).filter(hasOnline) }))
+        .map((g) => ({ ...g, ITEMS: Array.isArray(g.ITEMS) ? g.ITEMS : [] }))
         .filter((g) => g.ITEMS.length);
       setGroups(list);
       setDeliveryFor(deliveryKey);
@@ -626,13 +625,15 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     };
   }, [ready, place, country, city, region, area, needsRegion, deliveryKey]);
 
-  /* ---- 3 ─ payments of the chosen delivery (online only) ---- */
+  /* ---- 3 ─ payments of the chosen delivery: all the shop offers, cash to the courier included ---- */
   useEffect(() => {
     if (ready !== "ok" || !deliveryId || !place) return;
     let cancelled = false;
     api<{ result?: PayMethod[] }>("/payments", { deliveryId, COUNTRY: country, CITY: city, AREA: area }).then((p) => {
       if (cancelled) return;
-      setPayments(onlineOnly(Array.isArray(p.result) ? p.result : []));
+      // онлайн — первыми, наличные курьеру — после (раньше наличные убирались: «только онлайн»)
+      const all = Array.isArray(p.result) ? p.result : [];
+      setPayments([...onlineOnly(all), ...all.filter((m) => CASHLIKE.test(m.NAME))]);
       setPaymentsFor(paymentsKey);
     });
     return () => {

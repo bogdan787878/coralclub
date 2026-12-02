@@ -21,6 +21,7 @@ import styles from "@/components/checkout/CheckoutPage.module.css";
 import extra from "@/components/checkout/CheckoutExtras.module.css";
 import own from "./LkCheckout.module.css";
 import { useVpnSuspected } from "@/lib/ru/vpn";
+import { CASHLIKE } from "@/lib/shopApi";
 
 const Chevron = () => (
   <Icon name="down" size={16} />
@@ -83,6 +84,9 @@ export function LkCheckout({
   const c = useMemberCheckout(base, shopCity, consentByButton, onStep);
   // VPN у покупателя из России — предупреждение вверху оформления (lib/ru/vpn)
   const vpn = useVpnSuspected();
+  // наличные курьеру — банка нет: «Оформить заказ», а не «Перейти к оплате»
+  const payName = c.payment.payments.find((m) => m.ID === c.payment.paymentId)?.NAME ?? "";
+  const payLabel = CASHLIKE.test(payName) ? "Оформить заказ" : "Перейти к оплате";
   // заказ создан — экран «Переходим к оплате» (или результат) короткий: показываем его с начала страницы, а не там,
   // где была кнопка оплаты внизу формы
   const orderId = c.order?.id ?? "";
@@ -620,11 +624,11 @@ export function LkCheckout({
             )}
 
             <button type="button" className={styles.pay} disabled={c.sending || c.ready !== "ok" || c.totalsLoading || !c.canOrder} onClick={() => void c.submit()}>
-              {c.sending ? "Оформляем заказ…" : "Перейти к оплате"}
+              {c.sending ? "Оформляем заказ…" : payLabel}
             </button>
             {consentByButton && (
               <p className={styles.consentNote}>
-                Нажимая «Перейти к оплате», вы принимаете{" "}
+                Нажимая «{payLabel}», вы принимаете{" "}
                 <a href="https://coralclub.ru/faq/terms/" target="_blank" rel="noopener noreferrer">
                   условия оферты
                 </a>{" "}
