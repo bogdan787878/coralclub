@@ -1,0 +1,27 @@
+{
+ "source": "https://coralclub.ru",
+ "advertiser": "ООО \"Эковита\"",
+ "inn": "90898273912",
+ "banners": {
+  "/shop/parashield-k.html": {
+   "advertiser": "ООО \"Эковита\"",
+   "inn": "90898273912",
+   "erid": "2VtzqxNqgQ4"
+  },
+  "/landings/liumi-challenge/": {
+   "advertiser": "ООО \"Эковита\"",
+   "inn": "90898273912",
+   "erid": "2Vtzqwm7bS4"
+  },
+  "/shop/lipostick-fit.html": {
+   "advertiser": "ООО \"Эковита\"",
+   "inn": "90898273912",
+   "erid": "2Vtzqxi9XRF"
+  },
+  "/shop/super-flora.html": {
+   "advertiser": "ООО \"Эковита\"",
+   "inn": "90898273912",
+   "erid": "2VtzqxXybme"
+  }
+ }
+}

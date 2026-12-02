@@ -120,13 +120,10 @@ function Kits() {
   );
 }
 
-/** Акции (баннеры сайта, по нажатию — каталог с акционными товарами), хиты и наборы — под каждой фазой. */
+/** Хиты и наборы — под каждой фазой. */
 function Tail() {
   return (
     <>
-      <Section tone="surface" data-analytics-section="promo">
-        <RuPromo title="Акции" />
-      </Section>
       <SiteRow id="hits" load={loadRuHits} lead="Хиты" accent="продаж" />
       <Kits />
     </>
@@ -281,6 +278,11 @@ export function RuHome() {
           </Link>
         </div>
       </div>
+
+      {/* акции — сразу под обложкой и переключателем, без заголовка (баннеры сайта; по нажатию — каталог акции) */}
+      <Section tone="surface" data-analytics-section="promo">
+        <RuPromo />
+      </Section>
 
       <div id="phases" className={styles.phase}>
         <Section tone="surface" className={phasesCss.section}>

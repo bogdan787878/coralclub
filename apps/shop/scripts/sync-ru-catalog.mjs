@@ -270,3 +270,5 @@ await import("./ru-catalog-index.mjs");
 console.log(`индекс поиска → ${path.relative(ROOT, SEARCH_OUT)}`);
 const missing = canon.products.filter((c) => ![c.code, ...(c.codes ?? [])].some((x) => listed.has(Number(x))));
 if (missing.length) console.log(`нет на витрине России: ${missing.map((c) => `${c.code} ${c.name}`).join("; ")}`);
+// маркировка рекламы акций главной (рекламодатель, ИНН, erid) — с coralclub.ru; не ответило — остаётся прежняя
+await import("./sync-ru-ads.mjs");
