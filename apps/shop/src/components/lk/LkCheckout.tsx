@@ -525,7 +525,7 @@ export function LkCheckout({
               ) : (
                 // способы оплаты: на телефоне — карточки каруселью вбок (как доставка), на вебе — друг под другом в одном
                 // блоке: логотип, название, радиокнопка справа
-                <OptionCards label="Способ оплаты" layout={phone ? "row" : "group"} compact>
+                <OptionCards label="Способ оплаты" layout={phone ? "row" : "group"} tiles>
                   {p.payments.map((m) => (
                     <OptionCard
                       key={m.ID}

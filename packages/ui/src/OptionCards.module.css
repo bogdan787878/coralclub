@@ -348,7 +348,6 @@
   border-radius: 14px;
 }
 .compact .title {
-  padding-right: 28px;
   font-size: 0.9375rem;
   line-height: 1.25rem;
 }
@@ -373,11 +372,47 @@
   font-size: 0.9375rem;
   line-height: 1.25rem;
 }
-.compact .check {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 22px;
-  height: 22px;
-  margin: 0;
+/* без галочки: выбранную видно по обводке (двойной — рамка и кольцо вокруг) */
+.compact .check,
+.tiles .check {
+  display: none;
+}
+.compact .on,
+.tiles .on {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 2px var(--color-surface, #fff), 0 0 0 3.5px var(--color-text);
+}
+.compact,
+.tiles {
+  padding: 4px 4px 6px;
+  margin: -4px;
+}
+
+/* ── tiles (row): способы оплаты плитками — логотип по центру, подпись мелко под ним ── */
+.tiles .card {
+  flex: 0 0 auto;
+  width: 140px;
+  min-width: 0;
+  min-height: 88px;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 10px;
+  border-radius: 14px;
+  text-align: center;
+}
+.tiles .title {
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  font-weight: var(--font-weight-medium);
+}
+.tiles .icon {
+  width: 96px;
+  height: 28px;
+}
+.tiles .foot {
+  display: none;
 }
