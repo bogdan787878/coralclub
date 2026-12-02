@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import type { DomainContent } from "@/lib/products";
 import { asset } from "@/lib/asset";
@@ -30,8 +31,20 @@ export function DomainCarousel({
   onChange,
   label = "Personalisation domains",
 }: DomainCarouselProps) {
+  // выбранный домен — в видимой части ряда (открыли ссылку на «Сердце и сосуды» — ряд прокручен к нему); только по
+  // горизонтали, страницу не двигаем
+  const track = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = track.current;
+    const btn = el?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (!el || !btn) return;
+    const left = btn.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
+    if (left >= el.scrollLeft && left + btn.offsetWidth <= el.scrollLeft + el.clientWidth) return;
+    el.scrollTo({ left: Math.max(0, left - (el.clientWidth - btn.offsetWidth) / 2) });
+  }, [value]);
   return (
     <div
+      ref={track}
       className={styles.track}
       role="tablist"
       aria-label={label}

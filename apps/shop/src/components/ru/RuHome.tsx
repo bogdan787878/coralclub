@@ -133,8 +133,7 @@ function Tail() {
   );
 }
 
-function Balance() {
-  const [id, setId] = useState(BALANCE_DOMAINS[0]?.id ?? "");
+function Balance({ id, setId }: { id: string; setId: (id: string) => void }) {
   const domain = BALANCE_DOMAINS.find((d) => d.id === id) ?? BALANCE_DOMAINS[0];
   if (!domain) return null;
   return (
@@ -171,7 +170,35 @@ function Balance() {
  */
 export function RuHome() {
   const [phase, setPhase] = useState<RuPhaseId>("hydration");
+  const [domainId, setDomainId] = useState(BALANCE_DOMAINS[0]?.id ?? "");
   const ids = RU_PHASES.map((p) => p.id);
+
+  // фаза и домен — в адресе (?phase=balance&domain=heart-vessels): ссылку можно скопировать и открыть там же
+  const urlRead = useRef(false);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const d = BALANCE_DOMAINS.find((x) => x.id === q.get("domain"));
+    const ph = q.get("phase");
+    const next: RuPhaseId | null = d ? "balance" : ids.includes(ph as RuPhaseId) ? (ph as RuPhaseId) : null;
+    urlRead.current = true;
+    if (!next) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- состояние из адреса: статическая страница узнаёт его только в браузере */
+    setPhase(next);
+    if (d) setDomainId(d.id);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // открыли ссылку на фазу — сразу к ней, мимо обложки
+    requestAnimationFrame(() => document.getElementById("phases")?.scrollIntoView({ block: "start" }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- только при открытии страницы
+  }, []);
+  useEffect(() => {
+    if (!urlRead.current) return;
+    const url = new URL(window.location.href);
+    if (phase === "hydration") url.searchParams.delete("phase");
+    else url.searchParams.set("phase", phase);
+    if (phase === "balance" && domainId) url.searchParams.set("domain", domainId);
+    else url.searchParams.delete("domain");
+    if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+  }, [phase, domainId]);
   const index = ids.indexOf(phase);
   // в какую сторону въезжает новая фаза — как у HomeView
   const [prev, setPrev] = useState(phase);
@@ -260,7 +287,7 @@ export function RuHome() {
           <div key={phase} className={`${phasesCss.inner} ${phasesCss.phaseSlide}`} style={{ ["--slide-dir" as string]: dir }}>
             {phase === "hydration" && <Pack pack={HYDRATION_PACK} tightTop />}
             {phase === "detox" && DETOX_PACKS.map((pack, i) => <Pack key={pack.code} pack={pack} tightTop={i === 0} />)}
-            {phase === "balance" && <Balance />}
+            {phase === "balance" && <Balance id={domainId} setId={setDomainId} />}
           </div>
         </Section>
       </div>
