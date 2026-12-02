@@ -11,13 +11,17 @@ export function OptionCards({
   label,
   children,
   layout = "row",
+  compact = false,
 }: {
   label: string;
   children: ReactNode;
   layout?: "row" | "list" | "group";
+  /** row: компактные карточки — название мельче, под ним срок, ниже цена, галочка в правом верхнем углу */
+  compact?: boolean;
 }) {
+  const base = layout === "list" ? styles.list : layout === "group" ? styles.group : styles.row;
   return (
-    <div className={layout === "list" ? styles.list : layout === "group" ? styles.group : styles.row} role="radiogroup" aria-label={label}>
+    <div className={`${base} ${compact && layout === "row" ? styles.compact : ""}`} role="radiogroup" aria-label={label}>
       {children}
     </div>
   );

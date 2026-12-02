@@ -59,6 +59,17 @@ function CheckoutSkeleton() {
   );
 }
 
+/** Срок доставки магазина («1-2», «3») → «1–2 дня», «3 дня»; другой текст — как есть. */
+function transitText(t: string): string {
+  const m = String(t).trim().match(/^(\d+)\s*[-–]\s*(\d+)$|^(\d+)$/);
+  if (!m) return t;
+  const last = Number(m[2] ?? m[3]);
+  const a = last % 100;
+  const b = last % 10;
+  const word = a > 10 && a < 20 ? "дней" : b === 1 ? "день" : b >= 2 && b <= 4 ? "дня" : "дней";
+  return `${m[3] ?? `${m[1]}–${m[2]}`} ${word}`;
+}
+
 /** Телефон и планшет (до 1024 px): способы оплаты — каруселью вбок. */
 const PHONE_MQ = "(max-width: 1023px)";
 function usePhone(): boolean {
@@ -478,7 +489,7 @@ export function LkCheckout({
                     good={!d.items[0].PRICE}
                   />
                 ) : (
-                  <OptionCards label="Способ доставки">
+                  <OptionCards label="Способ доставки" compact>
                     {d.items.map((it) => (
                       <OptionCard
                         key={it.ID}
@@ -486,7 +497,7 @@ export function LkCheckout({
                         checked={d.deliveryId === it.ID}
                         onChange={() => d.setDeliveryChoice(it.ID)}
                         title={it.NAME}
-                        lines={it.TRANSIT ? <span>{it.TRANSIT}</span> : null}
+                        lines={it.TRANSIT ? <span>{transitText(it.TRANSIT)}</span> : null}
                         price={it.PRICE ? money(it.PRICE) : "Бесплатно"}
                         priceNote={it.FREE_DELIVERY && it.PRICE ? `бесплатно от ${money(it.FREE_DELIVERY)}` : undefined}
                         priceGood={!it.PRICE}
@@ -514,7 +525,7 @@ export function LkCheckout({
               ) : (
                 // способы оплаты: на телефоне — карточки каруселью вбок (как доставка), на вебе — друг под другом в одном
                 // блоке: логотип, название, радиокнопка справа
-                <OptionCards label="Способ оплаты" layout={phone ? "row" : "group"}>
+                <OptionCards label="Способ оплаты" layout={phone ? "row" : "group"} compact>
                   {p.payments.map((m) => (
                     <OptionCard
                       key={m.ID}
