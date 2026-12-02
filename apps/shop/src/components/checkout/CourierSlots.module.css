@@ -16,7 +16,7 @@
 
 .chips {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -25,16 +25,20 @@
   display: none;
 }
 
+/* крупные чипсы (как у маркетплейсов): 40 px высотой, текст 15 px — проще попасть пальцем */
 .chip {
   flex: none;
-  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
   border: 1px solid rgba(0, 65, 68, 0.22);
-  border-radius: var(--radius-sm);
+  border-radius: 12px;
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  line-height: 1.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -43,6 +47,15 @@
   border-color: var(--color-action);
   color: var(--color-action);
   font-weight: var(--font-weight-medium);
+}
+
+/* телефон: ряд — до краёв экрана, последняя видимая чипса обрезана краем (видно, что листается) */
+@media (max-width: 1023px) {
+  .chips {
+    margin-inline: calc(-1 * var(--page-padding-inline, 16px));
+    padding-inline: var(--page-padding-inline, 16px);
+    scroll-padding-inline: var(--page-padding-inline, 16px);
+  }
 }
 
 /* web: days and hours wrap onto the next line — no sideways scroll */
