@@ -342,7 +342,8 @@
   flex: 0 0 auto;
   width: min(44%, 200px);
   min-width: 140px;
-  justify-content: flex-start;
+  /* название и срок сверху, цена — внизу, на одном уровне во всех карточках ряда */
+  justify-content: space-between;
   gap: 6px;
   padding: 12px 14px;
   border-radius: 14px;
@@ -352,9 +353,11 @@
   line-height: 1.25rem;
 }
 .compact .foot {
+  flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  justify-content: space-between;
+  gap: 8px;
 }
 .compact .lines {
   font-size: 0.8125rem;
@@ -372,28 +375,26 @@
   font-size: 0.9375rem;
   line-height: 1.25rem;
 }
-/* без галочки: выбранную видно по обводке (двойной — рамка и кольцо вокруг) */
+/* без галочки: выбранную видно по обводке — одна тёмная рамка 2 px */
 .compact .check,
 .tiles .check {
   display: none;
 }
+.compact .card,
+.tiles .card {
+  border-width: 2px;
+}
 .compact .on,
 .tiles .on {
   border-color: var(--color-text);
-  box-shadow: 0 0 0 2px var(--color-surface, #fff), 0 0 0 3.5px var(--color-text);
-}
-.compact,
-.tiles {
-  padding: 4px 4px 6px;
-  margin: -4px;
 }
 
 /* ── tiles (row): способы оплаты плитками — логотип по центру, подпись мелко под ним ── */
 .tiles .card {
   flex: 0 0 auto;
-  width: 140px;
+  width: 112px;
   min-width: 0;
-  min-height: 88px;
+  min-height: 76px;
   align-items: center;
   justify-content: center;
   gap: 0;
@@ -404,14 +405,14 @@
 .tiles .title {
   flex-direction: column;
   justify-content: center;
-  gap: 6px;
-  font-size: 0.8125rem;
-  line-height: 1.125rem;
+  gap: 4px;
+  font-size: 0.75rem;
+  line-height: 1rem;
   font-weight: var(--font-weight-medium);
 }
 .tiles .icon {
-  width: 96px;
-  height: 28px;
+  width: 80px;
+  height: 24px;
 }
 .tiles .foot {
   display: none;

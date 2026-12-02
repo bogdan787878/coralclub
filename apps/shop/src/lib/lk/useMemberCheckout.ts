@@ -633,7 +633,11 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
       if (cancelled) return;
       // онлайн — первыми, наличные курьеру — после (раньше наличные убирались: «только онлайн»)
       const all = Array.isArray(p.result) ? p.result : [];
-      setPayments([...onlineOnly(all), ...all.filter((m) => CASHLIKE.test(m.NAME))]);
+      const online = onlineOnly(all);
+      // SberPay — вторым (сразу за первым способом магазина, обычно СБП)
+      const sber = online.findIndex((m) => /sber|сбер/i.test(m.NAME));
+      if (sber > 1) online.splice(1, 0, ...online.splice(sber, 1));
+      setPayments([...online, ...all.filter((m) => CASHLIKE.test(m.NAME))]);
       setPaymentsFor(paymentsKey);
     });
     return () => {
