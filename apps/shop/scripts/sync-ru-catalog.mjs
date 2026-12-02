@@ -11,7 +11,8 @@
  *  - наши картинки (content/products/*.json → carouselImages): первые две, где они есть.
  *
  * Цены и наличие сюда не пишутся — их страница берёт из API на лету (по городу покупателя).
- * Запускать вручную, когда меняется ассортимент; результат коммитится.
+ * Новые товары акций и подборок главной сайта (GET /home), которых ещё нет в каноне, добавляются сами (кроме мерча).
+ * Запускается при каждой сборке сайта (scripts/build-ru.mjs; не ответило — остаётся закоммиченный каталог) и вручную.
  */
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import path from "node:path";
@@ -91,8 +92,28 @@ const token = session?.data?.access_token;
 if (!token) throw new Error("API не открыл сессию");
 const auth = { accept: "application/json", authorization: `Bearer ${token}` };
 
+// ── акции и подборки главной сайта (GET /home): товары баннеров (/shop/<слаг>.html?offer=<артикул>) и блоков
+//    «Акции», «Хиты продаж». Новый акционный товар, которого ещё нет в каноне (например, «Парашилд К»), попадает в
+//    каталог сам — без ручного списка: страница акции и карусели показывают его, у него есть страница товара.
+const fromSite = new Map(); // артикул → слаг страницы сайта (если известен)
+try {
+  const home = await json(`${API}/home`, { headers: auth });
+  for (const b of home.data ?? []) {
+    for (const it of b.items ?? []) {
+      if (b.type === "BANNER_CAROUSEL") {
+        const m = String(it.buttonLink ?? "").match(/\/shop\/([^/?#]+)\.html(?:\?([^#]*))?/);
+        const offer = Number(new URLSearchParams(m?.[2] ?? "").get("offer"));
+        if (m && offer) fromSite.set(offer, m[1]);
+      } else if (b.type === "PRODUCTS_CAROUSEL" && Number(it.code) > 0 && !fromSite.has(Number(it.code))) fromSite.set(Number(it.code), "");
+    }
+  }
+  console.log(`с главной сайта (акции, подборки): ${fromSite.size} артикулов`);
+} catch (e) {
+  console.warn(`! главная сайта не ответила (${e.message}) — каталог без новых акционных товаров`);
+}
+
 // все фасовки канона: у товара главная та, что продаётся (маска — коробка 5 саше, а не одно саше)
-const codes = [...new Set([...canon.products.flatMap((p) => [p.code, ...(p.codes ?? [])].map(Number)), ...EXTRA])];
+const codes = [...new Set([...canon.products.flatMap((p) => [p.code, ...(p.codes ?? [])].map(Number)), ...EXTRA, ...fromSite.keys()])];
 const listed = new Map();
 for (let i = 0; i < codes.length; i += 40) {
   const part = codes.slice(i, i + 40);
@@ -109,7 +130,9 @@ for (const c of canon.products) {
   const main = all.find((x) => listed.get(x).isAvailable !== false) ?? all[0];
   entries.set(main, c);
 }
-for (const x of EXTRA) if (listed.has(x) && ![...entries.values()].some((c) => (c?.codes ?? []).map(Number).includes(x))) entries.set(x, null);
+// артикулы не из канона (EXTRA и новые с главной сайта): отдельным товаром, если это не фасовка товара канона
+const inCanon = (x) => [...entries.entries()].some(([main, c]) => main === x || (c?.codes ?? []).map(Number).includes(x)) || byCode.has(x);
+for (const x of [...EXTRA, ...fromSite.keys()]) if (listed.has(x) && !inCanon(x) && !entries.has(x)) entries.set(x, null);
 
 const detail = new Map();
 const queue = [...entries.keys()];
@@ -132,16 +155,20 @@ const slugOf = (code, c) => {
   const own = ownByCode.get(code);
   if (own && !NO_OWN.has(code)) return own;
   const site = c?.site ? path.basename(new URL(c.site).pathname, ".html") : "";
-  return site || `p-${code}`;
+  // новый товар с главной сайта — слаг его страницы на сайте («parashield-k»)
+  return site || fromSite.get(code) || `p-${code}`;
 };
 
 const clean = (s) => String(s ?? "").replace(/\s+/g, " ").trim();
 const used = new Set();
 const products = [];
+const MERCH = /одежд|аксессуар|сувенир|мерч|канцел|брендированн|юбилейн/i;
 for (const [code, c0] of entries) {
   const item = listed.get(code);
   const c = c0 ?? byCode.get(code);
   const d = detail.get(code) ?? {};
+  // новые с главной сайта — только товары здоровья: мерч из блока «Акции» (одежда, аксессуары) магазину не нужен
+  if (!c && fromSite.has(code) && MERCH.test(String(d.breadCrumbs ?? ""))) continue;
   let slug = slugOf(code, c);
   if (used.has(slug)) slug = `${slug}-${code}`;
   used.add(slug);

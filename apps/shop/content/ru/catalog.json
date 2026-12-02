@@ -3,7 +3,7 @@
   "canon": "https://lucidos.ru/assembler/pm/core.json",
   "canonVersion": "20261124-cert-bake",
   "api": "https://api.coral.club/api/v1",
-  "synced": "2026-11-27"
+  "synced": "2026-12-02"
  },
  "domains": {
   "energy": "Энергия",
@@ -2387,6 +2387,33 @@
    ]
   },
   {
+   "code": 23141,
+   "slug": "p-23141",
+   "name": "Набор трав для почек (Combination Flow)",
+   "pack": "60 растительных капсул",
+   "category": "60 растительных капсул",
+   "phase": [],
+   "domains": [],
+   "primary": "",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    23141
+   ],
+   "lead": "",
+   "feat": [],
+   "form": "",
+   "own": [],
+   "preview": "https://ru.coral.club/upload/iblock/5f9/403zdu3bjlwqw67xalpiojkv9pbmoa62.webp",
+   "pictures": [
+    "https://ru.coral.club/upload/iblock/a03/yxsks1gicwa0t6gtns6dilnadrwsuo5q.webp",
+    "https://ru.coral.club/upload/iblock/82b/l76o6jm5kaqnxcjr39bi8lk6smppyiiv.webp",
+    "https://ru.coral.club/upload/iblock/b1e/ak362baipygcu8zploe8bzujx2hkoui0.webp",
+    "https://ru.coral.club/upload/iblock/5f9/403zdu3bjlwqw67xalpiojkv9pbmoa62.webp"
+   ]
+  },
+  {
    "code": 8034007,
    "slug": "nutripack",
    "name": "Нутрипэк",
@@ -2666,6 +2693,32 @@
     "https://ru.coral.club/upload/iblock/de1/0x9d2agum7a2z03itv6b0pa6b3nhqbwl.webp",
     "https://ru.coral.club/upload/iblock/fe1/a1cthe76hr71sdylcuvcj9mnqqwy9v0i.webp",
     "https://ru.coral.club/upload/iblock/2bc/4k02ul0d1qf6dgeia3sa2kcsnr30rjti.webp"
+   ]
+  },
+  {
+   "code": 8032041,
+   "slug": "parashield-k",
+   "name": "Парашилд К",
+   "pack": "набор",
+   "category": "набор",
+   "phase": [],
+   "domains": [],
+   "primary": "",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    8032041
+   ],
+   "lead": "",
+   "feat": [],
+   "form": "",
+   "own": [],
+   "preview": "https://ru.coral.club/upload/iblock/ce0/llv8e8evkj82kdopv5po3tbhur9p2tg8.webp",
+   "pictures": [
+    "https://ru.coral.club/upload/iblock/75a/xasa5pc73t9z96tqknni73847nwqha89.webp",
+    "https://ru.coral.club/upload/iblock/2bb/hlset3rvtdjnrcqsgq7mqr3rhb0kfd21.webp",
+    "https://ru.coral.club/upload/iblock/ce0/llv8e8evkj82kdopv5po3tbhur9p2tg8.webp"
    ]
   },
   {

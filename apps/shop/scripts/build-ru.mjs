@@ -41,6 +41,15 @@ function walk(dir, base = dir) {
 // 1 ── сборка
 rmSync(BUILD, { recursive: true, force: true });
 rmSync(OUT, { recursive: true, force: true });
+// свежий каталог перед каждой выкладкой (GitHub Actions): новые товары витрины и акций главной сайта появляются сами,
+// со своими страницами. Не ответило (канон или API) — собираем с закоммиченным каталогом. Локально — по RU_SYNC=1.
+if (process.env.CI || process.env.RU_SYNC === "1") {
+  try {
+    run("node", ["scripts/sync-ru-catalog.mjs"]);
+  } catch {
+    console.warn("! каталог не обновился — сборка с закоммиченным content/ru/catalog.json");
+  }
+}
 run("npm", ["run", "gen"]);
 run("npm", ["run", "mfe"]); // Layout и корзина (public/layout, public/cart)
 run("npx", ["next", "build"], { DEPLOY_TARGET: "ru", RU_BASE_PATH: BASE });
