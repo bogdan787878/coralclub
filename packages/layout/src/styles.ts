@@ -91,7 +91,7 @@ svg { display: block; }
 .tabbar { position: fixed; z-index: 45; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: var(--cc-tabbar-max, 100%);
   height: calc(64px + env(safe-area-inset-bottom, 0px)); padding-bottom: env(safe-area-inset-bottom, 0px);
   display: flex; justify-content: space-around; align-items: stretch;
-  background: var(--c-surface); border-top: 1px solid var(--c-thumb); box-shadow: 0 -8px 24px rgba(1, 17, 48, .08);
+  background: var(--c-surface); border-top: var(--cc-tabbar-border, 1px solid var(--c-thumb)); box-shadow: var(--cc-tabbar-shadow, 0 -8px 24px rgba(1, 17, 48, .08));
   transition: transform .2s var(--ease), opacity .2s var(--ease); }
 .tabbar.hide { transform: translate(-50%, 100%); opacity: 0; pointer-events: none; }
 .tab { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;

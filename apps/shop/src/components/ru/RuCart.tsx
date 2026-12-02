@@ -100,11 +100,13 @@ export function RuCart() {
   if (member === null) return null;
 
   const links = JSON.stringify({ checkout: asset(member ? `${RU_BASE}/checkout/` : LOGIN_NEXT), shop: asset(`${RU_BASE}/`), login: asset(LOGIN_NEXT) });
+  // кнопка оформления: гостю — «Войти и оформить» (вход или регистрация, потом оформление), участнику — «Оформить»
+  const labels = JSON.stringify({ checkout: member ? "Оформить" : "Войти и оформить" });
   return (
     <div className={`appShell ${friend.page}`}>
       <Script src={asset("/cart/cart.js")} strategy="afterInteractive" />
       {member ? (
-        <cc-cart ref={el} key="member" locale="ru" links={links} {...(freeFrom ? { "free-from": String(freeFrom) } : {})}>
+        <cc-cart ref={el} key="member" locale="ru" links={links} labels={labels} {...(freeFrom ? { "free-from": String(freeFrom) } : {})}>
           <div slot="cart-extra">
             <RuCartRecs />
           </div>
@@ -122,6 +124,7 @@ export function RuCart() {
           currency="RUB"
           money-locale="ru-RU"
           links={links}
+          labels={labels}
           {...(freeFrom ? { "free-from": String(freeFrom) } : {})}
         >
           <div slot="cart-extra">

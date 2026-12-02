@@ -76,3 +76,54 @@
 .vpn strong {
   font-weight: var(--font-weight-medium);
 }
+
+/* кнопка оплаты: на вебе — в форме, как была; на телефоне — всегда внизу экрана в белой шторке со скруглением
+   сверху, прямо над нижним меню (--cc-tabbar-space от Layout), ниже обычной; слева действие, справа итог */
+.payBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+.payBtn > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.payTotal {
+  display: none;
+  flex: none;
+  font-weight: var(--font-weight-medium);
+}
+@media (max-width: 1023px) {
+  .payDock {
+    position: fixed;
+    z-index: 46;
+    left: 0;
+    right: 0;
+    bottom: var(--cc-tabbar-space, 0px);
+    padding: 12px var(--page-padding-inline, 16px);
+    border-radius: 20px 20px 0 0;
+    background: var(--color-surface, #fff);
+    box-shadow: 0 -6px 24px rgba(0, 32, 34, 0.1);
+  }
+  .payBtn {
+    height: 48px;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 0.9375rem;
+  }
+  .payTotal {
+    display: inline;
+  }
+  /* место под шторку в конце формы — последний текст (согласие) не прячется под ней */
+  .dockSpace {
+    display: block;
+    height: 72px;
+  }
+}
+.dockSpace {
+  display: none;
+}

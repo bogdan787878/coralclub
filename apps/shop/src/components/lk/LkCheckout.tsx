@@ -113,6 +113,16 @@ export function LkCheckout({
   // наличные курьеру — банка нет: «Оформить заказ», а не «Перейти к оплате»
   const payName = c.payment.payments.find((m) => m.ID === c.payment.paymentId)?.NAME ?? "";
   const payLabel = CASHLIKE.test(payName) ? "Оформить заказ" : "Перейти к оплате";
+  // шторка с кнопкой над нижним меню: меню без своей рамки и тени — шторка и меню одной панелью
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty("--cc-tabbar-border", "0");
+    root.setProperty("--cc-tabbar-shadow", "none");
+    return () => {
+      root.removeProperty("--cc-tabbar-border");
+      root.removeProperty("--cc-tabbar-shadow");
+    };
+  }, []);
   // заказ создан — экран «Переходим к оплате» (или результат) короткий: показываем его с начала страницы, а не там,
   // где была кнопка оплаты внизу формы
   const orderId = c.order?.id ?? "";
@@ -650,9 +660,13 @@ export function LkCheckout({
             </div>
             )}
 
-            <button type="button" className={styles.pay} disabled={c.sending || c.ready !== "ok" || c.totalsLoading || !c.canOrder} onClick={() => void c.submit()}>
-              {c.sending ? "Оформляем заказ…" : payLabel}
-            </button>
+            {/* телефон: кнопка — всегда внизу экрана, в белой шторке со скруглением сверху над нижним меню; справа итог */}
+            <div className={own.payDock}>
+              <button type="button" className={`${styles.pay} ${own.payBtn}`} disabled={c.sending || c.ready !== "ok" || c.totalsLoading || !c.canOrder} onClick={() => void c.submit()}>
+                <span>{c.sending ? "Оформляем заказ…" : payLabel}</span>
+                <b className={own.payTotal}>{money(barTotal)}</b>
+              </button>
+            </div>
             {consentByButton && (
               <p className={styles.consentNote}>
                 Нажимая «{payLabel}», вы принимаете{" "}
@@ -669,6 +683,7 @@ export function LkCheckout({
                 </a>
               </p>
             )}
+            <div className={own.dockSpace} aria-hidden="true" />
               </>
             )}
           </div>

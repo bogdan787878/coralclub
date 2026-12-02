@@ -101,22 +101,22 @@ svg { display: block; }
 .sk.sq { width: 96px; height: 96px; border-radius: 12px; margin: 0; }
 @keyframes sh { to { background-position: -200% 0; } }
 
-/* телефон: «Оформить заказ» (и «Поделиться») — рядом со сводкой: прилипает к низу экрана (над нижним меню —
-   --cart-dock-bottom) и при прокрутке встаёт в низ карточки сводки, под её строки. В карточке — место под кнопки. */
+/* телефон: «Оформить» — всегда внизу экрана: белая шторка со скруглением сверху прямо над нижним меню
+   (--cc-tabbar-space от Layout), кнопка чуть ниже обычной; слева «Оформить · N», справа сумма. Страница — с местом под неё */
 .inSum { display: none; }
 .grid { display: block; }
 .col { margin-bottom: 24px; }
-.sum { padding-bottom: calc(24px + 16px + 52px); }
-.sum.withShare { padding-bottom: calc(24px + 16px + 52px + 16px + 52px); }
-.dockCta { position: sticky; z-index: 5; bottom: var(--cart-dock-bottom, calc(16px + env(safe-area-inset-bottom, 0px)));
-  display: flex; width: calc(100% - 48px); margin: calc(-24px - 52px) 24px 0;
-  transition: box-shadow .25s var(--ease), background-color .15s var(--ease); }
-.sum.withShare + .dockCta { margin-top: calc(-24px - 52px - 16px - 52px); }
-.dockCta.floating { box-shadow: 0 8px 24px rgba(0, 32, 34, .28); }
-/* метка: кнопка дошла до своего места в карточке */
-.dockEnd { display: block; height: 0; }
-.dockEnd:last-child { margin-bottom: 24px; }
-.dockShare { display: flex; width: calc(100% - 48px); margin: 16px 24px 24px; }
+.page { padding-bottom: calc(24px + 72px); }
+.dock { position: fixed; z-index: 46; left: 0; right: 0; bottom: var(--cc-tabbar-space, 0px);
+  padding: 12px var(--page-padding-inline, 16px); padding-bottom: calc(12px + var(--cart-dock-safe, 0px));
+  border-radius: 20px 20px 0 0; background: var(--c-surface, #fff); box-shadow: 0 -6px 24px rgba(0, 32, 34, .10); }
+.dockBtn { width: 100%; min-height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-radius: 999px; background: var(--c-action); color: #fff; font-size: .9375rem; font-weight: var(--fw);
+  transition: background-color .15s var(--ease); }
+.dockBtn:hover { background: var(--c-action-hover); }
+.dockBtn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dockBtn b { flex: none; font-weight: var(--fw); }
+.dockShare { display: flex; width: 100%; margin: 16px 0 0; }
 
 /* десктоп: товары и «Вам может понравиться» слева, итог справа (закреплён при прокрутке) */
 @media (min-width: 1024px) {
@@ -129,7 +129,8 @@ svg { display: block; }
   .thumb { width: 136px; height: 136px; }
   .sum, .sum.withShare { position: sticky; top: calc(var(--ru-sticky-top, 0px) + 24px); padding-bottom: 24px; }
   .inSum { display: inline-flex; }
-  .dockCta, .dockShare, .dockEnd { display: none; }
+  .dock, .dockShare { display: none; }
+  .page { padding-bottom: 24px; }
   .cta { min-height: 56px; }
   .ghostBtn { min-height: 56px; }
   .qty { gap: 8px; padding: 4px; }

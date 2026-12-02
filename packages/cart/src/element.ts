@@ -17,6 +17,8 @@
  * Свойства: linePrice(raw) → {now, was, save, note} — цена строки по правилам сервиса; imageUrl(src) → адрес картинки;
  * lineSub(id) → подпись под названием строки (например, домен здоровья); shareLink(lines) → ссылка «Поделиться корзиной»
  * (задана — под «Оформить заказ» появляется кнопка: системное «Поделиться», иначе ссылка копируется).
+ * Телефон: «Оформить» — всегда внизу экрана, в белой шторке со скруглением сверху над нижним меню (как у маркетплейсов):
+ * слева текст и число товаров, справа сумма.
  *
  * События: cc:cart:checkout {lines} на элементе — отменяемое (preventDefault: переход делает сервис, иначе
  * links.checkout); cc:cart:changed на window — от хранилища при каждом изменении.
@@ -146,29 +148,10 @@ export class CcCart extends HTMLElement {
   }
   disconnectedCallback() {
     this.stop?.();
-    this.dockIO?.disconnect();
+    document.documentElement.style.removeProperty("--cc-tabbar-border");
+    document.documentElement.style.removeProperty("--cc-tabbar-shadow");
   }
 
-  /** Телефон: «Оформить заказ» видна сразу (прилипла к низу экрана) и встаёт в сводку, когда до неё докрутили. */
-  private docked = false;
-  private dockIO?: IntersectionObserver;
-  private watchDock() {
-    this.dockIO?.disconnect();
-    const end = this.root.querySelector(".dockEnd");
-    if (!end || typeof IntersectionObserver === "undefined") return;
-    const bottom = parseFloat(getComputedStyle(this).getPropertyValue("--cart-dock-offset")) || 16;
-    this.dockIO = new IntersectionObserver(
-      ([e]) => {
-        // докрутили до конца сводки (или ниже) — кнопка на своём месте, без тени
-        const next = e.isIntersecting || e.boundingClientRect.top < 0;
-        if (next === this.docked) return;
-        this.docked = next;
-        this.root.querySelector(".dockCta")?.classList.toggle("floating", !next);
-      },
-      { rootMargin: `0px 0px -${bottom}px 0px` },
-    );
-    this.dockIO.observe(end);
-  }
   attributeChangedCallback() {
     if (this.isConnected) this.render();
   }
@@ -239,17 +222,24 @@ export class CcCart extends HTMLElement {
             <button class="cta inSum" type="button" data-act="checkout">${esc(T.checkout)}</button>
             ${share("ghostBtn inSum")}
           </aside>
-          <button class="cta dockCta${this.docked ? "" : " floating"}" type="button" data-act="checkout">${esc(T.checkout)}</button>
-          <i class="dockEnd" aria-hidden="true"></i>
           ${share("ghostBtn dockShare")}
-        </div>`;
+        </div>
+        <div class="dock"><button class="dockBtn" type="button" data-act="checkout"><span>${esc(T.checkout)} · ${n}</span><b>${esc(this.money(sum))}</b></button></div>`;
     }
     this.root.innerHTML = `<style>${CSS}</style>
       <section class="page">
         <header class="top"><h1>${esc(T.title)}</h1>${lines.length ? `<span class="count">${esc(T.items(n))}</span>` : ""}</header>
         ${main}
       </section>`;
-    this.watchDock();
+    // телефон: шторка с кнопкой над нижним меню — меню без своей рамки и тени, шторка и меню одной панелью
+    const root = document.documentElement.style;
+    if (this.root.querySelector(".dock")) {
+      root.setProperty("--cc-tabbar-border", "0");
+      root.setProperty("--cc-tabbar-shadow", "none");
+    } else {
+      root.removeProperty("--cc-tabbar-border");
+      root.removeProperty("--cc-tabbar-shadow");
+    }
   }
 
   /** «Поделиться корзиной»: ссылку даёт сервис; системное меню «Поделиться», иначе — в буфер обмена. */
