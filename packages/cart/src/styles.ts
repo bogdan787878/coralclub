@@ -107,7 +107,8 @@ svg { display: block; }
 .grid { display: block; }
 .col { margin-bottom: 24px; }
 .page { padding-bottom: calc(24px + 72px); }
-.dock { position: fixed; z-index: 46; left: 0; right: 0; bottom: var(--cc-tabbar-space, 0px);
+/* слоем под нижним меню (у меню z-index 45): тень шторки ложится только вверх — на меню не падает, цвет один */
+.dock { position: fixed; z-index: 44; left: 0; right: 0; bottom: var(--cc-tabbar-space, 0px);
   padding: 12px var(--page-padding-inline, 16px); padding-bottom: calc(12px + var(--cart-dock-safe, 0px));
   border-radius: 20px 20px 0 0; background: var(--c-surface, #fff); box-shadow: 0 -6px 24px rgba(0, 32, 34, .10); }
 .dockBtn { width: 100%; min-height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;

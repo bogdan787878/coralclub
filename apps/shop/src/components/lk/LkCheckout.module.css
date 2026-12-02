@@ -100,7 +100,8 @@
 @media (max-width: 1023px) {
   .payDock {
     position: fixed;
-    z-index: 46;
+    /* под нижним меню (z-index 45): тень шторки — только вверх, на меню не падает */
+    z-index: 44;
     left: 0;
     right: 0;
     bottom: var(--cc-tabbar-space, 0px);
