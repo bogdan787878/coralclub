@@ -18,7 +18,7 @@
  * lineSub(id) → подпись под названием строки (например, домен здоровья); shareLink(lines) → ссылка «Поделиться корзиной»
  * (задана — под «Оформить заказ» появляется кнопка: системное «Поделиться», иначе ссылка копируется).
  * Телефон: «Оформить» — всегда внизу экрана, в белой шторке со скруглением сверху над нижним меню (как у маркетплейсов):
- * слева текст и число товаров, справа сумма.
+ * слева название кнопки, справа сумма.
  *
  * События: cc:cart:checkout {lines} на элементе — отменяемое (preventDefault: переход делает сервис, иначе
  * links.checkout); cc:cart:changed на window — от хранилища при каждом изменении.
@@ -224,7 +224,7 @@ export class CcCart extends HTMLElement {
           </aside>
           ${share("ghostBtn dockShare")}
         </div>
-        <div class="dock"><button class="dockBtn" type="button" data-act="checkout"><span>${esc(T.checkout)} · ${n}</span><b>${esc(this.money(sum))}</b></button></div>`;
+        <div class="dock"><button class="dockBtn" type="button" data-act="checkout"><span>${esc(T.checkout)}</span><b>${esc(this.money(sum))}</b></button></div>`;
     }
     this.root.innerHTML = `<style>${CSS}</style>
       <section class="page">

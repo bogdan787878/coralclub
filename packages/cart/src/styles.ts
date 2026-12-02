@@ -102,7 +102,7 @@ svg { display: block; }
 @keyframes sh { to { background-position: -200% 0; } }
 
 /* телефон: «Оформить» — всегда внизу экрана: белая шторка со скруглением сверху прямо над нижним меню
-   (--cc-tabbar-space от Layout), кнопка чуть ниже обычной; слева «Оформить · N», справа сумма. Страница — с местом под неё */
+   (--cc-tabbar-space от Layout), кнопка чуть ниже обычной; слева «Оформить», справа сумма. Страница — с местом под неё */
 .inSum { display: none; }
 .grid { display: block; }
 .col { margin-bottom: 24px; }
