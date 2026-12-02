@@ -15,7 +15,8 @@
  *   cart-key     ключ гостевой корзины в localStorage (по умолчанию coralclub.cart)
  *   reveal-after id элемента: нижнее меню появляется, когда страница до него докрутилась
  *   tabbar       вид нижнего меню: без атрибута — панель во всю ширину, прижата к низу; "glass" — плавающая
- *                скруглённая панель «жидкое стекло» (полупрозрачная, размытие под ней)
+ *                скруглённая панель «жидкое стекло» (полупрозрачная, размытие под ней); "icons" — только залитые
+ *                иконки без подписей, панель ниже (52 px)
  *   hide-on-scroll  нижнее меню прячется при прокрутке вниз и появляется при прокрутке вверх
  *
  * Слоты (разметка сервиса со своими стилями): corner — справа в шапке на всех ширинах (например, флаг страны);
@@ -27,7 +28,7 @@
  */
 import { PAGES_URL } from "@coral/api";
 import { getStore } from "@coral/cart/store";
-import { ICON } from "./icons";
+import { FILLED, ICON } from "./icons";
 import { LOGO } from "./logo";
 import { CSS, PAGE_CSS } from "./styles";
 
@@ -102,7 +103,7 @@ export class CcLayout extends HTMLElement {
     this.stop?.();
     this.observer?.disconnect();
     this.offScroll?.();
-    document.documentElement.classList.remove("cc-has-tabbar", "cc-tabbar-glass");
+    document.documentElement.classList.remove("cc-has-tabbar", "cc-tabbar-glass", "cc-tabbar-icons");
   }
   attributeChangedCallback() {
     if (!this.isConnected) return;
@@ -112,9 +113,14 @@ export class CcLayout extends HTMLElement {
   private syncPageClass() {
     document.documentElement.classList.toggle("cc-has-tabbar", this.partSet.tabbar);
     document.documentElement.classList.toggle("cc-tabbar-glass", this.partSet.tabbar && this.glass);
+    document.documentElement.classList.toggle("cc-tabbar-icons", this.partSet.tabbar && this.iconsOnly);
   }
   private get glass() {
     return this.getAttribute("tabbar") === "glass";
+  }
+  /** tabbar="icons": только залитые иконки, без подписей (подпись — для экранного диктора), панель ниже */
+  private get iconsOnly() {
+    return this.getAttribute("tabbar") === "icons";
   }
   private get tabbarHidden() {
     return !this.revealed || this.scrollHidden;
@@ -176,10 +182,13 @@ export class CcLayout extends HTMLElement {
     const cartBtn = (cls: string, inner: string) =>
       `<a class="${cls}${active === "cart" ? " on" : ""}" href="${esc(L.cart)}" aria-label="${esc(T.cartCount(n))}"${active === "cart" ? ' aria-current="page"' : ""}>${inner}</a>`;
     const icon = { home: ICON.home, catalog: ICON.catalog, cart: ICON.bag, me: ICON.user };
+    const only = this.iconsOnly;
+    const tabIcon = only ? { home: FILLED.home, catalog: FILLED.catalog, cart: FILLED.cart, me: FILLED.user } : icon;
+    const label = (text: string) => (only ? `<span class="sr">${esc(text)}</span>` : `<span>${esc(text)}</span>`);
     const tab = (key: TabKey) =>
       key === "cart"
-        ? cartBtn("tab", `<span class="ico">${ICON.bag}${badge}</span><span>${esc(T.cart)}</span>`)
-        : `<a class="tab${active === key ? " on" : ""}" href="${esc(L[key])}"${active === key ? ' aria-current="page"' : ""}>${icon[key]}<span>${esc(T[key])}</span></a>`;
+        ? cartBtn("tab", `<span class="ico">${tabIcon.cart}${badge}</span>${label(T.cart)}`)
+        : `<a class="tab${active === key ? " on" : ""}" href="${esc(L[key])}"${active === key ? ' aria-current="page"' : ""}><span class="ico">${tabIcon[key]}</span>${label(T[key])}</a>`;
     // веб: разделы — иконка с подписью под ней (как у маркетплейсов)
     const desk = (key: TabKey) =>
       key === "cart"
@@ -205,7 +214,7 @@ export class CcLayout extends HTMLElement {
           </header>`;
     this.root.innerHTML = `<style>${CSS}</style>
       ${header ? head : ""}
-      ${tabbar ? `<nav class="tabbar${this.glass ? " glass" : ""}${this.tabbarHidden ? " hide" : ""}" aria-label="${esc(T.menu)}">${this.tabList.map(tab).join("")}</nav>` : ""}`;
+      ${tabbar ? `<nav class="tabbar${this.glass ? " glass" : ""}${this.iconsOnly ? " icons" : ""}${this.tabbarHidden ? " hide" : ""}" aria-label="${esc(T.menu)}">${this.tabList.map(tab).join("")}</nav>` : ""}`;
   }
 }
 

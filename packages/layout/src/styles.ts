@@ -116,6 +116,12 @@ svg { display: block; }
 .tabbar.glass .tab { padding: 6px 0; margin: 6px 0; border-radius: 26px; transition: background-color .2s var(--ease); }
 .tabbar.glass .tab.on { background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .6), 0 1px 4px rgba(1, 17, 48, .06); }
 @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) { .tabbar.glass { background: rgba(255, 255, 255, .94); } }
+/* tabbar="icons": только залитые иконки, без подписей — панель ниже (52 px), иконки крупнее */
+.tabbar.icons { height: calc(52px + env(safe-area-inset-bottom, 0px)); }
+.tabbar.icons .tab { gap: 0; padding: 0; }
+.tabbar.icons .tab svg { width: 26px; height: 26px; }
+.tabbar.icons .badge { top: -5px; right: -9px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (min-width: 1024px) { .tabbar { display: none; } }
 
 `;
@@ -126,4 +132,5 @@ export const PAGE_CSS = `@media (max-width: 1023px) {
   html.cc-has-tabbar { --cc-tabbar-space: calc(64px + env(safe-area-inset-bottom, 0px)); }
   html.cc-has-tabbar body { padding-bottom: var(--cc-tabbar-space); }
   html.cc-has-tabbar.cc-tabbar-glass { --cc-tabbar-space: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  html.cc-has-tabbar.cc-tabbar-icons { --cc-tabbar-space: calc(52px + env(safe-area-inset-bottom, 0px)); }
 }`;

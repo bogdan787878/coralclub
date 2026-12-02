@@ -218,6 +218,8 @@ export function RuShell({ children }: { children: ReactNode }) {
           locale="ru"
           {...(member ? {} : { cart: "local", "cart-key": RU_CART_KEY })}
           tabs="home catalog cart me"
+          // нижнее меню — только залитые иконки, без подписей: ниже по высоте (как у маркетплейсов)
+          tabbar="icons"
           labels={JSON.stringify({ catalog: "Каталог", me: member ? "Аккаунт" : "Войти" })}
           links={links}
           active={active}
