@@ -65,11 +65,25 @@
   position: absolute;
   inset: 0;
 }
-/* topBlurSteps: plain bands, each its own slice of the box (top/height inline) */
-.topBlurStep {
+/* softTopBlur (phone): a blurred copy of the photo over the whole panel, solid at the top and faded out by a plain
+   mask (works everywhere, unlike a mask on backdrop-filter). Slightly scaled so the blur's soft edges stay outside. */
+.softBlur {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 var(--hero-soft-blur-solid, 20%), transparent var(--hero-soft-blur-end, 42%));
+  mask-image: linear-gradient(to bottom, #000 0%, #000 var(--hero-soft-blur-solid, 20%), transparent var(--hero-soft-blur-end, 42%));
+}
+.softBlur .bg {
+  filter: blur(var(--hero-soft-blur, 10px));
+  transform: scale(1.04);
+}
+@media (min-width: 768px) {
+  .softBlur {
+    display: none;
+  }
 }
 /* blur amount itself is set inline in Hero.tsx (see comment there) — only
    the fade-in/out mask lives here. */

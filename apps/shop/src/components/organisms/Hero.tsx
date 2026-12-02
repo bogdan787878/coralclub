@@ -35,12 +35,12 @@ export type HeroProps = {
   /** wide: how the photo is framed (object-position), e.g. "50% 70%" */
   widePosition?: string;
   /**
-   * Phone: the top blur as plain stacked bands (no masks), strongest first, e.g. [10, 8, 6, 4, 3, 2, 1] px — instead
-   * of the default masked layers. Chrome ignores mask-image on a backdrop-filter element, so the masked layers render
-   * as one solid blur with a hard bottom edge there; thin bands that each blur a little less fade out cleanly
-   * everywhere. The bands share the .topBlur box (its height — from the page's CSS).
+   * Phone: soft blur under the title as a blurred copy of the photo faded out by a mask (CSS vars
+   * --hero-soft-blur-solid / --hero-soft-blur-end, % of the panel height) — instead of the default stacked
+   * backdrop-filter layers. Chrome ignores mask-image on a backdrop-filter element (the layers render as one solid
+   * blur with a hard bottom edge); a plain filter: blur() image masks cleanly in every browser.
    */
-  topBlurSteps?: number[];
+  softTopBlur?: boolean;
 };
 
 /**
@@ -58,7 +58,7 @@ export function Hero({
   align = "top",
   wide = false,
   widePosition,
-  topBlurSteps,
+  softTopBlur = false,
 }: HeroProps) {
   return (
     <section
@@ -82,31 +82,27 @@ export function Hero({
           module) because the build's autoprefixer rewrites the standalone
           `backdrop-filter` declaration down to just `-webkit-` and drops
           the unprefixed one, which some browsers need instead. */}
-      <div className={styles.topBlur} aria-hidden="true">
-        {topBlurSteps
-          ? topBlurSteps.map((blur, i) => (
-              <span
-                key={i}
-                className={styles.topBlurStep}
-                style={{
-                  top: `${(i * 100) / topBlurSteps.length}%`,
-                  height: `${100 / topBlurSteps.length}%`,
-                  backdropFilter: `blur(${blur}px)`,
-                  WebkitBackdropFilter: `blur(${blur}px)`,
-                }}
-              />
-            ))
-          : [20, 14, 8, 3].map((blur, i) => (
-              <span
-                key={i}
-                className={styles.topBlurLayer}
-                style={{
-                  backdropFilter: `blur(${blur}px)`,
-                  WebkitBackdropFilter: `blur(${blur}px)`,
-                }}
-              />
-            ))}
-      </div>
+      {softTopBlur ? (
+        renderImage &&
+        (image.mobileSrc || image.desktopSrc) && (
+          <div className={styles.softBlur} aria-hidden="true">
+            <HeroPicture image={{ ...image, alt: "" }} priority={false} />
+          </div>
+        )
+      ) : (
+        <div className={styles.topBlur} aria-hidden="true">
+          {[20, 14, 8, 3].map((blur, i) => (
+            <span
+              key={i}
+              className={styles.topBlurLayer}
+              style={{
+                backdropFilter: `blur(${blur}px)`,
+                WebkitBackdropFilter: `blur(${blur}px)`,
+              }}
+            />
+          ))}
+        </div>
+      )}
 
       <div className={styles.content}>
         <div className={styles.copy}>
