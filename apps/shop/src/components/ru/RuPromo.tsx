@@ -7,6 +7,7 @@ import { RU_BASE, RU_SITE } from "@/lib/ru/shop";
 import { loadRuBanners, promoSlug, type RuBanner } from "@/lib/ru/live";
 import ads from "../../../content/ru/ads.json";
 import styles from "./Ru.module.css";
+import cat from "./RuCatalog.module.css";
 
 type Ad = { advertiser: string; inn: string; erid?: string };
 const ADS = ads as { advertiser: string; inn: string; banners: Record<string, Ad> };
@@ -23,7 +24,8 @@ function adOf(b: RuBanner): Ad | null {
   return ADS.banners[key] ?? (ADS.advertiser ? { advertiser: ADS.advertiser, inn: ADS.inn } : null);
 }
 
-/** Тег «Реклама» в правом верхнем углу баннера; по нажатию — рекламодатель, ИНН и токен (erid). */
+/** Тег «Реклама» в правом нижнем углу баннера (внизу слева у баннеров надпись «БАД…»); по нажатию — рекламодатель,
+ *  ИНН и токен (erid) над тегом. */
 function AdMark({ ad }: { ad: Ad }) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLSpanElement>(null);
@@ -63,7 +65,8 @@ function AdMark({ ad }: { ad: Ad }) {
 
 /**
  * «Акции» главной: по нажатию — каталог с акционными товарами (/catalog/?sale=1). Баннеры сайта России (тот же список, что в слайдере coralclub.ru, из API 2.0 /home),
- * карточками 16:9 в карусели (баннеры — 2:1, товар справа); одна акция — карточка на всю ширину. Пока список не
+ * в карусели. Телефон — как баннер в каталоге акции: 16:9, название и теги поверх картинки, карточка чуть уже экрана
+ * (видна следующая); веб — баннер 2:1 целиком, текст под ним. Одна акция — карточка на всю ширину. Пока список не
  * пришёл — серые заглушки; пустой — блока нет. У каждой — тег «Реклама» с данными рекламодателя.
  */
 export function RuPromo({ title }: { title?: ReactNode } = {}) {
@@ -108,6 +111,19 @@ export function RuPromo({ title }: { title?: ReactNode } = {}) {
               data-analytics-slot={`home_promo_${i + 1}`}
             >
               <span className={styles.promoMedia}>
+                {/* телефон: название и теги — поверх баннера, как в каталоге акции (RuCatalog .saleInfo) */}
+                <span className={`${cat.saleInfo} ${styles.promoOver}`}>
+                  <span className={cat.saleTitle}>{b.title}</span>
+                  {b.badges.length > 0 && (
+                    <span className={cat.saleBadges}>
+                      {b.badges.map((x) => (
+                        <span key={x.text} className={x.kind === "off" ? cat.saleOff : cat.saleNote}>
+                          {x.kind === "off" ? `Акция ${x.text}` : x.text}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </span>
                 {/* eslint-disable-next-line @next/next/no-img-element -- баннер с сайта магазина, внешний адрес */}
                 <img src={b.image} alt="" loading={i > 1 ? "lazy" : undefined} />
                 {b.logo && (
@@ -115,10 +131,10 @@ export function RuPromo({ title }: { title?: ReactNode } = {}) {
                   <img className={styles.promoLogo} src={b.logo} alt="" />
                 )}
               </span>
-              {/* текст акции целиком: заголовок, скидка, сроки, пометки (срок годности) */}
-              <span className={styles.promoTitle}>{b.title}</span>
+              {/* веб: текст акции под баннером целиком — заголовок, скидка, сроки, пометки (срок годности) */}
+              <span className={`${styles.promoTitle} ${styles.promoBelow}`}>{b.title}</span>
               {b.badges.length > 0 && (
-                <span className={styles.promoInfo}>
+                <span className={`${styles.promoInfo} ${styles.promoBelow}`}>
                   {b.badges.map((x) => (
                     // скидка — тегом, сроки — серым тегом (как на странице товара), пометки — текстом
                     <span key={x.text} className={x.kind === "off" ? styles.promoOff : x.kind === "dates" ? styles.promoDates : styles.promoNote}>

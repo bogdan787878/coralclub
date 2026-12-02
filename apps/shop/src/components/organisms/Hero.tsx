@@ -34,8 +34,13 @@ export type HeroProps = {
   wide?: boolean;
   /** wide: how the photo is framed (object-position), e.g. "50% 70%" */
   widePosition?: string;
-  /** Phone: blur of the top bands, strongest first (default 20/14/8/3 px) — softer on a short hero. */
-  topBlur?: number[];
+  /**
+   * Phone: the top blur as plain stacked bands (no masks), strongest first, e.g. [10, 8, 6, 4, 3, 2, 1] px — instead
+   * of the default masked layers. Chrome ignores mask-image on a backdrop-filter element, so the masked layers render
+   * as one solid blur with a hard bottom edge there; thin bands that each blur a little less fade out cleanly
+   * everywhere. The bands share the .topBlur box (its height — from the page's CSS).
+   */
+  topBlurSteps?: number[];
 };
 
 /**
@@ -53,7 +58,7 @@ export function Hero({
   align = "top",
   wide = false,
   widePosition,
-  topBlur = [20, 14, 8, 3],
+  topBlurSteps,
 }: HeroProps) {
   return (
     <section
@@ -78,16 +83,29 @@ export function Hero({
           `backdrop-filter` declaration down to just `-webkit-` and drops
           the unprefixed one, which some browsers need instead. */}
       <div className={styles.topBlur} aria-hidden="true">
-        {topBlur.map((blur, i) => (
-          <span
-            key={i}
-            className={styles.topBlurLayer}
-            style={{
-              backdropFilter: `blur(${blur}px)`,
-              WebkitBackdropFilter: `blur(${blur}px)`,
-            }}
-          />
-        ))}
+        {topBlurSteps
+          ? topBlurSteps.map((blur, i) => (
+              <span
+                key={i}
+                className={styles.topBlurStep}
+                style={{
+                  top: `${(i * 100) / topBlurSteps.length}%`,
+                  height: `${100 / topBlurSteps.length}%`,
+                  backdropFilter: `blur(${blur}px)`,
+                  WebkitBackdropFilter: `blur(${blur}px)`,
+                }}
+              />
+            ))
+          : [20, 14, 8, 3].map((blur, i) => (
+              <span
+                key={i}
+                className={styles.topBlurLayer}
+                style={{
+                  backdropFilter: `blur(${blur}px)`,
+                  WebkitBackdropFilter: `blur(${blur}px)`,
+                }}
+              />
+            ))}
       </div>
 
       <div className={styles.content}>

@@ -65,6 +65,12 @@
   position: absolute;
   inset: 0;
 }
+/* topBlurSteps: plain bands, each its own slice of the box (top/height inline) */
+.topBlurStep {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
 /* blur amount itself is set inline in Hero.tsx (see comment there) — only
    the fade-in/out mask lives here. */
 .topBlurLayer:nth-child(1) {
