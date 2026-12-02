@@ -191,10 +191,10 @@ export function RuShell({ children }: { children: ReactNode }) {
   // баллы, логотип и строка поиска (в поиске — «назад» и поле ввода); от общей шапки Layout — только нижнее меню
   const phoneHead = phone && !pdpPhone;
 
-  // полоса со временем на телефоне — цветом шапки, чтобы шапка продолжалась до края экрана: тег theme-color (Safari
-  // до iOS 18, Chrome на Android) и фон страницы сверху (оттягивание вниз). Закреплённую сверху полосу для Safari 26
-  // пробовали — статус-бар она не красила, а при прокрутке ложилась линией поверх фото. Где своей шапки нет
-  // (страница товара и акции на телефоне, веб) — белая, как верх этих страниц.
+  // полоса со временем на телефоне — цветом шапки через тег theme-color (Safari до iOS 18, Chrome на Android); новый
+  // Safari его не берёт — там полоса белая, а шапка под ней скруглена сверху (карточкой). Фон страницы не красим:
+  // иначе скругления шапки не видно. Закреплённую сверху полосу для Safari 26 пробовали — статус-бар она не
+  // красила, а при прокрутке ложилась линией поверх фото. Где своей шапки нет (товар, акция, веб) — белая.
   useEffect(() => {
     let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (!meta) {
@@ -203,7 +203,6 @@ export function RuShell({ children }: { children: ReactNode }) {
       document.head.appendChild(meta);
     }
     meta.content = phoneHead ? PHONE_HEAD_COLOR : "#ffffff";
-    document.documentElement.style.backgroundColor = phoneHead ? PHONE_HEAD_COLOR : "";
   }, [phoneHead]);
 
   return (
