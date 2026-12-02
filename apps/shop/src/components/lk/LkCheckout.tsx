@@ -483,7 +483,7 @@ export function LkCheckout({
 
             {/* при самовывозе служба — по пункту, выбранному на карте: отдельного выбора нет */}
             {!d.pickup && (
-            <section className={styles.section}>
+            <section className={styles.section} data-field="delivery">
               <h2 className={styles.h2}>Способ доставки</h2>
               {!place ? (
                 <p className={styles.hint}>Укажите адрес, чтобы увидеть способы доставки.</p>
@@ -524,7 +524,7 @@ export function LkCheckout({
             </section>
             )}
 
-            <section className={styles.section} id="payment-method">
+            <section className={styles.section} id="payment-method" data-field="payment">
               <h2 className={styles.h2}>Оплата</h2>
               {!place ? (
                 <p className={styles.hint}>Способы оплаты появятся после выбора адреса.</p>
@@ -662,7 +662,7 @@ export function LkCheckout({
 
             {/* телефон: кнопка — всегда внизу экрана, в белой шторке со скруглением сверху над нижним меню; справа итог */}
             <div className={own.payDock}>
-              <button type="button" className={`${styles.pay} ${own.payBtn}`} disabled={c.sending || c.ready !== "ok" || c.totalsLoading || !c.canOrder} onClick={() => void c.submit()}>
+              <button type="button" className={`${styles.pay} ${own.payBtn}`} disabled={c.sending} onClick={() => void c.submit()}>
                 <span>{c.sending ? "Оформляем заказ…" : payLabel}</span>
                 <b className={own.payTotal}>{money(barTotal)}</b>
               </button>

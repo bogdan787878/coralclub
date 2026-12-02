@@ -794,10 +794,16 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     setShaking("");
+    el.removeAttribute("data-shake");
     if (shakeTimer.current) clearTimeout(shakeTimer.current);
     shakeTimer.current = setTimeout(() => {
       setShaking(key);
-      shakeTimer.current = setTimeout(() => setShaking(""), SHAKE_MS);
+      // блок без своей тряски (способ доставки, оплаты) — подёргивается сам (globals.css [data-shake])
+      el.setAttribute("data-shake", "");
+      shakeTimer.current = setTimeout(() => {
+        setShaking("");
+        el.removeAttribute("data-shake");
+      }, SHAKE_MS);
     }, 30);
     el.querySelector<HTMLElement>("input:not([type=checkbox]), select")?.focus({ preventScroll: true });
   }
@@ -823,14 +829,21 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
 
   // the only place that creates a real order: runs on the member's click
   async function submit() {
-    if (sending || !canOrder) return;
-    const gaps = required.filter((f) => f.bad);
+    if (sending) return;
+    // кнопка не блокируется: чего не хватает — туда и подёргиваем (способ доставки, оплата, поля формы)
+    const gaps = [
+      ...(deliveryId === "" ? [{ key: "delivery", bad: true }] : []),
+      ...(paymentId === "" ? [{ key: "payment", bad: true }] : []),
+      ...required.filter((f) => f.bad),
+    ];
     if (gaps.length) {
       emit({ step: "invalid", fields: gaps.map((g) => g.key) });
       setAttempted(true);
       pointAt(gaps[0].key);
       return;
     }
+    // итоги ещё считаются (сменили доставку, промокод) — заказ уйдёт по ним, нажмут ещё раз через мгновение
+    if (ready !== "ok" || totalsLoading) return;
     setSending(true);
     setError("");
     try {

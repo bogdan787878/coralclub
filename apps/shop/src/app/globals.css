@@ -118,3 +118,31 @@ h6 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* «вот это нужно заполнить» — короткое подёргивание блока без цвета ошибки (оформление: способ доставки, оплата;
+   поля формы трясутся своим .shake в FloatInput) */
+[data-shake] {
+  animation: cc-shake 0.5s cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes cc-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15%,
+  55% {
+    transform: translateX(-7px);
+  }
+  35%,
+  75% {
+    transform: translateX(7px);
+  }
+  90% {
+    transform: translateX(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-shake] {
+    animation: none;
+  }
+}
