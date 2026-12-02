@@ -6,7 +6,8 @@ import { Button, Checkbox, FloatInput } from "@/components/ui";
 import { moveGuestCartToMember } from "@/lib/ru/cart";
 import { savedRef } from "@/lib/ru/ref";
 import { track, trackAfterLoad } from "@/lib/analytics";
-import { EMAIL_RX, checkEmail, findConsultant, registerSimple, validPassword, type Consultant } from "@/lib/ru/registration";
+import { EMAIL_RX, checkEmail, findConsultant, registerAuto, registerSimple, validPassword, type Consultant } from "@/lib/ru/registration";
+import { DEFAULT_CITY, useRuCity } from "@/lib/ru/city";
 import styles from "./Ru.module.css";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -78,6 +79,8 @@ export function RuRegister({
   const [refId, setRefId] = useState("");
 
   const [subscribe, setSubscribe] = useState(false);
+  // город магазина (шапка) — для автораспределения без пригласительной ссылки
+  const shopCity = useRuCity();
 
   const [tried, setTried] = useState(false);
   const [busy, setBusy] = useState("");
@@ -188,7 +191,10 @@ export function RuRegister({
     // консультант: найденный поиском, иначе Coral ID из ссылки (без ожидания поиска), иначе автораспределение
     const chosenId = consultant?.id ?? refId;
     const chosen = Boolean(chosenId);
-    const r = await registerSimple({ name, surname, email, phone: phoneDigits, password, consultant: chosenId, subscribe });
+    // консультант известен — упрощённая регистрация с ним; нет — автораспределение по городу магазина
+    const r = chosen
+      ? await registerSimple({ name, surname, email, phone: phoneDigits, password, consultant: chosenId, subscribe })
+      : await registerAuto({ name, surname, email, phone: phoneDigits, password, subscribe }, shopCity ?? DEFAULT_CITY);
     const kind = { method: "coral_id", registration_type: sponsor ? "by_distributor" : "self", consultant_source: refId ? "invite" : consultant ? "search" : "auto", subscribe: subscribe ? "yes" : "no" };
     if (!r.ok) {
       track("sign_up_error", { ...kind, error_type: r.exists ? "exists" : "server" });
