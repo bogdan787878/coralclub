@@ -311,6 +311,6 @@ export const ruHrefOf = (p: Pick<RuProduct, "slug" | "code">) => {
   const base = bySlug.get(p.slug);
   return base && base.code !== p.code ? `${ruHref(p.slug)}?v=${p.code}` : ruHref(p.slug);
 };
-/** 10062 → «10 062 ₽», 2257.5 → «2 257,50 ₽». */
+/** Цена в рублях — без копеек (округление до рубля), везде в магазине: 10062 → «10 062 ₽», 2257.5 → «2 258 ₽». */
 export const rub = (n: number) =>
-  new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n);
+  new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n);

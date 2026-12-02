@@ -126,9 +126,10 @@ export class CcCart extends HTMLElement {
   private get labelSet(): Text {
     return json(this.getAttribute("labels"), (this.getAttribute("locale") === "en" ? TEXT.en : TEXT.ru) as Text);
   }
+  /** Сумма; рубли — без копеек. */
   private money(n: number): string {
     const cur = this.getAttribute("currency") || this.store.cartState().lines.find((l) => l.currency)?.currency || "RUB";
-    return new Intl.NumberFormat(this.getAttribute("money-locale") || (this.getAttribute("locale") === "en" ? "en-US" : "ru-RU"), { style: "currency", currency: cur }).format(n);
+    return new Intl.NumberFormat(this.getAttribute("money-locale") || (this.getAttribute("locale") === "en" ? "en-US" : "ru-RU"), { style: "currency", currency: cur, ...(cur === "RUB" ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {}) }).format(n);
   }
 
   connectedCallback() {

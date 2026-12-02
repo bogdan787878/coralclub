@@ -82,8 +82,9 @@ export async function fetchProducts(codes: number[]): Promise<Product[]> {
 /** Раздел «Гидратация» магазина РФ (coralclub.ru/shop/hydration/). */
 export const HYDRATION_CODES = [80720, 80380, 91800, 2201, 2221, 91883, 225115];
 
+/** Сумма с валютой; рубли — без копеек (округление до рубля). */
 export const money = (n: number, currency = "RUB"): string =>
-  new Intl.NumberFormat("ru-RU", { style: "currency", currency }).format(n);
+  new Intl.NumberFormat("ru-RU", { style: "currency", currency, ...(currency === "RUB" ? { minimumFractionDigits: 0, maximumFractionDigits: 0 } : {}) }).format(n);
 
 /* ---------- разделы каталога и карточка товара (API кабинета, сессия участника) ---------- */
 
