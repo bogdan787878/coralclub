@@ -389,10 +389,22 @@
   border-color: var(--color-text);
 }
 
+/* телефон: ряд — до краёв экрана (поверх полей страницы), последняя видимая карточка обрезана краем —
+   понятно, что ряд листается вбок */
+@media (max-width: 1023px) {
+  .compact,
+  .tiles {
+    margin-inline: calc(-1 * var(--page-padding-inline, 16px));
+    padding-inline: var(--page-padding-inline, 16px);
+    scroll-padding-inline: var(--page-padding-inline, 16px);
+  }
+}
+
 /* ── tiles (row): способы оплаты плитками — логотип по центру, подпись мелко под ним ── */
 .tiles .card {
   flex: 0 0 auto;
-  width: 112px;
+  /* ~2,6 плитки на экране телефона: третья уходит за край */
+  width: min(36vw, 150px);
   min-width: 0;
   min-height: 76px;
   align-items: center;
