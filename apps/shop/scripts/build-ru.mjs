@@ -52,15 +52,14 @@ if (process.env.CI || process.env.RU_SYNC === "1") {
 }
 run("npm", ["run", "gen"]);
 run("npm", ["run", "mfe"]); // Layout и корзина (public/layout, public/cart)
-run("npx", ["next", "build"], { DEPLOY_TARGET: "ru", RU_BASE_PATH: BASE });
+run("npx", ["next", "build"], { DEPLOY_TARGET: "ru", RU_BASE_PATH: BASE, NEXT_PUBLIC_IMG_VARIANTS: "1" });
 // next build пишет типы маршрутов этой сборки в общий .next/types — вернуть типы основного сайта
 run("npx", ["next", "typegen"]);
 if (!existsSync(BUILD)) throw new Error(`нет результата сборки в ${BUILD}`);
 
 // 2 ── из public/ — только то, на что ссылаются
 const textFiles = walk(BUILD).filter((f) => /\.(html|txt|js|css|json)$/.test(f));
-// манифест Cloudflare Images (src/lib/image-manifest.json) лежит в коде целиком — «путь: id» каждой картинки
-// всего сайта; это не ссылка, его пары из проверки убираем
+// таблица Cloudflare Images (если ещё попала в код) — пары «путь: id» всего сайта; это не ссылка, убираем
 const corpus = textFiles
   .map((f) => readFileSync(path.join(BUILD, f), "utf8"))
   .join("\n")
@@ -73,14 +72,11 @@ const inUsedDir = (rel) => {
   return dir.split("/").length > 3 && [`"${dir}`, `'${dir}`, `\`${dir}`].some((v) => corpus.includes(v));
 };
 const isUsed = (rel) => [...spellings(rel)].some((v) => corpus.includes(v)) || inUsedDir(rel);
-// картинки из манифеста Cloudflare Images сайт берёт с CDN (ресайз, WebP/AVIF) — оригиналы в архив не кладём
-const manifest = JSON.parse(readFileSync(path.join(ROOT, "src/lib/image-manifest.json"), "utf8"));
-const onCdn = (rel) => Boolean(manifest.accountHash && manifest.ids?.[rel]);
 let removed = 0;
 for (const f of walk(BUILD)) {
   const rel = "/" + f.split(path.sep).join("/");
   if (!/^\/(images|fonts|reels|admin|icons|video|videos)\//.test(rel)) continue;
-  if (rel === "/fonts/README.md" || onCdn(rel) || !isUsed(rel)) {
+  if (rel === "/fonts/README.md" || !isUsed(rel)) {
     rmSync(path.join(BUILD, f));
     removed++;
   }
@@ -97,6 +93,14 @@ const dropEmpty = (dir) => {
 };
 dropEmpty(BUILD);
 console.log(`убрано ${removed} неиспользуемых файлов public/`);
+
+// свои картинки — WebP нескольких ширин рядом с сайтом (/_img/…), вместо Cloudflare Images
+{
+  const { makeVariants } = await import("./img-variants.mjs");
+  const t = Date.now();
+  const r = await makeVariants(BUILD);
+  console.log(`картинки: ${r.images} → ${r.variants} WebP разных ширин за ${Math.round((Date.now() - t) / 1000)} с`);
+}
 
 // шрифты — по base path
 if (BASE) {
