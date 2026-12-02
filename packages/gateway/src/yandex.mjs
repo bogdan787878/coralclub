@@ -4,6 +4,7 @@
 // приходят параметром `u`: ?u=/shop/sv-api/init%3Flanguage%3Dru  (клиент: packages/api gatewayEndpoint).
 //
 // Переменные окружения функции: ALLOWED_ORIGINS, SESSION_KEY (64 hex), CC4_BASE, GOOGLE_PLACES_KEY.
+import { gzipSync } from "node:zlib";
 import gateway from "./worker.mjs";
 
 const env = () => ({
@@ -25,10 +26,16 @@ export async function handler(event) {
   let body;
   if (!["GET", "HEAD", "OPTIONS"].includes(method) && event.body) body = event.isBase64Encoded ? Buffer.from(event.body, "base64") : event.body;
   const r = await gateway.fetch(new Request(url, { method, headers, body }), env());
-  return {
-    statusCode: r.status,
-    headers: Object.fromEntries(r.headers),
-    body: await r.text(),
-    isBase64Encoded: false,
-  };
+  const out = Object.fromEntries(r.headers);
+  delete out["content-length"];
+  delete out["content-encoding"];
+  const text = await r.text();
+  // ответ функции не больше 3,5 МБ (JobResponseTooLong): пункты выдачи Москвы — ~4–5 МБ JSON. Большие ответы — gzip
+  // (JSON сжимается в 8–10 раз; браузер распаковывает сам), заодно быстрее на телефоне
+  if (text.length > 32_768 && /\bgzip\b/i.test(headers.get("accept-encoding") ?? "")) {
+    out["content-encoding"] = "gzip";
+    out.vary = out.vary ? `${out.vary}, Accept-Encoding` : "Accept-Encoding";
+    return { statusCode: r.status, headers: out, body: gzipSync(Buffer.from(text, "utf8")).toString("base64"), isBase64Encoded: true };
+  }
+  return { statusCode: r.status, headers: out, body: text, isBase64Encoded: false };
 }
