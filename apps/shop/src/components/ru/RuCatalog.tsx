@@ -6,7 +6,8 @@ import { TopBar } from "./RuProductView";
 import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { Button, Container, Heading, Icon, OptionCard, OptionCards, Sheet } from "@/components/ui";
-import { loadRuBanners, loadRuHits, loadRuSale, promoSlug, ruBannerTarget, ruProductAt, useRuPrices, useRuSaleInfo, type RuBanner, type RuBannerTarget } from "@/lib/ru/live";
+import { loadRuBanners, loadRuHits, loadRuSale, promoSlug, ruBannerTarget, ruProductAt, useRuMember, useRuPrices, useRuSaleInfo, type RuBanner, type RuBannerTarget } from "@/lib/ru/live";
+import { ruPriceView } from "@/lib/ru/pricing";
 import { RU_BASE, RU_DOMAINS, RU_PRODUCTS, type RuProduct } from "@/lib/ru/shop";
 import { RuCard } from "./RuCards";
 import { RuPromo } from "./RuPromo";
@@ -17,11 +18,14 @@ import styles from "./RuCatalog.module.css";
 const ASSET = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const CATALOG = `${RU_BASE}/catalog/`;
 
-type Sort = "default" | "name" | "cheap" | "dear";
-const SORTS: { id: Sort; label: string }[] = [
+type Sort = "default" | "name" | "cheap" | "dear" | "discount" | "points";
+const SORTS: { id: Sort; label: string; member?: true }[] = [
   { id: "name", label: "По названию" },
   { id: "cheap", label: "Сначала дешевле" },
   { id: "dear", label: "Сначала дороже" },
+  { id: "discount", label: "По размеру скидки" },
+  // баллы видит только вошедший член клуба — гостю сортировка по невидимому числу ни к чему
+  { id: "points", label: "По баллам", member: true },
 ];
 
 /** Значения фильтра со счётчиками (как в Product Master), по убыванию количества. */
@@ -54,11 +58,11 @@ const maxOff = (banners: RuBanner[]) =>
 /** Наборы — как блок «Наборы» главной: наборы сайта по их порядку. */
 const KITS = RU_PRODUCTS.filter((p) => p.kit > 0).sort((a, b) => a.kit - b.kit);
 
-/** Строки внизу плиток (?d=…): подборки, а не домены. */
+/** Строки-плашки (?d=…): подборки, а не домены. «Все продукты» — сразу под «Акциями», остальные — внизу плиток. */
 const ROWS = [
+  { id: "all", label: "Все продукты" },
   { id: "sets", label: "Наборы" },
   { id: "hits", label: "Хиты продаж" },
-  { id: "all", label: "Все товары" },
 ] as const;
 
 /** Хиты продаж (блок «Хиты продаж» главной сайта) — товары магазина по порядку сайта; null — ещё грузятся. */
@@ -77,7 +81,7 @@ function useHits() {
 /**
  * Каталог магазина России. Адрес решает, что показать:
  * - /catalog/ — плитки разделов (как у маркетплейсов): сверху широкая «Акции», ниже 12 доменов здоровья с мятными
- *   3D-иконками (public/catalog-icons), в конце строки «Наборы», «Хиты продаж», «Все товары»;
+ *   3D-иконками (public/catalog-icons), под «Акциями» плашка «Все продукты», в конце строки «Наборы», «Хиты продаж»;
  * - ?d=<домен>, ?d=sets, ?d=hits или ?d=all — раздел: товары с фильтрами и сортировкой;
  * - ?sale=all — все акции: баннеры акций и все акционные товары с фильтрами и сортировкой;
  * - ?sale=<акция> — одна акция (из блока «Акции» главной): её картинка и товары.
@@ -116,6 +120,19 @@ function Tiles() {
   const n = banners?.length ?? 0;
   const hits = useHits();
   const rowCount = { sets: KITS.length, hits: hits?.length ?? null, all: RU_PRODUCTS.length };
+  const row = (r: (typeof ROWS)[number]) => {
+    if (rowCount[r.id] === 0) return null;
+    return (
+      <li key={r.id} className={styles.tileWide}>
+        <Link className={`${styles.tile} ${styles.tileAll}`} href={`${CATALOG}?d=${r.id}`} data-analytics-id="catalog_tile" data-analytics-tile={r.id}>
+          <span className={styles.tileName}>{r.label}</span>
+          <span className={styles.tileArrow} aria-hidden="true">
+            <Icon name="next" size={20} />
+          </span>
+        </Link>
+      </li>
+    );
+  };
 
   return (
     <main className={styles.page} data-analytics-location="catalog">
@@ -138,6 +155,7 @@ function Tiles() {
               </Link>
             </li>
           )}
+          {ROWS.filter((r) => r.id === "all").map(row)}
           {RU_DOMAINS.map((x) => {
             return (
               <li key={x.id}>
@@ -149,20 +167,7 @@ function Tiles() {
               </li>
             );
           })}
-          {ROWS.map((r) => {
-            const count = rowCount[r.id];
-            if (count === 0) return null;
-            return (
-              <li key={r.id} className={styles.tileWide}>
-                <Link className={`${styles.tile} ${styles.tileAll}`} href={`${CATALOG}?d=${r.id}`} data-analytics-id="catalog_tile" data-analytics-tile={r.id}>
-                  <span className={styles.tileName}>{r.label}</span>
-                  <span className={styles.tileArrow} aria-hidden="true">
-                    <Icon name="next" size={20} />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
+          {ROWS.filter((r) => r.id !== "all").map(row)}
         </ul>
       </Container>
     </main>
@@ -174,7 +179,7 @@ function Section({ domain, title: name, list: given, keepOrder }: { domain: stri
   const d = RU_DOMAINS.find((x) => x.id === domain);
   const all = useMemo(() => (d ? RU_PRODUCTS.filter((p) => p.domains.includes(d.canon)) : RU_PRODUCTS), [d]);
   const list = given === undefined ? all : given;
-  const title = name ?? d?.label ?? "Все товары";
+  const title = name ?? d?.label ?? "Все продукты";
   return (
     <main className={`${styles.page} ${styles.salePage}`} data-analytics-location="catalog">
       <Container>
@@ -283,7 +288,7 @@ function OneSale({ id }: { id: string }) {
         </div>
         {target?.kind !== "external" && (
           <div className={styles.saleGrid} id="sale-grid">
-            <Grid shown={sale ?? []} listId="catalog_sale" listName="Акция" empty={sale ? "В акции нет товаров магазина." : "Товары акции загружаются…"} />
+            <Grid shown={sale ?? []} listId="catalog_sale" listName="Акция" empty={sale ? "В акции нет продуктов магазина." : "Продукты акции загружаются…"} />
           </div>
         )}
       </Container>
@@ -326,11 +331,16 @@ function Grid({ shown, listId, listName, empty }: { shown: RuProduct[]; listId: 
  */
 function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | null; listId: string; listName: string; keepOrder?: boolean }) {
   const prices = useRuPrices();
+  const saleInfo = useRuSaleInfo();
+  const member = useRuMember() === true;
   const [forms, setForms] = useState<string[]>([]);
   const [feats, setFeats] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>(keepOrder ? "default" : "name");
   const [sheet, setSheet] = useState<"" | "filters" | "sort">("");
-  const sortLabel = sort === "default" ? "Сортировка" : (SORTS.find((x) => x.id === sort)?.label ?? "");
+  const sorts = SORTS.filter((x) => member || !x.member);
+  // вышел из клуба, а выбраны баллы — как без выбора
+  const sortBy: Sort = sorts.some((x) => x.id === sort) ? sort : keepOrder ? "default" : "name";
+  const sortLabel = sortBy === "default" ? "Сортировка" : (SORTS.find((x) => x.id === sortBy)?.label ?? "");
 
   const all = useMemo(() => list ?? [], [list]);
   const formFacet = facet(all, (p) => [p.formGroup]);
@@ -338,21 +348,32 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
 
   // нет в наличии в городе покупателя — в конце (список ≤ 150 товаров: пересчёт на каждый рендер дешёвый)
   const price = (p: RuProduct) => prices.get(p.code)?.club ?? null;
+  // скидка — как на карточке (lib/ru/pricing): гостю от обычной цены (клубная + акция), члену клуба — акция
+  const discount = (p: RuProduct) => {
+    const l = prices.get(p.code);
+    if (!l || l.club === null) return null;
+    const v = ruPriceView({ club: l.club, retail: l.retail, original: l.original ?? saleInfo.get(p.code)?.was ?? null }, member);
+    return v.was && v.was > v.price ? 1 - v.price / v.was : 0;
+  };
+  const points = (p: RuProduct) => prices.get(p.code)?.bonuses ?? null;
   const sold = (p: RuProduct) => {
     const l = prices.get(p.code);
     return !l || (l.available && l.club !== null);
   };
   const picked = all.filter((p) => (!forms.length || forms.includes(p.formGroup)) && feats.every((f) => p.feat.includes(f)));
   const sorted =
-    sort === "default"
+    sortBy === "default"
       ? picked
       : [...picked].sort((a, b) => {
-          if (sort === "name") return a.name.localeCompare(b.name, "ru");
-          const pa = price(a);
-          const pb = price(b);
-          // цена ещё не пришла — в конец
+          if (sortBy === "name") return a.name.localeCompare(b.name, "ru");
+          const value = sortBy === "discount" ? discount : sortBy === "points" ? points : price;
+          const pa = value(a);
+          const pb = value(b);
+          // цена (скидка, баллы) ещё не пришла — в конец
           if (pa === null || pb === null) return (pa === null ? 1 : 0) - (pb === null ? 1 : 0);
-          return sort === "cheap" ? pa - pb : pb - pa;
+          // скидка и баллы — сначала больше; поровну — по названию
+          const d = sortBy === "cheap" ? pa - pb : pb - pa;
+          return d || a.name.localeCompare(b.name, "ru");
         });
   const shown = [...sorted.filter(sold), ...sorted.filter((p) => !sold(p))];
 
@@ -405,7 +426,7 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
               </button>
             </div>
           </div>
-          <Grid shown={shown} listId={listId} listName={listName} empty={list ? "Под эти фильтры товаров нет." : "Товары загружаются…"} />
+          <Grid shown={shown} listId={listId} listName={listName} empty={list ? "Под эти фильтры продуктов нет." : "Продукты загружаются…"} />
         </div>
       </div>
 
@@ -430,11 +451,11 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
       </Sheet>
       <Sheet open={sheet === "sort"} onClose={close} title="Сортировка" closeLabel="Закрыть">
         <OptionCards label="Сортировка" layout="group">
-          {SORTS.map((x) => (
+          {sorts.map((x) => (
             <OptionCard
               key={x.id}
               name="sort"
-              checked={sort === x.id}
+              checked={sortBy === x.id}
               onChange={() => {
                 filterEvent("sort", x.id);
                 setSort(x.id);
@@ -458,5 +479,5 @@ function pluralize(n: number, one: string, few: string, many: string) {
 }
 
 function plural(n: number) {
-  return pluralize(n, "товар", "товара", "товаров");
+  return pluralize(n, "продукт", "продукта", "продуктов");
 }

@@ -242,7 +242,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
         closeLabel="Закрыть"
       >
         <p className={styles.cityText}>
-          От города зависят наличие товаров и условия доставки.
+          От города зависят наличие продуктов и условия доставки.
         </p>
         <div className={styles.cityActions}>
           <Button variant="primary" block onClick={() => choose(city, "confirm")}>
@@ -265,7 +265,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
     >
       <div className={styles.cityPick}>
         <p className={styles.cityText}>
-          От города зависят наличие товаров и условия доставки.
+          От города зависят наличие продуктов и условия доставки.
         </p>
         <FloatInput
           name="ru-city"

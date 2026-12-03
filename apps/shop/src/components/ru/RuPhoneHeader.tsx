@@ -80,7 +80,7 @@ function SearchField() {
         type="search"
         inputMode="search"
         enterKeyHint="search"
-        placeholder="Найти товары"
+        placeholder="Найти продукты"
         aria-label="Поиск по магазину"
         value={q}
         onChange={(e) => setSearchQuery(e.target.value)}
@@ -144,7 +144,7 @@ export function RuPhoneHeader({ member, searching = false, onCloseSearch }: { me
             </Link>
             <Link href={`${RU_BASE}/search/`} className={styles.search}>
               <Icon name="search" size={20} />
-              <span>Найти товары</span>
+              <span>Найти продукты</span>
             </Link>
           </>
         )}

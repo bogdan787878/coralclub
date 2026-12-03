@@ -65,7 +65,7 @@ export const RU_PHASES: { id: RuPhaseId; name: string; hero: RuHero }[] = [
     id: "balance",
     name: "Баланс",
     hero: {
-      title: { lead: ["Понять себя.", "Выбрать свой путь."], accent: "Чувствовать себя лучше" },
+      title: { lead: ["Понять себя", "Выбрать свой путь"], accent: "Чувствовать себя лучше" },
       cta: "К покупкам",
       image: heroImage("personalization", "Промарин Коллаген Трипептиды и маска Hydro Boost", "/images/hero/hero-balance-wide.webp"),
     },
@@ -76,7 +76,7 @@ export const RU_PHASES: { id: RuPhaseId; name: string; hero: RuHero }[] = [
 
 export const HYDRATION_PACK: RuPack = {
   code: 80720,
-  title: { lead: "Одной воды мало.", accent: "Нужны минералы" },
+  title: { lead: "Одной воды мало", accent: "Нужны минералы" },
   blurb: "Обычная вода быстро уходит из организма — удерживают её минералы и электролиты.",
   images: hydramaxSeries.images,
   // Корал-Майн Сильвер, ПентоКан, Оушенмин, H-500
@@ -89,7 +89,7 @@ export const HYDRATION_PACK: RuPack = {
 export const DETOX_PACKS: RuPack[] = [
   {
     code: 8035007,
-    title: { lead: "Четыре продукта, одна задача.", accent: "Снизить внутреннюю нагрузку" },
+    title: { lead: "Четыре продукта, одна задача", accent: "Снизить внутреннюю нагрузку" },
     blurb: "Корал Детокс — ферменты, антиоксиданты, минералы и лецитин: набор на 30 дней, с которого начинается детокс.",
     images: detoxSeries.images,
     // Ассимилятор, H-500, Лецитин подсолнечный, Корал-Майн
@@ -97,14 +97,14 @@ export const DETOX_PACKS: RuPack[] = [
   },
   {
     code: 80320,
-    title: { lead: "Парашилд.", accent: "Защита кишечника" },
+    title: { lead: "Парашилд", accent: "Защита кишечника" },
     blurb: "Растительные экстракты, пробиотики и минералы — второй шаг программы очищения.",
     // ПараФайт, Корал Бурдок Рут, МСМ, Супер-Флора, Корал-Майн
     parts: [2124, 91860, 2152, 2150, 2220],
   },
   {
     code: 1200,
-    title: { lead: "Что внутри коробки.", accent: "Три этапа, одна последовательность" },
+    title: { lead: "Что внутри коробки", accent: "Три этапа, одна последовательность" },
     blurb: "Коло-Вада Плюс — программа на 14 дней: три комплекта по этапам, порошок Коло-Вада Микс и пробиотик на весь курс.",
     images: goDetoxSeries.images,
     // комплект №1, №2, Коло-Вада Микс, комплект №3, Супер-Флора

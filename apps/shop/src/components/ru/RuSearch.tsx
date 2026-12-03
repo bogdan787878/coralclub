@@ -161,7 +161,7 @@ export function RuSearch() {
               (products.length ? (
                 <>
                   <p className={styles.count}>
-                    {result.partial ? "Точных совпадений нет — похожие товары" : `Найдено: ${products.length}`}
+                    {result.partial ? "Точных совпадений нет — похожие продукты" : `Найдено: ${products.length}`}
                   </p>
                   <ul key={result.ids.join(",")} className={`${grid.grid} ${styles.results}`} data-analytics-list="search" data-analytics-list-name="Поиск" data-analytics-list-items={products.map((p) => p.code).join(",")}>
                     {products.map((p, i) => (

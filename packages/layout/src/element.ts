@@ -40,7 +40,7 @@ const cart = getStore();
 export const DEFAULT_LINKS: Links = { home: `${PAGES_URL}/lk/`, catalog: `${PAGES_URL}/lk/catalog/`, cart: `${PAGES_URL}/lk/cart/`, me: `${PAGES_URL}/lk/me/` };
 
 const TEXT = {
-  ru: { home: "Главная", catalog: "Каталог", cart: "Корзина", me: "Профиль", menu: "Разделы", cartCount: (n: number) => `Корзина, товаров: ${n}` },
+  ru: { home: "Главная", catalog: "Каталог", cart: "Корзина", me: "Профиль", menu: "Разделы", cartCount: (n: number) => `Корзина, продуктов: ${n}` },
   en: { home: "Home", catalog: "Catalog", cart: "Cart", me: "Account", menu: "Primary", cartCount: (n: number) => (n ? `Cart, ${n} items` : "Cart") },
 };
 type Text = (typeof TEXT)["ru"];

@@ -169,7 +169,7 @@ export function LkCheckout({
           </div>
         )}
         <div>
-          <dt>Товары</dt>
+          <dt>Продукты</dt>
           <dd>{money(c.goodsSum)}</dd>
         </div>
         {pr.promo && c.promoOff > 0 && (
@@ -625,7 +625,7 @@ export function LkCheckout({
                     </div>
                   )}
                   <div>
-                    <dt>Товары</dt>
+                    <dt>Продукты</dt>
                     <dd>{money(c.goodsSum)}</dd>
                   </div>
                   <div>

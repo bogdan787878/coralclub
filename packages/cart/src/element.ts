@@ -38,13 +38,13 @@ const plural = (n: number, one: string, few: string, many: string) => {
 
 const TEXT = {
   ru: {
-    title: "Корзина", items: (n: number) => `${n} ${plural(n, "товар", "товара", "товаров")}`, empty: "В корзине пока пусто.",
+    title: "Корзина", items: (n: number) => `${n} ${plural(n, "продукт", "продукта", "продуктов")}`, empty: "В корзине пока пусто.",
     shop: "Перейти в каталог", checkout: "Оформить заказ", subtotal: "Итого по ценам участника", discount: "Скидка участника",
     saving: (s: string) => `Вы экономите ${s} на ценах участника`, save: (s: string) => `Экономия ${s}`,
     guest: "Войдите в личный кабинет, чтобы видеть корзину и оформлять заказы.", signIn: "Войти", error: "Не удалось загрузить корзину.",
     retry: "Повторить", priceLater: "Цена при оформлении", remove: "Удалить", dec: (n: string) => `Уменьшить: ${n}`, inc: (n: string) => `Добавить: ${n}`,
     loading: "Загрузка", summary: "Ваш заказ", next: "Доставку и оплату выберете на следующем шаге.",
-    freeLeft: (s: string) => `Ещё ${s} до бесплатной доставки`, freeDone: "Доставка будет бесплатной", goods: (n: number) => `Товары (${n})`,
+    freeLeft: (s: string) => `Ещё ${s} до бесплатной доставки`, freeDone: "Доставка будет бесплатной", goods: (n: number) => `Продукты (${n})`,
     total: "Итого", share: "Поделиться корзиной", copied: "Ссылка скопирована", shareTitle: "Корзина Coral Club",
   },
   en: {

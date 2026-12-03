@@ -138,7 +138,10 @@ export function SeriesFeature({
           {blurbTitle ? (
             <div className={styles.intro}>
               <Heading as="h2" className={styles.title}>
-                {blurbTitle.lead} <Accent>{blurbTitle.accent}</Accent>
+                {blurbTitle.lead}
+                {/* без точки в конце первой части (магазин России) — курсив с новой строки, чтобы не слиплось в одну фразу */}
+                {/[.!?…,:;]$/.test(blurbTitle.lead) ? " " : <br />}
+                <Accent>{blurbTitle.accent}</Accent>
               </Heading>
               {blurbBody && (
                 <BodyLong className={styles.introBody}>{blurbBody}</BodyLong>

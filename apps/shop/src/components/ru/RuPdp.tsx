@@ -103,7 +103,7 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
     return (
       <main className={shop.page}>
         <Container>
-          <p style={{ padding: "48px 0", fontFamily: "var(--font-sans)" }}>Не удалось загрузить товар. Обновите страницу.</p>
+          <p style={{ padding: "48px 0", fontFamily: "var(--font-sans)" }}>Не удалось загрузить продукт. Обновите страницу.</p>
         </Container>
       </main>
     );
