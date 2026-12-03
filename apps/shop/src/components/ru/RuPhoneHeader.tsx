@@ -9,7 +9,6 @@ import { RU_BASE } from "@/lib/ru/shop";
 import { useRuCity } from "@/lib/ru/city";
 import { setSearchQuery, useSearchQuery } from "@/lib/ru/searchQuery";
 import { openRuCity } from "./RuCity";
-import { RuGarland } from "./RuGarland";
 import { RuLogo } from "./RuLogo";
 import { pointsWord } from "./RuPoints";
 import styles from "./RuPhoneHeader.module.css";
@@ -150,7 +149,6 @@ export function RuPhoneHeader({ member, searching = false, onCloseSearch }: { me
           </>
         )}
       </div>
-      <RuGarland />
     </header>
   );
 }
