@@ -155,13 +155,21 @@ export function RuShell({ children }: { children: ReactNode }) {
   }, [router]);
   // страница товара на телефоне: без шапки (кнопки «назад» и «поделиться» — над фото, как у маркетплейсов)
   const phone = usePhone();
-  // страница акции в каталоге (/catalog/?sale=…) — так же: своя полоса с «назад» и названием акции
+  // акция и раздел каталога (/catalog/?sale=…, ?d=…) — так же: своя полоса с «назад» и названием
+  // каталог меняет адрес внутри страницы (?d=, ?sale=) и сообщает об этом событием ru:search
   const search = useSyncExternalStore(
-    () => () => {},
+    (on) => {
+      window.addEventListener("ru:search", on);
+      window.addEventListener("popstate", on);
+      return () => {
+        window.removeEventListener("ru:search", on);
+        window.removeEventListener("popstate", on);
+      };
+    },
     () => window.location.search,
     () => "",
   );
-  const salePhone = phone && path.startsWith(`${RU_BASE}/catalog`) && /[?&]sale=/.test(search);
+  const salePhone = phone && path.startsWith(`${RU_BASE}/catalog`) && /[?&](sale|d)=/.test(search);
   const pdpPhone = (phone && path.startsWith(`${RU_BASE}/product/`)) || salePhone;
   // как на главной магазина: на главной нижнее меню появляется, когда докрутили до первого раздела после обложки
   const isHome = active === "home";

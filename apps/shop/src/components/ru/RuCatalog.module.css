@@ -10,61 +10,137 @@
   margin: 0 0 var(--space-16);
 }
 
-/* ---------- домены: плитки, на телефоне два ряда с прокруткой вбок ---------- */
-.domains {
+/* ---------- плитки разделов (как у маркетплейсов): два в ряд, «Акции» и «Все товары» — во всю ширину ---------- */
+.tiles {
   display: grid;
-  grid-template-rows: repeat(2, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: 148px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--page-padding-inline);
-  padding: 0 var(--page-padding-inline) var(--space-8);
-  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.domains::-webkit-scrollbar {
-  display: none;
+.tiles > li {
+  min-width: 0;
 }
-.domain {
+.tileWide {
+  grid-column: 1 / -1;
+}
+.tile {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: flex-start;
-  min-height: 104px;
-  padding: var(--space-12) var(--space-16);
-  border: 0;
-  border-radius: 20px;
+  gap: 2px;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-16);
+  overflow: hidden;
+  border-radius: 24px;
   background: var(--color-neutral-30);
   color: var(--color-text);
-  font: inherit;
-  text-align: left;
-  scroll-snap-align: start;
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-standard);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
 }
-.domainLabel {
-  font-size: var(--text-body-long-size);
-  line-height: var(--text-body-long-line);
+.tile:active {
+  transform: scale(0.98);
+}
+.tileName {
+  position: relative;
+  z-index: 1;
+  font-size: 1.125rem;
+  line-height: 1.375rem;
+  font-weight: var(--font-weight-medium);
+  text-wrap: balance;
+}
+.tileSub {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-text-muted);
+}
+/* мятная 3D-иконка — в правом нижнем углу, целиком внутри плитки */
+.tileIcon {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 44%;
+  max-width: 120px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* «Акции» — тёмная бирюзовая (как шапка магазина), скидка — салатовым тегом */
+.tileSale {
+  aspect-ratio: auto;
+  min-height: 152px;
+  justify-content: flex-start;
+  background:
+    radial-gradient(60% 120% at 0% 110%, rgba(58, 112, 98, 0.55) 0%, rgba(58, 112, 98, 0) 70%),
+    linear-gradient(180deg, #0c2527 0%, #0f2c2e 100%);
+  color: #ffffff;
+}
+.tileSale .tileName {
+  font-size: 1.75rem;
+  line-height: 2rem;
+}
+.tileSale .tileSub {
+  color: rgba(255, 255, 255, 0.72);
+}
+/* мятный стеклянный «%» — справа по центру, целиком внутри плитки */
+.saleIcon {
+  position: absolute;
+  right: var(--space-24);
+  top: 50%;
+  width: auto;
+  height: 76%;
+  max-height: 160px;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.tileOff {
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-pill);
+  background: #c9f27a;
+  color: var(--color-text);
+  font-style: normal;
   font-weight: var(--font-weight-medium);
 }
-.domainIcon {
-  align-self: flex-end;
-  width: 36px;
-  height: 36px;
-  color: var(--color-text);
-  opacity: 0.85;
+/* «Наборы», «Хиты продаж», «Все товары» — строками со стрелкой */
+.tileAll {
+  aspect-ratio: auto;
+  min-height: 72px;
+  justify-content: center;
 }
-/* выбранный домен — цвет кнопок UI kit (--color-action) */
-.domainOn {
-  background: var(--color-action);
-  color: var(--color-action-contrast);
+.tileArrow {
+  position: absolute;
+  right: var(--space-16);
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border-radius: 50%;
+  background: var(--color-bg);
 }
-.domainOn .domainIcon {
-  color: var(--color-action-contrast);
-  opacity: 1;
+
+/* ---------- раздел: на телефоне название — в полосе сверху (TopBar), на вебе — заголовок и «‹ Каталог» ---------- */
+.subHead {
+  display: none;
+}
+/* баннеры всех акций — каруселью, как на главной */
+.salePromos {
+  margin-top: var(--space-8);
 }
 
 /* ---------- фильтры: на телефоне и планшете — в шторке (кнопка-иконка), на вебе — колонкой слева ---------- */
@@ -343,18 +419,14 @@
     grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
     gap: var(--space-32) var(--space-16);
   }
-  /* домены — плитками в несколько рядов, без прокрутки */
-  .domains {
-    grid-auto-flow: row;
-    grid-template-rows: none;
-    /* 12 доменов — ровными рядами: 4 × 3, с 900 px — 6 × 2 */
+  /* плитки — 12 доменов ровными рядами: 4 × 3, с 900 px — 6 × 2 */
+  .tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    overflow: visible;
-    padding-bottom: 0;
+    gap: var(--space-12);
   }
 }
 @media (min-width: 900px) and (max-width: 1023px) {
-  .domains {
+  .tiles {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
@@ -365,21 +437,41 @@
   .title {
     margin-bottom: var(--space-24);
   }
-  /* веб: плитки доменов — 6 в ряд, в колонке сетки, без прокрутки */
-  .domains {
-    grid-auto-flow: row;
-    grid-template-rows: none;
+  /* веб: плитки — 6 в ряд, «Акции» — широкой полосой */
+  .tiles {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    overflow: visible;
-    max-width: var(--container-max);
-    margin: 0 auto;
-    padding: 0;
+    gap: var(--space-16);
   }
-  .domain {
-    min-height: 104px;
-  }
-  .domain:hover:not(.domainOn) {
+  .tile:hover {
     background: var(--color-border);
+  }
+  .tileSale:hover {
+    background:
+      radial-gradient(60% 120% at 0% 110%, rgba(58, 112, 98, 0.7) 0%, rgba(58, 112, 98, 0) 70%),
+      linear-gradient(180deg, #0c2527 0%, #0f2c2e 100%);
+  }
+  .tileSale {
+    padding: var(--space-32) var(--space-40);
+  }
+  .tileSale .tileName {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+
+  .subHead {
+    display: block;
+  }
+  .crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: var(--space-8);
+    color: var(--color-text-muted);
+    font-size: var(--text-body-long-size);
+    text-decoration: none;
+  }
+  .crumb:hover {
+    color: var(--color-text);
   }
 
   /* веб: фильтры — липкая колонка слева, справа сортировка и сетка */

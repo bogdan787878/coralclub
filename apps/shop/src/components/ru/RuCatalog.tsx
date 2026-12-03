@@ -1,18 +1,23 @@
 "use client";
 
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { TopBar } from "./RuProductView";
 import { useEffect, useMemo, useState } from "react";
 import { track } from "@/lib/analytics";
 import { Button, Container, Heading, Icon, OptionCard, OptionCards, Sheet } from "@/components/ui";
-import { DOMAIN_ICONS } from "@/components/organisms/domainIcons";
-import { loadRuBanners, loadRuSale, promoSlug, ruBannerTarget, ruProductAt, useRuPrices, type RuBanner, type RuBannerTarget } from "@/lib/ru/live";
+import { loadRuBanners, loadRuHits, loadRuSale, promoSlug, ruBannerTarget, ruProductAt, useRuPrices, useRuSaleInfo, type RuBanner, type RuBannerTarget } from "@/lib/ru/live";
 import { RU_BASE, RU_DOMAINS, RU_PRODUCTS, type RuProduct } from "@/lib/ru/shop";
 import { RuCard } from "./RuCards";
+import { RuPromo } from "./RuPromo";
 import promo from "./Ru.module.css";
 import styles from "./RuCatalog.module.css";
 
+/** Файлы из public/ — с базовым путём сборки (магазин России в корне — пусто). */
+const ASSET = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const CATALOG = `${RU_BASE}/catalog/`;
 
-type Sort = "name" | "cheap" | "dear";
+type Sort = "default" | "name" | "cheap" | "dear";
 const SORTS: { id: Sort; label: string }[] = [
   { id: "name", label: "По названию" },
   { id: "cheap", label: "Сначала дешевле" },
@@ -28,98 +33,330 @@ function facet(list: RuProduct[], values: (p: RuProduct) => string[]): [string, 
 
 const toggle = (set: string[], v: string) => (set.includes(v) ? set.filter((x) => x !== v) : [...set, v]);
 
+/** Фильтр или сортировка, выбранные человеком. */
+const filterEvent = (filter_type: string, filter_value: string, on = true) =>
+  track(filter_type === "sort" ? "catalog_sort" : "catalog_filter", { filter_type, filter_value, filter_on: on ? "yes" : "no" });
+
+/** Товары акций (блок «Акции» главной сайта) — коды → товары магазина, без повторов. */
+const productsOf = (codes: number[]) => [
+  ...new Map(
+    codes
+      .map((c) => ruProductAt(c))
+      .filter((p): p is RuProduct => Boolean(p))
+      .map((p) => [p.code, p]),
+  ).values(),
+];
+
+/** Самая большая скидка среди акций: «−20%» → 20. */
+const maxOff = (banners: RuBanner[]) =>
+  Math.max(0, ...banners.flatMap((b) => b.badges.filter((x) => x.kind === "off").map((x) => Number(x.text.replace(/[^\d]/g, "")) || 0)));
+
+/** Наборы — как блок «Наборы» главной: наборы сайта по их порядку. */
+const KITS = RU_PRODUCTS.filter((p) => p.kit > 0).sort((a, b) => a.kit - b.kit);
+
+/** Строки внизу плиток (?d=…): подборки, а не домены. */
+const ROWS = [
+  { id: "sets", label: "Наборы" },
+  { id: "hits", label: "Хиты продаж" },
+  { id: "all", label: "Все товары" },
+] as const;
+
+/** Хиты продаж (блок «Хиты продаж» главной сайта) — товары магазина по порядку сайта; null — ещё грузятся. */
+function useHits() {
+  const [hits, setHits] = useState<RuProduct[] | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadRuHits().then((codes) => alive && setHits(productsOf(codes)));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return hits;
+}
+
 /**
- * Каталог магазина России: 12 доменов здоровья плитками (на телефоне — два ряда с прокруткой вбок), под ними
- * фильтры «Форма» и «Особенности» со счётчиками (как в Product Master: lucidos.ru/assembler/domen/…) и
- * сортировка, ниже — товары сеткой по два. Домен в адресе: /catalog/?d=energy.
+ * Каталог магазина России. Адрес решает, что показать:
+ * - /catalog/ — плитки разделов (как у маркетплейсов): сверху широкая «Акции», ниже 12 доменов здоровья с мятными
+ *   3D-иконками (public/catalog-icons), в конце строки «Наборы», «Хиты продаж», «Все товары»;
+ * - ?d=<домен>, ?d=sets, ?d=hits или ?d=all — раздел: товары с фильтрами и сортировкой;
+ * - ?sale=all — все акции: баннеры акций и все акционные товары с фильтрами и сортировкой;
+ * - ?sale=<акция> — одна акция (из блока «Акции» главной): её картинка и товары.
+ * На телефоне у раздела и акции вместо шапки магазина — полоса «назад · название · поделиться» (RuShell).
  */
 export function RuCatalog() {
-  const prices = useRuPrices();
-  const [domain, setDomain] = useState("");
-  const [forms, setForms] = useState<string[]>([]);
-  const [feats, setFeats] = useState<string[]>([]);
-  const [sort, setSort] = useState<Sort>("name");
-  // ?sale=<акция> — товары по акции (блок «Акции» главной сайта) под картинкой акции; null — не режим акций
+  const params = useSearchParams();
+  const d = params.get("d") ?? "";
+  const sale = params.get("sale") ?? "";
+  // шапка магазина (RuShell) решает по адресу, есть ли полоса с «назад» — сообщаем ей, что адрес сменился
+  useEffect(() => {
+    window.dispatchEvent(new Event("ru:search"));
+  }, [d, sale]);
+  if (sale === "all") return <AllSales key="sale-all" />;
+  if (sale) return <OneSale key={sale} id={sale} />;
+  if (d === "hits") return <Hits key="hits" />;
+  if (d === "sets") return <Section key="sets" domain="sets" title="Наборы" list={KITS} keepOrder />;
+  if (d === "all" || RU_DOMAINS.some((x) => x.id === d)) return <Section key={d} domain={d} />;
+  return <Tiles />;
+}
+
+/** Плитки разделов каталога. */
+function Tiles() {
+  const [banners, setBanners] = useState<RuBanner[] | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadRuBanners().then((b) => alive && setBanners(b));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  // «до −N%» — самая большая скидка: по баннерам акций и по ценам акционных товаров магазина (у товара бывает больше,
+  // чем на баннере; товары сайта, которых у нас нет, не в счёт)
+  const saleInfo = useRuSaleInfo();
+  const off = Math.max(banners ? maxOff(banners) : 0, ...[...saleInfo.entries()].filter(([code]) => ruProductAt(code)).map(([, x]) => Math.round((1 - x.price / x.was) * 100)));
+  const n = banners?.length ?? 0;
+  const hits = useHits();
+  const rowCount = { sets: KITS.length, hits: hits?.length ?? null, all: RU_PRODUCTS.length };
+
+  return (
+    <main className={styles.page} data-analytics-location="catalog">
+      <Container>
+        <Heading className={styles.title}>Каталог</Heading>
+        <ul className={styles.tiles}>
+          {/* акций нет — плитки нет; пока список не пришёл — плитка без счётчика */}
+          {(banners === null || n > 0) && (
+            <li className={styles.tileWide}>
+              <Link className={`${styles.tile} ${styles.tileSale}`} href={`${CATALOG}?sale=all`} data-analytics-id="catalog_tile" data-analytics-tile="sale">
+                <span className={styles.tileName}>Акции</span>
+                {/* без счётчика акций — только самая большая скидка */}
+                {off > 0 && (
+                  <span className={styles.tileSub}>
+                    <em className={styles.tileOff}>до −{off}%</em>
+                  </span>
+                )}
+                {/* eslint-disable-next-line @next/next/no-img-element -- статичная картинка из public/, без оптимизатора (static export) */}
+                <img className={styles.saleIcon} src={`${ASSET}/catalog-icons/sale.webp`} alt="" width={144} height={144} />
+              </Link>
+            </li>
+          )}
+          {RU_DOMAINS.map((x) => {
+            return (
+              <li key={x.id}>
+                <Link className={styles.tile} href={`${CATALOG}?d=${x.id}`} data-analytics-id="catalog_tile" data-analytics-tile={x.id} onClick={() => filterEvent("domain", x.id)}>
+                  <span className={styles.tileName}>{x.label}</span>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- статичная картинка из public/, без оптимизатора (static export) */}
+                  <img className={styles.tileIcon} src={`${ASSET}/catalog-icons/${x.id}.webp`} alt="" width={144} height={144} loading="lazy" />
+                </Link>
+              </li>
+            );
+          })}
+          {ROWS.map((r) => {
+            const count = rowCount[r.id];
+            if (count === 0) return null;
+            return (
+              <li key={r.id} className={styles.tileWide}>
+                <Link className={`${styles.tile} ${styles.tileAll}`} href={`${CATALOG}?d=${r.id}`} data-analytics-id="catalog_tile" data-analytics-tile={r.id}>
+                  <span className={styles.tileName}>{r.label}</span>
+                  <span className={styles.tileArrow} aria-hidden="true">
+                    <Icon name="next" size={20} />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </Container>
+    </main>
+  );
+}
+
+/** Раздел: домен здоровья (?d=energy), подборка (?d=sets, ?d=hits) или все товары (?d=all) — фильтры, сортировка, товары. */
+function Section({ domain, title: name, list: given, keepOrder }: { domain: string; title?: string; list?: RuProduct[] | null; keepOrder?: boolean }) {
+  const d = RU_DOMAINS.find((x) => x.id === domain);
+  const all = useMemo(() => (d ? RU_PRODUCTS.filter((p) => p.domains.includes(d.canon)) : RU_PRODUCTS), [d]);
+  const list = given === undefined ? all : given;
+  const title = name ?? d?.label ?? "Все товары";
+  return (
+    <main className={`${styles.page} ${styles.salePage}`} data-analytics-location="catalog">
+      <Container>
+        <TopBar title={title} backHref={CATALOG} solid />
+        <SubHead title={title} />
+        <Listing list={list} listId={`catalog_${domain}`} listName={title} keepOrder={keepOrder} />
+      </Container>
+    </main>
+  );
+}
+
+/** Хиты продаж (?d=hits): подборка главной сайта, по умолчанию — в её порядке. */
+function Hits() {
+  const hits = useHits();
+  return <Section domain="hits" title="Хиты продаж" list={hits} keepOrder />;
+}
+
+/** Все акции (?sale=all): баннеры акций каруселью, под ними — все акционные товары с фильтрами и сортировкой. */
+function AllSales() {
+  const [list, setList] = useState<RuProduct[] | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadRuSale().then((codes) => alive && setList(productsOf(codes)));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return (
+    <main className={`${styles.page} ${styles.salePage}`} data-analytics-location="catalog_sale">
+      <Container>
+        <TopBar title="Акции" backHref={CATALOG} solid />
+        <SubHead title="Акции" />
+      </Container>
+      {/* баннеры — как на главной: по нажатию — акция и её товары */}
+      <div className={`${promo.home} ${styles.salePromos}`}>
+        <RuPromo />
+      </div>
+      <Container>
+        <Listing list={list} listId="catalog_sale" listName="Акции" keepOrder />
+      </Container>
+    </main>
+  );
+}
+
+/** Одна акция (?sale=<акция>, из блока «Акции» главной): сверху её картинка, под ней — её товары. */
+function OneSale({ id }: { id: string }) {
   const [sale, setSale] = useState<RuProduct[] | null>(null);
   const [banner, setBanner] = useState<RuBanner | null | undefined>(undefined);
   const [target, setTarget] = useState<RuBannerTarget | null>(null);
-  // фильтры и сортировка — в шторках (на вебе фильтры — колонкой слева)
-  const [sheet, setSheet] = useState<"" | "filters" | "sort">("");
-
-  // домен из адреса (ссылки с главной) — после загрузки, страница статическая
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const d = params.get("d") ?? "";
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- адрес известен только в браузере
-    if (RU_DOMAINS.some((x) => x.id === d)) setDomain(d);
-    const promoId = params.get("sale") ?? "";
-    if (promoId) {
-      setSale([]);
-      // товары акции — по кнопке баннера: товар магазина → он; лендинг (челлендж) → без товаров; товара нет у нас →
-      // все акционные (блок «Акции» главной сайта)
-      Promise.all([loadRuBanners(), loadRuSale()]).then(([list, codes]) => {
-        const b = list.find((x) => promoSlug(x.href) === promoId) ?? list[0] ?? null;
-        setBanner(b);
-        const t: RuBannerTarget = b ? ruBannerTarget(b) : { kind: "all" };
-        setTarget(t);
-        const pick = t.kind === "product" ? [t.code] : t.kind === "external" ? [] : codes;
-        setSale([
-          ...new Map(
-            pick
-              .map((c) => ruProductAt(c))
-              .filter((p): p is RuProduct => Boolean(p))
-              .map((p) => [p.code, p]),
-          ).values(),
-        ]);
-      });
-    }
-  }, []);
-
-  /** Фильтр или сортировка, выбранные человеком (не из адреса). */
-  const filterEvent = (filter_type: string, filter_value: string, on = true) =>
-    track(filter_type === "sort" ? "catalog_sort" : "catalog_filter", { filter_type, filter_value, filter_on: on ? "yes" : "no" });
-
-  const pick = (id: string) => {
-    const next = id === domain ? "" : id;
-    filterEvent("domain", next || id, Boolean(next));
-    setDomain(next);
-    setForms([]);
-    setFeats([]);
-    setSale(null);
-    const url = new URL(window.location.href);
-    url.searchParams.delete("sale");
-    if (next) url.searchParams.set("d", next);
-    else url.searchParams.delete("d");
-    window.history.replaceState(null, "", url);
-  };
-
-  const canon = RU_DOMAINS.find((d) => d.id === domain)?.canon;
-  const inDomain = useMemo(() => (sale ? sale : canon ? RU_PRODUCTS.filter((p) => p.domains.includes(canon)) : RU_PRODUCTS), [canon, sale]);
-  const formFacet = facet(inDomain, (p) => [p.formGroup]);
-  const featFacet = facet(inDomain, (p) => p.feat);
-
-  const shown = useMemo(() => {
-    const list = inDomain.filter((p) => (!forms.length || forms.includes(p.formGroup)) && feats.every((f) => p.feat.includes(f)));
-    const price = (p: RuProduct) => prices.get(p.code)?.club ?? null;
-    const sold = (p: RuProduct) => {
-      const l = prices.get(p.code);
-      return !l || (l.available && l.club !== null);
-    };
-    const sorted = sale ? list : [...list].sort((a, b) => {
-      if (sort === "name") return a.name.localeCompare(b.name, "ru");
-      const pa = price(a);
-      const pb = price(b);
-      // цена ещё не пришла — в конец
-      if (pa === null || pb === null) return (pa === null ? 1 : 0) - (pb === null ? 1 : 0);
-      return sort === "cheap" ? pa - pb : pb - pa;
+    let alive = true;
+    // товары акции — по кнопке баннера: товар магазина → он; лендинг (челлендж) → без товаров; товара нет у нас →
+    // все акционные (блок «Акции» главной сайта)
+    Promise.all([loadRuBanners(), loadRuSale()]).then(([list, codes]) => {
+      if (!alive) return;
+      const b = list.find((x) => promoSlug(x.href) === id) ?? list[0] ?? null;
+      setBanner(b);
+      const t: RuBannerTarget = b ? ruBannerTarget(b) : { kind: "all" };
+      setTarget(t);
+      setSale(productsOf(t.kind === "product" ? [t.code] : t.kind === "external" ? [] : codes));
     });
-    // нет в наличии в городе покупателя — в конце
-    return [...sorted.filter(sold), ...sorted.filter((p) => !sold(p))];
-  }, [inDomain, forms, feats, sort, prices, sale]);
+    return () => {
+      alive = false;
+    };
+  }, [id]);
 
-  const title = RU_DOMAINS.find((d) => d.id === domain)?.label ?? "Каталог";
+  return (
+    <main className={`${styles.page} ${styles.salePage}`} data-analytics-location="catalog_sale">
+      <Container>
+        {/* телефон: полоса как на странице товара — «назад», «Акции», «поделиться» (шапки магазина нет);
+            название акции — поверх баннера (сверху слева: внизу слева у баннеров надпись «БАД…») */}
+        <TopBar title="Акции" backHref={`${CATALOG}?sale=all`} solid />
+        <div className={`${promo.promoMedia} ${styles.saleHero} ${banner ? "" : promo.promoSkeleton}`}>
+          {banner && (
+            <div className={styles.saleInfo}>
+              <h1 className={styles.saleTitle}>{banner.title}</h1>
+              {/* как на сайте Coral Club: скидка и сроки акции, кнопка с текстом баннера */}
+              {banner.badges.length > 0 && (
+                <div className={styles.saleBadges}>
+                  {banner.badges.map((x) => (
+                    <span key={x.text} className={x.kind === "off" ? styles.saleOff : styles.saleNote}>
+                      {x.kind === "off" ? `Акция ${x.text}` : x.text}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {/* кнопка — только у акции без товаров (челлендж LIŪMI): иначе туда не попасть; у акции на товары
+                  товары и так под баннером */}
+              {target?.kind === "external" && (
+                <a className={styles.saleBtn} href={target.url} data-analytics-id="sale_banner_cta">
+                  {banner.button}
+                </a>
+              )}
+            </div>
+          )}
+          {banner && (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element -- баннер с сайта магазина, внешний адрес */}
+              <img src={banner.image} alt={banner.title} />
+              {banner.logo && (
+                // eslint-disable-next-line @next/next/no-img-element -- логотип акции с сайта магазина
+                <img className={promo.promoLogo} src={banner.logo} alt="" />
+              )}
+            </>
+          )}
+        </div>
+        {target?.kind !== "external" && (
+          <div className={styles.saleGrid} id="sale-grid">
+            <Grid shown={sale ?? []} listId="catalog_sale" listName="Акция" empty={sale ? "В акции нет товаров магазина." : "Товары акции загружаются…"} />
+          </div>
+        )}
+      </Container>
+    </main>
+  );
+}
+
+/** Заголовок раздела на вебе (на телефоне название — в полосе сверху) и ссылка назад в каталог. */
+function SubHead({ title }: { title: string }) {
+  return (
+    <div className={styles.subHead}>
+      <Link className={styles.crumb} href={CATALOG}>
+        <Icon name="back" size={16} />
+        Каталог
+      </Link>
+      <Heading className={styles.title}>{title}</Heading>
+    </div>
+  );
+}
+
+function Grid({ shown, listId, listName, empty }: { shown: RuProduct[]; listId: string; listName: string; empty: string }) {
+  return shown.length ? (
+    <ul className={styles.grid} data-analytics-list={listId} data-analytics-list-name={listName} data-analytics-list-items={shown.map((p) => p.code).join(",")}>
+      {shown.map((p, i) => (
+        <li key={p.code}>
+          <RuCard p={p} index={i + 1} eager={i < 4} />
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p className={styles.empty}>{empty}</p>
+  );
+}
+
+/**
+ * Товары раздела с фильтрами «Форма» и «Особенности» (со счётчиками, как в Product Master) и сортировкой: на телефоне
+ * и планшете — кнопки над сеткой и шторки, на вебе фильтры — липкой колонкой слева. `keepOrder` — сначала порядок как
+ * пришёл (акции, хиты, наборы — как на сайте), отдельным пунктом сортировки его нет: на кнопке «Сортировка», пока не
+ * выбрали другую; без него — по названию. Нет в наличии — в конце.
+ */
+function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | null; listId: string; listName: string; keepOrder?: boolean }) {
+  const prices = useRuPrices();
+  const [forms, setForms] = useState<string[]>([]);
+  const [feats, setFeats] = useState<string[]>([]);
+  const [sort, setSort] = useState<Sort>(keepOrder ? "default" : "name");
+  const [sheet, setSheet] = useState<"" | "filters" | "sort">("");
+  const sortLabel = sort === "default" ? "Сортировка" : (SORTS.find((x) => x.id === sort)?.label ?? "");
+
+  const all = useMemo(() => list ?? [], [list]);
+  const formFacet = facet(all, (p) => [p.formGroup]);
+  const featFacet = facet(all, (p) => p.feat);
+
+  // нет в наличии в городе покупателя — в конце (список ≤ 150 товаров: пересчёт на каждый рендер дешёвый)
+  const price = (p: RuProduct) => prices.get(p.code)?.club ?? null;
+  const sold = (p: RuProduct) => {
+    const l = prices.get(p.code);
+    return !l || (l.available && l.club !== null);
+  };
+  const picked = all.filter((p) => (!forms.length || forms.includes(p.formGroup)) && feats.every((f) => p.feat.includes(f)));
+  const sorted =
+    sort === "default"
+      ? picked
+      : [...picked].sort((a, b) => {
+          if (sort === "name") return a.name.localeCompare(b.name, "ru");
+          const pa = price(a);
+          const pb = price(b);
+          // цена ещё не пришла — в конец
+          if (pa === null || pb === null) return (pa === null ? 1 : 0) - (pb === null ? 1 : 0);
+          return sort === "cheap" ? pa - pb : pb - pa;
+        });
+  const shown = [...sorted.filter(sold), ...sorted.filter((p) => !sold(p))];
+
   const active = forms.length + feats.length;
-  const sortLabel = SORTS.find((x) => x.id === sort)?.label ?? "";
   const close = () => setSheet("");
 
   const facets = (
@@ -147,116 +384,30 @@ export function RuCatalog() {
     </>
   );
 
-  const grid = shown.length ? (
-    <ul className={styles.grid} data-analytics-list={sale ? "catalog_sale" : `catalog_${domain || "all"}`} data-analytics-list-name={sale ? "Акция" : title} data-analytics-list-items={shown.map((p) => p.code).join(",")}>
-      {shown.map((p, i) => (
-        <li key={p.code}>
-          <RuCard p={p} index={i + 1} eager={i < 4} />
-        </li>
-      ))}
-    </ul>
-  ) : (
-    <p className={styles.empty}>{sale ? "Товары акции загружаются…" : "Под эти фильтры товаров нет."}</p>
-  );
-
-  // акция: сверху только картинка акции, под ней — её товары
-  if (sale) {
-    return (
-      <main className={`${styles.page} ${styles.salePage}`} data-analytics-location="catalog_sale">
-        <Container>
-          {/* телефон: полоса как на странице товара — «назад», «Акции», «поделиться» (шапки магазина нет);
-              название акции — поверх баннера (сверху слева: внизу слева у баннеров надпись «БАД…») */}
-          <TopBar title="Акции" backHref={`${RU_BASE}/`} solid />
-          <div className={`${promo.promoMedia} ${styles.saleHero} ${banner ? "" : promo.promoSkeleton}`}>
-            {banner && (
-              <div className={styles.saleInfo}>
-                <h1 className={styles.saleTitle}>{banner.title}</h1>
-                {/* как на сайте Coral Club: скидка и сроки акции, кнопка с текстом баннера */}
-                {banner.badges.length > 0 && (
-                  <div className={styles.saleBadges}>
-                    {banner.badges.map((x) => (
-                      <span key={x.text} className={x.kind === "off" ? styles.saleOff : styles.saleNote}>
-                        {x.kind === "off" ? `Акция ${x.text}` : x.text}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                {/* кнопка — только у акции без товаров (челлендж LIŪMI): иначе туда не попасть; у акции на товары
-                    товары и так под баннером */}
-                {target?.kind === "external" && (
-                  <a className={styles.saleBtn} href={target.url} data-analytics-id="sale_banner_cta">
-                    {banner.button}
-                  </a>
-                )}
-              </div>
-            )}
-            {banner && (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element -- баннер с сайта магазина, внешний адрес */}
-                <img src={banner.image} alt={banner.title} />
-                {banner.logo && (
-                  // eslint-disable-next-line @next/next/no-img-element -- логотип акции с сайта магазина
-                  <img className={promo.promoLogo} src={banner.logo} alt="" />
-                )}
-              </>
-            )}
-          </div>
-          {target?.kind !== "external" && (
-            <div className={styles.saleGrid} id="sale-grid">
-              {grid}
-            </div>
-          )}
-        </Container>
-      </main>
-    );
-  }
-
   return (
-    <main className={styles.page} data-analytics-location="catalog">
-      <Container>
-        <Heading className={styles.title}>{title}</Heading>
-      </Container>
-
-      {/* домены — плитки, на телефоне два ряда с прокруткой вбок */}
-      <div className={styles.domains} role="tablist" aria-label="Домены здоровья">
-        {RU_DOMAINS.map((d) => {
-          const DomainIcon = DOMAIN_ICONS[d.id];
-          const on = d.id === domain;
-          return (
-            <button key={d.id} type="button" role="tab" aria-selected={on} className={`${styles.domain} ${on ? styles.domainOn : ""}`} onClick={() => pick(d.id)}>
-              <span className={styles.domainLabel}>{d.label}</span>
-              {DomainIcon && <DomainIcon className={styles.domainIcon} />}
-            </button>
-          );
-        })}
-      </div>
-
-      <Container>
-        {/* веб: фильтры — липкая колонка слева; телефон и планшет — кнопка-иконка и шторка */}
-        <div className={styles.body}>
-          <aside className={styles.filters} aria-label="Фильтры">
-            {facets}
-          </aside>
-          <div className={styles.main}>
-            <div className={styles.bar}>
-              <span className={styles.count}>
-                {shown.length} {plural(shown.length)}
-              </span>
-              <div className={styles.tools}>
-                <button type="button" className={styles.tool} onClick={() => setSheet("sort")} aria-haspopup="dialog">
-                  <Icon name="sort" size={18} />
-                  {sortLabel}
-                </button>
-                <button type="button" className={`${styles.tool} ${styles.filterBtn}`} onClick={() => setSheet("filters")} aria-haspopup="dialog" aria-label={active ? `Фильтры: выбрано ${active}` : "Фильтры"}>
-                  <Icon name="filter" size={18} />
-                  {active > 0 && <em className={styles.toolBadge}>{active}</em>}
-                </button>
-              </div>
+    <>
+      {/* веб: фильтры — липкая колонка слева; телефон и планшет — кнопка-иконка и шторка */}
+      <div className={styles.body}>
+        <aside className={styles.filters} aria-label="Фильтры">
+          {facets}
+        </aside>
+        <div className={styles.main}>
+          <div className={styles.bar}>
+            <span className={styles.count}>{list ? `${shown.length} ${plural(shown.length)}` : "\u00a0"}</span>
+            <div className={styles.tools}>
+              <button type="button" className={styles.tool} onClick={() => setSheet("sort")} aria-haspopup="dialog">
+                <Icon name="sort" size={18} />
+                {sortLabel}
+              </button>
+              <button type="button" className={`${styles.tool} ${styles.filterBtn}`} onClick={() => setSheet("filters")} aria-haspopup="dialog" aria-label={active ? `Фильтры: выбрано ${active}` : "Фильтры"}>
+                <Icon name="filter" size={18} />
+                {active > 0 && <em className={styles.toolBadge}>{active}</em>}
+              </button>
             </div>
-            {grid}
           </div>
+          <Grid shown={shown} listId={listId} listName={listName} empty={list ? "Под эти фильтры товаров нет." : "Товары загружаются…"} />
         </div>
-      </Container>
+      </div>
 
       <Sheet open={sheet === "filters"} onClose={close} title="Фильтры" closeLabel="Закрыть">
         <div className={styles.sheetFacets}>{facets}</div>
@@ -294,14 +445,18 @@ export function RuCatalog() {
           ))}
         </OptionCards>
       </Sheet>
-    </main>
+    </>
   );
 }
 
-function plural(n: number) {
+function pluralize(n: number, one: string, few: string, many: string) {
   const a = n % 10;
   const b = n % 100;
-  if (a === 1 && b !== 11) return "товар";
-  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return "товара";
-  return "товаров";
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+  return many;
+}
+
+function plural(n: number) {
+  return pluralize(n, "товар", "товара", "товаров");
 }
