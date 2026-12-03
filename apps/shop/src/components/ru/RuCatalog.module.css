@@ -419,15 +419,10 @@
     grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
     gap: var(--space-32) var(--space-16);
   }
-  /* плитки — 12 доменов ровными рядами: 4 × 3, с 900 px — 6 × 2 */
+  /* плитки — 12 доменов ровными рядами: 4 × 3 */
   .tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-12);
-  }
-}
-@media (min-width: 900px) and (max-width: 1023px) {
-  .tiles {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 @media (min-width: 1024px) {
@@ -437,10 +432,29 @@
   .title {
     margin-bottom: var(--space-24);
   }
-  /* веб: плитки — 6 в ряд, «Акции» — широкой полосой */
+  /* веб: плитки — 4 в ряд (в 6 колонок контейнер даёт плитку ~170 px — название наезжает на иконку),
+     «Акции» — широкой полосой */
   .tiles {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-16);
+  }
+  .tile {
+    aspect-ratio: 16 / 10;
+    padding: var(--space-20, 20px) var(--space-24);
+  }
+  .tileSale,
+  .tileAll {
+    aspect-ratio: auto;
+  }
+  .tileName {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+  .tileIcon {
+    right: 14px;
+    bottom: 14px;
+    width: 38%;
+    max-width: 128px;
   }
   .tile:hover {
     background: var(--color-border);
