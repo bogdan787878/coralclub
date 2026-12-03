@@ -1,0 +1,45 @@
+/* Новогодняя гирлянда по низу шапки телефона (RuGarland), плоская: провод переходит с шапки на страницу, нажатия —
+   сквозь. */
+.garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 12px);
+  height: 48px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+.garland svg {
+  display: block;
+  /* общий стиль сжимает svg до ширины родителя (max-width: 100%) — тут нужен натуральный размер, лишнее обрезается */
+  max-width: none;
+  width: auto;
+  height: 48px;
+  /* узор от центра: на любой ширине края симметричны */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* провод — средний зелёный: виден и на тёмной шапке, и на светлой картинке под ней */
+.wire {
+  fill: none;
+  stroke: #3d7a6c;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cap {
+  fill: #24514a;
+}
+.shine {
+  fill: #ffffff;
+  opacity: 0.55;
+}
+
+@media (min-width: 1024px) {
+  .garland {
+    display: none;
+  }
+}
