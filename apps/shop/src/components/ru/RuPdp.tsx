@@ -35,7 +35,17 @@ function moreFor(p: RuProduct): { heading: string; list: RuProduct[] } {
  * «Ещё для гидратации». Тексты и цены — API каталога России: гостю по анонимной сессии (обе цены), участнику
  * по его сессии (его цена). Фото — наши пэкшоты, затем фото товара из API.
  */
-export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое описание (из полного каталога при сборке) */ lead?: string }) {
+export function RuPdp({
+  slug,
+  lead = "",
+  teasers = {},
+}: {
+  slug: string;
+  /** краткое описание (из полного каталога при сборке) */
+  lead?: string;
+  /** согласованные тизеры по артикулам фасовок этого товара (content/ru/teasers.json) */
+  teasers?: Record<string, string>;
+}) {
   // один объект на страницу (от него зависит загрузка цен и наличия)
   const p = useMemo(() => {
     const base = ruProduct(slug);
@@ -98,7 +108,9 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
   const pv = cur !== null ? ruVariant(p, cur) : p;
   const title = ruName(p, pv.code);
   const picker = p.variants.length > 1 && cur !== null ? <RuVariantPicker p={p} code={cur} onPick={pick} /> : undefined;
-  if (detail === undefined) return <RuProductSkeleton p={pv} title={title} images={pv.gallery ?? pv.images} backHref={`${RU_BASE}/`} picker={picker} />;
+  // тизер выбранной фасовки (вкус, курс на месяц), иначе — товара
+  const teaser = teasers[pv.code] ?? teasers[p.code];
+  if (detail === undefined) return <RuProductSkeleton p={pv} title={title} images={pv.gallery ?? pv.images} backHref={`${RU_BASE}/`} picker={picker} teaser={teaser} />;
   if (detail === null) {
     return (
       <main className={shop.page}>
@@ -125,6 +137,7 @@ export function RuPdp({ slug, lead = "" }: { slug: string; /** краткое о
       title={title}
       images={images}
       picker={picker}
+      teaser={teaser}
       member={Boolean(member)}
       backHref={`${RU_BASE}/`}
       more={

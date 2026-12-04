@@ -364,6 +364,7 @@ export function RuProductView({
   backHref,
   more,
   picker,
+  teaser,
 }: {
   p: RuProduct;
   d: ProductDetail;
@@ -374,6 +375,8 @@ export function RuProductView({
   more?: ReactNode;
   /** выбор фасовки (под описанием, над ценой) */
   picker?: ReactNode;
+  /** согласованный тизер (content/ru/teasers.json) — вместо описания из API */
+  teaser?: string;
 }) {
   const gallery = useRef<HTMLDivElement>(null);
   const buyRef = useRef<HTMLDivElement>(null);
@@ -434,7 +437,7 @@ export function RuProductView({
           {/* название, описание, цена */}
           <section className={styles.head}>
             <Heading className={styles.title}>{title}</Heading>
-            {(d.description || p.lead) && <BodyLong muted>{d.description || p.lead}</BodyLong>}
+            {(teaser || d.description || p.lead) && <BodyLong muted>{teaser || d.description || p.lead}</BodyLong>}
             {picker}
             {sold ? (
               <div className={styles.price}>
@@ -613,12 +616,14 @@ export function RuProductSkeleton({
   images,
   backHref,
   picker,
+  teaser,
 }: {
   p: RuProduct;
   title: string;
   images: { src: string; alt: string }[];
   backHref: string;
   picker?: ReactNode;
+  teaser?: string;
 }) {
   const gallery = useRef<HTMLDivElement>(null);
   const bar = (w: string, h: number, r = 8) => <span className={styles.skel} style={{ width: w, height: h, borderRadius: r }} />;
@@ -632,7 +637,7 @@ export function RuProductSkeleton({
         <div className={styles.info}>
           <section className={styles.head}>
             <Heading className={styles.title}>{title}</Heading>
-            {p.lead && <BodyLong muted>{p.lead}</BodyLong>}
+            {(teaser || p.lead) && <BodyLong muted>{teaser || p.lead}</BodyLong>}
             {picker}
             <div className={styles.price}>
               {bar("96px", 28)}
