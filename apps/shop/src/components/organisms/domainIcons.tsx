@@ -100,13 +100,13 @@ function HeartVesselsIcon({ className }: IconProps) {
 function BonesJointsIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      {/* side-bend stretch, raised arm + wide stance — gymnastics/
-          flexibility metaphor, adapted from a reference pictogram */}
-      <circle cx="22.67" cy="12.67" r="2.4" {...stroke} />
-      <path d="M14 0.67 L14 9.33" {...stroke} />
-      <path d="M14 9.33 C16 12 20 14 16.67 18.67" {...stroke} />
-      <path d="M16.67 18.67 L6.67 28" {...stroke} />
-      <path d="M16.67 18.67 L26.67 28" {...stroke} />
+      {/* наклон вправо (как стеклянная иконка «Суставы»): ноги
+          треугольником, корпус с поднятой рукой дугой через голову
+          вправо, голова под дугой, вторая рука — крючком на поясе */}
+      <path d="M7 28 L11.6 18.6 L16 28" {...stroke} />
+      <path d="M11.6 18.6 C10.4 11.6 13.4 5.4 19.6 5 C23.6 4.8 26 7.2 25.8 10.6" {...stroke} />
+      <circle cx="20.8" cy="12.8" r="2.4" {...stroke} />
+      <path d="M12 13.4 C15 12.6 17.4 15.6 15 17.6" {...stroke} />
     </svg>
   );
 }
