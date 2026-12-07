@@ -176,9 +176,9 @@ export function RuRegister({
       });
       return;
     }
-    // нажатие видно сразу: кнопка «Регистрируем…», даже пока ждём консультанта по ссылке
+    // нажатие видно сразу: кнопка «Оформляем…», даже пока ждём консультанта по ссылке
     setBusy("create");
-    setMsg({ text: "Регистрируем…", bad: false });
+    setMsg({ text: "Оформляем…", bad: false });
     try {
       await create();
     } catch {
@@ -347,11 +347,11 @@ export function RuRegister({
         </p>
       )}
       <Button className={styles.regGap} variant="primary" block type="submit" disabled={busy === "create"}>
-        {busy === "create" ? "Регистрируем…" : sponsor ? "Зарегистрировать члена клуба" : "Стать членом клуба"}
+        {busy === "create" ? "Оформляем…" : sponsor ? "Принять в клуб" : "Стать членом клуба"}
       </Button>
       {/* согласие — как на сайте магазина: нажатием кнопки, текстом под ней */}
       <p className={styles.regConsent}>
-        Нажимая «{sponsor ? "Зарегистрировать члена клуба" : "Стать членом клуба"}», {sponsor ? "новый член клуба даёт" : "я даю"}{" "}
+        Нажимая «{sponsor ? "Принять в клуб" : "Стать членом клуба"}», {sponsor ? "новый член клуба даёт" : "я даю"}{" "}
         <a href="https://coralclub.ru/faq/privacy/" target="_blank" rel="noopener noreferrer">
           согласие на обработку персональных данных
         </a>{" "}

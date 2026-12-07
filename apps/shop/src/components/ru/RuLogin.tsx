@@ -7,6 +7,7 @@ import { Button, FloatInput } from "@/components/ui";
 import { track, trackAfterLoad, trackOnce } from "@/lib/analytics";
 import { moveGuestCartToMember } from "@/lib/ru/cart";
 import { RU_BASE } from "@/lib/ru/shop";
+import { nb } from "@/lib/ru/typo";
 import { useRuMember } from "@/lib/ru/live";
 import { RuInvite } from "./RuInvite";
 import { RuRegister } from "./RuRegister";
@@ -135,14 +136,14 @@ export function RuLogin() {
   if (member && manual) {
     return (
       <main className={styles.auth}>
-        <h1 className={styles.authTitle}>Регистрация члена клуба</h1>
+        <h1 className={styles.authTitle}>Новый член клуба</h1>
         {manual.done ? (
           <>
             <p className={styles.authText} role="status">
-              Член клуба зарегистрирован{manual.done ? `: Coral ID ${manual.done}` : ""}. Данные для входа придут ему на почту
+              Готово{manual.done ? `: Coral ID ${manual.done}` : ""}. Данные для входа придут новому члену клуба на почту
             </p>
             <Button variant="primary" block onClick={() => setManual({ done: "" })}>
-              Зарегистрировать ещё
+              Заполнить ещё анкету
             </Button>
             <Button variant="secondary" block onClick={() => setManual(null)}>
               Готово
@@ -150,7 +151,7 @@ export function RuLogin() {
           </>
         ) : (
           <>
-            <p className={styles.authText}>Новый член клуба будет зарегистрирован под вами. Заполните его данные.</p>
+            <p className={styles.authText}>{nb("Новый член клуба войдёт в вашу структуру — заполните его данные")}</p>
             {memberId ? (
               <RuRegister key={manual.done} sponsor={memberId} onDone={(id) => setManual({ done: id || "—" })} />
             ) : (
@@ -187,7 +188,7 @@ export function RuLogin() {
 
   const page = (
     <main className={styles.auth}>
-      {checkout && <h1 className={styles.authTitle}>{tab === "register" ? "Зарегистрируйтесь, чтобы оформить заказ" : "Войдите, чтобы оформить заказ"}</h1>}
+      {checkout && <h1 className={styles.authTitle}>{tab === "register" ? "Станьте членом клуба, чтобы оформить заказ" : "Войдите, чтобы оформить заказ"}</h1>}
 
       <div className={styles.authTabs} role="tablist" aria-label="Вход или регистрация">
         <button type="button" role="tab" aria-selected={tab === "login"} className={tab === "login" ? styles.authTabOn : ""} onClick={() => setTab("login")}>

@@ -9,8 +9,6 @@
 import { asset } from "@/lib/asset";
 import heroImages from "../../../content/hero-images.json";
 import hydramaxSeries from "../../../content/series/hydramax-plus.json";
-import detoxSeries from "../../../content/series/coral-detox.json";
-import goDetoxSeries from "../../../content/series/go-detox.json";
 import { RU_DOMAINS, RU_PRODUCTS, type RuProduct } from "./shop";
 import { nb } from "./typo";
 
@@ -57,7 +55,7 @@ export const RU_PHASES: { id: RuPhaseId; name: string; hero: RuHero }[] = [
     id: "detox",
     name: "Перезагрузка",
     hero: {
-      title: { lead: ["Легче, спокойнее,"], accent: "яснее" },
+      title: { lead: ["Перезагрузка организма"], accent: "в три шага" },
       cta: "К покупкам",
       image: heroImage("restart", "Парашилд, Корал Детокс и Го Детокс", "/images/hero/hero-detox-wide.webp"),
     },
@@ -92,7 +90,6 @@ export const DETOX_PACKS: RuPack[] = [
     code: 8035007,
     title: { lead: "Четыре продукта, одна задача", accent: "Снизить внутреннюю нагрузку" },
     blurb: nb("Корал Детокс — ферменты, антиоксиданты, минералы и лецитин: набор на 30 дней, с которого начинается перезагрузка"),
-    images: detoxSeries.images,
     // Ассимилятор, H-500, Лецитин подсолнечный, Корал-Майн
     parts: [91118, 91800, 2307, 2220],
   },
@@ -107,7 +104,6 @@ export const DETOX_PACKS: RuPack[] = [
     code: 1200,
     title: { lead: "Что внутри коробки", accent: "Три этапа, одна последовательность" },
     blurb: nb("Коло-Вада Плюс — программа на 14 дней: три комплекта по этапам, порошок Коло-Вада Микс и пробиотик на весь курс"),
-    images: goDetoxSeries.images,
     // комплект №1, №2, Коло-Вада Микс, комплект №3, Супер-Флора
     parts: [91302, 91303, 91305, 91304, 2150],
   },

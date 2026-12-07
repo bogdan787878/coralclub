@@ -253,11 +253,14 @@ function tagOf(r: Raw): string {
   return DOMAIN_SHORT[r.primary] ?? DOMAIN_SHORT[r.domains[0] ?? ""] ?? "";
 }
 
+/** Наборы перезагрузки: наши пэкшоты — коробки США (Go Detox, Parashield Plus), в России упаковка другая — фото сайта. */
+const SITE_PHOTOS = new Set([8035007, 80320, 1200]);
+
 function fromRaw(r: Raw): RuProduct {
   const own = OWN_COPY[r.code] ?? {};
   const name = own.name ?? (r.kit ? kitName(fixName(r.name)) : fixName(r.name));
   // наши пэкшоты: первый — квадрат на сером, второй — сцена (как на главной магазина); иначе фото сайта
-  const mine = r.own.map((src, i) => (i === 0 && FIRST_SHOT[r.slug] ? FIRST_SHOT[r.slug] : i === 1 && SQUARE_SHOT[r.slug] ? SQUARE_SHOT[r.slug] : src));
+  const mine = (SITE_PHOTOS.has(r.code) ? [] : r.own).map((src, i) => (i === 0 && FIRST_SHOT[r.slug] ? FIRST_SHOT[r.slug] : i === 1 && SQUARE_SHOT[r.slug] ? SQUARE_SHOT[r.slug] : src));
   // первым всегда пэкшот на сером: свой или карточка каталога сайта, за ним сцена
   const site = r.preview ? [r.preview, ...r.pictures.filter((x) => x !== r.preview)] : r.pictures;
   const images = (mine.length ? mine : site.slice(0, 2)).map((src) => ({ src, alt: name }));

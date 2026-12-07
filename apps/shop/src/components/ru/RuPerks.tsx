@@ -36,7 +36,7 @@ export function RuMemberSheet({ open, onClose, off }: { open: boolean; onClose: 
         <p className={styles.step}>
           <Icon name="userPlus" size={20} />
           <span>
-            {nb("При оформлении заказа вы бесплатно зарегистрируетесь за пару минут, и заказ сразу оформится по клубной цене")}
+            {nb("Вступить в клуб можно бесплатно при оформлении заказа — за пару минут, и заказ сразу пойдёт по клубной цене")}
           </span>
         </p>
         <h3 className={styles.h}>Что ещё даёт членство</h3>
