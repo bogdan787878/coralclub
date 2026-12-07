@@ -136,7 +136,7 @@ function Tail() {
 /** Система (красота и стройность, спорт): ряды продуктов по нашим доменам здоровья. */
 function System({ rows }: { rows: RuSystemRow[] }) {
   return (
-    <>
+    <div className={styles.systemRows}>
       {rows.map((r) => (
         <RuCards
           key={r.id}
@@ -151,7 +151,7 @@ function System({ rows }: { rows: RuSystemRow[] }) {
           }
         />
       ))}
-    </>
+    </div>
   );
 }
 

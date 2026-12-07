@@ -684,3 +684,13 @@ section.phaseCardsTop {
     display: none;
   }
 }
+
+/* ряды системы (красота, спорт): воздух между рядами и после широких карточек — как между разделами главной */
+.systemRows {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+* + .systemRows {
+  margin-top: 56px;
+}
