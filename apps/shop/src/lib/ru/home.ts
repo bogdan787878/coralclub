@@ -48,7 +48,7 @@ export const RU_PHASES: { id: RuPhaseId; name: string; hero: RuHero }[] = [
     id: "hydration",
     name: "Гидратация",
     hero: {
-      title: { lead: ["Система здоровья"], accent: "начинается с воды" },
+      title: { lead: ["Система здоровья начинается"], accent: "с обогащения воды" },
       cta: "К покупкам",
       image: heroImage("hydration", "Саше Корал-Майн Сильвер и стакан минерализованной воды", "/images/hero/hero-hydration-wide.webp"),
     },

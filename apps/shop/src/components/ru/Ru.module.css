@@ -544,9 +544,9 @@
   .heroWrap [role="tablist"][aria-label="Фазы"] {
     display: none;
   }
-  /* акции: от переключателя (заходит на 22 px ниже обложки) — 24 px; снизу просвет до фазы меньше */
+  /* акции: под карточками фаз — 24 px; снизу просвет до фазы меньше */
   section.promoTop {
-    padding-top: 46px;
+    padding-top: 24px;
     padding-bottom: 0;
   }
   .phase > section {
@@ -554,64 +554,104 @@
   }
 }
 
-/* веб: обложка с отступом сверху; точки слайдера и переключатель фаз — внутри фото, внизу по центру */
+/* веб: обложка с отступом сверху; точки слайдера — внутри фото, внизу по центру */
 @media (min-width: 1024px) {
   /* обложка — без внешних отступов: от шапки до следующего раздела */
   .heroWrap {
-    /* точки — над переключателем: 24 (поле) + 44 (переключатель) + 12; фото — на весь блок (обложка wide) */
-    --hero-dots-bottom: 80px;
+    /* точки — внизу фото; фото — на весь блок (обложка wide) */
+    --hero-dots-bottom: 24px;
     --hero-photo-left: 0px;
     --hero-photo-right: 0px;
   }
-  /* переключатель — по центру обложки, поверх низа фото */
-  div.phaseOnImage {
-    width: auto;
-    /* заходит на низ фото на 44 + 24; снизу 24 — следующий раздел начинается сразу под обложкой */
-    margin: calc(-44px - 24px) 0 24px;
-    justify-content: center;
-  }
 }
 
-/* главная: переключатель фаз и круг поиска. Круг в потоке: появляется — растёт из 0 в 44 px, и пара «переключатель +
-   круг» остаётся по центру (переключатель плавно сдвигается влево), ничего не вылезает за край экрана */
-.phaseRow {
-  display: inline-flex;
-  align-items: center;
+/* ---- карточки фаз: по форме как акции (телефон — 16:9 поверх фото), но уже; выбранная — с обводкой ---- */
+.home {
+  --ru-phase-w: calc(100vw - 112px);
 }
-/* стеклянный круг поиска — то же «жидкое стекло», что у переключателя фаз (PhaseSwitcherPills .track) */
-.glassSearch {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 0;
-  height: 44px;
-  margin-left: 0;
+@media (min-width: 768px) {
+  .home {
+    --ru-phase-w: 272px;
+  }
+}
+section.phaseCardsTop {
+  padding-top: 24px;
+  padding-bottom: 0;
+}
+.phaseCard {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  padding: 0;
   overflow: hidden;
-  border-radius: 50%;
-  background: rgba(14, 14, 14, 0.2);
-  box-shadow: 0.5px 0.5px 0 0 rgba(255, 255, 255, 0.5) inset;
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
-  color: #ffffff;
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.6);
-  transition:
-    width 0.3s cubic-bezier(0.32, 0.72, 0, 1),
-    margin-left 0.3s cubic-bezier(0.32, 0.72, 0, 1),
-    opacity 0.2s var(--ease-standard, ease),
-    transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  border: 0;
+  border-radius: var(--radius-base);
+  background: var(--color-neutral-30, #eef0ee);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
 }
-.glassSearchOn {
-  width: 44px;
-  margin-left: 8px;
-  opacity: 1;
-  pointer-events: auto;
-  transform: scale(1);
+.phaseCard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s var(--ease-standard, ease);
+}
+/* название — снизу слева, на затемнении (мятный фон белый текст не держит) */
+.phaseCardName {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0 0;
+  padding: var(--space-32) var(--space-16) var(--space-12);
+  background: linear-gradient(0deg, rgba(0, 20, 22, 0.6) 0%, rgba(0, 20, 22, 0.25) 60%, rgba(0, 20, 22, 0) 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: var(--font-weight-medium);
+}
+/* обводка — внутри карточки: лента карусели обрезает всё, что выходит за край */
+.phaseCard::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0 transparent;
+  transition: box-shadow 0.2s var(--ease-standard, ease);
+  pointer-events: none;
+}
+.phaseCardOn::after {
+  box-shadow:
+    inset 0 0 0 3px var(--color-text, #002022),
+    inset 0 0 0 5px #ffffff;
+}
+.phaseCard:focus-visible {
+  outline: none;
+}
+.phaseCard:focus-visible::after {
+  box-shadow:
+    inset 0 0 0 3px var(--color-text, #0e0e0e),
+    inset 0 0 0 5px #ffffff;
+}
+@media (hover: hover) {
+  .phaseCard:hover img {
+    transform: scale(1.03);
+  }
 }
 @media (min-width: 1024px) {
-  .glassSearch {
-    display: none;
+  section.phaseCardsTop {
+    padding-top: 32px;
+  }
+  .phaseCard {
+    aspect-ratio: 2 / 1;
+  }
+  .phaseCardName {
+    font-size: 1.25rem;
+    line-height: 1.5rem;
   }
 }
 

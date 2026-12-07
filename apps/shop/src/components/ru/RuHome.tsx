@@ -1,10 +1,10 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { Accent, Section } from "@/components/ui";
 import { HeroCarousel } from "@/components/organisms/HeroCarousel";
-import { PhaseSwitcherPills } from "@/components/organisms/PhaseSwitcherPills";
+import { Carousel } from "@/components/organisms/Carousel";
+import { asset } from "@/lib/asset";
 import { SeriesFeature } from "@/components/organisms/SeriesFeature";
 import { DomainCarousel } from "@/components/organisms/DomainCarousel";
 import home from "@/components/organisms/HomeView.module.css";
@@ -13,13 +13,16 @@ import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
 import { loadRuHits, useRuMember, useRuPrices, ruProductAt } from "@/lib/ru/live";
 import { RuPromo } from "./RuPromo";
 import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_PHASES, type RuPack, type RuPhaseId } from "@/lib/ru/home";
-import { RU_BASE, RU_PRODUCTS, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
+import { RU_PRODUCTS, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { RuCard, RuCards } from "./RuCards";
 import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
 import { ruPriceView } from "@/lib/ru/pricing";
 import { RuPriceTags } from "./RuPriceTags";
 import styles from "./Ru.module.css";
+
+// фото карточек фаз (public/images/ru/phases): одна модель в мятном, верх закрыт
+const PHASE_PHOTO: Record<RuPhaseId, string> = { hydration: "hydration", detox: "reset", balance: "personalization" };
 
 const SERIES_RU = { add: "В корзину", removeOne: "Убрать одну", addOne: "Добавить ещё", inside: "что входит" };
 
@@ -205,30 +208,17 @@ export function RuHome() {
     setPrev(phase);
   }
   const toPhase = () => document.getElementById("phases")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  // переключатель фаз прилип к верху экрана (прокрутили обложку) — рядом круг поиска: шапка с поиском уже уехала
+  // фазу сменили листанием обложки — выбранная карточка въезжает в ленту, если была за краем экрана
   const switcher = useRef<HTMLDivElement>(null);
-  const [stuck, setStuck] = useState(false);
   useEffect(() => {
-    let raf = 0;
-    const check = () => {
-      raf = 0;
-      const el = switcher.current;
-      if (!el) return;
-      const top = parseFloat(getComputedStyle(el).top) || 0;
-      setStuck(window.scrollY > 40 && el.getBoundingClientRect().top <= top + 1);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(check);
-    };
-    check();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
+    const card = switcher.current?.querySelector<HTMLElement>(`[data-phase="${phase}"]`);
+    const track = card?.closest("ul");
+    if (!card || !track) return;
+    const c = card.getBoundingClientRect();
+    const t = track.getBoundingClientRect();
+    if (c.left < t.left) track.scrollBy({ left: c.left - t.left - 20, behavior: "smooth" });
+    else if (c.right > t.right) track.scrollBy({ left: c.right - t.right + 20, behavior: "smooth" });
+  }, [phase]);
 
   return (
     <main data-analytics-location="home">
@@ -262,26 +252,27 @@ export function RuHome() {
       />
       </div>
 
-      {/* на телефоне шапка не липкая — переключатель у самого верха экрана; на вебе — под липкой шапкой (RuGrid) */}
-      <div ref={switcher} className={`${home.phaseSwitcherSticky} ${styles.phaseOnImage}`} style={{ top: "calc(var(--ru-sticky-top, 0px) + env(safe-area-inset-top, 0px) + 12px)" }}>
-        <div className={styles.phaseRow}>
-          <PhaseSwitcherPills
-            phases={RU_PHASES.map((p) => ({ id: p.id, name: p.name }))}
-            value={phase}
-            onChange={(id) => setPhase(id as RuPhaseId)}
-            label="Выберите фазу"
-            short={{}}
-            compact
-          />
-          {/* телефон, при прокрутке: отдельный стеклянный круг поиска справа от переключателя (переключатель не сдвигается) */}
-          <Link href={`${RU_BASE}/search/`} className={`${styles.glassSearch} ${stuck ? styles.glassSearchOn : ""}`} aria-label="Поиск" tabIndex={stuck ? 0 : -1} aria-hidden={!stuck}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-3.5-3.5" />
-            </svg>
-          </Link>
+      {/* фазы — карточки с фото, как акции, но уже; выбранная — с обводкой */}
+      <Section tone="surface" className={styles.phaseCardsTop} data-analytics-section="phases_switcher">
+        <div ref={switcher}>
+          <Carousel label="Выберите фазу" itemWidth="var(--ru-phase-w)" maxCols={4} minCols={4}>
+            {RU_PHASES.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className={`${styles.phaseCard} ${p.id === phase ? styles.phaseCardOn : ""}`}
+                aria-pressed={p.id === phase}
+                data-phase={p.id}
+                onClick={() => setPhase(p.id)}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element -- статическая сборка без оптимизатора картинок */}
+                <img src={asset(`/images/ru/phases/${PHASE_PHOTO[p.id]}.webp`)} alt="" />
+                <span className={styles.phaseCardName}>{p.name}</span>
+              </button>
+            ))}
+          </Carousel>
         </div>
-      </div>
+      </Section>
 
       {/* акции — сразу под обложкой и переключателем, без заголовка (баннеры сайта; по нажатию — каталог акции) */}
       <Section tone="surface" className={styles.promoTop} data-analytics-section="promo">

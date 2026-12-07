@@ -3,7 +3,7 @@ import { RuHome } from "@/components/ru/RuHome";
 import styles from "@/components/ru/Ru.module.css";
 
 export const metadata: Metadata = {
-  title: "Система здоровья начинается с воды — Coral Club",
+  title: "Система здоровья начинается с обогащения воды — Coral Club",
   robots: { index: false, follow: false },
 };
 
