@@ -43,9 +43,9 @@ function heroImage(id: string, alt: string, wide?: string): RuHero["image"] {
   return { desktopSrc: desktop ? `${asset(desktop)}?v=3` : "", mobileSrc: mobile ? `${asset(mobile)}?v=3` : "", alt };
 }
 
-/** Обложка: водный баланс — фундамент здоровья, от него системы (карточки ниже). */
+/** Обложка: система здоровья начинается с обогащения воды; от водного баланса — системы (карточки ниже). */
 export const RU_HERO: RuHero = {
-  title: { lead: ["Система восстановления", "водного баланса"], accent: "фундамент здоровья" },
+  title: { lead: ["Система здоровья начинается"], accent: "с обогащения воды" },
   cta: "К покупкам",
   image: heroImage("hydration", "Саше Корал-Майн Сильвер и стакан минерализованной воды", "/images/hero/hero-hydration-wide.webp"),
 };
