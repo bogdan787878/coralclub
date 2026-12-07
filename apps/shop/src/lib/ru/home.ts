@@ -56,7 +56,7 @@ export const RU_PHASES: { id: RuPhaseId; name: string; sub?: string; icon: strin
   { id: "beauty", name: "Красота и стройность", icon: "/catalog-icons/skin-hair-nails.webp" },
   { id: "detox", name: "Комплексное очищение", icon: "/catalog-icons/digestion-gut.webp" },
   { id: "sport", name: "Спорт", icon: "/catalog-icons/energy.webp" },
-  { id: "balance", name: "Подбор по здоровью", icon: "/catalog-icons/heart-vessels.webp" },
+  { id: "balance", name: "Подбор по целям", icon: "/catalog-icons/heart-vessels.webp" },
 ];
 
 /* ---------------------------- Водный баланс ---------------------------- */
@@ -97,7 +97,7 @@ export const DETOX_PACKS: RuPack[] = [
   },
 ];
 
-/* -------------------------- Подбор по здоровью -------------------------- */
+/* -------------------------- Подбор по целям -------------------------- */
 
 export type RuDomain = { id: string; label: string; packs: RuProduct[]; products: RuProduct[] };
 
