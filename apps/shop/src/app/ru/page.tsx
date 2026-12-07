@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Главная магазина России: три фазы — Гидратация, Детокс, Баланс (см. components/ru/RuHome). */
+/** Главная магазина России: три фазы — Гидратация, Перезагрузка, Персонализация (см. components/ru/RuHome). */
 export default function RuHomePage() {
   return (
     <div className={`appShell ${styles.home}`}>

@@ -10,6 +10,8 @@ export type PhaseSwitcherPillsProps = {
   label?: string;
   /** Короткие подписи фаз для пилюль (по умолчанию английские: personalization → «Individual»). */
   short?: Record<string, string>;
+  /** Плотнее на узком телефоне — для длинных русских названий («Персонализация»), чтобы три пилюли влезли в экран. */
+  compact?: boolean;
 };
 
 /** Shorter label for the compact pill — everywhere else on the site
@@ -29,10 +31,11 @@ export function PhaseSwitcherPills({
   onChange,
   label,
   short = SHORT_LABEL,
+  compact,
 }: PhaseSwitcherPillsProps) {
   return (
     <div
-      className={styles.track}
+      className={`${styles.track}${compact ? ` ${styles.compact}` : ""}`}
       role="tablist"
       aria-label={label ?? "Choose a phase"}
     >

@@ -33,3 +33,11 @@
   outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
+
+/* длинные русские названия фаз: на узком телефоне пилюли плотнее, чтобы ряд не вылезал за экран */
+@media (max-width: 440px) {
+  .compact .tab {
+    padding-inline: var(--space-8);
+    font-size: 0.8125rem;
+  }
+}

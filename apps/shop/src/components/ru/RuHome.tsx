@@ -162,8 +162,8 @@ function Balance({ id, setId }: { id: string; setId: (id: string) => void }) {
  * Главная магазина России — разметка и компоненты главной основного магазина (HomeView): хиро-карусель фаз с
  * теми же картинками, липкий переключатель фаз, блок фазы (PhasesSection), затем акции и хиты.
  *   Гидратация — Гидрамакс Плюс и что в него входит.
- *   Детокс — Корал Детокс, Парашилд, Коло-Вада Плюс, у каждого состав.
- *   Баланс — домены здоровья (DomainCarousel) и их продукты и наборы.
+ *   Перезагрузка — Корал Детокс, Парашилд, Коло-Вада Плюс, у каждого состав.
+ *   Персонализация — домены здоровья (DomainCarousel) и их продукты и наборы.
  */
 export function RuHome() {
   const [phase, setPhase] = useState<RuPhaseId>("hydration");
@@ -271,6 +271,7 @@ export function RuHome() {
             onChange={(id) => setPhase(id as RuPhaseId)}
             label="Выберите фазу"
             short={{}}
+            compact
           />
           {/* телефон, при прокрутке: отдельный стеклянный круг поиска справа от переключателя (переключатель не сдвигается) */}
           <Link href={`${RU_BASE}/search/`} className={`${styles.glassSearch} ${stuck ? styles.glassSearchOn : ""}`} aria-label="Поиск" tabIndex={stuck ? 0 : -1} aria-hidden={!stuck}>

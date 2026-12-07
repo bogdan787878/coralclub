@@ -91,7 +91,7 @@ export type RuProduct = {
   variants: RuVariant[];
 };
 
-/** Домены здоровья канона — коротко, для метки карточки и переключателя «Баланса». */
+/** Домены здоровья канона — коротко, для метки карточки и переключателя «Персонализации». */
 export const DOMAIN_SHORT: Record<string, string> = {
   energy: "Энергия",
   metabolism_weight: "Метаболизм",
