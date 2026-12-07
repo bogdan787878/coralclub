@@ -37,11 +37,11 @@ export type RuPack = {
 export const RU_HERO: RuHero = {
   title: { lead: ["Система здоровья начинается"], accent: "с обогащения воды" },
   cta: "К покупкам",
-  // набор Гидрамакс Плюс на мраморной столешнице в интерьере прежнего хиро (Figma, gemini-3.1-flash-image, временно)
+  // набор Гидрамакс Плюс на кухне и саше Корал-Майна в бутылку (Weave, Nano Banana 2.1, по коллажу и фото коробки)
   image: {
     desktopSrc: asset("/images/hero/hero-hydramax-wide.webp"),
     mobileSrc: asset("/images/hero/hero-hydramax-mobile.webp"),
-    alt: "Набор Гидрамакс Плюс: ПентоКан, Корал-Майн, Оушенмин и H-500 на столешнице",
+    alt: "Набор Гидрамакс Плюс и бутылка воды, в которую добавляют саше Корал-Майн",
   },
 };
 
