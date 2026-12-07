@@ -7,7 +7,6 @@
  * магазина (поле «Состав» в API), а не как в каноне: у Парашилда в магазине есть МСМ, у Коло-Вада — комплекты.
  */
 import { asset } from "@/lib/asset";
-import heroImages from "../../../content/hero-images.json";
 import hydramaxSeries from "../../../content/series/hydramax-plus.json";
 import { RU_DOMAINS, RU_PRODUCTS, type RuProduct } from "./shop";
 import { nb } from "./typo";
@@ -34,20 +33,16 @@ export type RuPack = {
   parts: number[];
 };
 
-/** Картинка хиро основного сайта (content/hero-images.json), как в content/home.tsx. */
-function heroImage(id: string, alt: string, wide?: string): RuHero["image"] {
-  const e = heroImages.items.find((i) => i.id === id);
-  // веб и планшет: широкий кадр (16:9) той же сцены, что на телефоне, — слева пустая стена под текст
-  const desktop = wide ?? e?.desktop ?? "";
-  const mobile = e?.mobile || desktop;
-  return { desktopSrc: desktop ? `${asset(desktop)}?v=3` : "", mobileSrc: mobile ? `${asset(mobile)}?v=3` : "", alt };
-}
-
 /** Обложка: система здоровья начинается с обогащения воды; от водного баланса — системы (карточки ниже). */
 export const RU_HERO: RuHero = {
   title: { lead: ["Система здоровья начинается"], accent: "с обогащения воды" },
   cta: "К покупкам",
-  image: heroImage("hydration", "Саше Корал-Майн Сильвер и стакан минерализованной воды", "/images/hero/hero-hydration-wide.webp"),
+  // набор Гидрамакс Плюс на мраморной столешнице в интерьере прежнего хиро (Figma, gemini-3.1-flash-image, временно)
+  image: {
+    desktopSrc: asset("/images/hero/hero-hydramax-wide.webp"),
+    mobileSrc: asset("/images/hero/hero-hydramax-mobile.webp"),
+    alt: "Набор Гидрамакс Плюс: ПентоКан, Корал-Майн, Оушенмин и H-500 на столешнице",
+  },
 };
 
 /** Карточки разделов: название, подпись и мятная 3D-иконка (как плитки каталога). */
