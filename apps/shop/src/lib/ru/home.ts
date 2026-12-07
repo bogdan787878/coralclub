@@ -11,6 +11,9 @@ import hydramaxSeries from "../../../content/series/hydramax-plus.json";
 import { RU_DOMAINS, RU_PRODUCTS, type RuProduct } from "./shop";
 import { nb } from "./typo";
 
+/** Заголовок «основа + акцент» без висячих предлогов и союзов на телефоне. */
+const t = (lead: string, accent: string) => ({ lead: nb(lead), accent: nb(accent) });
+
 /** Разделы главной под обложкой: фундамент (водный баланс) и системы от него — как схема Карины; id старых фаз
  *  (hydration, detox, balance) оставлены, чтобы работали прежние ссылки ?phase=. */
 export type RuPhaseId = "hydration" | "beauty" | "detox" | "sport" | "balance";
@@ -37,7 +40,7 @@ export type RuPack = {
 
 /** Обложка: система здоровья начинается с обогащения воды; от водного баланса — системы (карточки ниже). */
 export const RU_HERO: RuHero = {
-  title: { lead: ["Система здоровья начинается"], accent: "с обогащения воды" },
+  title: { lead: [nb("Система здоровья начинается")], accent: nb("с обогащения воды") },
   cta: "К покупкам",
   // набор Гидрамакс Плюс на кухне и саше Корал-Майна в бутылку (Weave, Nano Banana 2.1, по коллажу и фото коробки)
   image: {
@@ -49,18 +52,18 @@ export const RU_HERO: RuHero = {
 
 /** Карточки разделов: название, подпись и мятная 3D-иконка (как плитки каталога). */
 export const RU_PHASES: { id: RuPhaseId; name: string; sub?: string; icon: string }[] = [
-  { id: "hydration", name: "Водный баланс", icon: "/images/ru/phases/water.webp" },
-  { id: "beauty", name: "Красота и стройность", icon: "/catalog-icons/skin-hair-nails.webp" },
-  { id: "detox", name: "Комплексное очищение", icon: "/catalog-icons/digestion-gut.webp" },
-  { id: "sport", name: "Спорт", icon: "/catalog-icons/energy.webp" },
-  { id: "balance", name: "Подбор по целям", icon: "/catalog-icons/heart-vessels.webp" },
+  { id: "hydration", name: nb("Водный баланс"), icon: "/images/ru/phases/water.webp" },
+  { id: "beauty", name: nb("Красота и стройность"), icon: "/catalog-icons/skin-hair-nails.webp" },
+  { id: "detox", name: nb("Комплексное очищение"), icon: "/catalog-icons/digestion-gut.webp" },
+  { id: "sport", name: nb("Спорт"), icon: "/catalog-icons/energy.webp" },
+  { id: "balance", name: nb("Подбор по целям"), icon: "/catalog-icons/heart-vessels.webp" },
 ];
 
 /* ---------------------------- Водный баланс ---------------------------- */
 
 export const HYDRATION_PACK: RuPack = {
   code: 80720,
-  title: { lead: "Одной воды мало", accent: "Нужны минералы" },
+  title: t("Одной воды мало", "Нужны минералы"),
   blurb: nb("Обычная вода быстро уходит из организма — удерживают её минералы и электролиты"),
   images: hydramaxSeries.images,
   // Корал-Майн Сильвер, ПентоКан, Оушенмин, H-500
@@ -74,7 +77,7 @@ export const BEAUTY_PACKS: RuPack[] = [
   {
     // Промарин Трипептиды коллагена; рядом — Пептиды и наборы с биоцеллюлозными масками
     code: 2270,
-    title: { lead: "С возрастом коллагена меньше", accent: "Морские пептиды восполняют" },
+    title: t("С возрастом коллагена меньше", "Морские пептиды восполняют"),
     blurb: nb("Жидкий морской коллаген для красоты кожи, волос и ногтей — курс на месяц, а с биоцеллюлозными масками ещё и уход снаружи"),
     // только Трипептиды: сцена с коробкой и флаконом, затем фото сайта России (флакон в воде, приём)
     images: [
@@ -83,11 +86,11 @@ export const BEAUTY_PACKS: RuPack[] = [
       "https://ru.coral.club/upload/iblock/e2c/6x86d2pzsl9bygmtbf3t8emrgf2w5xfm.webp",
     ],
     parts: [2260, 2270335, 2270325, 2270315, 22600302, 22600303],
-    partsTitle: "Пептиды и наборы с масками",
+    partsTitle: nb("Пептиды и наборы с масками"),
   },
   {
     code: 91814,
-    title: { lead: "Гиалуроновая кислота и хондроитин", accent: "Для суставов и связок" },
+    title: t("Гиалуроновая кислота и хондроитин", "Для суставов и связок"),
     blurb: nb("Би-Лурон — жидкий комплекс с гиалуроновой кислотой, хондроитином и витамином E: два флакона по 500 мл"),
     parts: [],
   },
@@ -99,21 +102,21 @@ export const BEAUTY_PACKS: RuPack[] = [
 export const DETOX_PACKS: RuPack[] = [
   {
     code: 8035007,
-    title: { lead: "Четыре продукта, одна задача", accent: "Снизить внутреннюю нагрузку" },
+    title: t("Четыре продукта, одна задача", "Снизить внутреннюю нагрузку"),
     blurb: nb("Корал Детокс — ферменты, антиоксиданты, минералы и лецитин: набор на 30 дней, с которого начинается очищение"),
     // Ассимилятор, H-500, Лецитин подсолнечный, Корал-Майн
     parts: [91118, 91800, 2307, 2220],
   },
   {
     code: 80320,
-    title: { lead: "Парашилд", accent: "Защита кишечника" },
+    title: t("Парашилд", "Защита кишечника"),
     blurb: nb("Растительные экстракты, пробиотики и минералы — второй шаг очищения"),
     // ПараФайт, Корал Бурдок Рут, МСМ, Супер-Флора, Корал-Майн
     parts: [2124, 91860, 2152, 2150, 2220],
   },
   {
     code: 1200,
-    title: { lead: "Что внутри коробки", accent: "Три этапа, одна последовательность" },
+    title: t("Что внутри коробки", "Три этапа, одна последовательность"),
     blurb: nb("Коло-Вада Плюс — программа на 14 дней: три комплекта по этапам, порошок Коло-Вада Микс и пробиотик на весь курс"),
     // комплект №1, №2, Коло-Вада Микс, комплект №3, Супер-Флора
     parts: [91302, 91303, 91305, 91304, 2150],
@@ -126,7 +129,7 @@ export type RuDomain = { id: string; label: string; packs: RuProduct[]; products
 
 export const BALANCE_DOMAINS: RuDomain[] = RU_DOMAINS.map(({ canon, id, label }) => {
   const inDomain = RU_PRODUCTS.filter((p) => p.domains.includes(canon) && p.phase.includes("personalization"));
-  return { id, label, packs: inDomain.filter((p) => p.set), products: inDomain.filter((p) => !p.set) };
+  return { id, label: nb(label), packs: inDomain.filter((p) => p.set), products: inDomain.filter((p) => !p.set) };
 }).filter((d) => d.packs.length + d.products.length > 0);
 
 /* ------------------------ Системы: красота, спорт ------------------------ */
@@ -139,7 +142,7 @@ function domainRow(domainId: string, lead: string, accent: string, keep: (p: RuP
   if (!d) return null;
   // наборы — после продуктов
   const products = [...d.products, ...d.packs].filter(keep);
-  return products.length ? { id: domainId, title: { lead, accent }, products } : null;
+  return products.length ? { id: domainId, title: t(lead, accent), products } : null;
 }
 const rows = (r: (RuSystemRow | null)[]) => r.filter((x): x is RuSystemRow => x !== null);
 

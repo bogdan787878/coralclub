@@ -1,5 +1,6 @@
 "use client";
 
+import { nb } from "@/lib/ru/typo";
 import type { ReactNode } from "react";
 import { Carousel } from "@/components/organisms/Carousel";
 import { ProductCard } from "@/components/organisms/ProductCard";
@@ -35,7 +36,8 @@ export function RuCard({
   const club = live?.club ?? null;
   const retail = live?.retail ?? null;
   const sold = live ? live.available && club !== null : true;
-  const title = ruTitle(p);
+  // без висячих предлогов и союзов в названии карточки
+  const title = nb(ruTitle(p));
 
   // цены и скидки — lib/ru/pricing: гостю зачёркнутая обычная и теги «Клубная цена −20%» и «Акция −10%» отдельно;
   // вошедшему члену клуба — своя цена (в акции — зачёркнутая своя до акции и «Акция −10%») и баллы
@@ -55,7 +57,7 @@ export function RuCard({
         priority={eager}
         wide={wide}
         title={title}
-        tag={p.tag}
+        tag={p.tag && nb(p.tag)}
         labels={CARD_RU}
         price={price}
         priceWas={was}

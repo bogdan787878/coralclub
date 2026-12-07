@@ -18,6 +18,7 @@ import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
 import { ruPriceView } from "@/lib/ru/pricing";
 import { RuPriceTags } from "./RuPriceTags";
+import { nb } from "@/lib/ru/typo";
 import styles from "./Ru.module.css";
 
 
@@ -44,14 +45,14 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
 
   return (
     <SeriesFeature
-      seriesName={p.name}
-      heading={pack.title ? undefined : p.name}
+      seriesName={nb(p.name)}
+      heading={pack.title ? undefined : nb(p.name)}
       blurbTitle={pack.title}
       blurbBody={pack.blurb}
       images={images}
       buy={{
         href: ruHref(p.slug),
-        name: ruTitle(p),
+        name: nb(ruTitle(p)),
         now,
         was,
         // под ценой: скидки («Клубная цена −20%» + «Акция −10%») и вошедшему — баллы за набор
@@ -66,7 +67,7 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
         onSetQty: (n) => setRuQty(p.code, n),
       }}
       carouselItems={parts.length ? parts.map((x, i) => <RuCard key={x.code} p={x} index={i + 1} single />) : undefined}
-      carouselTitle={parts.length ? (pack.partsTitle ?? "Что входит в набор") : undefined}
+      carouselTitle={parts.length ? (pack.partsTitle ?? nb("Что входит в набор")) : undefined}
       labels={SERIES_RU}
       tightTop={tightTop}
       flushTop={tightTop}
