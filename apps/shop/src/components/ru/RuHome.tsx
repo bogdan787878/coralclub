@@ -69,6 +69,7 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
       carouselTitle={parts.length ? "Что входит в набор" : undefined}
       labels={SERIES_RU}
       tightTop={tightTop}
+      flushTop={tightTop}
     />
   );
 }

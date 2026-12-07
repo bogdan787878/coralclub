@@ -132,6 +132,9 @@
     margin-bottom: 0;
     padding-block: 56px;
   }
+  .blockSplit.flushTop {
+    padding-top: 0;
+  }
 
   /* both need an explicit grid-row, not just grid-column — otherwise
      the auto-placement cursor, having placed .intro in column 2, has

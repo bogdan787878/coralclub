@@ -422,6 +422,16 @@
 .phase {
   scroll-margin-top: 72px;
 }
+/* от карточек разделов до содержимого — как от обложки до карточек (phaseCardsTop): 24 px, на вебе 32;
+   div.phase — сильнее PhasesSection section.section (56 px) при любом порядке склейки CSS */
+div.phase > section {
+  padding-top: 24px;
+}
+@media (min-width: 1024px) {
+  div.phase > section {
+    padding-top: 32px;
+  }
+}
 .packs {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -540,9 +550,6 @@
   .heroWrap section h1 * {
     font-size: 1.875rem;
     line-height: 2.125rem;
-  }
-  .phase > section {
-    padding-top: 40px;
   }
 }
 

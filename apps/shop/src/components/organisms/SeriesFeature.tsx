@@ -45,6 +45,9 @@ export type SeriesFeatureProps = {
    *  flex column with its own gap (e.g. PhasesSection), where the
    *  self-margin would double up on that gap. */
   tightTop?: boolean;
+  /** desktop: no 56px top padding of the split layout — the block opens its section right under another block
+   *  (RU home: under the section cards, the gap is the section's own) */
+  flushTop?: boolean;
   /** Своя покупка вместо общей корзины магазина (магазин России): название, цены, ссылка, количество и
    *  действия корзины. С ней `product` не нужен. */
   buy?: {
@@ -85,6 +88,7 @@ export function SeriesFeature({
   blurbBody,
   carouselItems,
   tightTop,
+  flushTop,
   buy,
   labels,
   carouselTitle,
@@ -133,7 +137,7 @@ export function SeriesFeature({
     <>
       <Container className={styles.container}>
         <div
-          className={`${styles.block}${split ? ` ${styles.blockSplit}` : ""}${tightTop ? ` ${styles.tightTop}` : ""}`}
+          className={`${styles.block}${split ? ` ${styles.blockSplit}` : ""}${tightTop ? ` ${styles.tightTop}` : ""}${flushTop ? ` ${styles.flushTop}` : ""}`}
         >
           {blurbTitle ? (
             <div className={styles.intro}>
