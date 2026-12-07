@@ -11,7 +11,7 @@ import home from "@/components/organisms/HomeView.module.css";
 import phasesCss from "@/components/organisms/PhasesSection.module.css";
 import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
 import { loadRuHits, loadRuSale, useRuMember, useRuPrices, ruProductAt } from "@/lib/ru/live";
-import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_HERO, RU_PHASES, SYSTEMS, type RuPack, type RuPhaseId, type RuSystemRow } from "@/lib/ru/home";
+import { BALANCE_DOMAINS, BEAUTY_PACKS, DETOX_PACKS, HYDRATION_PACK, RU_HERO, RU_PHASES, SYSTEMS, type RuPack, type RuPhaseId, type RuSystemRow } from "@/lib/ru/home";
 import { RU_PRODUCTS, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { RuCard, RuCards } from "./RuCards";
 import { RuPoints, hasPoints } from "./RuPoints";
@@ -66,7 +66,7 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
         onSetQty: (n) => setRuQty(p.code, n),
       }}
       carouselItems={parts.length ? parts.map((x, i) => <RuCard key={x.code} p={x} index={i + 1} single />) : undefined}
-      carouselTitle={parts.length ? "Что входит в набор" : undefined}
+      carouselTitle={parts.length ? (pack.partsTitle ?? "Что входит в набор") : undefined}
       labels={SERIES_RU}
       tightTop={tightTop}
       flushTop={tightTop}
@@ -188,7 +188,8 @@ function Balance({ id, setId }: { id: string; setId: (id: string) => void }) {
  * система восстановления водного баланса (фундамент здоровья), под ней карточки систем, блок выбранной, затем акции,
  * хиты и наборы.
  *   Водный баланс — Гидрамакс Плюс и что в него входит.
- *   Красота и стройность, Спорт — ряды продуктов по нашим доменам здоровья.
+ *   Красота и стройность — широкие карточки Промарина и Би-Лурона, под ними ряды по нашим доменам здоровья.
+ *   Спорт — ряды продуктов по нашим доменам здоровья.
  *   Комплексное очищение — Корал Детокс, Парашилд, Коло-Вада Плюс, у каждого состав.
  *   Подбор по целям — домены здоровья (DomainCarousel) и их продукты и наборы.
  */
@@ -305,6 +306,7 @@ export function RuHome() {
         <Section tone="surface" className={phasesCss.section}>
           <div key={phase} className={`${phasesCss.inner} ${phasesCss.phaseSlide}`} style={{ ["--slide-dir" as string]: dir }}>
             {phase === "hydration" && <Pack pack={HYDRATION_PACK} tightTop />}
+            {phase === "beauty" && BEAUTY_PACKS.map((pack, i) => <Pack key={pack.code} pack={pack} tightTop={i === 0} />)}
             {(phase === "beauty" || phase === "sport") && <System rows={SYSTEMS[phase]} />}
             {phase === "detox" && DETOX_PACKS.map((pack, i) => <Pack key={pack.code} pack={pack} tightTop={i === 0} />)}
             {phase === "balance" && <Balance id={domainId} setId={setDomainId} />}
