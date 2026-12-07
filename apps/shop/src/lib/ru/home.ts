@@ -12,7 +12,9 @@ import hydramaxSeries from "../../../content/series/hydramax-plus.json";
 import { RU_DOMAINS, RU_PRODUCTS, type RuProduct } from "./shop";
 import { nb } from "./typo";
 
-export type RuPhaseId = "hydration" | "detox" | "balance";
+/** Разделы главной под обложкой: фундамент (водный баланс) и системы от него — как схема Карины; id старых фаз
+ *  (hydration, detox, balance) оставлены, чтобы работали прежние ссылки ?phase=. */
+export type RuPhaseId = "hydration" | "beauty" | "detox" | "sport" | "balance";
 
 export type RuHero = {
   title: { lead: string[]; accent: string };
@@ -41,37 +43,23 @@ function heroImage(id: string, alt: string, wide?: string): RuHero["image"] {
   return { desktopSrc: desktop ? `${asset(desktop)}?v=3` : "", mobileSrc: mobile ? `${asset(mobile)}?v=3` : "", alt };
 }
 
-export const RU_PHASES: { id: RuPhaseId; name: string; hero: RuHero }[] = [
-  {
-    id: "hydration",
-    name: "Гидратация",
-    hero: {
-      title: { lead: ["Система здоровья начинается"], accent: "с обогащения воды" },
-      cta: "К покупкам",
-      image: heroImage("hydration", "Саше Корал-Майн Сильвер и стакан минерализованной воды", "/images/hero/hero-hydration-wide.webp"),
-    },
-  },
-  {
-    id: "detox",
-    name: "Перезагрузка",
-    hero: {
-      title: { lead: ["Перезагрузка организма"], accent: "в три шага" },
-      cta: "К покупкам",
-      image: heroImage("restart", "Парашилд, Корал Детокс и Го Детокс", "/images/hero/hero-detox-wide.webp"),
-    },
-  },
-  {
-    id: "balance",
-    name: "Персонализация",
-    hero: {
-      title: { lead: ["Понять себя", "Выбрать свой путь"], accent: "Чувствовать себя лучше" },
-      cta: "К покупкам",
-      image: heroImage("personalization", "Промарин Коллаген Трипептиды и маска Hydro Boost", "/images/hero/hero-balance-wide.webp"),
-    },
-  },
+/** Обложка: водный баланс — фундамент здоровья, от него системы (карточки ниже). */
+export const RU_HERO: RuHero = {
+  title: { lead: ["Система восстановления", "водного баланса"], accent: "фундамент здоровья" },
+  cta: "К покупкам",
+  image: heroImage("hydration", "Саше Корал-Майн Сильвер и стакан минерализованной воды", "/images/hero/hero-hydration-wide.webp"),
+};
+
+/** Карточки разделов: название, подпись и мятная 3D-иконка (как плитки каталога). */
+export const RU_PHASES: { id: RuPhaseId; name: string; sub?: string; icon: string }[] = [
+  { id: "hydration", name: "Водный баланс", sub: "Фундамент здоровья", icon: "/images/ru/phases/water.webp" },
+  { id: "beauty", name: "Красота и стройность", icon: "/catalog-icons/skin-hair-nails.webp" },
+  { id: "detox", name: "Комплексное очищение", icon: "/catalog-icons/digestion-gut.webp" },
+  { id: "sport", name: "Спорт", icon: "/catalog-icons/energy.webp" },
+  { id: "balance", name: "Подбор по здоровью", icon: "/catalog-icons/heart-vessels.webp" },
 ];
 
-/* ------------------------------ Гидратация ------------------------------ */
+/* ---------------------------- Водный баланс ---------------------------- */
 
 export const HYDRATION_PACK: RuPack = {
   code: 80720,
@@ -82,21 +70,21 @@ export const HYDRATION_PACK: RuPack = {
   parts: [2200, 2141, 225115, 91800],
 };
 
-/* ------------------------------ Перезагрузка ------------------------------ */
+/* ------------------------- Комплексное очищение ------------------------- */
 
 /** Три ключевых набора раздела «Очищение» сайта, по шагам программы. */
 export const DETOX_PACKS: RuPack[] = [
   {
     code: 8035007,
     title: { lead: "Четыре продукта, одна задача", accent: "Снизить внутреннюю нагрузку" },
-    blurb: nb("Корал Детокс — ферменты, антиоксиданты, минералы и лецитин: набор на 30 дней, с которого начинается перезагрузка"),
+    blurb: nb("Корал Детокс — ферменты, антиоксиданты, минералы и лецитин: набор на 30 дней, с которого начинается очищение"),
     // Ассимилятор, H-500, Лецитин подсолнечный, Корал-Майн
     parts: [91118, 91800, 2307, 2220],
   },
   {
     code: 80320,
     title: { lead: "Парашилд", accent: "Защита кишечника" },
-    blurb: nb("Растительные экстракты, пробиотики и минералы — второй шаг перезагрузки"),
+    blurb: nb("Растительные экстракты, пробиотики и минералы — второй шаг очищения"),
     // ПараФайт, Корал Бурдок Рут, МСМ, Супер-Флора, Корал-Майн
     parts: [2124, 91860, 2152, 2150, 2220],
   },
@@ -109,7 +97,7 @@ export const DETOX_PACKS: RuPack[] = [
   },
 ];
 
-/* ----------------------------- Персонализация ----------------------------- */
+/* -------------------------- Подбор по здоровью -------------------------- */
 
 export type RuDomain = { id: string; label: string; packs: RuProduct[]; products: RuProduct[] };
 
@@ -117,3 +105,29 @@ export const BALANCE_DOMAINS: RuDomain[] = RU_DOMAINS.map(({ canon, id, label })
   const inDomain = RU_PRODUCTS.filter((p) => p.domains.includes(canon) && p.phase.includes("personalization"));
   return { id, label, packs: inDomain.filter((p) => p.set), products: inDomain.filter((p) => !p.set) };
 }).filter((d) => d.packs.length + d.products.length > 0);
+
+/* ------------------------ Системы: красота, спорт ------------------------ */
+
+/** Ряд системы — продукты домена здоровья (наши домены, канон), с заголовком. */
+export type RuSystemRow = { id: string; title: { lead: string; accent: string }; products: RuProduct[] };
+
+function domainRow(domainId: string, lead: string, accent: string, keep: (p: RuProduct) => boolean = () => true): RuSystemRow | null {
+  const d = BALANCE_DOMAINS.find((x) => x.id === domainId);
+  if (!d) return null;
+  // наборы — после продуктов
+  const products = [...d.products, ...d.packs].filter(keep);
+  return products.length ? { id: domainId, title: { lead, accent }, products } : null;
+}
+const rows = (r: (RuSystemRow | null)[]) => r.filter((x): x is RuSystemRow => x !== null);
+
+export const SYSTEMS: Record<"beauty" | "sport", RuSystemRow[]> = {
+  beauty: rows([
+    // красота изнутри — БАДы; уходовая косметика — в каталоге
+    domainRow("skin-hair-nails", "Красота", "кожи, волос и ногтей", (p) => !p.beauty.includes("out")),
+    domainRow("weight-metabolism", "Стройность", "и обмен веществ"),
+  ]),
+  sport: rows([
+    domainRow("energy", "Энергия", "и выносливость"),
+    domainRow("bones-joints", "Суставы", "и связки"),
+  ]),
+};

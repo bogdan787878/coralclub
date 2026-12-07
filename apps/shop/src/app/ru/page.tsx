@@ -3,11 +3,11 @@ import { RuHome } from "@/components/ru/RuHome";
 import styles from "@/components/ru/Ru.module.css";
 
 export const metadata: Metadata = {
-  title: "Система здоровья начинается с обогащения воды — Coral Club",
+  title: "Система восстановления водного баланса — Coral Club",
   robots: { index: false, follow: false },
 };
 
-/** Главная магазина России: три фазы — Гидратация, Перезагрузка, Персонализация (см. components/ru/RuHome). */
+/** Главная магазина России: водный баланс — фундамент здоровья, от него системы (см. components/ru/RuHome). */
 export default function RuHomePage() {
   return (
     <div className={`appShell ${styles.home}`}>

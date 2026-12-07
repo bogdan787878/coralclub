@@ -541,9 +541,6 @@
     font-size: 1.875rem;
     line-height: 2.125rem;
   }
-  .heroWrap [role="tablist"][aria-label="Фазы"] {
-    display: none;
-  }
   .phase > section {
     padding-top: 40px;
   }
@@ -560,13 +557,14 @@
   }
 }
 
-/* ---- карточки фаз: по форме как акции (телефон — 16:9 поверх фото), но уже; выбранная — с обводкой ---- */
+/* ---- карточки разделов: как плитки каталога (серый фон, мятная 3D-иконка справа внизу), по форме как акции — 16:9,
+   но уже; выбранная — с обводкой ---- */
 .home {
   --ru-phase-w: calc(100vw - 112px);
 }
 @media (min-width: 768px) {
   .home {
-    --ru-phase-w: 272px;
+    --ru-phase-w: 240px;
   }
 }
 section.phaseCardsTop {
@@ -575,38 +573,54 @@ section.phaseCardsTop {
 }
 .phaseCard {
   position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   aspect-ratio: 16 / 9;
-  padding: 0;
+  padding: var(--space-16);
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-base);
   background: var(--color-neutral-30, #eef0ee);
+  color: var(--color-text);
   cursor: pointer;
   font: inherit;
   text-align: left;
   -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s var(--ease-standard, ease);
 }
-.phaseCard img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s var(--ease-standard, ease);
+.phaseCard:active {
+  transform: scale(0.98);
 }
-/* название — снизу слева, на затемнении (мятный фон белый текст не держит) */
 .phaseCardName {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  inset: auto 0 0 0;
-  padding: var(--space-32) var(--space-16) var(--space-12);
-  background: linear-gradient(0deg, rgba(0, 20, 22, 0.6) 0%, rgba(0, 20, 22, 0.25) 60%, rgba(0, 20, 22, 0) 100%);
-  color: #ffffff;
+  max-width: 62%;
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.375rem;
   font-weight: var(--font-weight-medium);
+  text-wrap: balance;
+}
+.phaseCardSub {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-text-muted);
+}
+/* мятная 3D-иконка — справа внизу, целиком внутри карточки */
+.phaseCardIcon {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  height: 72%;
+  width: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
 }
 /* обводка — внутри карточки: лента карусели обрезает всё, что выходит за край */
 .phaseCard::after {
@@ -632,21 +646,9 @@ section.phaseCardsTop {
     inset 0 0 0 3px var(--color-text, #0e0e0e),
     inset 0 0 0 5px #ffffff;
 }
-@media (hover: hover) {
-  .phaseCard:hover img {
-    transform: scale(1.03);
-  }
-}
 @media (min-width: 1024px) {
   section.phaseCardsTop {
     padding-top: 32px;
-  }
-  .phaseCard {
-    aspect-ratio: 2 / 1;
-  }
-  .phaseCardName {
-    font-size: 1.25rem;
-    line-height: 1.5rem;
   }
 }
 

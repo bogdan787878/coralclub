@@ -11,7 +11,7 @@ import home from "@/components/organisms/HomeView.module.css";
 import phasesCss from "@/components/organisms/PhasesSection.module.css";
 import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
 import { loadRuHits, loadRuSale, useRuMember, useRuPrices, ruProductAt } from "@/lib/ru/live";
-import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_PHASES, type RuPack, type RuPhaseId } from "@/lib/ru/home";
+import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_HERO, RU_PHASES, SYSTEMS, type RuPack, type RuPhaseId, type RuSystemRow } from "@/lib/ru/home";
 import { RU_PRODUCTS, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { RuCard, RuCards } from "./RuCards";
 import { RuPoints, hasPoints } from "./RuPoints";
@@ -20,8 +20,6 @@ import { ruPriceView } from "@/lib/ru/pricing";
 import { RuPriceTags } from "./RuPriceTags";
 import styles from "./Ru.module.css";
 
-// фото карточек фаз (public/images/ru/phases): одна модель в мятном, верх закрыт
-const PHASE_PHOTO: Record<RuPhaseId, string> = { hydration: "hydration", detox: "reset", balance: "personalization" };
 
 const SERIES_RU = { add: "В корзину", removeOne: "Убрать одну", addOne: "Добавить ещё", inside: "что входит" };
 
@@ -122,7 +120,7 @@ function Kits() {
   );
 }
 
-/** Акции, хиты и наборы — под каждой фазой. Акции — продукты из блока «Акции» главной сайта, рядом карточек, как наборы
+/** Акции, хиты и наборы — под каждым разделом. Акции — продукты из блока «Акции» главной сайта, рядом карточек, как наборы
  *  (баннеры акций — в каталоге, ?sale=all). */
 function Tail() {
   return (
@@ -130,6 +128,28 @@ function Tail() {
       <SiteRow id="sale" load={loadRuSale} lead="Акции" />
       <SiteRow id="hits" load={loadRuHits} lead="Хиты" accent="продаж" />
       <Kits />
+    </>
+  );
+}
+
+/** Система (красота и стройность, спорт): ряды продуктов по нашим доменам здоровья. */
+function System({ rows }: { rows: RuSystemRow[] }) {
+  return (
+    <>
+      {rows.map((r) => (
+        <RuCards
+          key={r.id}
+          products={r.products}
+          listId={`system_${r.id}`}
+          label={`${r.title.lead} ${r.title.accent}`}
+          availableFirst
+          title={
+            <>
+              {r.title.lead} <Accent>{r.title.accent}</Accent>
+            </>
+          }
+        />
+      ))}
     </>
   );
 }
@@ -163,11 +183,13 @@ function Balance({ id, setId }: { id: string; setId: (id: string) => void }) {
 }
 
 /**
- * Главная магазина России — разметка и компоненты главной основного магазина (HomeView): хиро-карусель фаз с
- * теми же картинками, карточки фаз, блок фазы (PhasesSection), затем акции, хиты и наборы.
- *   Гидратация — Гидрамакс Плюс и что в него входит.
- *   Перезагрузка — Корал Детокс, Парашилд, Коло-Вада Плюс, у каждого состав.
- *   Персонализация — домены здоровья (DomainCarousel) и их продукты и наборы.
+ * Главная магазина России — разметка и компоненты главной основного магазина (HomeView), по схеме Карины: обложка —
+ * система восстановления водного баланса (фундамент здоровья), под ней карточки систем, блок выбранной, затем акции,
+ * хиты и наборы.
+ *   Водный баланс — Гидрамакс Плюс и что в него входит.
+ *   Красота и стройность, Спорт — ряды продуктов по нашим доменам здоровья.
+ *   Комплексное очищение — Корал Детокс, Парашилд, Коло-Вада Плюс, у каждого состав.
+ *   Подбор по здоровью — домены здоровья (DomainCarousel) и их продукты и наборы.
  */
 export function RuHome() {
   const [phase, setPhase] = useState<RuPhaseId>("hydration");
@@ -200,7 +222,6 @@ export function RuHome() {
     else url.searchParams.delete("domain");
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
   }, [phase, domainId]);
-  const index = ids.indexOf(phase);
   // в какую сторону въезжает новая фаза — как у HomeView
   const [prev, setPrev] = useState(phase);
   const [dir, setDir] = useState(1);
@@ -209,7 +230,7 @@ export function RuHome() {
     setPrev(phase);
   }
   const toPhase = () => document.getElementById("phases")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  // фазу сменили листанием обложки — выбранная карточка въезжает в ленту, если была за краем экрана
+  // раздел выбрали (или открыли по ссылке) — его карточка въезжает в ленту, если была за краем экрана
   const switcher = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const card = switcher.current?.querySelector<HTMLElement>(`[data-phase="${phase}"]`);
@@ -224,39 +245,42 @@ export function RuHome() {
   return (
     <main data-analytics-location="home">
       <div className={styles.heroWrap}>
+      {/* обложка — одна: водный баланс, фундамент здоровья; системы — карточками ниже */}
       <HeroCarousel
         dotsOnImage
-        activeIndex={index}
-        onSelect={(i) => setPhase(ids[i] ?? "hydration")}
-        labels={{ dots: "Фазы", dot: (n) => `Фаза ${n}` }}
-        slides={RU_PHASES.map((p) => ({
-          title: (
-            <>
-              {p.hero.title.lead.map((l) => (
-                <Fragment key={l}>
-                  {l}
-                  <br />
-                </Fragment>
-              ))}
-              <Accent>{p.hero.title.accent}</Accent>
-            </>
-          ),
-          image: p.hero.image,
-          // веб: фото на весь блок, текст поверх
-          wide: true,
-          widePosition: p.hero.widePosition,
-          // телефон: мягкое размытие под заголовком — размытой копией фото с плавной маской (полосы и маска на
-          // backdrop-filter в Chrome давали ступеньки и резкий край)
-          softTopBlur: true,
-          cta: { label: p.hero.cta, onClick: toPhase },
-        }))}
+        activeIndex={0}
+        onSelect={() => {}}
+        labels={{ dots: "Обложка", dot: (n) => `Слайд ${n}` }}
+        slides={[
+          {
+            title: (
+              <>
+                {RU_HERO.title.lead.map((l) => (
+                  <Fragment key={l}>
+                    {l}
+                    <br />
+                  </Fragment>
+                ))}
+                <Accent>{RU_HERO.title.accent}</Accent>
+              </>
+            ),
+            image: RU_HERO.image,
+            // веб: фото на весь блок, текст поверх
+            wide: true,
+            widePosition: RU_HERO.widePosition,
+            // телефон: мягкое размытие под заголовком — размытой копией фото с плавной маской (полосы и маска на
+            // backdrop-filter в Chrome давали ступеньки и резкий край)
+            softTopBlur: true,
+            cta: { label: RU_HERO.cta, onClick: toPhase },
+          },
+        ]}
       />
       </div>
 
-      {/* фазы — карточки с фото, как акции, но уже; выбранная — с обводкой */}
+      {/* разделы — карточки как плитки каталога (мятная 3D-иконка), по форме как акции, но уже; выбранная — с обводкой */}
       <Section tone="surface" className={styles.phaseCardsTop} data-analytics-section="phases_switcher">
         <div ref={switcher}>
-          <Carousel label="Выберите фазу" itemWidth="var(--ru-phase-w)" maxCols={4} minCols={4}>
+          <Carousel label="Выберите систему" itemWidth="var(--ru-phase-w)" maxCols={5} minCols={5}>
             {RU_PHASES.map((p) => (
               <button
                 key={p.id}
@@ -266,9 +290,10 @@ export function RuHome() {
                 data-phase={p.id}
                 onClick={() => setPhase(p.id)}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- статическая сборка без оптимизатора картинок */}
-                <img src={asset(`/images/ru/phases/${PHASE_PHOTO[p.id]}.webp`)} alt="" />
                 <span className={styles.phaseCardName}>{p.name}</span>
+                {p.sub && <span className={styles.phaseCardSub}>{p.sub}</span>}
+                {/* eslint-disable-next-line @next/next/no-img-element -- статическая сборка без оптимизатора картинок */}
+                <img className={styles.phaseCardIcon} src={asset(p.icon)} alt="" />
               </button>
             ))}
           </Carousel>
@@ -279,6 +304,7 @@ export function RuHome() {
         <Section tone="surface" className={phasesCss.section}>
           <div key={phase} className={`${phasesCss.inner} ${phasesCss.phaseSlide}`} style={{ ["--slide-dir" as string]: dir }}>
             {phase === "hydration" && <Pack pack={HYDRATION_PACK} tightTop />}
+            {(phase === "beauty" || phase === "sport") && <System rows={SYSTEMS[phase]} />}
             {phase === "detox" && DETOX_PACKS.map((pack, i) => <Pack key={pack.code} pack={pack} tightTop={i === 0} />)}
             {phase === "balance" && <Balance id={domainId} setId={setDomainId} />}
           </div>
