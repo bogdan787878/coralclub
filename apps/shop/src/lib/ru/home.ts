@@ -76,7 +76,12 @@ export const BEAUTY_PACKS: RuPack[] = [
     code: 2270,
     title: { lead: "С возрастом коллагена меньше", accent: "Морские пептиды восполняют" },
     blurb: nb("Жидкий морской коллаген для красоты кожи, волос и ногтей — курс на месяц, а с биоцеллюлозными масками ещё и уход снаружи"),
-    images: ["/images/series/ChatGPT Image Sep 13, 2026 at 06_30_10 PM.png", "/images/products/ChatGPT Image Sep 13, 2026 at 06_54_33 PM.png"],
+    // только Трипептиды: сцена с коробкой и флаконом, затем фото сайта России (флакон в воде, приём)
+    images: [
+      "/images/products/ChatGPT Image Sep 13, 2026 at 06_54_33 PM.png",
+      "https://ru.coral.club/upload/iblock/00b/0cyroqirut9qwicg7lt81m4ys3ks5sx6.webp",
+      "https://ru.coral.club/upload/iblock/e2c/6x86d2pzsl9bygmtbf3t8emrgf2w5xfm.webp",
+    ],
     parts: [2260, 2270335, 2270325, 2270315, 22600302, 22600303],
     partsTitle: "Пептиды и наборы с масками",
   },
