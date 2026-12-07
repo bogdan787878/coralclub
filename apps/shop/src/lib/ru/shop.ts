@@ -328,7 +328,7 @@ export const ruName = (p: RuProduct, code = p.code) => {
   return v?.option ? v.name : p.variants.length ? p.name : ruTitle(p);
 };
 
-export const ruTitle = (p: Pick<RuProduct, "name" | "form">) => (p.form ? `${p.name} – ${p.form}` : p.name);
+export const ruTitle = (p: Pick<RuProduct, "name" | "form">) => (p.form ? `${p.name} — ${p.form}` : p.name);
 export const ruHref = (slug: string) => `${RU_BASE}/product/${slug}/`;
 /** Ссылка на товар в его фасовке: другая фасовка — с ?v=артикул (страница товара откроет её выбранной). */
 export const ruHrefOf = (p: Pick<RuProduct, "slug" | "code">) => {

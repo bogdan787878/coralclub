@@ -1,5 +1,6 @@
 "use client";
 
+import { nb } from "@/lib/ru/typo";
 import { useEffect, useState, type FormEvent } from "react";
 import { login } from "@coral/api";
 import { Button, Checkbox, FloatInput } from "@/components/ui";
@@ -121,7 +122,7 @@ export function RuRegister({
   const errors = {
     fullName: (!fullName.trim() && "Укажите имя и фамилию") || (words.length < 2 && "Добавьте фамилию, например: Анна Иванова"),
     phone: phoneDigits.length !== 10 && "Введите номер полностью: +7 (900) 000-00-00",
-    email: (!EMAIL_RX.test(email.trim()) && "Введите корректный e-mail") || emailTaken,
+    email: (!EMAIL_RX.test(email.trim()) && "Проверьте адрес почты") || emailTaken,
     password: !validPassword(password) && "Не короче 6 символов, хотя бы одна цифра или символ",
     // консультант обязателен только при ручной регистрации и в запасном пути (автораспределение не прошло)
     consultant: (Boolean(sponsor) || askSponsor) && !consultant && !refId && "Найдите консультанта по Coral ID",
@@ -166,7 +167,7 @@ export function RuRegister({
     if (Object.values(errors).some(Boolean)) {
       const fields = Object.entries(errors).filter(([, v]) => v).map(([k]) => k);
       track("sign_up_error", { error_type: "validation", fields: fields.join(","), registration_type: sponsor ? "by_distributor" : "self" });
-      setMsg({ text: "Проверьте поля, отмеченные красным.", bad: true });
+      setMsg({ text: "Проверьте поля, отмеченные красным", bad: true });
       // первое поле с ошибкой — на экран (сообщение внизу формы на телефоне легко не заметить)
       requestAnimationFrame(() => {
         const first = (e.target as HTMLFormElement).querySelector<HTMLElement>('[aria-invalid="true"]');
@@ -271,7 +272,7 @@ export function RuRegister({
       <FloatInput
         name="email"
         type="email"
-        label="E-mail"
+        label="Почта"
         value={email}
         onChange={(v) => {
           setEmail(v);
@@ -297,7 +298,7 @@ export function RuRegister({
       {!(fixedSponsor && refId) && (Boolean(sponsor) || askSponsor) && (
         // консультант — серым блоком, как сводка заказа; «Найти» — внутри поля (и по Enter)
         <div className={`${styles.regBox} ${styles.regGap}`}>
-          <p className={styles.regBoxText}>Консультант — участник клуба, который вас пригласил.</p>
+          <p className={styles.regBoxText}>{nb("Консультант — член клуба, который вас пригласил")}</p>
           <FloatInput
             name="sponsor"
             label="Coral ID консультанта"
@@ -335,7 +336,7 @@ export function RuRegister({
       {/* воздух между частями формы: поля → приглашение → подписка → кнопка и согласие */}
       <div className={styles.regGapS}>
         <Checkbox name="subscribe" checked={subscribe} onChange={setSubscribe}>
-          Я хочу получать новости, специальные предложения и другую информацию о товарах и услугах Coral Club по электронной почте, в смс и через мессенджеры
+          {nb("Я хочу получать новости, специальные предложения и другую информацию о продуктах и услугах Coral Club по электронной почте, в смс и через мессенджеры")}
         </Checkbox>
       </div>
 
@@ -346,11 +347,11 @@ export function RuRegister({
         </p>
       )}
       <Button className={styles.regGap} variant="primary" block type="submit" disabled={busy === "create"}>
-        {busy === "create" ? "Регистрируем…" : sponsor ? "Зарегистрировать участника" : "Стать членом клуба"}
+        {busy === "create" ? "Регистрируем…" : sponsor ? "Зарегистрировать члена клуба" : "Стать членом клуба"}
       </Button>
       {/* согласие — как на сайте магазина: нажатием кнопки, текстом под ней */}
       <p className={styles.regConsent}>
-        Нажимая «{sponsor ? "Зарегистрировать участника" : "Стать членом клуба"}», {sponsor ? "участник даёт" : "я даю"}{" "}
+        Нажимая «{sponsor ? "Зарегистрировать члена клуба" : "Стать членом клуба"}», {sponsor ? "новый член клуба даёт" : "я даю"}{" "}
         <a href="https://coralclub.ru/faq/privacy/" target="_blank" rel="noopener noreferrer">
           согласие на обработку персональных данных
         </a>{" "}

@@ -2,6 +2,7 @@
 
 import { Icon, Sheet } from "@/components/ui";
 import { RU_PERKS } from "@/lib/ru/perks";
+import { nb } from "@/lib/ru/typo";
 import styles from "./RuPerks.module.css";
 
 /** Преимущества карточками с прокруткой вбок (регистрация на телефоне). */
@@ -22,21 +23,20 @@ export function RuPerkCards({ className }: { className?: string }) {
 }
 
 /**
- * Шторка по «?» у цены участника: что это за цена, что вступить можно при оформлении заказа, и что ещё даёт
+ * Шторка по «?» у клубной цены: что это за цена, что вступить можно при оформлении заказа, и что ещё даёт
  * членство. Без кнопки регистрации: человек продолжает покупки, регистрация — следующим шагом после корзины.
  */
 export function RuMemberSheet({ open, onClose, off }: { open: boolean; onClose: () => void; off?: number }) {
   return (
-    <Sheet open={open} onClose={onClose} title="Цена участника клуба" closeLabel="Закрыть">
+    <Sheet open={open} onClose={onClose} title="Клубная цена" closeLabel="Закрыть">
       <div className={styles.sheet}>
         <p className={styles.lead}>
-          Это цена для членов Coral Club — {off ? `на ${off}% ниже обычной` : "до 20% ниже обычной"}. Вступать заранее не
-          нужно: собирайте корзину как обычно.
+          {nb(`Это цена для членов Coral Club — ${off ? `на ${off}% ниже обычной` : "до 20% ниже обычной"}. Вступать заранее не нужно: собирайте корзину как обычно.`)}
         </p>
         <p className={styles.step}>
           <Icon name="userPlus" size={20} />
           <span>
-            При оформлении заказа вы бесплатно зарегистрируетесь за пару минут, и заказ сразу оформится по цене участника.
+            {nb("При оформлении заказа вы бесплатно зарегистрируетесь за пару минут, и заказ сразу оформится по клубной цене")}
           </span>
         </p>
         <h3 className={styles.h}>Что ещё даёт членство</h3>

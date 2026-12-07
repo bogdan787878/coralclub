@@ -1,5 +1,6 @@
 "use client";
 
+import { nb } from "@/lib/ru/typo";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -308,7 +309,7 @@ function StockSheet({ p, open, onClose, here }: { p: RuProduct; open: boolean; o
           );
         })}
       </ul>
-      <p className={styles.stockNote}>Склад выбирается по вашему городу: от него зависит наличие и срок доставки.</p>
+      <p className={styles.stockNote}>{nb("Срок доставки зависит от вашего города")}</p>
     </Sheet>
   );
 }

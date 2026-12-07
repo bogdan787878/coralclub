@@ -1,5 +1,6 @@
 "use client";
 
+import { nb } from "@/lib/ru/typo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, FloatInput, Icon, Sheet } from "@/components/ui";
 import type { CitySuggestion } from "@/lib/addressSearch";
@@ -242,7 +243,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
         closeLabel="Закрыть"
       >
         <p className={styles.cityText}>
-          От города зависят наличие продуктов и условия доставки.
+          {nb("Покажем сроки и условия доставки в ваш город")}
         </p>
         <div className={styles.cityActions}>
           <Button variant="primary" block onClick={() => choose(city, "confirm")}>
@@ -265,7 +266,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
     >
       <div className={styles.cityPick}>
         <p className={styles.cityText}>
-          От города зависят наличие продуктов и условия доставки.
+          {nb("Покажем сроки и условия доставки в ваш город")}
         </p>
         <FloatInput
           name="ru-city"

@@ -135,11 +135,11 @@ export function RuLogin() {
   if (member && manual) {
     return (
       <main className={styles.auth}>
-        <h1 className={styles.authTitle}>Регистрация участника</h1>
+        <h1 className={styles.authTitle}>Регистрация члена клуба</h1>
         {manual.done ? (
           <>
             <p className={styles.authText} role="status">
-              Участник зарегистрирован{manual.done ? `: Coral ID ${manual.done}` : ""}. Данные для входа придут ему на e-mail.
+              Член клуба зарегистрирован{manual.done ? `: Coral ID ${manual.done}` : ""}. Данные для входа придут ему на почту
             </p>
             <Button variant="primary" block onClick={() => setManual({ done: "" })}>
               Зарегистрировать ещё
@@ -150,7 +150,7 @@ export function RuLogin() {
           </>
         ) : (
           <>
-            <p className={styles.authText}>Новый участник будет зарегистрирован под вами. Заполните его данные.</p>
+            <p className={styles.authText}>Новый член клуба будет зарегистрирован под вами. Заполните его данные.</p>
             {memberId ? (
               <RuRegister key={manual.done} sponsor={memberId} onDone={(id) => setManual({ done: id || "—" })} />
             ) : (

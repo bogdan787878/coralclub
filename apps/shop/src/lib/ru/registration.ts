@@ -32,8 +32,8 @@ export async function checkEmail(email: string): Promise<string | null> {
     method: "POST",
     form: { action: "CheckEmail", email, country: "RU" },
   });
-  if (!d) return "Не удалось проверить e-mail";
-  return d.status ? null : plain(d.error ?? "Этот e-mail уже зарегистрирован");
+  if (!d) return "Не удалось проверить почту";
+  return d.status ? null : plain(d.error ?? "Эта почта уже зарегистрирована");
 }
 
 /* ---------- проверки полей (как у формы сайта) ---------- */

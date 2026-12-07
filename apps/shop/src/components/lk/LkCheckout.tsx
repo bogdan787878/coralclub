@@ -164,7 +164,7 @@ export function LkCheckout({
       <dl className={styles.rows}>
         {c.memberSaving > 0 && (
           <div className={styles.rowGood}>
-            <dt>Скидка участника</dt>
+            <dt>Клубная скидка</dt>
             <dd>−{money(c.memberSaving)}</dd>
           </div>
         )}
@@ -459,7 +459,7 @@ export function LkCheckout({
                 {...field("email")}
                 error={nonLatinEmail}
                 hint={nonLatinEmail ? "Только латинские буквы (похожая буква из другого алфавита не подойдёт)" : undefined}
-                label="E-mail"
+                label="Почта"
                 placeholder="name@example.com"
                 value={form.email}
                 onChange={form.setEmail}
@@ -620,7 +620,7 @@ export function LkCheckout({
                 <dl className={styles.rows}>
                   {c.memberSaving > 0 && (
                     <div className={styles.rowGood}>
-                      <dt>Скидка участника</dt>
+                      <dt>Клубная скидка</dt>
                       <dd>−{money(c.memberSaving)}</dd>
                     </div>
                   )}
