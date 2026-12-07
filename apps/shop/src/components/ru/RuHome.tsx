@@ -10,8 +10,7 @@ import { DomainCarousel } from "@/components/organisms/DomainCarousel";
 import home from "@/components/organisms/HomeView.module.css";
 import phasesCss from "@/components/organisms/PhasesSection.module.css";
 import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
-import { loadRuHits, useRuMember, useRuPrices, ruProductAt } from "@/lib/ru/live";
-import { RuPromo } from "./RuPromo";
+import { loadRuHits, loadRuSale, useRuMember, useRuPrices, ruProductAt } from "@/lib/ru/live";
 import { BALANCE_DOMAINS, DETOX_PACKS, HYDRATION_PACK, RU_PHASES, type RuPack, type RuPhaseId } from "@/lib/ru/home";
 import { RU_PRODUCTS, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { RuCard, RuCards } from "./RuCards";
@@ -123,10 +122,12 @@ function Kits() {
   );
 }
 
-/** Хиты и наборы — под каждой фазой. */
+/** Акции, хиты и наборы — под каждой фазой. Акции — продукты из блока «Акции» главной сайта, рядом карточек, как наборы
+ *  (баннеры акций — в каталоге, ?sale=all). */
 function Tail() {
   return (
     <>
+      <SiteRow id="sale" load={loadRuSale} lead="Акции" />
       <SiteRow id="hits" load={loadRuHits} lead="Хиты" accent="продаж" />
       <Kits />
     </>
@@ -163,7 +164,7 @@ function Balance({ id, setId }: { id: string; setId: (id: string) => void }) {
 
 /**
  * Главная магазина России — разметка и компоненты главной основного магазина (HomeView): хиро-карусель фаз с
- * теми же картинками, липкий переключатель фаз, блок фазы (PhasesSection), затем акции и хиты.
+ * теми же картинками, карточки фаз, блок фазы (PhasesSection), затем акции, хиты и наборы.
  *   Гидратация — Гидрамакс Плюс и что в него входит.
  *   Перезагрузка — Корал Детокс, Парашилд, Коло-Вада Плюс, у каждого состав.
  *   Персонализация — домены здоровья (DomainCarousel) и их продукты и наборы.
@@ -272,11 +273,6 @@ export function RuHome() {
             ))}
           </Carousel>
         </div>
-      </Section>
-
-      {/* акции — сразу под обложкой и переключателем, без заголовка (баннеры сайта; по нажатию — каталог акции) */}
-      <Section tone="surface" className={styles.promoTop} data-analytics-section="promo">
-        <RuPromo />
       </Section>
 
       <div id="phases" className={styles.phase}>

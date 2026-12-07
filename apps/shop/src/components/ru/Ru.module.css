@@ -544,11 +544,6 @@
   .heroWrap [role="tablist"][aria-label="Фазы"] {
     display: none;
   }
-  /* акции: под карточками фаз — 24 px; снизу просвет до фазы меньше */
-  section.promoTop {
-    padding-top: 24px;
-    padding-bottom: 0;
-  }
   .phase > section {
     padding-top: 40px;
   }
