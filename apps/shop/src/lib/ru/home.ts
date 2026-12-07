@@ -52,7 +52,7 @@ export const RU_HERO: RuHero = {
 
 /** Карточки разделов: название, подпись и мятная 3D-иконка (как плитки каталога). */
 export const RU_PHASES: { id: RuPhaseId; name: string; sub?: string; icon: string }[] = [
-  { id: "hydration", name: "Водный баланс", sub: "Фундамент здоровья", icon: "/images/ru/phases/water.webp" },
+  { id: "hydration", name: "Водный баланс", icon: "/images/ru/phases/water.webp" },
   { id: "beauty", name: "Красота и стройность", icon: "/catalog-icons/skin-hair-nails.webp" },
   { id: "detox", name: "Комплексное очищение", icon: "/catalog-icons/digestion-gut.webp" },
   { id: "sport", name: "Спорт", icon: "/catalog-icons/energy.webp" },
