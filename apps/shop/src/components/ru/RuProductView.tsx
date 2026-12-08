@@ -550,7 +550,7 @@ export function RuProductView({
           </section>
         )}
 
-        {/* документы: что это за документ и что он подтверждает, ссылкой на PDF (lib/ru/docs) */}
+        {/* документы: название документа ссылкой на PDF и срок действия (lib/ru/docs) */}
         {docs.length > 0 && (
           <section className={`${styles.block} ${styles.d9}`} aria-labelledby={`docs-${p.code}`}>
             <h3 id={`docs-${p.code}`} className={styles.h3}>
@@ -562,7 +562,6 @@ export function RuProductView({
                   <a href={x.link} target="_blank" rel="noopener noreferrer" className={styles.docLink} data-analytics-id="pdp_doc_link">
                     {nb(x.title)}
                   </a>
-                  {x.text && <p className={styles.docText}>{nb(x.text)}</p>}
                   {x.until && <p className={styles.docText}>Действует до {x.until}</p>}
                 </li>
               ))}
