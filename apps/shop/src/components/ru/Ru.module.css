@@ -422,6 +422,16 @@
 .phase {
   scroll-margin-top: 72px;
 }
+/* от карточек разделов до содержимого — как от обложки до карточек (phaseCardsTop): 24 px, на вебе 32;
+   div.phase — сильнее PhasesSection section.section (56 px) при любом порядке склейки CSS */
+div.phase > section {
+  padding-top: 24px;
+}
+@media (min-width: 1024px) {
+  div.phase > section {
+    padding-top: 32px;
+  }
+}
 .packs {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -541,77 +551,115 @@
     font-size: 1.875rem;
     line-height: 2.125rem;
   }
-  .heroWrap [role="tablist"][aria-label="Фазы"] {
-    display: none;
-  }
-  /* акции: от переключателя (заходит на 22 px ниже обложки) — 24 px; снизу просвет до фазы меньше */
-  section.promoTop {
-    padding-top: 46px;
-    padding-bottom: 0;
-  }
-  .phase > section {
-    padding-top: 40px;
-  }
 }
 
-/* веб: обложка с отступом сверху; точки слайдера и переключатель фаз — внутри фото, внизу по центру */
+/* веб: обложка с отступом сверху; точки слайдера — внутри фото, внизу по центру */
 @media (min-width: 1024px) {
   /* обложка — без внешних отступов: от шапки до следующего раздела */
   .heroWrap {
-    /* точки — над переключателем: 24 (поле) + 44 (переключатель) + 12; фото — на весь блок (обложка wide) */
-    --hero-dots-bottom: 80px;
+    /* точки — внизу фото; фото — на весь блок (обложка wide) */
+    --hero-dots-bottom: 24px;
     --hero-photo-left: 0px;
     --hero-photo-right: 0px;
   }
-  /* переключатель — по центру обложки, поверх низа фото */
-  div.phaseOnImage {
-    width: auto;
-    /* заходит на низ фото на 44 + 24; снизу 24 — следующий раздел начинается сразу под обложкой */
-    margin: calc(-44px - 24px) 0 24px;
-    justify-content: center;
-  }
 }
 
-/* главная: переключатель фаз и круг поиска. Круг в потоке: появляется — растёт из 0 в 44 px, и пара «переключатель +
-   круг» остаётся по центру (переключатель плавно сдвигается влево), ничего не вылезает за край экрана */
-.phaseRow {
-  display: inline-flex;
+/* ---- карточки разделов: как плитки каталога (серый фон, название и мятная 3D-иконка по центру), по форме как акции — 16:9,
+   но уже; выбранная — с обводкой ---- */
+.home {
+  --ru-phase-w: calc(100vw - 112px);
+}
+@media (min-width: 768px) {
+  .home {
+    --ru-phase-w: 240px;
+  }
+}
+section.phaseCardsTop {
+  padding-top: 24px;
+  padding-bottom: 0;
+}
+.phaseCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-}
-/* стеклянный круг поиска — то же «жидкое стекло», что у переключателя фаз (PhaseSwitcherPills .track) */
-.glassSearch {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 0;
-  height: 44px;
-  margin-left: 0;
+  gap: 2px;
+  aspect-ratio: 16 / 9;
+  padding: 12px var(--space-16) 10px;
   overflow: hidden;
-  border-radius: 50%;
-  background: rgba(14, 14, 14, 0.2);
-  box-shadow: 0.5px 0.5px 0 0 rgba(255, 255, 255, 0.5) inset;
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
-  color: #ffffff;
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(0.6);
-  transition:
-    width 0.3s cubic-bezier(0.32, 0.72, 0, 1),
-    margin-left 0.3s cubic-bezier(0.32, 0.72, 0, 1),
-    opacity 0.2s var(--ease-standard, ease),
-    transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  border: 0;
+  border-radius: var(--radius-base);
+  background: var(--color-neutral-30, #eef0ee);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s var(--ease-standard, ease);
 }
-.glassSearchOn {
-  width: 44px;
-  margin-left: 8px;
-  opacity: 1;
-  pointer-events: auto;
-  transform: scale(1);
+.phaseCard:active {
+  transform: scale(0.98);
+}
+.phaseCardName {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  /* место под две строки у всех карточек — иконки одного размера при названиях в одну и две строки */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.375rem;
+  font-weight: var(--font-weight-medium);
+  text-wrap: balance;
+}
+.phaseCardSub {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-text-muted);
+}
+/* мятная 3D-иконка — по центру под названием, занимает оставшуюся высоту карточки */
+.phaseCardIcon {
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 4px;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+}
+/* обводка — внутри карточки: лента карусели обрезает всё, что выходит за край */
+.phaseCard::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0 transparent;
+  transition: box-shadow 0.2s var(--ease-standard, ease);
+  pointer-events: none;
+}
+.phaseCardOn::after {
+  box-shadow:
+    inset 0 0 0 3px var(--color-text, #002022),
+    inset 0 0 0 5px #ffffff;
+}
+.phaseCard:focus-visible {
+  outline: none;
+}
+.phaseCard:focus-visible::after {
+  box-shadow:
+    inset 0 0 0 3px var(--color-text, #0e0e0e),
+    inset 0 0 0 5px #ffffff;
 }
 @media (min-width: 1024px) {
-  .glassSearch {
-    display: none;
+  section.phaseCardsTop {
+    padding-top: 32px;
   }
 }
 
@@ -639,4 +687,14 @@
   .promoMedia .promoOver {
     display: none;
   }
+}
+
+/* ряды системы (красота, спорт): воздух между рядами и после широких карточек — как между разделами главной */
+.systemRows {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+* + .systemRows {
+  margin-top: 56px;
 }
