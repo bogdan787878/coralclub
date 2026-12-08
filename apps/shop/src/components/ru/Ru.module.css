@@ -564,7 +564,7 @@ div.phase > section {
   }
 }
 
-/* ---- карточки разделов: как плитки каталога (серый фон, мятная 3D-иконка справа внизу), по форме как акции — 16:9,
+/* ---- карточки разделов: как плитки каталога (серый фон, название и мятная 3D-иконка по центру), по форме как акции — 16:9,
    но уже; выбранная — с обводкой ---- */
 .home {
   --ru-phase-w: calc(100vw - 112px);
@@ -582,10 +582,10 @@ section.phaseCardsTop {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 2px;
   aspect-ratio: 16 / 9;
-  padding: var(--space-16);
+  padding: 12px var(--space-16) 10px;
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-base);
@@ -593,7 +593,7 @@ section.phaseCardsTop {
   color: var(--color-text);
   cursor: pointer;
   font: inherit;
-  text-align: left;
+  text-align: center;
   -webkit-tap-highlight-color: transparent;
   transition: transform 0.2s var(--ease-standard, ease);
 }
@@ -603,7 +603,12 @@ section.phaseCardsTop {
 .phaseCardName {
   position: relative;
   z-index: 1;
-  max-width: 62%;
+  max-width: 100%;
+  /* место под две строки у всех карточек — иконки одного размера при названиях в одну и две строки */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
   font-family: var(--font-sans);
   font-size: 1.125rem;
   line-height: 1.375rem;
@@ -618,13 +623,12 @@ section.phaseCardsTop {
   line-height: 1.25rem;
   color: var(--color-text-muted);
 }
-/* мятная 3D-иконка — справа внизу, целиком внутри карточки */
+/* мятная 3D-иконка — по центру под названием, занимает оставшуюся высоту карточки */
 .phaseCardIcon {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  height: 72%;
-  width: auto;
+  flex: 1 1 0;
+  min-height: 0;
+  margin-top: 4px;
+  width: 100%;
   aspect-ratio: 1;
   object-fit: contain;
   pointer-events: none;
