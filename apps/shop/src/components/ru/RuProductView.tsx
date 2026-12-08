@@ -2,7 +2,6 @@
 
 import { nb } from "@/lib/ru/typo";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import type { ProductDetail } from "@coral/api";
 import { BodyLong, Button, Container, Heading, Icon, Sheet } from "@/components/ui";
@@ -20,6 +19,7 @@ import { cheapest, daysText, loadDelivery, type DeliveryOption } from "@/lib/ru/
 import { RU_BASE, rub, type RuProduct } from "@/lib/ru/shop";
 import { useRuSaleInfo } from "@/lib/ru/live";
 import { RuMemberSheet } from "./RuPerks";
+import { ruDocs } from "@/lib/ru/docs";
 import { RuPoints, hasPoints } from "./RuPoints";
 import { ruPriceView } from "@/lib/ru/pricing";
 import { RuPriceTags } from "./RuPriceTags";
@@ -383,7 +383,6 @@ export function RuProductView({
   const buyRef = useRef<HTMLDivElement>(null);
   const [sticky, setSticky] = useState(false);
   const [stockOpen, setStockOpen] = useState(false);
-  const [docsOpen, setDocsOpen] = useState(false);
 
   const sold = d.available && d.club !== null;
   // цены и скидки — lib/ru/pricing: гостю — цена, зачёркнутая обычная (в акции — обычная до акции), под ценой
@@ -408,6 +407,7 @@ export function RuProductView({
   }, []);
 
   const elements = keyElements(d);
+  const docs = ruDocs(d.certificates);
   const badges = p.feat.map((f) => BADGE_SLUG[f]).filter((x): x is string => Boolean(x));
   const storage = [
     d.storage && `Хранение: ${d.storage}`,
@@ -550,20 +550,24 @@ export function RuProductView({
           </section>
         )}
 
-        {/* сертификаты */}
-        {d.certificates.length > 0 && (
-          // сертификаты — баннер как на сайте магазина: фото, затемнение, заголовок и ссылка на документы
-          <section className={`${styles.certBanner} ${styles.d9}`} aria-labelledby={`cert-${p.code}`}>
-              <Image className={styles.certBannerImg} src="/images/ru/certificate.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 1200px" />
-              <div className={styles.certBannerContent}>
-                <h2 id={`cert-${p.code}`} className={styles.certBannerTitle}>
-                  Продукт имеет клиническую сертификацию
-                </h2>
-                <button type="button" className={styles.certBannerLink} onClick={() => setDocsOpen(true)} data-analytics-id="pdp_docs_btn">
-                  Смотреть: Сертификаты
-                </button>
-              </div>
-            </section>
+        {/* документы: что это за документ и что он подтверждает, ссылкой на PDF (lib/ru/docs) */}
+        {docs.length > 0 && (
+          <section className={`${styles.block} ${styles.d9}`} aria-labelledby={`docs-${p.code}`}>
+            <h3 id={`docs-${p.code}`} className={styles.h3}>
+              Документы
+            </h3>
+            <ul className={styles.docs}>
+              {docs.map((x) => (
+                <li key={x.link} className={styles.doc}>
+                  <a href={x.link} target="_blank" rel="noopener noreferrer" className={styles.docLink} data-analytics-id="pdp_doc_link">
+                    {nb(x.title)}
+                  </a>
+                  {x.text && <p className={styles.docText}>{nb(x.text)}</p>}
+                  {x.until && <p className={styles.docText}>Действует до {x.until}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
 
@@ -590,19 +594,6 @@ export function RuProductView({
 
       <RuMemberSheet open={perksOpen} onClose={() => setPerksOpen(false)} off={off} />
       <StockSheet p={p} open={stockOpen} onClose={() => setStockOpen(false)} here={sold} />
-      <Sheet open={docsOpen} onClose={() => setDocsOpen(false)} title="Сертификаты" closeLabel="Закрыть">
-        <ul className={styles.docs}>
-          {d.certificates.map((c) => (
-            <li key={c.link}>
-              <a href={c.link} target="_blank" rel="noopener noreferrer">
-                <Icon name="doc" size={20} />
-                <span>{c.label.replace(/\.pdf$/i, "").replace(/[_]+/g, " ")}</span>
-                <Icon name="external" size={18} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Sheet>
     </main>
   );
 }
