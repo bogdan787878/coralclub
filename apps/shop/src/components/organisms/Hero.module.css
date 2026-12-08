@@ -353,13 +353,13 @@ div.body {
   .wide .bg {
     object-position: var(--hero-wide-position, 50% 50%);
   }
-  /* текст и кнопка — слева, по вертикали по середине блока */
+  /* текст и кнопка — слева, по вертикали по середине блока (--hero-wide-align: flex-start — по верхнему краю) */
   .wide .content {
     position: relative;
     max-width: calc(var(--grid-edge, 56px) + 560px);
     min-height: inherit;
     padding-block: var(--space-64);
-    justify-content: center;
+    justify-content: var(--hero-wide-align, center);
   }
   .wide .copy {
     flex: 0 0 auto;
