@@ -561,8 +561,6 @@ div.phase > section {
     --hero-dots-bottom: 24px;
     --hero-photo-left: 0px;
     --hero-photo-right: 0px;
-    /* текст и кнопка — по верхнему краю: набор на фото стоит слева снизу */
-    --hero-wide-align: flex-start;
   }
 }
 
