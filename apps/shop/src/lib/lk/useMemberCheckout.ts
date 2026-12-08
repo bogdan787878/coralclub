@@ -238,6 +238,11 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
+  // «Заказать другому»: получатель — другой человек; доставка (профиль) — на его имя и телефон, контакты заказа и
+  // почта — покупателя
+  const [forOther, setForOther] = useState(false);
+  const [otherName, setOtherName] = useState("");
+  const [otherPhone, setOtherPhone] = useState("");
   const [address, setAddress] = useState(""); // street and house number
   const [apartment, setApartment] = useState("");
   const [zip, setZip] = useState("");
@@ -563,6 +568,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
   const needsRegion = country === "RU" && Boolean(city) && !area;
 
   const fio = fullName.trim();
+  const recipientName = forOther ? otherName.trim() : fio;
+  const recipientPhone = (forOther ? otherPhone : phone).replace(/[^0-9+]/g, "");
   const profile = pickup
     ? {
         COUNTRY: country,
@@ -574,8 +581,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         PICK_POINT_SERVICE: point?.TYPE ?? "",
         PICK_POINT_CODE: point?.CODE ?? "",
         EMAIL: email.trim(),
-        FIO: fio,
-        PHONE: phone.replace(/[^0-9+]/g, ""),
+        FIO: recipientName,
+        PHONE: recipientPhone,
       }
     : {
         COUNTRY: country,
@@ -589,8 +596,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         POSTINDEX: zip.trim(),
         DELIVERY_TYPE: activeItem?.TYPE ?? "COURIER",
         EMAIL: email.trim(),
-        FIO: fio,
-        PHONE: phone.replace(/[^0-9+]/g, ""),
+        FIO: recipientName,
+        PHONE: recipientPhone,
       };
   const profileKey = JSON.stringify(profile);
 
@@ -782,6 +789,12 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     { key: "first", bad: fio.split(/\s+/).filter(Boolean).length < 2 },
     { key: "phone", bad: phone.replace(/\D/g, "").length < 10 },
     { key: "email", bad: !/^\S+@\S+\.\S+$/.test(email.trim()) },
+    ...(forOther
+      ? [
+          { key: "otherName", bad: otherName.trim().split(/\s+/).filter(Boolean).length < 2 },
+          { key: "otherPhone", bad: otherPhone.replace(/\D/g, "").length < 10 },
+        ]
+      : []),
     { key: "terms", bad: !acceptTerms },
     { key: "data", bad: !agreeData },
   ];
@@ -859,7 +872,12 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         bonusUseValue: bonus,
         promo,
         additionalOrderInfo: {
-          orderComment: slotDay && slotHours ? `Доставка: ${slotDay.label}, ${slotHours}` : "",
+          orderComment: [
+            forOther ? `Заказ для другого человека. Получатель: ${recipientName}, ${recipientPhone}` : "",
+            slotDay && slotHours ? `Доставка: ${slotDay.label}, ${slotHours}` : "",
+          ]
+            .filter(Boolean)
+            .join(". "),
           needToContact: false,
           contactMethod: "",
           chosenMessenger: "",
@@ -948,7 +966,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
     // адрес из прошлого заказа, пока его не меняли (показывается текстом); пока /init не ответил — адрес ещё неизвестен
     savedAddress: usingSaved && saved.complete ? saved : null,
     addressLoading: ready === "ok" && !initDone,
-    form: { email, setEmail, fullName, setFullName, phone, setPhone, address, setAddress, apartment, setApartment, zip, setZip, cityDraft, setCityDraft, city, region, setRegion, needsRegion, manual, setManual, picked, setPicked, searchText, setSearchText, street, build, acceptTerms, setAcceptTerms, agreeData, setAgreeData },
+    form: { email, setEmail, fullName, setFullName, phone, setPhone, forOther, setForOther, otherName, setOtherName, otherPhone, setOtherPhone, address, setAddress, apartment, setApartment, zip, setZip, cityDraft, setCityDraft, city, region, setRegion, needsRegion, manual, setManual, picked, setPicked, searchText, setSearchText, street, build, acceptTerms, setAcceptTerms, agreeData, setAgreeData },
     applyAddress, field, required,
     // delivery
     delivery: {

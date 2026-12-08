@@ -14,7 +14,7 @@ import {
   PICKUP_RU,
   PickupSheet,
 } from "@/components/checkout";
-import { Consent, FloatInput, Loader, OptionCard, OptionCards, OptionInfo, Icon } from "@/components/ui";
+import { Button, Consent, FloatInput, Loader, OptionCard, OptionCards, OptionInfo, Icon } from "@/components/ui";
 import { useAddressSearchEnabled } from "@/lib/useAddressSearch";
 import { useMemberCheckout, type CheckoutStep } from "@/lib/lk/useMemberCheckout";
 import styles from "@/components/checkout/CheckoutPage.module.css";
@@ -92,6 +92,7 @@ export function LkCheckout({
   shopCity,
   consentByButton = false,
   onStep,
+  orderForOther = false,
 }: {
   base?: string;
   doneLink?: { href: string; label: string };
@@ -105,6 +106,8 @@ export function LkCheckout({
   consentByButton?: boolean;
   /** шаги оформления — для аналитики (магазин России) */
   onStep?: (e: CheckoutStep) => void;
+  /** кнопка «Заказать другому» под адресом: имя и телефон получателя (магазин России) */
+  orderForOther?: boolean;
 } = {}) {
   const c = useMemberCheckout(base, shopCity, consentByButton, onStep);
   // VPN у покупателя из России — предупреждение вверху оформления (lib/ru/vpn)
@@ -135,6 +138,7 @@ export function LkCheckout({
   const nonLatinEmail = form.email.trim() !== "" && !/^[\x21-\x7E]+@[\x21-\x7E]+\.[\x21-\x7E]+$/.test(form.email.trim());
   const nameGap = attempted && form.fullName.trim() !== "" && form.fullName.trim().split(/\s+/).length < 2;
   const addressGap = attempted && !form.picked && form.searchText.trim() !== "";
+  const otherNameGap = attempted && form.otherName.trim() !== "" && form.otherName.trim().split(/\s+/).length < 2;
   // контакты из аккаунта уже заполнены — показываем текстом, «Изменить» открывает поля
   const [editContacts, setEditContacts] = useState(false);
   const contactsFilled =
@@ -436,6 +440,46 @@ export function LkCheckout({
                 </>
               )}
             </section>
+
+            {/* «Заказать другому»: получатель — другой человек; доставка на его имя и телефон, адрес — его */}
+            {orderForOther &&
+              (form.forOther ? (
+                <section className={styles.section}>
+                  <div className={own.headRow}>
+                    <h2 className={styles.h2}>Получатель</h2>
+                    <button type="button" className={own.ghost} onClick={() => form.setForOther(false)} data-analytics-id="checkout_for_other_cancel">
+                      Заказать себе
+                    </button>
+                  </div>
+                  <p className={styles.hint}>
+                    {d.pickup ? "Заказ заберёт получатель — укажите пункт выдачи рядом с ним." : "Укажите адрес получателя выше."} Курьер или пункт выдачи свяжутся с получателем, а подтверждение заказа придёт вам.
+                  </p>
+                  <FloatInput
+                    {...field("otherName")}
+                    label="Имя и фамилия получателя"
+                    placeholder="Анна Иванова"
+                    value={form.otherName}
+                    onChange={form.setOtherName}
+                    error={otherNameGap}
+                    hint={otherNameGap ? "Добавьте фамилию" : undefined}
+                    autoComplete="off"
+                  />
+                  <FloatInput {...field("otherPhone")} label="Телефон получателя" placeholder="+7 900 000-00-00" value={form.otherPhone} onChange={form.setOtherPhone} inputMode="tel" autoComplete="off" />
+                </section>
+              ) : (
+                <Button
+                  variant="secondary"
+                  block
+                  onClick={() => {
+                    form.setForOther(true);
+                    // адрес прошлого заказа — свой: открываем поля, чтобы указать адрес получателя
+                    if (!d.pickup) setEditAddress(true);
+                  }}
+                  data-analytics-id="checkout_for_other"
+                >
+                  Заказать другому
+                </Button>
+              ))}
 
             <section className={styles.section}>
               <div className={own.headRow}>

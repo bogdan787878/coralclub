@@ -9,7 +9,7 @@
  */
 import { editDistance, typoBudget } from "./fuzzy";
 import { fixLayout, normalize, tokens } from "./normalize";
-import { DISEASES, FILLER, INTENTS, NOTICE_DISEASE, NOTICE_TREATMENT, SYNONYMS, TREATMENT, type IntentRule } from "./rules";
+import { DISEASES, FILLER, INTENTS, NOTICE_DISEASE, NOTICE_TREATMENT, QUERY_WORDS, SYNONYMS, TREATMENT, VITAMIN_LETTERS, type IntentRule } from "./rules";
 import { stem } from "./stem";
 
 export type SearchDoc = {
@@ -64,11 +64,19 @@ export function createSearch(docs: SearchDoc[]) {
   const postings = new Map<string, Posting>();
   const words = new Map<string, string>(); // слово индекса → основа (для подсказки по началу и опечаток)
   const codes = new Map<string, number>();
+  // слова названий товаров (как написаны): такое слово в запросе — не болезнь, даже если основа совпала
+  // («коло» из «Коло-Вада» → основа «кол», как у «колит»)
+  const nameWords = new Set<string>();
 
   const add = (text: string, weight: number, seen: Map<string, number>) => {
     const base = tokens(text);
     const list = [...base];
     // названия пишут и слитно: «Би-Лурон» → ещё «билурон», «Корал-Майн Сильвер» → «коралмайн», «коралмайнсильвер»
+    // «D3», «B12», «K2» — ещё и буква витамина: запрос «витамин д» находит «D3» точно, а не по началу слова
+    for (const w of base) {
+      const m = /^([a-z])\d{1,2}$/.exec(w);
+      if (m) list.push(m[1]);
+    }
     if (weight >= W.alias && base.length > 1) {
       for (let i = 0; i + 1 < base.length; i++) list.push(base[i] + base[i + 1]);
       if (base.length > 2) list.push(base.join(""));
@@ -82,6 +90,7 @@ export function createSearch(docs: SearchDoc[]) {
   };
 
   docs.forEach((d, i) => {
+    for (const t of [d.title, ...(d.aliases ?? [])]) for (const w of tokens(t)) if (w.length >= 3) nameWords.add(w);
     const seen = new Map<string, number>();
     add(d.title, W.title, seen);
     for (const a of d.aliases ?? []) add(a, W.alias, seen);
@@ -125,9 +134,9 @@ export function createSearch(docs: SearchDoc[]) {
   /** Стоп-слова БАД: болезнь или лечение (по основам, болезнь — и с одной опечаткой для длинных слов). */
   const diseaseStems = DISEASES.map((w) => stems(w).join(" "));
   const treatmentStems = new Set(TREATMENT.map((w) => stem(normalize(w))));
-  function compliance(all: string[]): { disease: boolean; treatment: Set<number> } {
-    // служебные слова не сравниваем с болезнями: «отит» → основа «от», как предлог
-    const qs = all.map((s) => (fillerStems.has(s) ? "·" : s));
+  function compliance(all: string[], raw: string[]): { disease: boolean; treatment: Set<number> } {
+    // служебные слова не сравниваем с болезнями: «отит» → основа «от», как предлог; слова названий товаров — тоже
+    const qs = all.map((s, i) => (fillerStems.has(s) || nameWords.has(raw[i]) ? "·" : s));
     const joined = ` ${qs.join(" ")} `;
     const disease = diseaseStems.some((d) => joined.includes(` ${d} `)) || qs.some((s) => s.length >= 6 && diseaseStems.some((d) => !d.includes(" ") && d.length >= 6 && editDistance(s, d, 1) <= 1));
     const treatment = new Set<number>();
@@ -164,10 +173,17 @@ export function createSearch(docs: SearchDoc[]) {
       }
       return w;
     });
+    // общие слова по-английски («vitamin») и витамины кириллицей («витамин д», «д3», «в12») — как в индексе
+    raw = raw.map((w) => QUERY_WORDS[w] ?? w);
+    raw = raw.map((w, i) => {
+      const m = /^([а-яa-z])(\d{0,2})$/.exec(w);
+      if (!m || !VITAMIN_LETTERS[m[1]]) return w;
+      return m[2] || raw[i - 1] === "витамин" ? VITAMIN_LETTERS[m[1]] + m[2] : w;
+    });
     const qs = raw.map(stem);
 
     // стоп-слова БАД
-    const c = compliance(qs);
+    const c = compliance(qs, raw);
     if (c.disease) return { status: "blocked", notice: NOTICE_DISEASE, intents: [], ids: [], partial: false, understood: fixed ? raw.join(" ") : undefined };
 
     // интенты: фраза целиком; слова особенностей и форм («без глютена») дальше не ищем по тексту
