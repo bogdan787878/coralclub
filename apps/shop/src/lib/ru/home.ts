@@ -50,12 +50,15 @@ export const RU_HERO: RuHero = {
   },
 };
 
-/** Карточки разделов: название, подпись и мятная 3D-иконка (как плитки каталога). */
+/** Подпись карточки в две строки: «Система для» и назначение (перенос — \n, в карточке white-space: pre-line). */
+const two = (first: string, second: string) => `${nb(first)}\n${nb(second)}`;
+
+/** Карточки разделов: мятная 3D-иконка и подпись под ней (как плитки каталога). */
 export const RU_PHASES: { id: RuPhaseId; name: string; sub?: string; icon: string }[] = [
-  { id: "hydration", name: nb("Водный баланс"), icon: "/images/ru/phases/water.webp" },
-  { id: "beauty", name: nb("Красота и стройность"), icon: "/catalog-icons/skin-hair-nails.webp" },
-  { id: "detox", name: nb("Комплексное очищение"), icon: "/catalog-icons/digestion-gut.webp" },
-  { id: "sport", name: nb("Спорт"), icon: "/catalog-icons/energy.webp" },
+  { id: "hydration", name: two("Система для", "водного баланса"), icon: "/images/ru/phases/water.webp" },
+  { id: "beauty", name: two("Система для", "красоты и стройности"), icon: "/catalog-icons/skin-hair-nails.webp" },
+  { id: "detox", name: two("Система для", "очищения"), icon: "/catalog-icons/digestion-gut.webp" },
+  { id: "sport", name: two("Система для", "спорта"), icon: "/catalog-icons/energy.webp" },
   { id: "balance", name: nb("Подбор по целям"), icon: "/catalog-icons/heart-vessels.webp" },
 ];
 

@@ -293,10 +293,10 @@ export function RuHome() {
                 data-phase={p.id}
                 onClick={() => setPhase(p.id)}
               >
-                <span className={styles.phaseCardName}>{p.name}</span>
-                {p.sub && <span className={styles.phaseCardSub}>{p.sub}</span>}
                 {/* eslint-disable-next-line @next/next/no-img-element -- статическая сборка без оптимизатора картинок */}
                 <img className={styles.phaseCardIcon} src={asset(p.icon)} alt="" />
+                <span className={styles.phaseCardName}>{p.name}</span>
+                {p.sub && <span className={styles.phaseCardSub}>{p.sub}</span>}
               </button>
             ))}
           </Carousel>
