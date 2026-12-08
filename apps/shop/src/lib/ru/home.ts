@@ -7,6 +7,7 @@
  * магазина (поле «Состав» в API), а не как в каноне: у Парашилда в магазине есть МСМ, у Коло-Вада — комплекты.
  */
 import { asset } from "@/lib/asset";
+import heroImages from "../../../content/hero-images.json";
 import hydramaxSeries from "../../../content/series/hydramax-plus.json";
 import { RU_DOMAINS, RU_PRODUCTS, type RuProduct } from "./shop";
 import { nb } from "./typo";
@@ -14,8 +15,7 @@ import { nb } from "./typo";
 /** Заголовок «основа + акцент» без висячих предлогов и союзов на телефоне. */
 const t = (lead: string, accent: string) => ({ lead: nb(lead), accent: nb(accent) });
 
-/** Разделы главной под обложкой: фундамент (водный баланс) и системы от него — как схема Карины; id старых фаз
- *  (hydration, detox, balance) оставлены, чтобы работали прежние ссылки ?phase=. */
+/** Фазы главной. beauty и sport — системы по схеме Карины (метка git home-systems-v1), сейчас в переключателе их нет. */
 export type RuPhaseId = "hydration" | "beauty" | "detox" | "sport" | "balance";
 
 export type RuHero = {
@@ -38,7 +38,7 @@ export type RuPack = {
   partsTitle?: string;
 };
 
-/** Обложка: система здоровья начинается с обогащения воды; от водного баланса — системы (карточки ниже). */
+/** Обложка фазы «Гидратация»: система здоровья начинается с обогащения воды. */
 export const RU_HERO: RuHero = {
   title: { lead: [nb("Система здоровья начинается")], accent: nb("с обогащения воды") },
   cta: "К покупкам",
@@ -50,13 +50,36 @@ export const RU_HERO: RuHero = {
   },
 };
 
-/** Карточки разделов: название, подпись и мятная 3D-иконка (как плитки каталога). */
-export const RU_PHASES: { id: RuPhaseId; name: string; sub?: string; icon: string }[] = [
-  { id: "hydration", name: nb("Водный баланс"), icon: "/images/ru/phases/water.webp" },
-  { id: "beauty", name: nb("Красота и стройность"), icon: "/catalog-icons/skin-hair-nails.webp" },
-  { id: "detox", name: nb("Комплексное очищение"), icon: "/catalog-icons/digestion-gut.webp" },
-  { id: "sport", name: nb("Спорт"), icon: "/catalog-icons/energy.webp" },
-  { id: "balance", name: nb("Подбор по целям"), icon: "/catalog-icons/heart-vessels.webp" },
+/** Картинка хиро основного сайта (content/hero-images.json), как в content/home.tsx. */
+function heroImage(id: string, alt: string, wide?: string): RuHero["image"] {
+  const e = heroImages.items.find((i) => i.id === id);
+  // веб и планшет: широкий кадр (16:9) той же сцены, что на телефоне, — слева пустая стена под текст
+  const desktop = wide ?? e?.desktop ?? "";
+  const mobile = e?.mobile || desktop;
+  return { desktopSrc: desktop ? `${asset(desktop)}?v=3` : "", mobileSrc: mobile ? `${asset(mobile)}?v=3` : "", alt };
+}
+
+/** Три фазы — триада компании, переключатель пилюлями; у каждой своя обложка (у гидратации — набор Гидрамакс Плюс). */
+export const RU_PHASES: { id: RuPhaseId; name: string; hero: RuHero }[] = [
+  { id: "hydration", name: "Гидратация", hero: RU_HERO },
+  {
+    id: "detox",
+    name: "Перезагрузка",
+    hero: {
+      title: { lead: [nb("Легче, спокойнее,")], accent: "яснее" },
+      cta: "К покупкам",
+      image: heroImage("restart", "Парашилд, Корал Детокс и Го Детокс", "/images/hero/hero-detox-wide.webp"),
+    },
+  },
+  {
+    id: "balance",
+    name: "Персонализация",
+    hero: {
+      title: { lead: [nb("Понять себя"), nb("Выбрать свой путь")], accent: nb("Чувствовать себя лучше") },
+      cta: "К покупкам",
+      image: heroImage("personalization", "Промарин Коллаген Трипептиды и маска Hydro Boost", "/images/hero/hero-balance-wide.webp"),
+    },
+  },
 ];
 
 /* ---------------------------- Водный баланс ---------------------------- */
