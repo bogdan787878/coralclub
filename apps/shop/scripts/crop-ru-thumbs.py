@@ -44,6 +44,25 @@ def urls() -> list[str]:
     return list(dict.fromkeys(u for u in out if u.startswith("https://ru.coral.club/")))
 
 
+TILE_BG = 246  # фон плитки карточки (#f6f6f6)
+
+
+def fit_bg(im: Image.Image, bg: tuple[int, int, int]) -> Image.Image:
+    """Фон кадра (#efefef, #f9f9f9…) → фон плитки #f6f6f6: светлые нейтральные тона сдвигаем плавно (от 200),
+    чтобы тени у упаковки не получили ступеньку. Цветные пиксели не трогаем."""
+    b = sum(bg) / 3
+    if abs(b - TILE_BG) <= 1 or b <= 200:
+        return im
+    import numpy as np
+
+    a = np.asarray(im).astype(np.float32)
+    v = a.mean(2)
+    m = ((a.max(2) - a.min(2)) <= 6) & (v >= 200)
+    k = (TILE_BG - 200) / (b - 200)
+    nv = np.where(m, np.minimum(200 + (v - 200) * k, 255), v)
+    return Image.fromarray(np.clip(a + (nv - v)[..., None], 0, 255).astype(np.uint8))
+
+
 def crop(im: Image.Image) -> Image.Image | None:
     rgb = im.convert("RGB")
     w, h = rgb.size
@@ -62,7 +81,7 @@ def crop(im: Image.Image) -> Image.Image | None:
     # продукт и так занимает почти весь кадр — не трогаем
     if (box[2] - box[0]) * (box[3] - box[1]) > 0.8 * w * h:
         return None
-    c = rgb.crop(box)
+    c = fit_bg(rgb.crop(box), bg)
     if max(c.size) > MAX_SIDE:
         k = MAX_SIDE / max(c.size)
         c = c.resize((round(c.width * k), round(c.height * k)), Image.LANCZOS)
