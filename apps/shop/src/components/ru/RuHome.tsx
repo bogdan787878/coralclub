@@ -18,6 +18,7 @@ import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
 import { ruPriceView } from "@/lib/ru/pricing";
 import { RuPriceTags } from "./RuPriceTags";
+import { RuAbout } from "./RuAbout";
 import { nb } from "@/lib/ru/typo";
 import styles from "./Ru.module.css";
 
@@ -318,6 +319,9 @@ export function RuHome() {
       <div key={`tail-${phase}`} className={home.swap} style={{ ["--slide-dir" as string]: dir }}>
         <Tail />
       </div>
+
+      {/* о компании: видео, производство, научный совет, отзывы, финал (отзыв покупателя: «не понимаешь, куда пришёл») */}
+      <RuAbout />
 
     </main>
   );

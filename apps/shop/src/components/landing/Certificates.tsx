@@ -23,6 +23,30 @@ const LOGOS: Logo[] = [
   { slug: "afepadi", name: "Afepadi", w: 163, h: 46, show: 24 },
 ];
 
+/** Знаки сертификатов пилюлями — и на лендинге, и на главной магазина России. */
+export function CertificateLogos({ className }: { className?: string } = {}) {
+  return (
+    <ul className={`${styles.row}${className ? ` ${className}` : ""}`}>
+      {LOGOS.map((l) => (
+        <li className={styles.pill} key={l.slug}>
+          <Image
+            src={asset(`/images/landing/certificates/${l.slug}.webp`)}
+            alt={l.name}
+            width={l.w}
+            height={l.h}
+            sizes={`${Math.round((l.w / l.h) * l.show)}px`}
+            style={{
+              height: `calc(${l.show}px * var(--logo-scale, 1))`,
+              width: "auto",
+              maxWidth: "100%",
+            }}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * Certificates — a statement on the left and the quality / safety marks as
  * outlined pills on the right.
@@ -50,24 +74,7 @@ export function Certificates() {
           </div>
 
           <div className={styles.logos}>
-            <ul className={styles.row}>
-              {LOGOS.map((l) => (
-                <li className={styles.pill} key={l.slug}>
-                  <Image
-                    src={asset(`/images/landing/certificates/${l.slug}.webp`)}
-                    alt={l.name}
-                    width={l.w}
-                    height={l.h}
-                    sizes={`${Math.round((l.w / l.h) * l.show)}px`}
-                    style={{
-                      height: `calc(${l.show}px * var(--logo-scale, 1))`,
-                      width: "auto",
-                      maxWidth: "100%",
-                    }}
-                  />
-                </li>
-              ))}
-            </ul>
+            <CertificateLogos />
           </div>
         </div>
       </Container>

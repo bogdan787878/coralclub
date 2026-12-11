@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { Accent, Container, Section } from "@/components/ui";
 import { asset } from "@/lib/asset";
 import styles from "./FriendAdvisors.module.css";
@@ -65,9 +66,11 @@ const ADVISORS_RU: Advisor[] = [
 
 /**
  * The Scientific Advisory Board for the friend project: one card per member —
- * photo, name, degrees, a one-line role and a short bio. `lang="ru"` — для главной участника.
+ * photo, name, degrees, a one-line role and a short bio. `lang="ru"` — для главной участника,
+ * `mobileScroll` — на телефоне и планшете карточки лентой вбок (главная магазина России),
+ * `badge` — знак под заголовком («Разработано учёными» с лаврами).
  */
-export function FriendAdvisors({ lang = "en" }: { lang?: "en" | "ru" } = {}) {
+export function FriendAdvisors({ lang = "en", mobileScroll = false, badge }: { lang?: "en" | "ru"; mobileScroll?: boolean; badge?: ReactNode } = {}) {
   const ru = lang === "ru";
   const list = ru ? ADVISORS_RU : ADVISORS;
   return (
@@ -76,7 +79,7 @@ export function FriendAdvisors({ lang = "en" }: { lang?: "en" | "ru" } = {}) {
         <h2 className={styles.title}>
           {ru ? (
             <>
-              За продуктами — <Accent>научный совет</Accent>
+              <span style={{ whiteSpace: "nowrap" }}>Научно-консультативный</span> <Accent>совет</Accent>
             </>
           ) : (
             <>
@@ -84,8 +87,9 @@ export function FriendAdvisors({ lang = "en" }: { lang?: "en" | "ru" } = {}) {
             </>
           )}
         </h2>
+        {badge}
 
-        <ul className={styles.list}>
+        <ul className={`${styles.list}${mobileScroll ? ` ${styles.scroll}` : ""}`}>
           {list.map((a) => (
             <li key={a.name} className={styles.card}>
               <div className={styles.head}>

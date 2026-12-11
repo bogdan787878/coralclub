@@ -1,0 +1,357 @@
+/* Блоки о компании на главной магазина России — токены UI kit (@coral/ui) */
+
+.h2 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--color-text);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+/* ---------- Видео о компании ---------- */
+
+/* телефон: квадрат во всю ширину экрана, без полей и скруглений */
+.videoSection {
+  padding-inline: 0;
+}
+
+.videoTitle {
+  margin-bottom: var(--space-24);
+}
+
+.video {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--color-malachite-90);
+}
+
+.videoEl {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sound {
+  position: absolute;
+  right: var(--space-16);
+  bottom: var(--space-16);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 32, 34, 0.55);
+  color: var(--color-white);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.sound:hover {
+  background: rgba(0, 32, 34, 0.75);
+}
+
+@media (min-width: 768px) {
+  .video {
+    width: min(var(--container-max), calc(100% - 2 * var(--page-padding-inline)));
+    margin-inline: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-base);
+  }
+  .sound {
+    right: var(--space-24);
+    bottom: var(--space-24);
+  }
+}
+
+/* ---------- Производство: спокойно, как у Ora — серая панель с цифрами, логотипы без обводок ---------- */
+
+.factories {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-24) 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: var(--radius-base);
+  background: var(--color-neutral-30);
+}
+
+.factory {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  padding-inline: var(--space-8);
+  text-align: center;
+}
+
+.factory + .factory {
+  border-left: 1px solid rgba(0, 32, 34, 0.1);
+}
+
+.factoryWhere {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.factoryN {
+  font-size: 2.75rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text);
+}
+
+.factoryWhat {
+  font-size: var(--text-body-long-size);
+  line-height: var(--text-body-long-line);
+  color: var(--color-text-muted);
+}
+
+.standards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.standardsText {
+  margin: 0;
+  max-width: 40rem;
+  font-size: var(--text-body-long-size);
+  line-height: var(--text-body-long-line);
+  color: var(--color-text-muted);
+}
+
+/* знаки — монохромной сеткой, без пилюль-обводок */
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-24) var(--space-16);
+  --logo-scale: 0.72;
+}
+
+.logos > li {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.logos img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+@media (min-width: 768px) {
+  .factories {
+    padding: var(--space-40) 0;
+  }
+  .factoryN {
+    font-size: 4.5rem;
+  }
+  .factoryWhat {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .logos {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    --logo-scale: 0.85;
+  }
+}
+
+@media (min-width: 1024px) {
+  .standards {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-48);
+  }
+  .standardsText {
+    flex: 0 0 20rem;
+  }
+  .logos {
+    flex: 1 1 0;
+  }
+}
+
+/* ---------- Знак «Разработано учёными» над научным советом ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  align-self: flex-start;
+  margin: 0;
+  margin-top: calc(-1 * var(--space-12));
+  padding: var(--space-12) var(--space-20);
+  border-radius: var(--radius-md);
+  background: var(--color-neutral-30);
+  color: var(--color-special);
+}
+
+.badgeText {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.5rem;
+  text-align: center;
+}
+
+.laurel {
+  flex: none;
+}
+
+/* телефон: плашка во всю ширину, надпись чуть мельче */
+@media (max-width: 767px) {
+  .badge {
+    align-self: stretch;
+    justify-content: center;
+  }
+  .badgeText {
+    font-size: 1.25rem;
+    line-height: 1.375rem;
+  }
+}
+
+/* ---------- Отзывы ---------- */
+
+/* телефон: карточка почти на экран, от следующей видна полоска — понятно, что лента листается */
+/* телефон */
+.reviews {
+  --ru-review-w: calc(100vw - 88px);
+}
+@media (min-width: 768px) {
+  .reviews {
+    --ru-review-w: 420px;
+  }
+}
+
+.review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  height: 100%;
+  min-height: 320px;
+  margin: 0;
+  border-radius: var(--radius-base);
+  overflow: hidden;
+  background: var(--color-green-light);
+  color: var(--color-malachite-90);
+}
+
+.reviewBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-20) var(--space-16) var(--space-20) var(--space-20);
+}
+
+.quote {
+  width: 26px;
+  height: auto;
+}
+
+.reviewText {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  letter-spacing: -0.01em;
+}
+
+.reviewWho {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+.reviewWho b {
+  font-weight: var(--font-weight-medium);
+}
+
+.reviewPhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  background: #dbe0e3;
+}
+
+@media (min-width: 1024px) {
+  .review {
+    min-height: 380px;
+  }
+  .reviewBody {
+    padding: var(--space-24) var(--space-20) var(--space-24) var(--space-24);
+  }
+  .reviewText {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}
+
+/* ---------- Финал ---------- */
+
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-32) var(--space-24);
+  border-radius: var(--radius-base);
+  overflow: hidden;
+  /* градиент шапки магазина (RuPhoneHeader.module.css): тёмный бирюзовый с мягкими пятнами света */
+  background:
+    radial-gradient(55% 120% at 8% 115%, rgba(58, 112, 98, 0.55) 0%, rgba(58, 112, 98, 0) 70%),
+    radial-gradient(45% 90% at 96% 70%, rgba(36, 78, 76, 0.6) 0%, rgba(36, 78, 76, 0) 72%),
+    linear-gradient(180deg, #0c2527 0%, #0f2c2e 100%);
+  color: var(--color-text-on-primary);
+}
+
+.finalTitle {
+  margin: 0;
+  max-width: 36rem;
+  text-wrap: balance;
+}
+
+.finalText {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: var(--color-text-on-primary-muted);
+}
+
+.finalCta {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .final {
+    padding: var(--space-64);
+  }
+}
