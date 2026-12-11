@@ -134,6 +134,9 @@ const seen = new Set();
 let uploaded = 0;
 let skipped = 0;
 let pruned = 0;
+const LOCAL_GIVE_UP = 5;
+let localFailedInRow = 0;
+let localSkipped = 0;
 
 for (const abs of files) {
   const rel = relative(IMAGES_DIR, abs).split(/[\\/]/).join(posix.sep);
@@ -149,6 +152,14 @@ for (const abs of files) {
     continue;
   }
 
+  // Cloudflare отказывает подряд (истёк ключ, кончилась квота) — дальше не пробуем: файл останется без записи
+  // в манифесте, и сайт возьмёт его прямо с Pages (как без Cloudflare). Выкладка не падает (2026-12-11: три
+  // выкладки подряд упали на этом шаге, и сайт не обновлялся).
+  if (localFailedInRow >= LOCAL_GIVE_UP) {
+    localSkipped++;
+    continue;
+  }
+
   const id = toId(srcKey);
   process.stdout.write(`  ↑ ${srcKey}  (${sizeKb} KB) … `);
   // Always delete-before-upload, not just when the manifest already knew
@@ -157,8 +168,18 @@ for (const abs of files) {
   // prior run uploaded to Cloudflare but got interrupted (e.g. a push
   // race) before committing the manifest, which otherwise makes the next
   // upload fail with "already exists" and blocks the whole deploy.
-  await deleteImage(manifest.ids[srcKey] ?? id);
-  const result = await uploadImage(id, buf, rel);
+  let result;
+  try {
+    await deleteImage(manifest.ids[srcKey] ?? id);
+    result = await uploadImage(id, buf, rel);
+    localFailedInRow = 0;
+  } catch (e) {
+    localFailedInRow++;
+    localSkipped++;
+    console.log(`пропущено (${e.message})`);
+    if (localFailedInRow >= LOCAL_GIVE_UP) console.log(`  ${LOCAL_GIVE_UP} отказов Cloudflare подряд — остальные картинки не загружаем, сайт возьмёт их с Pages`);
+    continue;
+  }
 
   manifest.ids[srcKey] = result.id;
   manifest.digests[srcKey] = digest;
@@ -235,7 +256,11 @@ try {
 for (const srcKey of Object.keys(manifest.ids)) {
   if (seen.has(srcKey)) continue;
   console.log(`  ✕ ${srcKey}  (file gone — removing)`);
-  await deleteImage(manifest.ids[srcKey]);
+  try {
+    await deleteImage(manifest.ids[srcKey]);
+  } catch (e) {
+    console.log(`    не удалено в Cloudflare (${e.message}) — из манифеста убираем всё равно`);
+  }
   delete manifest.ids[srcKey];
   delete manifest.digests[srcKey];
   pruned++;
@@ -250,7 +275,7 @@ writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + "\n");
 
 console.log(
   `\naccountHash: ${manifest.accountHash || "(none yet)"}` +
-    `\nuploaded ${uploaded}, from site ${remote}, already in Cloudflare ${known}, skipped ${skipped}, pruned ${pruned}` +
+    `\nuploaded ${uploaded}, from site ${remote}, already in Cloudflare ${known}, skipped ${skipped}, pruned ${pruned}, not uploaded (Cloudflare refused) ${localSkipped}` +
     `\nmanifest → ${relative(ROOT, MANIFEST_PATH)}`,
 );
 if (!manifest.accountHash) {
@@ -258,4 +283,7 @@ if (!manifest.accountHash) {
     "\nNote: enable Images → Variants → \"Flexible variants\" in the Cloudflare\n" +
       "dashboard, or the resized URLs will 404.",
   );
+}
+if (localSkipped) {
+  console.log(`::warning::Cloudflare Images отказал: ${localSkipped} картинок не загружено, сайт возьмёт их с Pages. Проверьте CF_IMAGES_TOKEN и квоту.`);
 }
