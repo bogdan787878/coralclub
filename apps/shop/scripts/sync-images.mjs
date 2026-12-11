@@ -13,7 +13,7 @@
  *   CF_ACCOUNT_ID    Cloudflare account id (dashboard URL, or `wrangler whoami`)
  *   CF_IMAGES_TOKEN  API token with "Account › Cloudflare Images › Edit"
  *
- * SVGs and /public/reels stay on GitHub Pages and are left untouched.
+ * SVGs, /public/reels, /public/media and /public/video stay on GitHub Pages and are left untouched.
  */
 
 import { createHash } from "node:crypto";

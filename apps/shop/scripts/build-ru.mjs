@@ -75,7 +75,7 @@ const isUsed = (rel) => [...spellings(rel)].some((v) => corpus.includes(v)) || i
 let removed = 0;
 for (const f of walk(BUILD)) {
   const rel = "/" + f.split(path.sep).join("/");
-  if (!/^\/(images|fonts|reels|admin|icons|video|videos)\//.test(rel)) continue;
+  if (!/^\/(images|media|fonts|reels|admin|icons|video|videos)\//.test(rel)) continue;
   if (rel === "/fonts/README.md" || !isUsed(rel)) {
     rmSync(path.join(BUILD, f));
     removed++;

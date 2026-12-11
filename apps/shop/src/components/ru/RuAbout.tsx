@@ -218,7 +218,7 @@ function Reviews() {
           <figure key={r.name} className={styles.review}>
             <div className={styles.reviewBody}>
               {/* eslint-disable-next-line @next/next/no-img-element -- статическая сборка без оптимизатора картинок */}
-              <img className={styles.quote} src={asset("/images/ru/reviews/quote.svg")} alt="" width={78} height={64} />
+              <img className={styles.quote} src={asset("/media/ru/reviews/quote.svg")} alt="" width={78} height={64} />
               <blockquote className={styles.reviewText}>{nb(r.text)}</blockquote>
               <figcaption className={styles.reviewWho}>
                 <b>— {r.name}</b>
@@ -226,7 +226,7 @@ function Reviews() {
               </figcaption>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element -- статическая сборка без оптимизатора картинок */}
-            <img className={styles.reviewPhoto} src={asset(`/images/ru/reviews/${r.photo}.webp`)} alt={r.name} width={480} height={1080} loading="lazy" />
+            <img className={styles.reviewPhoto} src={asset(`/media/ru/reviews/${r.photo}.webp`)} alt={r.name} width={480} height={1080} loading="lazy" />
           </figure>
         ))}
       </Carousel>
