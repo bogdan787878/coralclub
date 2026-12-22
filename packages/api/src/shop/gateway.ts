@@ -67,6 +67,7 @@ const timeout = (ms: number): AbortSignal => {
 
 export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOptions): ShopTransport {
   const base = baseUrl.replace(/\/+$/, "");
+  const yandex = /functions\.yandexcloud\.net/.test(base);
 
   // one session at a time: the checkout's first calls go out together — they share one login to the shop
   const opening = new Map<string, Promise<string>>();
@@ -87,8 +88,13 @@ export function gatewayTransport({ baseUrl, getToken, guestSite }: GatewayOption
   async function open(token: string | null, site: string, key: string): Promise<string> {
     if (!token && !site) throw new GatewayError("нужно войти", 401);
     const r = token
-      ? // токен — в x-lk-token: Authorization у функции Яндекса — её собственный ключ вызова (иначе 403 от Яндекса)
-        await fetch(gatewayEndpoint("/session", base), { method: "POST", headers: { "x-lk-token": token }, signal: timeout(TIMEOUT_MS) })
+      ? // токен — в x-lk-token только у Яндекса: Authorization у функции Яндекса — её собственный ключ вызова (иначе 403);
+        // Cloudflare — в Authorization: развёрнутый воркер пропускает (CORS) только его, x-lk-token браузер не отправит
+        await fetch(gatewayEndpoint("/session", base), {
+          method: "POST",
+          headers: yandex ? { "x-lk-token": token } : { authorization: `Bearer ${token}` },
+          signal: timeout(TIMEOUT_MS),
+        })
       : await fetch(gatewayEndpoint("/session/guest", base), {
           method: "POST",
           headers: { "content-type": "application/json" },
