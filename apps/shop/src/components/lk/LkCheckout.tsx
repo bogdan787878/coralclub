@@ -10,10 +10,16 @@ import {
   MapPicker,
   PickupPointButton,
   MAP_RU,
+  MAP_EN,
   COUNTRY_RU,
+  COUNTRY_EN,
   PICKUP_RU,
+  PICKUP_EN,
   PickupSheet,
+  StateCombobox,
 } from "@/components/checkout";
+import { US_STATES } from "@/lib/usStates";
+import { L, MARKET, US } from "@/lib/ru/market";
 import { Button, Consent, FloatInput, Loader, OptionCard, OptionCards, OptionInfo, Icon } from "@/components/ui";
 import { useAddressSearchEnabled } from "@/lib/useAddressSearch";
 import { useMemberCheckout, type CheckoutStep } from "@/lib/lk/useMemberCheckout";
@@ -33,7 +39,7 @@ const Chevron = () => (
  * the logic is in lib/lk/useMemberCheckout; this file only draws it.
  */
 /** Логотип способа оплаты: сайт магазина отдаёт путь от своего корня («/upload/uf/…»). */
-const payIcon = (src: string) => (/^https?:\/\//.test(src) ? src : `https://coralclub.ru${src.startsWith("/") ? "" : "/"}${src}`);
+const payIcon = (src: string) => (/^https?:\/\//.test(src) ? src : `${MARKET.site}${src.startsWith("/") ? "" : "/"}${src}`);
 
 /** Карандаш «Изменить». */
 function EditIcon() {
@@ -49,10 +55,10 @@ function EditIcon() {
 function CheckoutSkeleton() {
   return (
     <div className={own.skeleton} aria-busy="true">
-      {["Доставка", "Контакты", "Способ доставки", "Способ оплаты"].map((t, i) => (
+      {L(["Доставка", "Контакты", "Способ доставки", "Способ оплаты"], ["Shipping", "Contact", "Shipping method", "Payment"]).map((t, i) => (
         <section key={t} className={styles.section}>
           <h2 className={styles.h2}>{t}</h2>
-          <Loader lines={i === 0 ? 3 : 2}>{i === 0 ? "Готовим заказ…" : ""}</Loader>
+          <Loader lines={i === 0 ? 3 : 2}>{i === 0 ? L("Готовим заказ…", "Preparing your order…") : ""}</Loader>
         </section>
       ))}
     </div>
@@ -66,6 +72,7 @@ function transitText(t: string): string {
   const last = Number(m[2] ?? m[3]);
   const a = last % 100;
   const b = last % 10;
+  if (US) return `${m[3] ?? `${m[1]}–${m[2]}`} ${last === 1 ? "day" : "days"}`;
   const word = a > 10 && a < 20 ? "дней" : b === 1 ? "день" : b >= 2 && b <= 4 ? "дня" : "дней";
   return `${m[3] ?? `${m[1]}–${m[2]}`} ${word}`;
 }
@@ -115,7 +122,7 @@ export function LkCheckout({
   const phone = usePhone();
   // наличные курьеру — банка нет: «Оформить заказ», а не «Перейти к оплате»
   const payName = c.payment.payments.find((m) => m.ID === c.payment.paymentId)?.NAME ?? "";
-  const payLabel = CASHLIKE.test(payName) ? "Оформить заказ" : "Перейти к оплате";
+  const payLabel = CASHLIKE.test(payName) ? L("Оформить заказ", "Place order") : L("Перейти к оплате", "Continue to payment");
   // шторка с кнопкой над нижним меню: меню без своей рамки и тени — шторка и меню одной панелью
   useEffect(() => {
     const root = document.documentElement.style;
@@ -168,30 +175,30 @@ export function LkCheckout({
       <dl className={styles.rows}>
         {c.memberSaving > 0 && (
           <div className={styles.rowGood}>
-            <dt>Клубная скидка</dt>
+            <dt>{L("Клубная скидка", "Member discount")}</dt>
             <dd>−{money(c.memberSaving)}</dd>
           </div>
         )}
         <div>
-          <dt>Продукты</dt>
+          <dt>{L("Продукты", "Products")}</dt>
           <dd>{money(c.goodsSum)}</dd>
         </div>
         {pr.promo && c.promoOff > 0 && (
           <div className={styles.rowGood}>
-            <dt>Промокод {pr.promo}</dt>
+            <dt>{L("Промокод", "Promo code")} {pr.promo}</dt>
             <dd>−{money(c.promoOff)}</dd>
           </div>
         )}
         <div>
-          <dt>Доставка</dt>
-          <dd>{c.deliveryPrice === null ? "Считается дальше" : c.deliveryPrice > 0 ? money(c.deliveryPrice) : "Бесплатно"}</dd>
+          <dt>{L("Доставка", "Shipping")}</dt>
+          <dd>{c.deliveryPrice === null ? L("Считается дальше", "Calculated next") : c.deliveryPrice > 0 ? money(c.deliveryPrice) : L("Бесплатно", "Free")}</dd>
         </div>
         <div className={styles.rowTotal}>
-          <dt>Итого</dt>
+          <dt>{L("Итого", "Total")}</dt>
           <dd>{c.shownTotal !== null ? money(c.shownTotal) : "—"}</dd>
         </div>
       </dl>
-      {c.totalSaving > 0 && <p className={styles.saved}>Вы экономите {money(c.totalSaving)}</p>}
+      {c.totalSaving > 0 && <p className={styles.saved}>{L("Вы экономите", "You save")} {money(c.totalSaving)}</p>}
     </div>
   );
   const barTotal = c.shownTotal ?? c.goodsSum;
@@ -202,8 +209,8 @@ export function LkCheckout({
       return (
         <main className={styles.page}>
           <div className={styles.empty} role="status" aria-live="polite">
-            <h1 className={styles.title}>Переходим к оплате</h1>
-            <Loader lines={3}>Открываем страницу оплаты, не закрывайте вкладку</Loader>
+            <h1 className={styles.title}>{L("Переходим к оплате", "Opening payment")}</h1>
+            <Loader lines={3}>{L("Открываем страницу оплаты, не закрывайте вкладку", "Opening the payment page — please keep this tab open")}</Loader>
           </div>
         </main>
       );
@@ -213,17 +220,17 @@ export function LkCheckout({
         <div className={styles.empty}>
           {c.order.failed ? (
             <>
-              <h1 className={styles.title}>Не удалось открыть оплату</h1>
-              <p className={styles.host}>Заказ № {c.order.id} создан и ждёт оплаты ({c.order.failed}). Попробуйте перейти к оплате ещё раз.</p>
+              <h1 className={styles.title}>{L("Не удалось открыть оплату", "Couldn’t open payment")}</h1>
+              <p className={styles.host}>{L(`Заказ № ${c.order.id} создан и ждёт оплаты (${c.order.failed}). Попробуйте перейти к оплате ещё раз.`, `Order #${c.order.id} is created and waiting for payment (${c.order.failed}). Please try again.`)}</p>
               <button type="button" className={styles.pay} onClick={() => void c.retryPayment()}>
-                Перейти к оплате
+                {L("Перейти к оплате", "Continue to payment")}
               </button>
             </>
           ) : (
             <>
               {/* оплата при получении: заказ оформлен сразу */}
-              <h1 className={styles.title}>Заказ № {c.order.id} оформлен</h1>
-              <p className={styles.host}>Оплата при получении.</p>
+              <h1 className={styles.title}>{L(`Заказ № ${c.order.id} оформлен`, `Order #${c.order.id} is placed`)}</h1>
+              <p className={styles.host}>{L("Оплата при получении.", "Pay on delivery.")}</p>
             </>
           )}
           <Link href={doneLink.href} className={own.link}>
@@ -239,17 +246,17 @@ export function LkCheckout({
       {bar && (
         <div className={own.bar}>
           <Link href={`${base}/cart/`} className={own.back}>
-            ← Корзина
+            {L("← Корзина", "← Cart")}
           </Link>
-          <CountryMenu countries={c.countries} value={c.country} onChange={c.changeCountry} labels={COUNTRY_RU} />
+          <CountryMenu countries={c.countries} value={c.country} onChange={c.changeCountry} labels={US ? COUNTRY_EN : COUNTRY_RU} />
         </div>
       )}
       {lines.length === 0 ? (
         <div className={styles.empty}>
-          <h1 className={styles.title}>Оформление заказа</h1>
-          <p className={styles.host}>В корзине пусто.</p>
+          <h1 className={styles.title}>{L("Оформление заказа", "Checkout")}</h1>
+          <p className={styles.host}>{L("В корзине пусто.", "Your cart is empty.")}</p>
           <Link href={`${base}/cart/`} className={own.link}>
-            Вернуться в корзину
+            {L("Вернуться в корзину", "Back to cart")}
           </Link>
         </div>
       ) : (
@@ -257,7 +264,7 @@ export function LkCheckout({
           <details className={styles.sumMobile}>
             <summary className={styles.sumHead}>
               <span>
-                Состав заказа <Chevron />
+                {L("Состав заказа", "Order summary")} <Chevron />
               </span>
               <span className={styles.sumHeadPrice}>
                 <strong>{money(barTotal)}</strong>
@@ -267,9 +274,9 @@ export function LkCheckout({
           </details>
 
           <div className={styles.main}>
-            <h1 className={extra.visuallyHidden}>Оформление заказа</h1>
+            <h1 className={extra.visuallyHidden}>{L("Оформление заказа", "Checkout")}</h1>
 
-            {vpn && (
+            {vpn && !US && (
               <p className={own.vpn} role="status">
                 <strong>Похоже, у вас включён VPN.</strong> Выключите его, чтобы магазин работал корректно: с VPN
                 доставка, оплата и наличие могут загружаться долго или с ошибками.
@@ -289,8 +296,8 @@ export function LkCheckout({
             {!d.pickupNone && (
               <DeliveryModeSwitch
                 value={d.pickup ? "pickup" : "courier"}
-                labels={{ courier: "Доставка", pickup: "Самовывоз" }}
-                label="Как получить заказ"
+                labels={{ courier: L("Доставка", "Delivery"), pickup: L("Самовывоз", "Pickup") }}
+                label={L("Как получить заказ", "How to get your order")}
                 unavailable={d.courierNone ? "courier" : undefined}
                 onChange={(id) => {
                   d.setMode(id);
@@ -302,31 +309,112 @@ export function LkCheckout({
 
             {d.courierNone && (
               <p className={styles.hint}>
-                Курьером в {form.city || "этот город"} магазин сейчас не доставляет — только самовывоз из пункта выдачи.
+                {L(`Курьером в ${form.city || "этот город"} магазин сейчас не доставляет — только самовывоз из пункта выдачи.`, `No courier delivery to ${form.city || "this city"} right now — pickup only.`)}
               </p>
             )}
 
             <section className={styles.section}>
               <div className={own.headRow}>
-                <h2 className={styles.h2}>Доставка</h2>
+                <h2 className={styles.h2}>{L("Доставка", "Shipping address")}</h2>
                 {!d.pickup && addressAsText && (
                   <button type="button" className={own.ghost} onClick={() => setEditAddress(true)}>
                     <EditIcon />
-                    Изменить
+                    {L("Изменить", "Edit")}
                   </button>
                 )}
               </div>
               {d.pickup && d.pickupItems.length === 0 && place ? (
                 <p className={styles.hint}>
-                  {d.deliveryFor === d.deliveryKey ? `Пунктов выдачи в стране «${c.countryName}» пока нет. Выберите доставку.` : "Ищем пункты выдачи…"}
+                  {d.deliveryFor === d.deliveryKey ? L(`Пунктов выдачи в стране «${c.countryName}» пока нет. Выберите доставку.`, `No pickup points in ${c.countryName} yet. Choose delivery.`) : L("Ищем пункты выдачи…", "Looking for pickup points…")}
                 </p>
               ) : !d.pickup && c.addressLoading ? (
-                <Loader lines={1}>Загружаем адрес…</Loader>
+                <Loader lines={1}>{L("Загружаем адрес…", "Loading your address…")}</Loader>
               ) : !d.pickup && addressAsText && c.savedAddress ? (
                 <div className={own.contacts}>
                   <p>{c.savedAddress.text}</p>
                   <p>{c.savedAddress.place}</p>
                 </div>
+              ) : !d.pickup && US ? (
+                // США — как привычно в американских магазинах: сначала поиск адреса одной строкой; выбрали — поля
+                // адреса раскрываются (улица и дом, квартира/офис, город, штат, ZIP), их можно поправить
+                <>
+                  {searchOn && !form.manual ? (
+                    <AddressSearch
+                      {...field("address")}
+                      country={c.country}
+                      label="Find your address"
+                      placeholder="Start typing your street address"
+                      value={form.searchText}
+                      onChange={(v) => {
+                        form.setSearchText(v);
+                        if (form.picked) form.setPicked(false);
+                      }}
+                      error={addressGap}
+                      hint={addressGap ? "Choose an address from the list or on the map" : undefined}
+                      onPick={(a) => {
+                        c.applyAddress(a);
+                        // поля адреса раскрыты: проверяем их, а не выбор из списка
+                        form.setManual(true);
+                        (document.activeElement as HTMLElement | null)?.blur();
+                      }}
+                    />
+                  ) : (
+                    <>
+                      <FloatInput
+                        {...field("address")}
+                        label="Street address"
+                        placeholder="350 5th Ave"
+                        value={form.address}
+                        onChange={form.setAddress}
+                        error={attempted && form.street !== "" && form.build === ""}
+                        hint={attempted && form.street !== "" && form.build === "" ? "Add the house number, e.g. 350 5th Ave" : undefined}
+                        autoComplete="address-line1"
+                      />
+                      <FloatInput label="Apt, suite, unit (optional)" placeholder="Apt 4B" value={form.apartment} onChange={form.setApartment} autoComplete="address-line2" />
+                      <div className={styles.row}>
+                        <FloatInput {...field("city")} label="City" value={form.cityDraft} onChange={form.setCityDraft} autoComplete="address-level2" />
+                        <div data-field="region">
+                          <StateCombobox options={US_STATES} name="address-level1" value={form.region} onChange={form.setRegion} error={attempted && !form.region} hint={attempted && !form.region ? "Choose a state" : undefined} />
+                        </div>
+                      </div>
+                      <FloatInput
+                        {...field("zip")}
+                        label="ZIP code"
+                        placeholder="10118"
+                        value={form.zip}
+                        onChange={(v) => form.setZip(v.replace(/[^\d-]/g, "").slice(0, 10))}
+                        inputMode="numeric"
+                        autoComplete="postal-code"
+                      />
+                    </>
+                  )}
+                  {searchOn && (
+                    <div className={styles.addLines}>
+                      {form.manual ? (
+                        <button
+                          type="button"
+                          className={styles.addLine}
+                          onClick={() => {
+                            form.setManual(false);
+                            form.setPicked(false);
+                            form.setSearchText("");
+                          }}
+                        >
+                          Search for another address
+                        </button>
+                      ) : (
+                        <>
+                          <button type="button" className={styles.addLine} onClick={() => d.setMapOpen(true)}>
+                            Choose on the map
+                          </button>
+                          <button type="button" className={styles.addLine} onClick={() => form.setManual(true)}>
+                            Enter address manually
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </>
               ) : !d.pickup ? (
                 <>
                   {form.manual || !searchOn ? (
@@ -414,11 +502,11 @@ export function LkCheckout({
                   )}
                   <div className={`${styles.pickup} ${c.field("point").shake ? styles.shake : ""}`} data-field="point">
                     {!form.city ? (
-                      <p className={styles.hint}>Введите город, чтобы найти пункты выдачи рядом.</p>
+                      <p className={styles.hint}>{L("Введите город, чтобы найти пункты выдачи рядом.", "Enter a city to find pickup points nearby.")}</p>
                     ) : d.pointsLoading ? (
-                      <Loader>Ищем пункты выдачи…</Loader>
+                      <Loader>{L("Ищем пункты выдачи…", "Looking for pickup points…")}</Loader>
                     ) : d.points.length === 0 ? (
-                      <p className={styles.hint}>Пунктов выдачи рядом с «{form.city}» нет. Попробуйте соседний город или выберите доставку по адресу.</p>
+                      <p className={styles.hint}>{L(`Пунктов выдачи рядом с «${form.city}» нет. Попробуйте соседний город или выберите доставку по адресу.`, `No pickup points near ${form.city}. Try a nearby city or choose delivery.`)}</p>
                     ) : (
                       <>
                         <PickupPointButton
@@ -426,12 +514,12 @@ export function LkCheckout({
                           onClick={() => d.setSheetOpen(true)}
                           title={d.point ? (d.pickupItems.find((i) => i.ID === d.point?.TYPE)?.NAME ?? d.point.NAME) : undefined}
                           address={d.point ? [d.point.ADDRESS, d.point.CITY].filter(Boolean).join(", ") : undefined}
-                          emptyTitle="Выбрать пункт выдачи"
-                          action={d.point ? "Изменить" : `${d.points.length} рядом`}
+                          emptyTitle={L("Выбрать пункт выдачи", "Choose a pickup point")}
+                          action={d.point ? L("Изменить", "Change") : L(`${d.points.length} рядом`, `${d.points.length} nearby`)}
                         />
                         {attempted && !d.point && (
                           <p className={`${styles.floatHint} ${styles.floatHintError}`} role="alert">
-                            Выберите пункт выдачи
+                            {L("Выберите пункт выдачи", "Choose a pickup point")}
                           </p>
                         )}
                       </>
@@ -446,25 +534,26 @@ export function LkCheckout({
               (form.forOther ? (
                 <section className={styles.section}>
                   <div className={own.headRow}>
-                    <h2 className={styles.h2}>Получатель</h2>
+                    <h2 className={styles.h2}>{L("Получатель", "Recipient")}</h2>
                     <button type="button" className={own.ghost} onClick={() => form.setForOther(false)} data-analytics-id="checkout_for_other_cancel">
-                      Заказать себе
+                      {L("Заказать себе", "Order for myself")}
                     </button>
                   </div>
                   <p className={styles.hint}>
-                    {d.pickup ? "Заказ заберёт получатель — укажите пункт выдачи рядом с ним." : "Укажите адрес получателя выше."} Курьер или пункт выдачи свяжутся с получателем, а подтверждение заказа придёт вам.
+                    {d.pickup ? L("Заказ заберёт получатель — укажите пункт выдачи рядом с ним.", "The recipient picks up the order — choose a pickup point near them.") : L("Укажите адрес получателя выше.", "Enter the recipient’s address above.")}{" "}
+                    {L("Курьер или пункт выдачи свяжутся с получателем, а подтверждение заказа придёт вам.", "The carrier will contact the recipient; the order confirmation comes to you.")}
                   </p>
                   <FloatInput
                     {...field("otherName")}
-                    label="Имя и фамилия получателя"
-                    placeholder="Анна Иванова"
+                    label={L("Имя и фамилия получателя", "Recipient’s full name")}
+                    placeholder={L("Анна Иванова", "Jane Smith")}
                     value={form.otherName}
                     onChange={form.setOtherName}
                     error={otherNameGap}
-                    hint={otherNameGap ? "Добавьте фамилию" : undefined}
+                    hint={otherNameGap ? L("Добавьте фамилию", "Add the last name") : undefined}
                     autoComplete="off"
                   />
-                  <FloatInput {...field("otherPhone")} label="Телефон получателя" placeholder="+7 900 000-00-00" value={form.otherPhone} onChange={form.setOtherPhone} inputMode="tel" autoComplete="off" />
+                  <FloatInput {...field("otherPhone")} label={L("Телефон получателя", "Recipient’s phone")} placeholder={L("+7 900 000-00-00", "(212) 555-0100")} value={form.otherPhone} onChange={form.setOtherPhone} inputMode="tel" autoComplete="off" />
                 </section>
               ) : (
                 <Button
@@ -477,17 +566,17 @@ export function LkCheckout({
                   }}
                   data-analytics-id="checkout_for_other"
                 >
-                  Заказать другому
+                  {L("Заказать другому", "Send to someone else")}
                 </Button>
               ))}
 
             <section className={styles.section}>
               <div className={own.headRow}>
-                <h2 className={styles.h2}>Контакты</h2>
+                <h2 className={styles.h2}>{L("Контакты", "Contact")}</h2>
                 {contactsAsText && (
                   <button type="button" className={own.ghost} onClick={() => setEditContacts(true)}>
                     <EditIcon />
-                    Изменить
+                    {L("Изменить", "Edit")}
                   </button>
                 )}
               </div>
@@ -502,8 +591,8 @@ export function LkCheckout({
               <FloatInput
                 {...field("email")}
                 error={nonLatinEmail}
-                hint={nonLatinEmail ? "Только латинские буквы (похожая буква из другого алфавита не подойдёт)" : undefined}
-                label="Почта"
+                hint={nonLatinEmail ? L("Только латинские буквы (похожая буква из другого алфавита не подойдёт)", "Latin letters only") : undefined}
+                label={L("Почта", "Email")}
                 placeholder="name@example.com"
                 value={form.email}
                 onChange={form.setEmail}
@@ -512,15 +601,15 @@ export function LkCheckout({
               />
               <FloatInput
                 {...field("first")}
-                label="Имя и фамилия"
-                placeholder="Иван Петров"
+                label={L("Имя и фамилия", "Full name")}
+                placeholder={L("Иван Петров", "John Smith")}
                 value={form.fullName}
                 onChange={form.setFullName}
                 error={nameGap}
-                hint={nameGap ? "Добавьте фамилию" : undefined}
+                hint={nameGap ? L("Добавьте фамилию", "Add your last name") : undefined}
                 autoComplete="name"
               />
-              <FloatInput {...field("phone")} label="Телефон" placeholder="+7 900 000-00-00" value={form.phone} onChange={form.setPhone} inputMode="tel" autoComplete="tel" />
+              <FloatInput {...field("phone")} label={L("Телефон", "Phone")} placeholder={L("+7 900 000-00-00", "(212) 555-0100")} value={form.phone} onChange={form.setPhone} inputMode="tel" autoComplete="tel" />
               </>
               )}
             </section>
@@ -528,22 +617,22 @@ export function LkCheckout({
             {/* при самовывозе служба — по пункту, выбранному на карте: отдельного выбора нет */}
             {!d.pickup && (
             <section className={styles.section} data-field="delivery">
-              <h2 className={styles.h2}>Способ доставки</h2>
+              <h2 className={styles.h2}>{L("Способ доставки", "Shipping method")}</h2>
               {!place ? (
-                <p className={styles.hint}>Укажите адрес, чтобы увидеть способы доставки.</p>
+                <p className={styles.hint}>{L("Укажите адрес, чтобы увидеть способы доставки.", "Enter your address to see shipping options.")}</p>
               ) : d.deliveryLoading ? (
-                <Loader>Загружаем способы доставки…</Loader>
+                <Loader>{L("Загружаем способы доставки…", "Loading shipping options…")}</Loader>
               ) : d.items.length > 0 ? (
                 d.items.length === 1 ? (
                   <OptionInfo
                     title={d.items[0].NAME}
                     detail={d.items[0].TRANSIT || undefined}
-                    asideNote={d.items[0].FREE_DELIVERY && d.items[0].PRICE ? `бесплатно от ${money(d.items[0].FREE_DELIVERY)}` : undefined}
-                    aside={d.items[0].PRICE ? money(d.items[0].PRICE) : "Бесплатно"}
+                    asideNote={d.items[0].FREE_DELIVERY && d.items[0].PRICE ? `${L("бесплатно от", "free over")} ${money(d.items[0].FREE_DELIVERY)}` : undefined}
+                    aside={d.items[0].PRICE ? money(d.items[0].PRICE) : L("Бесплатно", "Free")}
                     good={!d.items[0].PRICE}
                   />
                 ) : (
-                  <OptionCards label="Способ доставки" compact>
+                  <OptionCards label={L("Способ доставки", "Shipping method")} compact>
                     {d.items.map((it) => (
                       <OptionCard
                         key={it.ID}
@@ -552,34 +641,34 @@ export function LkCheckout({
                         onChange={() => d.setDeliveryChoice(it.ID)}
                         title={it.NAME}
                         lines={it.TRANSIT ? <span>{transitText(it.TRANSIT)}</span> : null}
-                        price={it.PRICE ? money(it.PRICE) : "Бесплатно"}
-                        priceNote={it.FREE_DELIVERY && it.PRICE ? `бесплатно от ${money(it.FREE_DELIVERY)}` : undefined}
+                        price={it.PRICE ? money(it.PRICE) : L("Бесплатно", "Free")}
+                        priceNote={it.FREE_DELIVERY && it.PRICE ? `${L("бесплатно от", "free over")} ${money(it.FREE_DELIVERY)}` : undefined}
                         priceGood={!it.PRICE}
                       />
                     ))}
                   </OptionCards>
                 )
               ) : (
-                <p className={styles.hint}>{d.deliveryErr || "Для этого адреса нет способов доставки."}</p>
+                <p className={styles.hint}>{d.deliveryErr || L("Для этого адреса нет способов доставки.", "No shipping options for this address.")}</p>
               )}
               {d.slotDay && d.slotHours && (
-                <CourierSlots days={d.slotDays} day={d.slotDay} hours={d.slotHours} onDay={d.setSlotDate} onHours={d.setSlotTime} title="Дата и время доставки" dayLabel="День доставки" hoursLabel="Часы доставки" />
+                <CourierSlots days={d.slotDays} day={d.slotDay} hours={d.slotHours} onDay={d.setSlotDate} onHours={d.setSlotTime} title={L("Дата и время доставки", "Delivery date and time")} dayLabel={L("День доставки", "Delivery day")} hoursLabel={L("Часы доставки", "Delivery hours")} />
               )}
             </section>
             )}
 
             <section className={styles.section} id="payment-method" data-field="payment">
-              <h2 className={styles.h2}>Оплата</h2>
+              <h2 className={styles.h2}>{L("Оплата", "Payment")}</h2>
               {!place ? (
-                <p className={styles.hint}>Способы оплаты появятся после выбора адреса.</p>
+                <p className={styles.hint}>{L("Способы оплаты появятся после выбора адреса.", "Payment options appear once you enter your address.")}</p>
               ) : p.paymentsLoading ? (
-                <Loader>Загружаем способы оплаты…</Loader>
+                <Loader>{L("Загружаем способы оплаты…", "Loading payment options…")}</Loader>
               ) : p.payments.length === 1 ? (
                 <OptionInfo title={p.payments[0].NAME} />
               ) : (
                 // способы оплаты: на телефоне — карточки каруселью вбок (как доставка), на вебе — друг под другом в одном
                 // блоке: логотип, название, радиокнопка справа
-                <OptionCards label="Способ оплаты" layout={phone ? "row" : "group"} tiles>
+                <OptionCards label={L("Способ оплаты", "Payment method")} layout={phone ? "row" : "group"} tiles>
                   {p.payments.map((m) => (
                     <OptionCard
                       key={m.ID}
@@ -602,18 +691,18 @@ export function LkCheckout({
             <div className={styles.discount}>
               {!pr.promoOpen && !pr.promo ? (
                 <button type="button" className={styles.discountToggle} onClick={() => pr.setPromoOpen(true)} disabled={!d.deliveryId}>
-                  Добавить промокод
+                  {L("Добавить промокод", "Add a promo code")}
                 </button>
               ) : (
                 <>
                   <div className={styles.discountRow}>
-                    <input value={pr.promoDraft || pr.promo} onChange={(e) => pr.setPromoDraft(e.target.value)} placeholder="Промокод" aria-label="Промокод" autoCapitalize="characters" />
+                    <input value={pr.promoDraft || pr.promo} onChange={(e) => pr.setPromoDraft(e.target.value)} placeholder={L("Промокод", "Promo code")} aria-label={L("Промокод", "Promo code")} autoCapitalize="characters" />
                     <button type="button" className={styles.apply} onClick={() => void pr.applyPromo()} disabled={!pr.promoDraft.trim() || !d.deliveryId}>
-                      Применить
+                      {L("Применить", "Apply")}
                     </button>
                   </div>
                   {pr.promoMsg && <p className={styles.fieldHint}>{pr.promoMsg}</p>}
-                  {pr.promo && <p className={styles.fieldHint}>Промокод {pr.promo} применён.</p>}
+                  {pr.promo && <p className={styles.fieldHint}>{L(`Промокод ${pr.promo} применён.`, `Promo code ${pr.promo} applied.`)}</p>}
                 </>
               )}
             </div>
@@ -622,7 +711,7 @@ export function LkCheckout({
               <div className={styles.discount}>
                 {!b.bonusOpen && !b.bonus ? (
                   <button type="button" className={styles.discountToggle} onClick={() => b.setBonusOpen(true)}>
-                    Списать бонусы (доступно {money(b.walletHave)})
+                    {L("Списать бонусы", "Use bonuses")} ({L("доступно", "available")} {money(b.walletHave)})
                   </button>
                 ) : (
                   <>
@@ -631,23 +720,24 @@ export function LkCheckout({
                         value={b.bonusDraft}
                         onChange={(e) => b.setBonusDraft(e.target.value)}
                         inputMode="numeric"
-                        placeholder={`До ${b.walletLimit}`}
-                        aria-label="Сколько бонусов списать"
+                        placeholder={L(`До ${b.walletLimit}`, `Up to ${b.walletLimit}`)}
+                        aria-label={L("Сколько бонусов списать", "Bonuses to use")}
                       />
                       <button type="button" className={styles.apply} onClick={() => b.setBonusTo(Number(b.bonusDraft.replace(/\D/g, "")) || 0)}>
-                        Списать
+                        {L("Списать", "Use")}
                       </button>
                     </div>
                     <p className={styles.fieldHint}>
-                      {b.bonus ? `Списывается ${money(b.bonus)}. ` : ""}Можно списать до {money(b.walletLimit)} из {money(b.walletHave)}.{" "}
+                      {b.bonus ? L(`Списывается ${money(b.bonus)}. `, `Using ${money(b.bonus)}. `) : ""}
+                      {L(`Можно списать до ${money(b.walletLimit)} из ${money(b.walletHave)}.`, `You can use up to ${money(b.walletLimit)} of ${money(b.walletHave)}.`)}{" "}
                       <button type="button" className={styles.addLine} onClick={() => b.setBonusTo(b.walletLimit)}>
-                        Максимум
+                        {L("Максимум", "Max")}
                       </button>
                       {b.bonus > 0 && (
                         <>
                           {" "}
                           <button type="button" className={styles.addLine} onClick={() => b.setBonusTo(0)}>
-                            Не списывать
+                            {L("Не списывать", "Don’t use")}
                           </button>
                         </>
                       )}
@@ -658,32 +748,32 @@ export function LkCheckout({
             )}
 
             <section className={styles.totalCard}>
-              <h2 className={styles.h2}>Итого</h2>
-              {c.totalsLoading && <Loader>Считаем…</Loader>}
+              <h2 className={styles.h2}>{L("Итого", "Total")}</h2>
+              {c.totalsLoading && <Loader>{L("Считаем…", "Calculating…")}</Loader>}
               <div className={c.totalsLoading ? styles.dim : undefined}>
                 <dl className={styles.rows}>
                   {c.memberSaving > 0 && (
                     <div className={styles.rowGood}>
-                      <dt>Клубная скидка</dt>
+                      <dt>{L("Клубная скидка", "Member discount")}</dt>
                       <dd>−{money(c.memberSaving)}</dd>
                     </div>
                   )}
                   <div>
-                    <dt>Продукты</dt>
+                    <dt>{L("Продукты", "Products")}</dt>
                     <dd>{money(c.goodsSum)}</dd>
                   </div>
                   <div>
-                    <dt>Доставка</dt>
-                    <dd>{c.deliveryPrice === null ? "—" : c.deliveryPrice > 0 ? money(c.deliveryPrice) : "Бесплатно"}</dd>
+                    <dt>{L("Доставка", "Shipping")}</dt>
+                    <dd>{c.deliveryPrice === null ? "—" : c.deliveryPrice > 0 ? money(c.deliveryPrice) : L("Бесплатно", "Free")}</dd>
                   </div>
                   <div className={styles.rowTotal}>
-                    <dt>Итого</dt>
+                    <dt>{L("Итого", "Total")}</dt>
                     <dd>{c.shownTotal !== null ? money(c.shownTotal) : "—"}</dd>
                   </div>
                 </dl>
               </div>
-              {taxNote && <p className={styles.host}>Цены включают налоги. Доставка указана выше.</p>}
-              {c.totalSaving > 0 && <p className={styles.saved}>Общая экономия {money(c.totalSaving)}</p>}
+              {taxNote && <p className={styles.host}>{L("Цены включают налоги. Доставка указана выше.", "Prices include taxes. Shipping is shown above.")}</p>}
+              {c.totalSaving > 0 && <p className={styles.saved}>{L("Общая экономия", "Total savings")} {money(c.totalSaving)}</p>}
             </section>
 
             {!consentByButton && (
@@ -707,11 +797,23 @@ export function LkCheckout({
             {/* телефон: кнопка — всегда внизу экрана, в белой шторке со скруглением сверху над нижним меню; справа итог */}
             <div className={own.payDock}>
               <button type="button" className={`${styles.pay} ${own.payBtn}`} disabled={c.sending} onClick={() => void c.submit()}>
-                <span>{c.sending ? "Оформляем заказ…" : payLabel}</span>
+                <span>{c.sending ? L("Оформляем заказ…", "Placing your order…") : payLabel}</span>
                 <b className={own.payTotal}>{money(barTotal)}</b>
               </button>
             </div>
-            {consentByButton && (
+            {consentByButton && US && (
+              <p className={styles.consentNote}>
+                By clicking «{payLabel}», you accept the{" "}
+                <a href={`${MARKET.site}/faq/terms/`} target="_blank" rel="noopener noreferrer">
+                  Terms and Conditions
+                </a>{" "}
+                and the{" "}
+                <a href={`${MARKET.site}/faq/privacy/`} target="_blank" rel="noopener noreferrer">
+                  Privacy Policy
+                </a>
+              </p>
+            )}
+            {consentByButton && !US && (
               <p className={styles.consentNote}>
                 Нажимая «{payLabel}», вы принимаете{" "}
                 <a href="https://coralclub.ru/faq/terms/" target="_blank" rel="noopener noreferrer">
@@ -732,7 +834,7 @@ export function LkCheckout({
             )}
           </div>
 
-          <aside className={styles.sumDesktop} aria-label="Состав заказа">
+          <aside className={styles.sumDesktop} aria-label={L("Состав заказа", "Order summary")}>
             {summary}
           </aside>
         </div>
@@ -753,7 +855,7 @@ export function LkCheckout({
             d.setSheetOpen(false);
           }}
           onClose={() => d.setSheetOpen(false)}
-          labels={PICKUP_RU}
+          labels={US ? PICKUP_EN : PICKUP_RU}
         />
       )}
       {d.mapOpen && searchOn && (
@@ -766,7 +868,7 @@ export function LkCheckout({
             d.setMapOpen(false);
           }}
           onClose={() => d.setMapOpen(false)}
-          labels={MAP_RU}
+          labels={US ? MAP_EN : MAP_RU}
         />
       )}
     </main>

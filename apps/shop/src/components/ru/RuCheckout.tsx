@@ -10,6 +10,7 @@ import { useRuMember } from "@/lib/ru/live";
 import { useRuCity } from "@/lib/ru/city";
 import { trackRuCheckout } from "@/lib/ru/analytics";
 import { pendingOrder } from "@/lib/lk/useMemberCheckout";
+import { L } from "@/lib/ru/market";
 
 /**
  * Оформление магазина России — только для участника (механика регистрации): гостя отправляем на вход, а после
@@ -57,9 +58,9 @@ export function RuCheckout() {
   if (!member || !ready || !city) {
     return (
       <div style={{ padding: "48px 16px" }}>
-        <Loader>{member ? "Загружаем корзину…" : "Переходим ко входу…"}</Loader>
+        <Loader>{member ? L("Загружаем корзину…", "Loading your cart…") : L("Переходим ко входу…", "Going to sign in…")}</Loader>
       </div>
     );
   }
-  return <LkCheckout base={RU_BASE} doneLink={{ href: `${RU_BASE}/`, label: "Вернуться в магазин" }} bar={false} taxNote={false} shopCity={city} consentByButton onStep={trackRuCheckout} orderForOther />;
+  return <LkCheckout base={RU_BASE} doneLink={{ href: `${RU_BASE}/`, label: L("Вернуться в магазин", "Back to the shop") }} bar={false} taxNote={false} shopCity={city} consentByButton onStep={trackRuCheckout} orderForOther />;
 }

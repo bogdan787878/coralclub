@@ -10,6 +10,8 @@ import { track, trackAfterLoad } from "@/lib/analytics";
 import { EMAIL_RX, checkEmail, findConsultant, registerAuto, registerSimple, validPassword, type Consultant } from "@/lib/ru/registration";
 import { DEFAULT_CITY, useRuCity } from "@/lib/ru/city";
 import styles from "./Ru.module.css";
+import { US } from "@/lib/ru/market";
+import { RuRegisterUs } from "./RuRegisterUs";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -46,7 +48,7 @@ function maskRuPhone(next: string, prev: string): string {
  * не прошло. Аккаунт — POST /account/register API кабинета (lib/ru/registration: registerSimple),
  * создаётся только по нажатию. После регистрации — сразу вход, перенос корзины и переход дальше, без экрана «готово».
  */
-export function RuRegister({
+function RuRegisterRu({
   dest,
   onLeaving,
   onLogin,
@@ -367,4 +369,11 @@ export function RuRegister({
       </p>
     </form>
   );
+}
+
+type RegProps = Parameters<typeof RuRegisterRu>[0];
+
+/** США: упрощённой регистрации через API нет (registration/simplified-countries: KG, DE, LV, RU, CZ, SK) — полная анкета сайта США. */
+export function RuRegister(props: RegProps) {
+  return US ? <RuRegisterUs dest={props.dest} onLeaving={props.onLeaving} onLogin={props.onLogin} /> : <RuRegisterRu {...props} />;
 }

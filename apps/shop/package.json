@@ -16,6 +16,8 @@
     "dev:proxy": "node scripts/dev-proxy.mjs",
     "build:labspace": "node scripts/build-labspace.mjs",
     "build:ru": "node scripts/build-ru.mjs",
+    "build:us": "SHOP_MARKET=us node scripts/build-ru.mjs",
+    "us:sync": "node scripts/sync-us-catalog.mjs",
     "fonts:pack": "node scripts/fonts.mjs pack",
     "perf:lh": "npx -y @lhci/cli@0.15.1 autorun --config=lighthouserc.cjs",
     "mfe": "npm run build -w @coral/cart -w @coral/layout && node scripts/copy-mfe.mjs"

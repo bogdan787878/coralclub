@@ -27,6 +27,7 @@ import { rub } from "./catalog";
 import { announceCartChanged } from "./memberCart";
 import { openBank } from "./pay";
 import { rememberLkCountries, setLkCountry, useLkCountries, useLkCountry } from "./country";
+import { L, US } from "@/lib/ru/market";
 
 const SHAKE_MS = 600;
 
@@ -86,9 +87,9 @@ export function savedAddressOf(f: Record<string, unknown>): (SavedAddress & { ap
   const extra = Object.fromEntries(EXTRA_FIELDS.map(([k]) => [k, profileField(f, k)]).filter(([, v]) => v));
   const text = [
     street,
-    /^\d/.test(build) ? `д. ${build}` : build,
+    /^\d/.test(build) && !US ? `д. ${build}` : build,
     ...EXTRA_FIELDS.filter(([k]) => extra[k]).map(([k, label]) => `${label} ${extra[k]}`),
-    apartment ? `кв. ${apartment}` : "",
+    apartment ? L(`кв. ${apartment}`, `Apt ${apartment}`) : "",
   ]
     .filter(Boolean)
     .join(", ");
@@ -366,7 +367,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         const got = Number(o.result?.QUANTITY ?? 0);
         if (!got) {
           setReady("error");
-          setError(o.error || "Магазин не принял корзину.");
+          setError(o.error || L("Магазин не принял корзину.", "The shop didn’t accept the cart."));
           return;
         }
         const wantMap = new Map(cartKey.split(",").map((p) => [p.split(":")[0], Number(p.split(":")[1] ?? 0)] as [string, number]));
@@ -389,7 +390,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
             if (cancelled) return;
             const names = new Map(cartKey ? lines.map((l) => [l.coralId, l.name] as [string, string]) : []);
             const diff = basketDiff(now, wantMap, names);
-            setWarn(`Корзина на сайте магазина не совпадает с вашей (${have} шт. против ${want})${diff ? `: ${diff}` : ""}. Проверьте состав перед оформлением.`);
+            setWarn(L(`Корзина на сайте магазина не совпадает с вашей (${have} шт. против ${want})${diff ? `: ${diff}` : ""}. Проверьте состав перед оформлением.`, `The shop’s cart doesn’t match yours (${have} vs ${want} items). Check the order before you continue.`));
           } else setWarn("");
         } else setWarn("");
         setReady("ok");
@@ -408,8 +409,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         }
         setReady("error");
         const timedOut = e instanceof DOMException && (e.name === "TimeoutError" || e.name === "AbortError");
-        const why = timedOut ? "магазин не ответил" : e instanceof GatewayError ? e.message : e instanceof TypeError ? "нет связи со шлюзом" : (e as Error)?.message || "неизвестная ошибка";
-        setError(`Не удалось связаться с магазином (${why}). Обновите страницу и попробуйте снова.`);
+        const why = timedOut ? L("магазин не ответил", "the shop didn’t answer") : e instanceof GatewayError ? e.message : e instanceof TypeError ? L("нет связи со шлюзом", "no connection to the gateway") : (e as Error)?.message || L("неизвестная ошибка", "unknown error");
+        setError(L(`Не удалось связаться с магазином (${why}). Обновите страницу и попробуйте снова.`, `Couldn’t reach the shop (${why}). Refresh the page and try again.`));
       }
     };
     void run(0);
@@ -565,7 +566,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
   // регион, как его пишет справочник магазина («Республика Татарстан»): без него доставка в РФ не считается
   // («Ошибка получения доступных методов доставки»); город вместо региона годится только для городов-регионов
   const area = region || (country !== "RU" || CITY_REGIONS.test(city) ? city : "");
-  const needsRegion = country === "RU" && Boolean(city) && !area;
+  // США: штат обязателен (доставка считается по нему); Россия — регион, если город его не называет
+  const needsRegion = (country === "RU" && Boolean(city) && !area) || (country === "US" && Boolean(city) && !region);
 
   const fio = fullName.trim();
   const recipientName = forOther ? otherName.trim() : fio;
@@ -608,7 +610,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
       const t = setTimeout(() => {
         setGroups([]);
         setDeliveryFor(deliveryKey);
-        setDeliveryErr("Укажите регион, например «Республика Татарстан» или «Московская область».");
+        setDeliveryErr(L("Укажите регион, например «Республика Татарстан» или «Московская область».", "Choose your state."));
       }, 0);
       return () => clearTimeout(t);
     }
@@ -621,7 +623,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         .filter((g) => g.ITEMS.length);
       setGroups(list);
       setDeliveryFor(deliveryKey);
-      setDeliveryErr(list.length ? "" : d.error || "Для этого адреса нет способов доставки.");
+      setDeliveryErr(list.length ? "" : d.error || L("Для этого адреса нет способов доставки.", "No shipping options for this address."));
       if (!list.length) {
         setPayments([]);
         setTotals(null);
@@ -759,7 +761,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
       setPromo(code);
     } else {
       setPromo("");
-      setPromoMsg("Этот промокод не подходит.");
+      setPromoMsg(L("Этот промокод не подходит.", "This promo code doesn’t apply."));
     }
   }
 
@@ -833,7 +835,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
       return await findBank(id);
     } catch (e) {
       console.error(e);
-      return "не удалось найти страницу банка";
+      return L("не удалось найти страницу банка", "couldn’t find the payment page");
     }
   }
   async function findBank(id: string): Promise<string> {
@@ -873,8 +875,8 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         promo,
         additionalOrderInfo: {
           orderComment: [
-            forOther ? `Заказ для другого человека. Получатель: ${recipientName}, ${recipientPhone}` : "",
-            slotDay && slotHours ? `Доставка: ${slotDay.label}, ${slotHours}` : "",
+            forOther ? L(`Заказ для другого человека. Получатель: ${recipientName}, ${recipientPhone}`, `Order for someone else. Recipient: ${recipientName}, ${recipientPhone}`) : "",
+            slotDay && slotHours ? `${L("Доставка", "Delivery")}: ${slotDay.label}, ${slotHours}` : "",
           ]
             .filter(Boolean)
             .join(". "),
@@ -889,7 +891,7 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         dutyEnabled: true,
         ...(slotDay && slotHours ? { DELIVERY_DATE: slotDay.date, DELIVERY_FROM: slotHours.split("-")[0], DELIVERY_TO: slotHours.split("-")[1] } : {}),
       };
-      const r = await shopFetch("/sv-api/order?language=ru", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+      const r = await shopFetch(`/sv-api/order?language=${L("ru", "us")}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const data = (await r.json()) as { result?: string | number; error?: string };
       if (data.result) {
         const name = payments.find((x) => x.ID === paymentId)?.NAME ?? "";
@@ -926,11 +928,11 @@ export function useMemberCheckout(base = "/lk", shopCity?: { city: string; area:
         // переход к банку начат: экран остаётся «Переходим к оплате…», пока браузер не уйдёт со страницы
         return;
       }
-      setError(data.error || "Магазин не принял заказ. Проверьте данные.");
+      setError(data.error || L("Магазин не принял заказ. Проверьте данные.", "The shop didn’t accept the order. Check your details."));
       emit({ step: "order_error", message: data.error || "order_rejected" });
     } catch (e) {
       console.error(e);
-      setError("Не удалось отправить заказ. Попробуйте ещё раз.");
+      setError(L("Не удалось отправить заказ. Попробуйте ещё раз.", "Couldn’t send the order. Please try again."));
       emit({ step: "order_error", message: "network" });
     }
     setSending(false);

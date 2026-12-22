@@ -16,6 +16,7 @@ import { RU_PERK_LINES } from "@/lib/ru/perks";
 import { RuPerkCards } from "./RuPerks";
 import perks from "./RuPerks.module.css";
 import styles from "./Ru.module.css";
+import { L, MARKET } from "@/lib/ru/market";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -81,7 +82,7 @@ export function RuLogin() {
       if (!id) {
         setAccountFailed(true);
         // что ответил API — без токенов, чтобы было видно причину
-        setAccountWhy(r.ok ? "в ответе нет Coral ID" : `API ответил ${r.status || "нет связи"}${r.json?.message ? `: ${r.json.message}` : ""}`);
+        setAccountWhy(r.ok ? L("в ответе нет Coral ID", "no Coral ID in the answer") : `${L("API ответил", "API answered")} ${r.status || L("нет связи", "no connection")}${r.json?.message ? `: ${r.json.message}` : ""}`);
       }
     });
     return () => {
@@ -96,14 +97,14 @@ export function RuLogin() {
     e.preventDefault();
     setBusy(true);
     setLeaving(true);
-    setMsg({ text: "Входим…", bad: false });
-    const r = await login({ login: user.trim(), password, country: "RU", language: "ru" });
+    setMsg({ text: L("Входим…", "Signing in…"), bad: false });
+    const r = await login({ login: user.trim(), password, country: MARKET.country, language: MARKET.language });
     setPassword(""); // пароль не остаётся в форме
     if (!r.ok) {
       track("login_error", { method: "coral_id", error_type: r.step === "auth" ? "auth" : "network", auth_context: checkout ? "checkout" : "menu" });
       setBusy(false);
       setLeaving(false);
-      setMsg({ text: r.step === "auth" ? `Не удалось войти: ${r.message}` : `Нет связи с Coral Club (${r.message}).`, bad: true });
+      setMsg({ text: r.step === "auth" ? `${L("Не удалось войти:", "Couldn’t sign in:")} ${r.message}` : L(`Нет связи с Coral Club (${r.message}).`, `Can’t reach Coral Club (${r.message}).`), bad: true });
       return;
     }
     const moved = await moveGuestCartToMember();
@@ -127,7 +128,7 @@ export function RuLogin() {
     return (
       <main className={styles.auth} aria-busy="true">
         <p className={styles.authText} role="status">
-          {checkout ? "Переходим к оформлению заказа…" : "Входим…"}
+          {checkout ? L("Переходим к оформлению заказа…", "Going to checkout…") : L("Входим…", "Signing in…")}
         </p>
       </main>
     );
@@ -136,29 +137,30 @@ export function RuLogin() {
   if (member && manual) {
     return (
       <main className={styles.auth}>
-        <h1 className={styles.authTitle}>Новый член клуба</h1>
+        <h1 className={styles.authTitle}>{L("Новый член клуба", "New club member")}</h1>
         {manual.done ? (
           <>
             <p className={styles.authText} role="status">
-              Готово{manual.done ? `: Coral ID ${manual.done}` : ""}. Данные для входа придут новому члену клуба на почту
+              {L("Готово", "Done")}
+              {manual.done ? `: Coral ID ${manual.done}` : ""}. {L("Данные для входа придут новому члену клуба на почту", "Sign-in details will be emailed to the new member")}
             </p>
             <Button variant="primary" block onClick={() => setManual({ done: "" })}>
-              Заполнить ещё анкету
+              {L("Заполнить ещё анкету", "Fill in another form")}
             </Button>
             <Button variant="secondary" block onClick={() => setManual(null)}>
-              Готово
+              {L("Готово", "Done")}
             </Button>
           </>
         ) : (
           <>
-            <p className={styles.authText}>{nb("Новый член клуба войдёт в вашу структуру — заполните его данные")}</p>
+            <p className={styles.authText}>{L(nb("Новый член клуба войдёт в вашу структуру — заполните его данные"), "The new member will join your team — fill in their details")}</p>
             {memberId ? (
               <RuRegister key={manual.done} sponsor={memberId} onDone={(id) => setManual({ done: id || "—" })} />
             ) : (
-              <p className={styles.authText}>{accountFailed ? `Не удалось получить ваш Coral ID (${accountWhy}). Обновите страницу или войдите заново.` : "Загружаем ваш Coral ID…"}</p>
+              <p className={styles.authText}>{accountFailed ? L(`Не удалось получить ваш Coral ID (${accountWhy}). Обновите страницу или войдите заново.`, `Couldn’t get your Coral ID (${accountWhy}). Refresh the page or sign in again.`) : L("Загружаем ваш Coral ID…", "Loading your Coral ID…")}</p>
             )}
             <Button variant="secondary" block onClick={() => setManual(null)}>
-              Назад
+              {L("Назад", "Back")}
             </Button>
           </>
         )}
@@ -170,17 +172,17 @@ export function RuLogin() {
     return (
       <main className={styles.auth}>
         {/* аккаунт в магазине — только имя и приглашение; остальное — в личном кабинете на сайте */}
-        <h1 className={styles.authTitle}>{name ? niceName(name) : "Аккаунт"}</h1>
+        <h1 className={styles.authTitle}>{name ? niceName(name) : L("Аккаунт", "Account")}</h1>
         {memberId && <p className={styles.authText}>Coral ID {memberId}</p>}
         <RuInvite memberId={memberId} accountWhy={accountFailed ? accountWhy : ""} onManual={() => setManual({ done: "" })} />
         <div className={styles.lkInfo} role="note">
-          <p>Заказы, баллы, бонусы, структуру и остальные данные можно посмотреть в личном кабинете на сайте Coral Club.</p>
-          <a href="https://coralclub.ru/personal-new/" target="_blank" rel="noopener noreferrer">
-            Открыть личный кабинет ↗
+          <p>{L("Заказы, баллы, бонусы, структуру и остальные данные можно посмотреть в личном кабинете на сайте Coral Club.", "Orders, points, bonuses, your team and everything else are in your account on the Coral Club site.")}</p>
+          <a href={L("https://coralclub.ru/personal-new/", "https://coralclub.us/personal-new/")} target="_blank" rel="noopener noreferrer">
+            {L("Открыть личный кабинет ↗", "Open my account ↗")}
           </a>
         </div>
         <Button variant="ghost" block onClick={signOut} disabled={busy}>
-          Выйти
+          {L("Выйти", "Sign out")}
         </Button>
       </main>
     );
@@ -188,23 +190,23 @@ export function RuLogin() {
 
   const page = (
     <main className={styles.auth}>
-      {checkout && <h1 className={styles.authTitle}>{tab === "register" ? "Станьте членом клуба, чтобы оформить заказ" : "Войдите, чтобы оформить заказ"}</h1>}
+      {checkout && <h1 className={styles.authTitle}>{tab === "register" ? L("Станьте членом клуба, чтобы оформить заказ", "Join the club to place your order") : L("Войдите, чтобы оформить заказ", "Sign in to place your order")}</h1>}
 
-      <div className={styles.authTabs} role="tablist" aria-label="Вход или регистрация">
+      <div className={styles.authTabs} role="tablist" aria-label={L("Вход или регистрация", "Sign in or join")}>
         <button type="button" role="tab" aria-selected={tab === "login"} className={tab === "login" ? styles.authTabOn : ""} onClick={() => setTab("login")}>
-          Вход
+          {L("Вход", "Sign in")}
         </button>
         <button type="button" role="tab" aria-selected={tab === "register"} className={tab === "register" ? styles.authTabOn : ""} onClick={() => setTab("register")}>
-          Регистрация
+          {L("Регистрация", "Join")}
         </button>
       </div>
 
       {tab === "login" ? (
         <form className={styles.authForm} onSubmit={submit} autoComplete="on">
           <FloatInput name="login" label="Coral ID" value={user} onChange={setUser} autoComplete="username" />
-          <FloatInput name="password" type="password" reveal={{ show: "Показать пароль", hide: "Скрыть пароль" }} label="Пароль" value={password} onChange={setPassword} autoComplete="current-password" />
+          <FloatInput name="password" type="password" reveal={{ show: L("Показать пароль", "Show password"), hide: L("Скрыть пароль", "Hide password") }} label={L("Пароль", "Password")} value={password} onChange={setPassword} autoComplete="current-password" />
           <Button variant="primary" block type="submit" disabled={busy || !user.trim() || !password}>
-            {checkout ? "Войти и продолжить" : "Войти"}
+            {checkout ? L("Войти и продолжить", "Sign in and continue") : L("Войти", "Sign in")}
           </Button>
           <p className={`${styles.authMsg} ${msg.bad ? styles.authBad : ""}`} role="status">
             {msg.text}
@@ -220,7 +222,7 @@ export function RuLogin() {
             onLogin={(id) => {
               setUser(id);
               setTab("login");
-              setMsg({ text: "Аккаунт создан. Войдите с паролем, который вы придумали.", bad: false });
+              setMsg({ text: L("Аккаунт создан. Войдите с паролем, который вы придумали.", "Account created. Sign in with the password you chose."), bad: false });
             }}
           />
         </>
@@ -232,7 +234,7 @@ export function RuLogin() {
     <div className={perks.split}>
       {page}
       <aside>
-        <PdpSubscribe title="Преимущества члена клуба" tag="−20% на каждый заказ" perks={RU_PERK_LINES} label="Членство в клубе" cta={null} where="ru_register_perks_web" />
+        <PdpSubscribe title={L("Преимущества члена клуба", "Member benefits")} tag={L("−20% на каждый заказ", "−20% on every order")} perks={RU_PERK_LINES} label={L("Членство в клубе", "Club membership")} cta={null} where="ru_register_perks_web" />
       </aside>
     </div>
   );

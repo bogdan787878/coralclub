@@ -13,11 +13,14 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = join(root, "content/ru/catalog.json");
-const out = join(root, "content/ru/catalog.index.json");
+// и каталог США (content/us, scripts/sync-us-catalog.mjs) — тем же способом; CATALOG_MARKET=us — только его
+for (const market of process.env.CATALOG_MARKET === "us" ? ["us"] : ["ru", "us"]) {
+const src = join(root, `content/${market}/catalog.json`);
+const out = join(root, `content/${market}/catalog.index.json`);
+if (!existsSync(src)) continue;
 
 const full = JSON.parse(readFileSync(src, "utf8"));
-const thumbsFile = join(root, "content/ru/thumbs.json");
+const thumbsFile = join(root, `content/${market}/thumbs.json`);
 const thumbs = existsSync(thumbsFile) ? JSON.parse(readFileSync(thumbsFile, "utf8")) : {};
 const t = (url) => (url && thumbs[url]) || url;
 const products = full.products.map((p) => {
@@ -28,4 +31,5 @@ const products = full.products.map((p) => {
 });
 const json = JSON.stringify({ ...full, products }) + "\n";
 writeFileSync(out, json);
-console.log(`catalog.index.json: ${products.length} товаров, ${Math.round(json.length / 1024)} КБ (полный — ${Math.round(readFileSync(src).length / 1024)} КБ)`);
+console.log(`${market}/catalog.index.json: ${products.length} товаров, ${Math.round(json.length / 1024)} КБ (полный — ${Math.round(readFileSync(src).length / 1024)} КБ)`);
+}

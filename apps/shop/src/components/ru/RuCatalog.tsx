@@ -13,6 +13,7 @@ import { RuCard } from "./RuCards";
 import { RuPromo } from "./RuPromo";
 import promo from "./Ru.module.css";
 import styles from "./RuCatalog.module.css";
+import { L, MARKET, formLabel, featLabel } from "@/lib/ru/market";
 
 /** Файлы из public/ — с базовым путём сборки (магазин России в корне — пусто). */
 const ASSET = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -20,19 +21,19 @@ const CATALOG = `${RU_BASE}/catalog/`;
 
 type Sort = "default" | "name" | "cheap" | "dear" | "discount" | "points";
 const SORTS: { id: Sort; label: string; member?: true }[] = [
-  { id: "name", label: "По названию" },
-  { id: "cheap", label: "Сначала дешевле" },
-  { id: "dear", label: "Сначала дороже" },
-  { id: "discount", label: "По размеру скидки" },
+  { id: "name", label: L("По названию", "By name") },
+  { id: "cheap", label: L("Сначала дешевле", "Price: low to high") },
+  { id: "dear", label: L("Сначала дороже", "Price: high to low") },
+  { id: "discount", label: L("По размеру скидки", "Biggest discount") },
   // баллы видит только вошедший член клуба — гостю сортировка по невидимому числу ни к чему
-  { id: "points", label: "По баллам", member: true },
+  { id: "points", label: L("По баллам", "Most points"), member: true },
 ];
 
 /** Значения фильтра со счётчиками (как в Product Master), по убыванию количества. */
 function facet(list: RuProduct[], values: (p: RuProduct) => string[]): [string, number][] {
   const n = new Map<string, number>();
   for (const p of list) for (const v of new Set(values(p))) if (v) n.set(v, (n.get(v) ?? 0) + 1);
-  return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ru"));
+  return [...n.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], MARKET.htmlLang));
 }
 
 const toggle = (set: string[], v: string) => (set.includes(v) ? set.filter((x) => x !== v) : [...set, v]);
@@ -60,9 +61,9 @@ const KITS = RU_PRODUCTS.filter((p) => p.kit > 0).sort((a, b) => a.kit - b.kit);
 
 /** Строки-плашки (?d=…): подборки, а не домены. «Все продукты» — сразу под «Акциями», остальные — внизу плиток. */
 const ROWS = [
-  { id: "all", label: "Все продукты" },
-  { id: "sets", label: "Наборы" },
-  { id: "hits", label: "Хиты продаж" },
+  { id: "all", label: L("Все продукты", "All products") },
+  { id: "sets", label: L("Наборы", "Bundles") },
+  { id: "hits", label: L("Хиты продаж", "Best sellers") },
 ] as const;
 
 /** Хиты продаж (блок «Хиты продаж» главной сайта) — товары магазина по порядку сайта; null — ещё грузятся. */
@@ -98,7 +99,7 @@ export function RuCatalog() {
   if (sale === "all") return <AllSales key="sale-all" />;
   if (sale) return <OneSale key={sale} id={sale} />;
   if (d === "hits") return <Hits key="hits" />;
-  if (d === "sets") return <Section key="sets" domain="sets" title="Наборы" list={KITS} keepOrder />;
+  if (d === "sets") return <Section key="sets" domain="sets" title={L("Наборы", "Bundles")} list={KITS} keepOrder />;
   if (d === "all" || RU_DOMAINS.some((x) => x.id === d)) return <Section key={d} domain={d} />;
   return <Tiles />;
 }
@@ -137,17 +138,17 @@ function Tiles() {
   return (
     <main className={styles.page} data-analytics-location="catalog">
       <Container>
-        <Heading className={styles.title}>Каталог</Heading>
+        <Heading className={styles.title}>{L("Каталог", "Catalog")}</Heading>
         <ul className={styles.tiles}>
           {/* акций нет — плитки нет; пока список не пришёл — плитка без счётчика */}
           {(banners === null || n > 0) && (
             <li className={styles.tileWide}>
               <Link className={`${styles.tile} ${styles.tileSale}`} href={`${CATALOG}?sale=all`} data-analytics-id="catalog_tile" data-analytics-tile="sale">
-                <span className={styles.tileName}>Акции</span>
+                <span className={styles.tileName}>{L("Акции", "Promotions")}</span>
                 {/* без счётчика акций — только самая большая скидка */}
                 {off > 0 && (
                   <span className={styles.tileSub}>
-                    <em className={styles.tileOff}>до −{off}%</em>
+                    <em className={styles.tileOff}>{L("до", "up to")} −{off}%</em>
                   </span>
                 )}
                 {/* eslint-disable-next-line @next/next/no-img-element -- статичная картинка из public/, без оптимизатора (static export) */}
@@ -179,7 +180,7 @@ function Section({ domain, title: name, list: given, keepOrder }: { domain: stri
   const d = RU_DOMAINS.find((x) => x.id === domain);
   const all = useMemo(() => (d ? RU_PRODUCTS.filter((p) => p.domains.includes(d.canon)) : RU_PRODUCTS), [d]);
   const list = given === undefined ? all : given;
-  const title = name ?? d?.label ?? "Все продукты";
+  const title = name ?? d?.label ?? L("Все продукты", "All products");
   return (
     <main className={`${styles.page} ${styles.salePage}`} data-analytics-location="catalog">
       <Container>
@@ -194,7 +195,7 @@ function Section({ domain, title: name, list: given, keepOrder }: { domain: stri
 /** Хиты продаж (?d=hits): подборка главной сайта, по умолчанию — в её порядке. */
 function Hits() {
   const hits = useHits();
-  return <Section domain="hits" title="Хиты продаж" list={hits} keepOrder />;
+  return <Section domain="hits" title={L("Хиты продаж", "Best sellers")} list={hits} keepOrder />;
 }
 
 /** Все акции (?sale=all): баннеры акций каруселью, под ними — все акционные товары с фильтрами и сортировкой. */
@@ -210,15 +211,15 @@ function AllSales() {
   return (
     <main className={`${styles.page} ${styles.salePage}`} data-analytics-location="catalog_sale">
       <Container>
-        <TopBar title="Акции" backHref={CATALOG} solid />
-        <SubHead title="Акции" />
+        <TopBar title={L("Акции", "Promotions")} backHref={CATALOG} solid />
+        <SubHead title={L("Акции", "Promotions")} />
       </Container>
       {/* баннеры — как на главной: по нажатию — акция и её товары */}
       <div className={`${promo.home} ${styles.salePromos}`}>
         <RuPromo />
       </div>
       <Container>
-        <Listing list={list} listId="catalog_sale" listName="Акции" keepOrder />
+        <Listing list={list} listId="catalog_sale" listName={L("Акции", "Promotions")} keepOrder />
       </Container>
     </main>
   );
@@ -251,7 +252,7 @@ function OneSale({ id }: { id: string }) {
       <Container>
         {/* телефон: полоса как на странице товара — «назад», «Акции», «поделиться» (шапки магазина нет);
             название акции — поверх баннера (сверху слева: внизу слева у баннеров надпись «БАД…») */}
-        <TopBar title="Акции" backHref={`${CATALOG}?sale=all`} solid />
+        <TopBar title={L("Акции", "Promotions")} backHref={`${CATALOG}?sale=all`} solid />
         <div className={`${promo.promoMedia} ${styles.saleHero} ${banner ? "" : promo.promoSkeleton}`}>
           {banner && (
             <div className={styles.saleInfo}>
@@ -261,7 +262,7 @@ function OneSale({ id }: { id: string }) {
                 <div className={styles.saleBadges}>
                   {banner.badges.map((x) => (
                     <span key={x.text} className={x.kind === "off" ? styles.saleOff : styles.saleNote}>
-                      {x.kind === "off" ? `Акция ${x.text}` : x.text}
+                      {x.kind === "off" ? `${L("Акция", "Sale")} ${x.text}` : x.text}
                     </span>
                   ))}
                 </div>
@@ -288,7 +289,7 @@ function OneSale({ id }: { id: string }) {
         </div>
         {target?.kind !== "external" && (
           <div className={styles.saleGrid} id="sale-grid">
-            <Grid shown={sale ?? []} listId="catalog_sale" listName="Акция" empty={sale ? "В акции нет продуктов магазина." : "Продукты акции загружаются…"} />
+            <Grid shown={sale ?? []} listId="catalog_sale" listName={L("Акция", "Sale")} empty={sale ? L("В акции нет продуктов магазина.", "No shop products in this promotion.") : L("Продукты акции загружаются…", "Loading products…")} />
           </div>
         )}
       </Container>
@@ -302,7 +303,7 @@ function SubHead({ title }: { title: string }) {
     <div className={styles.subHead}>
       <Link className={styles.crumb} href={CATALOG}>
         <Icon name="back" size={16} />
-        Каталог
+        {L("Каталог", "Catalog")}
       </Link>
       <Heading className={styles.title}>{title}</Heading>
     </div>
@@ -340,7 +341,7 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
   const sorts = SORTS.filter((x) => member || !x.member);
   // вышел из клуба, а выбраны баллы — как без выбора
   const sortBy: Sort = sorts.some((x) => x.id === sort) ? sort : keepOrder ? "default" : "name";
-  const sortLabel = sortBy === "default" ? "Сортировка" : (SORTS.find((x) => x.id === sortBy)?.label ?? "");
+  const sortLabel = sortBy === "default" ? L("Сортировка", "Sort") : (SORTS.find((x) => x.id === sortBy)?.label ?? "");
 
   const all = useMemo(() => list ?? [], [list]);
   const formFacet = facet(all, (p) => [p.formGroup]);
@@ -365,7 +366,7 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
     sortBy === "default"
       ? picked
       : [...picked].sort((a, b) => {
-          if (sortBy === "name") return a.name.localeCompare(b.name, "ru");
+          if (sortBy === "name") return a.name.localeCompare(b.name, MARKET.htmlLang);
           const value = sortBy === "discount" ? discount : sortBy === "points" ? points : price;
           const pa = value(a);
           const pb = value(b);
@@ -373,7 +374,7 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
           if (pa === null || pb === null) return (pa === null ? 1 : 0) - (pb === null ? 1 : 0);
           // скидка и баллы — сначала больше; поровну — по названию
           const d = sortBy === "cheap" ? pa - pb : pb - pa;
-          return d || a.name.localeCompare(b.name, "ru");
+          return d || a.name.localeCompare(b.name, MARKET.htmlLang);
         });
   const shown = [...sorted.filter(sold), ...sorted.filter((p) => !sold(p))];
 
@@ -384,20 +385,20 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
     <>
       {formFacet.length > 1 && (
         <div className={styles.facet}>
-          <span className={styles.facetName}>Форма</span>
+          <span className={styles.facetName}>{L("Форма", "Form")}</span>
           {formFacet.map(([v, n]) => (
             <button key={v} type="button" aria-pressed={forms.includes(v)} className={`${styles.chip} ${forms.includes(v) ? styles.chipOn : ""}`} onClick={() => (filterEvent("form", v, !forms.includes(v)), setForms((x) => toggle(x, v)))}>
-              {v} <span>{n}</span>
+              {formLabel(v)} <span>{n}</span>
             </button>
           ))}
         </div>
       )}
       {featFacet.length > 0 && (
         <div className={styles.facet}>
-          <span className={styles.facetName}>Особенности</span>
+          <span className={styles.facetName}>{L("Особенности", "Features")}</span>
           {featFacet.map(([v, n]) => (
             <button key={v} type="button" aria-pressed={feats.includes(v)} className={`${styles.chip} ${feats.includes(v) ? styles.chipOn : ""}`} onClick={() => (filterEvent("feature", v, !feats.includes(v)), setFeats((x) => toggle(x, v)))}>
-              {v} <span>{n}</span>
+              {featLabel(v)} <span>{n}</span>
             </button>
           ))}
         </div>
@@ -409,7 +410,7 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
     <>
       {/* веб: фильтры — липкая колонка слева; телефон и планшет — кнопка-иконка и шторка */}
       <div className={styles.body}>
-        <aside className={styles.filters} aria-label="Фильтры">
+        <aside className={styles.filters} aria-label={L("Фильтры", "Filters")}>
           {facets}
         </aside>
         <div className={styles.main}>
@@ -420,17 +421,17 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
                 <Icon name="sort" size={18} />
                 {sortLabel}
               </button>
-              <button type="button" className={`${styles.tool} ${styles.filterBtn}`} onClick={() => setSheet("filters")} aria-haspopup="dialog" aria-label={active ? `Фильтры: выбрано ${active}` : "Фильтры"}>
+              <button type="button" className={`${styles.tool} ${styles.filterBtn}`} onClick={() => setSheet("filters")} aria-haspopup="dialog" aria-label={active ? L(`Фильтры: выбрано ${active}`, `Filters: ${active} selected`) : L("Фильтры", "Filters")}>
                 <Icon name="filter" size={18} />
                 {active > 0 && <em className={styles.toolBadge}>{active}</em>}
               </button>
             </div>
           </div>
-          <Grid shown={shown} listId={listId} listName={listName} empty={list ? "Под эти фильтры продуктов нет." : "Продукты загружаются…"} />
+          <Grid shown={shown} listId={listId} listName={listName} empty={list ? L("Под эти фильтры продуктов нет.", "No products match these filters.") : L("Продукты загружаются…", "Loading products…")} />
         </div>
       </div>
 
-      <Sheet open={sheet === "filters"} onClose={close} title="Фильтры" closeLabel="Закрыть">
+      <Sheet open={sheet === "filters"} onClose={close} title={L("Фильтры", "Filters")} closeLabel={L("Закрыть", "Close")}>
         <div className={styles.sheetFacets}>{facets}</div>
         <div className={styles.sheetActions}>
           {active > 0 && (
@@ -441,16 +442,16 @@ function Listing({ list, listId, listName, keepOrder }: { list: RuProduct[] | nu
                 setFeats([]);
               }}
             >
-              Сбросить
+              {L("Сбросить", "Reset")}
             </Button>
           )}
           <Button variant="primary" block onClick={close}>
-            Показать {shown.length} {plural(shown.length)}
+            {L("Показать", "Show")} {shown.length} {plural(shown.length)}
           </Button>
         </div>
       </Sheet>
-      <Sheet open={sheet === "sort"} onClose={close} title="Сортировка" closeLabel="Закрыть">
-        <OptionCards label="Сортировка" layout="group">
+      <Sheet open={sheet === "sort"} onClose={close} title={L("Сортировка", "Sort")} closeLabel={L("Закрыть", "Close")}>
+        <OptionCards label={L("Сортировка", "Sort")} layout="group">
           {sorts.map((x) => (
             <OptionCard
               key={x.id}
@@ -479,5 +480,5 @@ function pluralize(n: number, one: string, few: string, many: string) {
 }
 
 function plural(n: number) {
-  return pluralize(n, "продукт", "продукта", "продуктов");
+  return L(pluralize(n, "продукт", "продукта", "продуктов"), n === 1 ? "product" : "products");
 }

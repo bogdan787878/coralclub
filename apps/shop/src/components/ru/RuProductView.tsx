@@ -13,7 +13,7 @@ import { BackButton } from "@/app/(shop)/products/[slug]/BackButton";
 import { ShareButton } from "@/app/(shop)/products/[slug]/ShareButton";
 import shop from "@/app/(shop)/products/[slug]/page.module.css";
 import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
-import { useRuCity } from "@/lib/ru/city";
+import { DEFAULT_CITY, useRuCity } from "@/lib/ru/city";
 import { WAREHOUSES, inStock } from "@/lib/ru/stock";
 import { cheapest, daysText, loadDelivery, type DeliveryOption } from "@/lib/ru/delivery";
 import { RU_BASE, rub, type RuProduct } from "@/lib/ru/shop";
@@ -26,6 +26,7 @@ import { RuPriceTags } from "./RuPriceTags";
 import { openRuCity } from "./RuCity";
 import { useShareRef, withRef } from "@/lib/ru/ref";
 import styles from "./RuPdp.module.css";
+import { L, US, formLabel } from "@/lib/ru/market";
 
 /* ------------------------------- описание ------------------------------- */
 
@@ -90,7 +91,10 @@ export function RichText({ text }: { text: string }) {
 }
 
 /** Дисклеймер БАД — сразу после описания. */
-const BAD_NOTE = "Биологически активная добавка. Не является лекарственным средством.";
+const BAD_NOTE = L(
+  "Биологически активная добавка. Не является лекарственным средством.",
+  "These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.",
+);
 
 
 /* ----------------------- теги и ключевые элементы ----------------------- */
@@ -109,7 +113,7 @@ const BADGE_SLUG: Record<string, string> = {
   Халяль: "halal",
   Кошер: "kosher",
 };
-const BADGE_LABEL: Record<string, string> = {
+const BADGE_LABEL_RU: Record<string, string> = {
   "gluten-free": "Без глютена",
   "soy-free": "Без сои",
   "lactose-free": "Без лактозы",
@@ -122,9 +126,23 @@ const BADGE_LABEL: Record<string, string> = {
   halal: "Сертификат «Халяль»",
   kosher: "Сертификат «Кошер»",
 };
+const BADGE_LABEL_EN: Record<string, string> = {
+  "gluten-free": "Gluten-free",
+  "soy-free": "Soy-free",
+  "lactose-free": "Lactose-free",
+  "contains-lactose": "Contains lactose",
+  "plant-capsule": "Plant-based capsule",
+  "beef-gelatin": "Beef gelatin capsule",
+  "fish-gelatin": "Fish gelatin capsule",
+  vegetarian: "Vegetarian",
+  pescatarian: "Pescatarian",
+  halal: "Halal certified",
+  kosher: "Kosher certified",
+};
+const BADGE_LABEL = US ? BADGE_LABEL_EN : BADGE_LABEL_RU;
 
 /** Вещество таблицы состава → плитка «как в таблице Менделеева» (символ и название), как на основном сайте. */
-const SYMBOLS: [RegExp, string, string][] = [
+const SYMBOLS_RU: [RegExp, string, string][] = [
   [/^калий/i, "K", "Калий"],
   [/^кальций/i, "Ca", "Кальций"],
   [/^магний/i, "Mg", "Магний"],
@@ -163,6 +181,47 @@ const SYMBOLS: [RegExp, string, string][] = [
   [/^l-?карнитин|^карнитин/i, "Car", "Карнитин"],
   [/^(мсм|метилсульфонилметан)/i, "MSM", "МСМ"],
 ];
+/** США: состав из API — по-английски. */
+const SYMBOLS_EN: [RegExp, string, string][] = [
+  [/^potassium/i, "K", "Potassium"],
+  [/^calcium/i, "Ca", "Calcium"],
+  [/^magnesium/i, "Mg", "Magnesium"],
+  [/^sodium/i, "Na", "Sodium"],
+  [/^zinc/i, "Zn", "Zinc"],
+  [/^selenium/i, "Se", "Selenium"],
+  [/^iron/i, "Fe", "Iron"],
+  [/^iodine/i, "I", "Iodine"],
+  [/^copper/i, "Cu", "Copper"],
+  [/^manganese/i, "Mn", "Manganese"],
+  [/^chromium/i, "Cr", "Chromium"],
+  [/^silic/i, "Si", "Silicon"],
+  [/^phosphorus/i, "P", "Phosphorus"],
+  [/^silver/i, "Ag", "Silver"],
+  [/^boron/i, "B", "Boron"],
+  [/^molybdenum/i, "Mo", "Molybdenum"],
+  [/^(thiamin|vitamin\s*b1\b)/i, "B1", "Vitamin B1"],
+  [/^(riboflavin|vitamin\s*b2\b)/i, "B2", "Vitamin B2"],
+  [/^(niacin|nicotinamide|vitamin\s*b3\b)/i, "B3", "Vitamin B3"],
+  [/^(pantothen|vitamin\s*b5\b)/i, "B5", "Vitamin B5"],
+  [/^(pyridoxine|vitamin\s*b6\b)/i, "B6", "Vitamin B6"],
+  [/^(biotin|vitamin\s*b7\b)/i, "B7", "Biotin"],
+  [/^(folic|folate|vitamin\s*b9\b)/i, "B9", "Folate"],
+  [/^(cyanocobalamin|methylcobalamin|vitamin\s*b12\b)/i, "B12", "Vitamin B12"],
+  [/^vitamin\s*c\b/i, "C", "Vitamin C"],
+  [/^vitamin\s*d3/i, "D3", "Vitamin D3"],
+  [/^vitamin\s*d/i, "D", "Vitamin D"],
+  [/^vitamin\s*e\b/i, "E", "Vitamin E"],
+  [/^vitamin\s*a\b/i, "A", "Vitamin A"],
+  [/^vitamin\s*k2/i, "K2", "Vitamin K2"],
+  [/^(hydrolyzed\s+)?collagen/i, "Col", "Collagen"],
+  [/^(coenzyme|ubiquinone|coq10)/i, "Q10", "Coenzyme Q10"],
+  [/^(omega|epa|dha|eicosapentaen|docosahexaen)/i, "Ω3", "Omega-3"],
+  [/^hyaluron/i, "HA", "Hyaluronic acid"],
+  [/^curcumin/i, "Cur", "Curcumin"],
+  [/^(l-?carnitine|carnitine)/i, "Car", "Carnitine"],
+  [/^(msm|methylsulfonylmethane)/i, "MSM", "MSM"],
+];
+const SYMBOLS = US ? SYMBOLS_EN : SYMBOLS_RU;
 
 function keyElements(p: ProductDetail): { symbol: string; name: string }[] {
   const out: { symbol: string; name: string }[] = [];
@@ -193,10 +252,10 @@ function Delivery({ price }: { price: number | null }) {
   const list = state?.key === key ? state.list : null;
   const rows = list
     ? [
-        { label: "Пункт выдачи", o: cheapest(list, "PICK_POINT") },
-        { label: "Курьером", o: cheapest(list, "COURIER") },
-        { label: "Почтой", o: cheapest(list, "POST") },
-        { label: "Офис Coral Club", o: cheapest(list, "OFFICE") },
+        { label: L("Пункт выдачи", "Pickup point"), o: cheapest(list, "PICK_POINT") },
+        { label: L("Курьером", "Courier"), o: cheapest(list, "COURIER") },
+        { label: L("Почтой", "Mail"), o: cheapest(list, "POST") },
+        { label: L("Офис Coral Club", "Coral Club office"), o: cheapest(list, "OFFICE") },
       ].filter((r): r is { label: string; o: DeliveryOption } => Boolean(r.o))
     : [];
   // порог бесплатной доставки у способов разный — показываем самый низкий
@@ -211,21 +270,21 @@ function Delivery({ price }: { price: number | null }) {
     <div className={styles.row}>
       <Icon name="truck" size={22} />
       <span>
-        <span className={styles.rowTitle}>Доставка — {city?.city ?? "Москва"}</span>
+        <span className={styles.rowTitle}>{L("Доставка", "Shipping")} — {city?.city ?? DEFAULT_CITY.city}</span>
         {list === null ? (
-          <small>Считаем…</small>
+          <small>{L("Считаем…", "Calculating…")}</small>
         ) : rows.length ? (
           <>
             {rows.map(({ label, o }) => (
               <small key={label}>
-                {label} · {o.price === 0 || freeNow ? "бесплатно" : `от ${rub(o.price)}`}
+                {label} · {o.price === 0 || freeNow ? L("бесплатно", "free") : `${L("от", "from")} ${rub(o.price)}`}
                 {o.days && ` · ${daysText(o.days)}`}
               </small>
             ))}
-            {free !== null && !freeNow && <small>Бесплатно при заказе от {rub(free)}</small>}
+            {free !== null && !freeNow && <small>{L("Бесплатно при заказе от", "Free shipping on orders over")} {rub(free)}</small>}
           </>
         ) : (
-          <small>Способы и стоимость — при оформлении заказа</small>
+          <small>{L("Способы и стоимость — при оформлении заказа", "Options and cost at checkout")}</small>
         )}
       </span>
     </div>
@@ -240,20 +299,20 @@ function Qty({ p, member, price, was }: { p: RuProduct; member: boolean; price: 
   if (qty === 0) {
     return (
       <Button variant="primary" block onClick={() => addRu(p, member, price, was)} data-analytics-id="pdp_add_to_cart_btn">
-        В корзину
+        {L("В корзину", "Add to cart")}
       </Button>
     );
   }
   return (
-    <div className={styles.stepper} role="group" aria-label="Количество в корзине">
-      <button type="button" onClick={() => setRuQty(p.code, qty - 1)} aria-label="Убрать одну" data-analytics-id="pdp_qty_dec">
+    <div className={styles.stepper} role="group" aria-label={L("Количество в корзине", "Quantity in cart")}>
+      <button type="button" onClick={() => setRuQty(p.code, qty - 1)} aria-label={L("Убрать одну", "Remove one")} data-analytics-id="pdp_qty_dec">
         <Icon name="minus" size={20} />
       </button>
       <span>
-        {qty} в корзине
-        <Link href={`${RU_BASE}/cart/`} data-analytics-id="pdp_in_cart_btn">Перейти</Link>
+        {qty} {L("в корзине", "in cart")}
+        <Link href={`${RU_BASE}/cart/`} data-analytics-id="pdp_in_cart_btn">{L("Перейти", "View")}</Link>
       </span>
-      <button type="button" onClick={() => setRuQty(p.code, qty + 1)} aria-label="Добавить ещё" data-analytics-id="pdp_qty_inc">
+      <button type="button" onClick={() => setRuQty(p.code, qty + 1)} aria-label={L("Добавить ещё", "Add one more")} data-analytics-id="pdp_qty_inc">
         <Icon name="plus" size={20} />
       </button>
     </div>
@@ -275,11 +334,11 @@ function StockSheet({ p, open, onClose, here }: { p: RuProduct; open: boolean; o
   }, [open, p.code]);
 
   return (
-    <Sheet open={open} onClose={onClose} title="Наличие" closeLabel="Закрыть">
+    <Sheet open={open} onClose={onClose} title={L("Наличие", "Availability")} closeLabel={L("Закрыть", "Close")}>
       <div className={styles.stockHere}>
-        <span className={here ? styles.yes : styles.no}>{here ? "В наличии" : "Нет в наличии"}</span>
+        <span className={here ? styles.yes : styles.no}>{here ? L("В наличии", "In stock") : L("Нет в наличии", "Out of stock")}</span>
         <p>
-          в городе <strong>{city?.city ?? "Москва"}</strong>
+          {L("в городе", "in")} <strong>{city?.city ?? DEFAULT_CITY.city}</strong>
         </p>
         <button
           type="button"
@@ -289,10 +348,10 @@ function StockSheet({ p, open, onClose, here }: { p: RuProduct; open: boolean; o
             openRuCity();
           }}
         >
-          Изменить город
+          {L("Изменить город", "Change city")}
         </button>
       </div>
-      <p className={styles.stockLabel}>На складах Coral Club</p>
+      <p className={styles.stockLabel}>{L("На складах Coral Club", "Coral Club warehouses")}</p>
       <ul className={styles.stockList}>
         {WAREHOUSES.map((w) => {
           const v = stock[w.id];
@@ -303,13 +362,13 @@ function StockSheet({ p, open, onClose, here }: { p: RuProduct; open: boolean; o
                 <small>{w.cities}</small>
               </span>
               <span className={v === undefined ? styles.wait : v ? styles.yes : styles.no}>
-                {v === undefined ? "…" : v ? "Есть" : v === false ? "Нет" : "—"}
+                {v === undefined ? "…" : v ? L("Есть", "Yes") : v === false ? L("Нет", "No") : "—"}
               </span>
             </li>
           );
         })}
       </ul>
-      <p className={styles.stockNote}>{nb("Срок доставки зависит от вашего города")}</p>
+      <p className={styles.stockNote}>{L(nb("Срок доставки зависит от вашего города"), "Delivery time depends on your location")}</p>
     </Sheet>
   );
 }
@@ -407,12 +466,13 @@ export function RuProductView({
   }, []);
 
   const elements = keyElements(d);
-  const docs = ruDocs(d.certificates);
+  // документы (свидетельства о госрегистрации) — России; у США не показываем
+  const docs = US ? [] : ruDocs(d.certificates);
   const badges = p.feat.map((f) => BADGE_SLUG[f]).filter((x): x is string => Boolean(x));
   const storage = [
-    d.storage && `Хранение: ${d.storage}`,
-    d.shelfLife && `Срок годности: ${d.shelfLife}`,
-    d.country && `Страна производства: ${d.country}`,
+    d.storage && `${L("Хранение", "Storage")}: ${d.storage}`,
+    d.shelfLife && `${L("Срок годности", "Shelf life")}: ${d.shelfLife}`,
+    d.country && `${L("Страна производства", "Made in")}: ${d.country}`,
   ].filter(Boolean) as string[];
   // таблица состава: строки без количества (вспомогательные компоненты, сноски «*…») — не строки таблицы, а
   // пояснение под ней; текст «Состав: …» при таблице не нужен — он её повторяет
@@ -421,7 +481,7 @@ export function RuProductView({
   const notes = d.ingredients
     .filter((r) => !r.amount && !r.percent)
     .map((r) => r.name)
-    .filter((n) => n && !/^\*\s*рекомендуемый уровень суточного потребления\.?$/i.test(n.trim()));
+    .filter((n) => n && !/^\*\s*(рекомендуемый уровень суточного потребления|daily value not established|percent daily values?.*)\.?$/i.test(n.trim()));
   const facts = { ...d, ingredients: rows, composition: rows.length ? "" : d.composition };
 
   return (
@@ -448,7 +508,7 @@ export function RuProductView({
                 {member && hasPoints(d.bonuses) && <RuPoints n={d.bonuses} className={styles.points} />}
               </div>
             ) : (
-              <p className={styles.soldOut}>Нет в наличии</p>
+              <p className={styles.soldOut}>{L("Нет в наличии", "Out of stock")}</p>
             )}
             {/* скидки — строкой под ценой: «Цена участника клуба −20%» с «?» (шторка с преимуществами) + «Акция −10%» и сроки */}
             {sold && view && (
@@ -474,8 +534,8 @@ export function RuProductView({
             <button type="button" className={styles.row} onClick={() => setStockOpen(true)} data-analytics-id="pdp_stock_btn">
               <Icon name="package" size={22} />
               <span>
-                <span className={`${styles.rowTitle} ${sold ? styles.yes : styles.no}`}>{sold ? "В наличии" : "Нет в наличии"}</span>
-                <small>Наличие на складах в других городах</small>
+                <span className={`${styles.rowTitle} ${sold ? styles.yes : styles.no}`}>{sold ? L("В наличии", "In stock") : L("Нет в наличии", "Out of stock")}</span>
+                <small>{L("Наличие на складах в других городах", "Availability in other warehouses")}</small>
               </span>
               <Icon name="next" size={20} />
             </button>
@@ -493,14 +553,14 @@ export function RuProductView({
         )}
         {elements.length > 0 && (
           <div className={`${styles.dWide} ${styles.d2}`}>
-            <PeriodicElements items={elements} heading="Ключевые элементы" />
+            <PeriodicElements items={elements} heading={L("Ключевые элементы", "Key elements")} />
           </div>
         )}
         {(p.release || p.pack) && (
           <section className={`${styles.block} ${styles.d6}`}>
-            <h3 className={styles.h3}>Форма выпуска</h3>
+            <h3 className={styles.h3}>{L("Форма выпуска", "Form")}</h3>
             <BodyLong>
-              {p.release}
+              {formLabel(p.release)}
               {p.release && p.pack && " · "}
               {p.pack}
             </BodyLong>
@@ -510,7 +570,7 @@ export function RuProductView({
         {/* полное описание */}
         {d.components && (
           <section className={`${styles.block} ${styles.dWide} ${styles.d3}`}>
-            <h3 className={styles.h3}>Описание</h3>
+            <h3 className={styles.h3}>{L("Описание", "Description")}</h3>
             <RichText text={d.components} />
             {d.isSupplement && <p className={styles.small}>{BAD_NOTE}</p>}
           </section>
@@ -520,13 +580,13 @@ export function RuProductView({
         {/* применение и противопоказания — на странице, не в свёрнутых строках */}
         {d.howToUse.length > 0 && (
           <section className={`${styles.block} ${styles.d4}`}>
-            <h3 className={styles.h3}>Способ применения</h3>
+            <h3 className={styles.h3}>{L("Способ применения", "How to use")}</h3>
             <RichText text={d.howToUse.join("\n\n")} />
           </section>
         )}
         {d.contraindications && (
           <section className={`${styles.block} ${styles.d5}`}>
-            <h3 className={styles.h3}>Противопоказания</h3>
+            <h3 className={styles.h3}>{L("Противопоказания", "Warnings")}</h3>
             <RichText text={d.contraindications} />
           </section>
         )}
@@ -545,7 +605,7 @@ export function RuProductView({
 
         {storage.length > 0 && (
           <section className={`${styles.block} ${styles.d7}`}>
-            <h3 className={styles.h3}>Хранение</h3>
+            <h3 className={styles.h3}>{L("Хранение", "Storage")}</h3>
             <RichText text={storage.join("\n\n")} />
           </section>
         )}

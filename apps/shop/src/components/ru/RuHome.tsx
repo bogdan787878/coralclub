@@ -7,12 +7,14 @@ import { Carousel } from "@/components/organisms/Carousel";
 import { asset } from "@/lib/asset";
 import { SeriesFeature } from "@/components/organisms/SeriesFeature";
 import { DomainCarousel } from "@/components/organisms/DomainCarousel";
+import { PhaseSwitcherPills } from "@/components/organisms/PhaseSwitcherPills";
+import Link from "next/link";
 import home from "@/components/organisms/HomeView.module.css";
 import phasesCss from "@/components/organisms/PhasesSection.module.css";
 import { addRu, qtyOf, setRuQty, useRuCart } from "@/lib/ru/cart";
 import { loadRuHits, loadRuSale, useRuMember, useRuPrices, ruProductAt } from "@/lib/ru/live";
-import { BALANCE_DOMAINS, BEAUTY_PACKS, DETOX_PACKS, HYDRATION_PACK, RU_HERO, RU_PHASES, SYSTEMS, type RuPack, type RuPhaseId, type RuSystemRow } from "@/lib/ru/home";
-import { RU_PRODUCTS, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
+import { BALANCE_DOMAINS, BEAUTY_PACKS, DETOX_PACKS, HYDRATION_PACK, RU_HERO, RU_PHASES, SYSTEMS, US_PHASES, type RuPack, type RuPhaseId, type RuSystemRow } from "@/lib/ru/home";
+import { RU_BASE, RU_PRODUCTS, ruHref, ruProductByCode, ruProducts, rub, ruTitle, type RuProduct } from "@/lib/ru/shop";
 import { RuCard, RuCards } from "./RuCards";
 import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
@@ -20,10 +22,17 @@ import { ruPriceView } from "@/lib/ru/pricing";
 import { RuPriceTags } from "./RuPriceTags";
 import { RuAbout } from "./RuAbout";
 import { nb } from "@/lib/ru/typo";
+import { L, US } from "@/lib/ru/market";
 import styles from "./Ru.module.css";
 
 
-const SERIES_RU = { add: "В корзину", removeOne: "Убрать одну", addOne: "Добавить ещё", inside: "что входит" };
+const SERIES_RU = L(
+  L(
+  { add: "В корзину", removeOne: "Убрать одну", addOne: "Добавить ещё", inside: "что входит" },
+  { add: "Add to cart", removeOne: "Remove one", addOne: "Add one more", inside: "what’s inside" },
+),
+  { add: "Add to cart", removeOne: "Remove one", addOne: "Add one more", inside: "what’s inside" },
+);
 
 /** Набор — SeriesFeature основного магазина: крупная карточка с ценой и корзиной России, под ней — состав. */
 function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
@@ -38,7 +47,7 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
   const sold = live ? live.available && club !== null : true;
   // цены и скидки — lib/ru/pricing (клубная и скидка акции раздельно)
   const view = live && sold && club !== null ? ruPriceView({ club, retail, original: live.original }, member === true) : null;
-  const now = !live ? <RuPriceSkeleton /> : !sold ? "Нет в наличии" : rub(club as number);
+  const now = !live ? <RuPriceSkeleton /> : !sold ? L("Нет в наличии", "Out of stock") : rub(club as number);
   const was = view?.was ? rub(view.was) : undefined;
 
   const images = (pack.images?.length ? pack.images : p.images.map((i) => i.src)).map((src) => ({ src, alt: p.name }));
@@ -68,7 +77,7 @@ function Pack({ pack, tightTop }: { pack: RuPack; tightTop?: boolean }) {
         onSetQty: (n) => setRuQty(p.code, n),
       }}
       carouselItems={parts.length ? parts.map((x, i) => <RuCard key={x.code} p={x} index={i + 1} single />) : undefined}
-      carouselTitle={parts.length ? (pack.partsTitle ?? nb("Что входит в набор")) : undefined}
+      carouselTitle={parts.length ? (pack.partsTitle ?? L(nb("Что входит в набор"), "What’s in the pack")) : undefined}
       labels={SERIES_RU}
       tightTop={tightTop}
       flushTop={tightTop}
@@ -118,7 +127,7 @@ function Kits() {
   if (!KITS.length) return null;
   return (
     <Section tone="surface" data-analytics-section="kits">
-      <RuCards products={KITS.slice(0, 12)} listId="kits" label="Наборы" availableFirst title="Наборы" />
+      <RuCards products={KITS.slice(0, 12)} listId="kits" label={L("Наборы", "Bundles")} availableFirst title={L("Наборы", "Bundles")} />
     </Section>
   );
 }
@@ -128,8 +137,8 @@ function Kits() {
 function Tail() {
   return (
     <>
-      <SiteRow id="sale" load={loadRuSale} lead="Акции" />
-      <SiteRow id="hits" load={loadRuHits} lead="Хиты" accent="продаж" />
+      <SiteRow id="sale" load={loadRuSale} lead={L("Акции", "Promotions")} />
+      <SiteRow id="hits" load={loadRuHits} lead={L("Хиты", "Best")} accent={L("продаж", "sellers")} />
       <Kits />
     </>
   );
@@ -162,7 +171,7 @@ function Balance({ id, setId }: { id: string; setId: (id: string) => void }) {
   if (!domain) return null;
   return (
     <>
-      <DomainCarousel domains={BALANCE_DOMAINS} value={domain.id} onChange={setId} label="Домены здоровья" />
+      <DomainCarousel domains={BALANCE_DOMAINS} value={domain.id} onChange={setId} label={L("Домены здоровья", "Health domains")} />
       <Fragment key={domain.id}>
         {domain.products.length > 0 && (
           <RuCards
@@ -172,7 +181,7 @@ function Balance({ id, setId }: { id: string; setId: (id: string) => void }) {
             availableFirst
             title={
               <>
-                Ваш маршрут: <Accent>{domain.label.toLowerCase()}</Accent>
+                {L("Ваш маршрут:", "Your route:")} <Accent>{domain.label.toLowerCase()}</Accent>
               </>
             }
           />
@@ -198,7 +207,7 @@ function Balance({ id, setId }: { id: string; setId: (id: string) => void }) {
 export function RuHome() {
   const [phase, setPhase] = useState<RuPhaseId>("hydration");
   const [domainId, setDomainId] = useState(BALANCE_DOMAINS[0]?.id ?? "");
-  const ids = RU_PHASES.map((p) => p.id);
+  const ids = (US ? US_PHASES : RU_PHASES).map((p) => p.id);
 
   // фаза и домен — в адресе (?phase=balance&domain=heart-vessels): ссылку можно скопировать и открыть там же
   const urlRead = useRef(false);
@@ -245,6 +254,8 @@ export function RuHome() {
     if (c.left < t.left) track.scrollBy({ left: c.left - t.left - 20, behavior: "smooth" });
     else if (c.right > t.right) track.scrollBy({ left: c.right - t.right + 20, behavior: "smooth" });
   }, [phase]);
+
+  if (US) return <UsHome phase={phase} setPhase={setPhase} dir={dir} domainId={domainId} setDomainId={setDomainId} toPhase={toPhase} />;
 
   return (
     <main data-analytics-location="home">
@@ -323,6 +334,115 @@ export function RuHome() {
       {/* о компании: видео, производство, научный совет, отзывы, финал (отзыв покупателя: «не понимаешь, куда пришёл») */}
       <RuAbout />
 
+    </main>
+  );
+}
+
+/**
+ * Главная США (coralclub.pro/us): обложка — три слайда американской главной (Hydration · Restart · Personalization),
+ * скруглённая, как у России; под ней переключатель фаз пилюлями (прилипает к верху), фаза — наборы и домены,
+ * дальше Promotions, Best sellers, Bundles и о компании (с историями участников из Instagram).
+ */
+function UsHome({
+  phase,
+  setPhase,
+  dir,
+  domainId,
+  setDomainId,
+  toPhase,
+}: {
+  phase: RuPhaseId;
+  setPhase: (p: RuPhaseId) => void;
+  dir: number;
+  domainId: string;
+  setDomainId: (id: string) => void;
+  toPhase: () => void;
+}) {
+  const ids = US_PHASES.map((p) => p.id);
+  const index = Math.max(0, ids.indexOf(phase));
+  // переключатель прилип к верху экрана (прокрутили обложку) — рядом круг поиска: шапка с поиском уже уехала
+  const switcher = useRef<HTMLDivElement>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = switcher.current;
+      if (!el) return;
+      const top = parseFloat(getComputedStyle(el).top) || 0;
+      setStuck(window.scrollY > 40 && el.getBoundingClientRect().top <= top + 1);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    check();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <main data-analytics-location="home">
+      <div className={`${styles.heroWrap} ${styles.heroPhases}`}>
+        <HeroCarousel
+          dotsOnImage
+          activeIndex={index}
+          onSelect={(i) => setPhase(ids[i] ?? "hydration")}
+          labels={{ dots: "Phases", dot: (n) => `Phase ${n}` }}
+          slides={US_PHASES.map((p) => ({
+            title: (
+              <>
+                {p.hero.title.lead.map((l) => (
+                  <Fragment key={l}>
+                    {l}
+                    <br />
+                  </Fragment>
+                ))}
+                <Accent>{p.hero.title.accent}</Accent>
+              </>
+            ),
+            image: p.hero.image,
+            wide: true,
+            widePosition: p.hero.widePosition,
+            softTopBlur: true,
+            cta: { label: p.hero.cta, onClick: toPhase },
+          }))}
+        />
+      </div>
+
+      {/* на телефоне шапка не липкая — переключатель у самого верха экрана; на вебе — под липкой шапкой (RuGrid) */}
+      <div ref={switcher} className={`${home.phaseSwitcherSticky} ${styles.phaseOnImage}`} style={{ top: "calc(var(--ru-sticky-top, 0px) + env(safe-area-inset-top, 0px) + 12px)" }}>
+        <div className={styles.phaseRow}>
+          <PhaseSwitcherPills phases={US_PHASES.map((p) => ({ id: p.id, name: p.name }))} value={phase} onChange={(id) => setPhase(id as RuPhaseId)} label="Choose a phase" short={{}} compact />
+          {/* телефон, при прокрутке: стеклянный круг поиска справа от переключателя */}
+          <Link href={`${RU_BASE}/search/`} className={`${styles.glassSearch} ${stuck ? styles.glassSearchOn : ""}`} aria-label="Search" tabIndex={stuck ? 0 : -1} aria-hidden={!stuck}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </Link>
+        </div>
+      </div>
+
+      <div id="phases" className={`${styles.phase} ${styles.phaseUnderPills}`}>
+        <Section tone="surface" className={phasesCss.section}>
+          <div key={phase} className={`${phasesCss.inner} ${phasesCss.phaseSlide}`} style={{ ["--slide-dir" as string]: dir }}>
+            {phase === "hydration" && <Pack pack={HYDRATION_PACK} tightTop />}
+            {phase === "detox" && DETOX_PACKS.map((pack, i) => <Pack key={pack.code} pack={pack} tightTop={i === 0} />)}
+            {phase === "balance" && <Balance id={domainId} setId={setDomainId} />}
+          </div>
+        </Section>
+      </div>
+
+      <div key={`tail-${phase}`} className={home.swap} style={{ ["--slide-dir" as string]: dir }}>
+        <Tail />
+      </div>
+
+      <RuAbout />
     </main>
   );
 }

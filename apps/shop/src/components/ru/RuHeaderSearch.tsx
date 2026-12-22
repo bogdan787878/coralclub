@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui";
 import { RU_BASE } from "@/lib/ru/shop";
 import { setSearchQuery, useSearchQuery } from "@/lib/ru/searchQuery";
 import styles from "./RuHeaderSearch.module.css";
+import { L } from "@/lib/ru/market";
 
 /**
  * Поиск в шапке на вебе (как у маркетплейсов): сразу поле, без иконки-перехода. Ввод открывает страницу поиска
@@ -46,8 +47,8 @@ export function RuHeaderSearch() {
         className={styles.input}
         type="search"
         enterKeyHint="search"
-        placeholder="Искать в Coral Club"
-        aria-label="Поиск по магазину"
+        placeholder={L("Искать в Coral Club", "Search Coral Club")}
+        aria-label={L("Поиск по магазину", "Search the shop")}
         value={q}
         onChange={(e) => {
           typedAt = Date.now();
@@ -60,7 +61,7 @@ export function RuHeaderSearch() {
         <button
           type="button"
           className={styles.clear}
-          aria-label="Очистить"
+          aria-label={L("Очистить", "Clear")}
           onClick={() => {
             setSearchQuery("");
             input.current?.focus();
@@ -69,7 +70,7 @@ export function RuHeaderSearch() {
           <Icon name="close" size={18} />
         </button>
       )}
-      <button type="submit" className={styles.btn} aria-label="Найти">
+      <button type="submit" className={styles.btn} aria-label={L("Найти", "Search")}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />

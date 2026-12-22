@@ -14,6 +14,7 @@ import styles from "@/app/landing/product/[slug]/page.module.css";
 import { RuProductSkeleton, RuProductView } from "./RuProductView";
 import { RuCards } from "./RuCards";
 import { RuVariantPicker } from "./RuVariantPicker";
+import { L, MARKET } from "@/lib/ru/market";
 
 /** Состав наборов главной — как на витрине (у канона он бывает другим). */
 const PACK_PARTS = new Map([HYDRATION_PACK, ...DETOX_PACKS].map((x) => [x.code, x.parts]));
@@ -21,13 +22,13 @@ const PACK_PARTS = new Map([HYDRATION_PACK, ...DETOX_PACKS].map((x) => [x.code, 
 /** Низ страницы: у набора — что в него входит, у товара — товары той же фазы или домена. */
 function moreFor(p: RuProduct): { heading: string; list: RuProduct[] } {
   const parts = ruProducts(PACK_PARTS.get(p.code) ?? p.parts);
-  if (p.set && parts.length) return { heading: "Что входит в набор", list: parts };
+  if (p.set && parts.length) return { heading: L("Что входит в набор", "What’s in the pack"), list: parts };
   const same = (x: RuProduct) =>
     x.code !== p.code &&
     ((p.phase.includes("hydration") && x.phase.includes("hydration")) ||
       (p.phase.includes("reset") && x.phase.includes("reset")) ||
       (p.domains[0] !== undefined && x.domains.includes(p.domains[0])));
-  return { heading: "Вам может подойти", list: RU_PRODUCTS.filter(same).slice(0, 8) };
+  return { heading: L("Вам может подойти", "You may also like"), list: RU_PRODUCTS.filter(same).slice(0, 8) };
 }
 
 /**
@@ -89,10 +90,10 @@ export function RuPdp({
     let alive = true;
     const ask = member
       ? // цены участника — его сессия; наличие — склад города (город в сессию участника не пишем: там его корзина)
-        Promise.all([catalogProduct(cur), guestProductDetail(String(cur), { country: "RU", language: "ru", location: city })]).then(([mine, stock]) =>
+        Promise.all([catalogProduct(cur), guestProductDetail(String(cur), { country: MARKET.country, language: MARKET.language, location: city })]).then(([mine, stock]) =>
           mine && stock ? { ...mine, available: stock.available } : mine,
         )
-      : guestProductDetail(String(cur), { country: "RU", language: "ru", location: city });
+      : guestProductDetail(String(cur), { country: MARKET.country, language: MARKET.language, location: city });
     ask.then((detail) => alive && setGot({ key, slug, detail }));
     return () => {
       alive = false;
@@ -115,7 +116,7 @@ export function RuPdp({
     return (
       <main className={shop.page}>
         <Container>
-          <p style={{ padding: "48px 0", fontFamily: "var(--font-sans)" }}>Не удалось загрузить продукт. Обновите страницу.</p>
+          <p style={{ padding: "48px 0", fontFamily: "var(--font-sans)" }}>{L("Не удалось загрузить продукт. Обновите страницу.", "Couldn’t load the product. Please refresh the page.")}</p>
         </Container>
       </main>
     );

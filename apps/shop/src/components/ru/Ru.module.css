@@ -693,3 +693,90 @@ section.phaseCardsTop {
 * + .systemRows {
   margin-top: 56px;
 }
+
+/* ---- главная США: обложка из трёх слайдов фаз и переключатель пилюлями (как в версии 21d6335 главной России) ---- */
+/* телефон и планшет: без точек — фазу показывает переключатель на стыке обложки и первой фазы */
+@media (max-width: 1023px) {
+  .heroPhases [role="tablist"][aria-label="Phases"] {
+    display: none;
+  }
+  .phaseUnderPills > section {
+    padding-top: 46px;
+  }
+}
+@media (min-width: 1024px) {
+  /* точки — над переключателем: 24 (поле) + 44 (переключатель) + 12 */
+  .heroPhases {
+    --hero-dots-bottom: 80px;
+  }
+  /* переключатель — по центру обложки, поверх низа фото */
+  div.phaseOnImage {
+    width: auto;
+    margin: calc(-44px - 24px) 0 24px;
+    justify-content: center;
+  }
+}
+/* переключатель и круг поиска: круг в потоке, появляется — растёт из 0 в 44 px, пара остаётся по центру */
+.phaseRow {
+  display: inline-flex;
+  align-items: center;
+}
+/* стеклянный круг поиска — то же «жидкое стекло», что у переключателя фаз (PhaseSwitcherPills .track) */
+.glassSearch {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 0;
+  height: 44px;
+  margin-left: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: rgba(14, 14, 14, 0.2);
+  box-shadow: 0.5px 0.5px 0 0 rgba(255, 255, 255, 0.5) inset;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.6);
+  transition:
+    width 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    margin-left 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.2s var(--ease-standard, ease),
+    transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.glassSearchOn {
+  width: 44px;
+  margin-left: 8px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+@media (min-width: 1024px) {
+  .glassSearch {
+    display: none;
+  }
+}
+
+/* регистрация США: два поля в ряд (имя и фамилия, город и штат); на узком телефоне — друг под другом */
+.regRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+@media (max-width: 359px) {
+  .regRow {
+    grid-template-columns: 1fr;
+  }
+}
+.regField {
+  display: grid;
+  gap: var(--space-4, 4px);
+}
+.regLabel {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-text-secondary, #5f6368);
+}

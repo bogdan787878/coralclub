@@ -3,11 +3,15 @@ import { notFound } from "next/navigation";
 import { RuPdp } from "@/components/ru/RuPdp";
 import { RU_PRODUCTS, ruProduct, ruTitle } from "@/lib/ru/shop";
 // полный каталог — только при сборке страницы: лид товара уходит в эту страницу, а не в общий JS всех страниц
-import full from "../../../../../content/ru/catalog.json";
+import fullRu from "../../../../../content/ru/catalog.json";
+import fullUs from "../../../../../content/us/catalog.json";
 // согласованные тизеры по артикулам — в страницу уходят только тизеры её фасовок
 import teaserFile from "../../../../../content/ru/teasers.json";
+import { US } from "@/lib/ru/market";
 
-const TEASERS = teaserFile.teasers as Record<string, string>;
+// тизеры согласованы для России; у США — описание сайта США (lead каталога)
+const TEASERS = (US ? {} : teaserFile.teasers) as Record<string, string>;
+const full = US ? fullUs : fullRu;
 const LEADS = new Map((full.products as { slug: string; lead?: string }[]).map((p) => [p.slug, p.lead ?? ""]));
 
 type Params = { slug: string };

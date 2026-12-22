@@ -6,6 +6,9 @@ import { useEffect, useSyncExternalStore } from "react";
 import { cc4Base, fetchProducts, getToken, guestProducts, guestToken, type Product } from "@coral/api";
 import { RU_PRODUCTS, RU_SITE, ruProductByCode, ruVariant } from "./shop";
 import { cityKey, useRuCity, type RuCity } from "./city";
+import { L, MARKET } from "./market";
+
+const MK = { country: MARKET.country, language: MARKET.language };
 
 /* ---------------------------------- вход ---------------------------------- */
 
@@ -38,11 +41,11 @@ function load(mode: "guest" | "member", city: RuCity, attempt = 0) {
   const ask =
     mode === "member"
       ? // цены участника — его сессия (город в неё не пишем: в той же сессии его корзина), наличие — склад города
-        Promise.all([fetchProducts(codes), guestProducts(codes.map(String), { country: "RU", language: "ru", location: city })]).then(([mine, stock]) => {
+        Promise.all([fetchProducts(codes), guestProducts(codes.map(String), { ...MK, location: city })]).then(([mine, stock]) => {
           const avail = new Map(stock.map((g) => [g.code, g.available]));
           return mine.map((p) => (avail.has(p.code) ? { ...p, available: avail.get(p.code) as boolean } : p));
         })
-      : guestProducts(codes.map(String), { country: "RU", language: "ru", location: city });
+      : guestProducts(codes.map(String), { ...MK, location: city });
   ask.then((list) => {
     if (list.length) {
       cache.set(key, new Map(list.map((p) => [p.code, p])));
@@ -126,13 +129,13 @@ let homeLoad: Promise<HomeBlock[]> | null = null;
 function loadHome(): Promise<HomeBlock[]> {
   homeLoad ??= (async () => {
     for (let attempt = 0; attempt < 2; attempt++) {
-      const token = await guestToken("RU", "ru");
+      const token = await guestToken(MARKET.country, MARKET.language);
       if (!token) return [];
       try {
         const r = await fetch(`${cc4Base()}/home`, { headers: { accept: "application/json", authorization: `Bearer ${token}` } });
         if (r.status === 401) {
           try {
-            window.sessionStorage.removeItem("cc_guest:RU:ru");
+            window.sessionStorage.removeItem(`cc_guest:${MARKET.country}:${MARKET.language}`);
           } catch {
             /* без хранилища */
           }
@@ -163,8 +166,8 @@ export async function loadRuBanners(): Promise<RuBanner[]> {
       return {
         image: it.imageUrl as string,
         // заголовок сайта с переносами строк («…обновленная \nсхема…») — одной строкой, целиком
-        title: it.text?.replace(/\s+/g, " ").trim() || known?.title || "Акция",
-        button: it.buttonText?.trim() || "Подробнее",
+        title: it.text?.replace(/\s+/g, " ").trim() || known?.title || L("Акция", "Promotion"),
+        button: it.buttonText?.trim() || L("Подробнее", "Learn more"),
         href: /^https?:/.test(link) ? link : `${RU_SITE}${link.startsWith("/") ? link : `/${link}`}`,
         logo: it.text?.trim() ? undefined : known?.logo,
         badges: (it.badges ?? [])
@@ -215,9 +218,9 @@ async function loadRuCarousel(title: RegExp): Promise<number[]> {
   return (block?.items ?? []).map((it) => Number(it.code)).filter((c) => Number.isFinite(c) && c > 0);
 }
 /** Хиты продаж (блок «Хиты продаж» главной сайта). */
-export const loadRuHits = () => loadRuCarousel(/хит/i);
+export const loadRuHits = () => loadRuCarousel(/хит|bestseller/i);
 /** Акционные товары (блок «Акции» главной сайта). */
-export const loadRuSale = () => loadRuCarousel(/акци/i);
+export const loadRuSale = () => loadRuCarousel(/акци|promotion/i);
 
 /** Цена акции: цена по акции, цена до акции, скидка акции («−25%»), сроки («13–30.11»). */
 export type RuSaleInfo = { price: number; was: number; tag: string; dates: string };
@@ -230,7 +233,7 @@ const EMPTY_SALE = new Map<number, RuSaleInfo>();
 /** Цены акции по артикулу — из блока «Акции» главной сайта (clubAmount, originalAmount, значки). */
 function loadRuSaleInfo(): Promise<void> {
   saleInfoLoad ??= (async () => {
-    const block = (await loadHome()).find((b) => b.type === "PRODUCTS_CAROUSEL" && /акци/i.test(b.title ?? ""));
+    const block = (await loadHome()).find((b) => b.type === "PRODUCTS_CAROUSEL" && /акци|promotion/i.test(b.title ?? ""));
     const map = new Map<number, RuSaleInfo>();
     for (const it of block?.items ?? []) {
       const code = Number(it.code);
@@ -244,7 +247,7 @@ function loadRuSaleInfo(): Promise<void> {
         was: it.originalAmount,
         tag: pct ? pct.replace(/^[-–]/, "−") : `−${off}%`,
         // сроки акции — «23 - 30.11»; значок «Годен до: 02.27» — срок годности, не акция
-        dates: (texts.find((t) => !/%/.test(t) && /\d/.test(t) && !/годен/i.test(t)) ?? "").replace(/\s*-\s*/, "–"),
+        dates: (texts.find((t) => !/%/.test(t) && /\d/.test(t) && !/годен|exp/i.test(t)) ?? "").replace(/\s*-\s*/, "–"),
       });
     }
     saleInfo = map;

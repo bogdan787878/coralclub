@@ -5,6 +5,7 @@ import { OptionCard, OptionCards } from "@/components/ui";
 import { useRuPrices } from "@/lib/ru/live";
 import { rub, type RuProduct } from "@/lib/ru/shop";
 import styles from "./RuPdp.module.css";
+import { L } from "@/lib/ru/market";
 
 /**
  * Выбор фасовки на странице товара — карточки выбора UI kit (как способы доставки): подпись фасовки и цена
@@ -22,13 +23,13 @@ export function RuVariantPicker({ p, code, onPick }: { p: RuProduct; code: numbe
   const priceOf = (c: number) => {
     const l = prices.get(c);
     if (!l) return undefined;
-    return <span className={l.available && l.club !== null ? undefined : styles.variantOut}>{l.available && l.club !== null ? rub(l.club) : "Нет в наличии"}</span>;
+    return <span className={l.available && l.club !== null ? undefined : styles.variantOut}>{l.available && l.club !== null ? rub(l.club) : L("Нет в наличии", "Out of stock")}</span>;
   };
 
   return (
     <div className={styles.variants}>
       {packs.length > 1 && (
-        <OptionCards label="Фасовка">
+        <OptionCards label={L("Фасовка", "Size")}>
           {packs.map((pack) => {
             const v = inPack(pack);
             return <OptionCard key={pack} name={`ru-pack-${p.slug}`} checked={pack === cur.pack} onChange={() => onPick(v.code)} title={pack} lines={priceOf(v.code)} />;
@@ -36,7 +37,7 @@ export function RuVariantPicker({ p, code, onPick }: { p: RuProduct; code: numbe
         </OptionCards>
       )}
       {flavors.length > 1 && (
-        <div className={styles.flavors} role="radiogroup" aria-label="Вкус">
+        <div className={styles.flavors} role="radiogroup" aria-label={L("Вкус", "Flavor")}>
           {flavors.map((v) => {
             const on = v.code === cur.code;
             return (

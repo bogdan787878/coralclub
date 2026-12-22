@@ -15,6 +15,7 @@ import type { SessionLocation } from "@coral/api";
 import { gatewayEndpoint, gatewayUrl } from "@/lib/lk/config";
 import { ruOnDomain, siteFetch } from "./domain";
 import type { AddressComponent } from "@/lib/addressSearch";
+import { L, MARKET, US } from "./market";
 
 /** Поиск и геокодер Google — по требованию: в общий JS каждой страницы не входят. */
 const places = () => import("@/lib/addressSearch");
@@ -22,26 +23,36 @@ const places = () => import("@/lib/addressSearch");
 export type RuCity = SessionLocation;
 export type RuCityState = RuCity & { chosen: boolean };
 
-const KEY = "coralclub.ru.city";
+const KEY = US ? "coralclub.us.city" : "coralclub.ru.city";
 const EVENT = "cc:ru:city";
 
-export const DEFAULT_CITY: RuCity = { city: "Москва", area: "Москва" };
+/** США: город и штат (полное название штата, как у Google). */
+export const DEFAULT_CITY: RuCity = US ? { city: "New York", area: "New York" } : { city: "Москва", area: "Москва" };
 
 /** Первые в списке выбора — как на сайте магазина. */
-export const POPULAR: RuCity[] = [
+export const POPULAR: RuCity[] = US
+  ? [
+      { city: "New York", area: "New York" },
+      { city: "Los Angeles", area: "California" },
+      { city: "Chicago", area: "Illinois" },
+      { city: "Houston", area: "Texas" },
+      { city: "Miami", area: "Florida" },
+      { city: "San Francisco", area: "California" },
+    ]
+  : [
   { city: "Москва", area: "Москва" },
   { city: "Санкт-Петербург", area: "Санкт-Петербург" },
   { city: "Махачкала", area: "Республика Дагестан" },
   { city: "Челябинск", area: "Челябинская область" },
   { city: "Краснодар", area: "Краснодарский край" },
   { city: "Новосибирск", area: "Новосибирская область" },
-];
+    ];
 
 /**
  * Центры регионов и крупные города — запасной поиск без ключа Google и ближайший город по координатам IP.
  * [город, регион как у Google, широта, долгота]
  */
-const CITIES: [string, string, number, number][] = [
+const CITIES_RU: [string, string, number, number][] = [
   ["Москва", "Москва", 55.756, 37.617],
   ["Санкт-Петербург", "Санкт-Петербург", 59.939, 30.316],
   ["Новосибирск", "Новосибирская область", 55.03, 82.92],
@@ -167,6 +178,48 @@ const CITIES: [string, string, number, number][] = [
   ["Салехард", "Ямало-Ненецкий автономный округ", 66.53, 66.602],
   ["Новый Уренгой", "Ямало-Ненецкий автономный округ", 66.084, 76.68],
 ];
+/** США: крупные города — запасной поиск без ключа Google и ближайший город по координатам IP. */
+const CITIES_US: [string, string, number, number][] = [
+  ["New York", "New York", 40.7128, -74.006],
+  ["Los Angeles", "California", 34.0522, -118.2437],
+  ["Chicago", "Illinois", 41.8781, -87.6298],
+  ["Houston", "Texas", 29.7604, -95.3698],
+  ["Phoenix", "Arizona", 33.4484, -112.074],
+  ["Philadelphia", "Pennsylvania", 39.9526, -75.1652],
+  ["San Antonio", "Texas", 29.4241, -98.4936],
+  ["San Diego", "California", 32.7157, -117.1611],
+  ["Dallas", "Texas", 32.7767, -96.797],
+  ["Austin", "Texas", 30.2672, -97.7431],
+  ["San Jose", "California", 37.3382, -121.8863],
+  ["Jacksonville", "Florida", 30.3322, -81.6557],
+  ["Columbus", "Ohio", 39.9612, -82.9988],
+  ["Charlotte", "North Carolina", 35.2271, -80.8431],
+  ["San Francisco", "California", 37.7749, -122.4194],
+  ["Indianapolis", "Indiana", 39.7684, -86.1581],
+  ["Seattle", "Washington", 47.6062, -122.3321],
+  ["Denver", "Colorado", 39.7392, -104.9903],
+  ["Washington", "District of Columbia", 38.9072, -77.0369],
+  ["Boston", "Massachusetts", 42.3601, -71.0589],
+  ["Nashville", "Tennessee", 36.1627, -86.7816],
+  ["Detroit", "Michigan", 42.3314, -83.0458],
+  ["Portland", "Oregon", 45.5152, -122.6784],
+  ["Las Vegas", "Nevada", 36.1699, -115.1398],
+  ["Atlanta", "Georgia", 33.749, -84.388],
+  ["Miami", "Florida", 25.7617, -80.1918],
+  ["Orlando", "Florida", 28.5383, -81.3792],
+  ["Tampa", "Florida", 27.9506, -82.4572],
+  ["Minneapolis", "Minnesota", 44.9778, -93.265],
+  ["New Orleans", "Louisiana", 29.9511, -90.0715],
+  ["Salt Lake City", "Utah", 40.7608, -111.891],
+  ["Kansas City", "Missouri", 39.0997, -94.5786],
+  ["St. Louis", "Missouri", 38.627, -90.1994],
+  ["Pittsburgh", "Pennsylvania", 40.4406, -79.9959],
+  ["Baltimore", "Maryland", 39.2904, -76.6122],
+  ["Sacramento", "California", 38.5816, -121.4944],
+  ["Honolulu", "Hawaii", 21.3069, -157.8583],
+  ["Anchorage", "Alaska", 61.2181, -149.9003],
+];
+const CITIES = US ? CITIES_US : CITIES_RU;
 
 /* ------------------------------ хранение ------------------------------ */
 
@@ -229,6 +282,12 @@ export function useRuCity(): RuCity | undefined {
   return s ? { city: s.city, area: s.area } : DEFAULT_CITY;
 }
 
+/** Координаты города из встроенного списка (подбор консультанта при регистрации США); нет в списке — null. */
+export function cityCoords(c: RuCity): [number, number] | null {
+  const hit = CITIES.find((x) => x[0] === c.city && x[1] === c.area) ?? CITIES.find((x) => x[0] === c.city);
+  return hit ? [hit[2], hit[3]] : null;
+}
+
 export const cityKey = (c: RuCity) => `${c.city}|${c.area}`;
 export const sameCity = (a: RuCity, b: RuCity) => cityKey(a) === cityKey(b);
 
@@ -261,7 +320,7 @@ export function cityFromComponents(comps: AddressComponent[]): RuCity | null {
   const find = (...types: string[]) => comps.find((c) => types.every((t) => c.types.includes(t)));
   const city = find("locality") ?? find("administrative_area_level_3", "political") ?? find("administrative_area_level_2", "political");
   if (!city) return null;
-  if (find("country")?.short.toUpperCase() !== "RU") return null;
+  if (find("country")?.short.toUpperCase() !== MARKET.country) return null;
   const area = find("administrative_area_level_1", "political") ?? find("administrative_area_level_2", "political") ?? find("administrative_area_level_3", "political");
   const clean = (s: string) => s.replace(/́/g, "").split(",")[0].trim();
   return { city: clean(city.long), area: clean(area?.long ?? city.long) };
@@ -287,7 +346,7 @@ function nearest(lat: number, lng: number): RuCity {
 export async function cityAt(lat: number, lng: number): Promise<RuCity | null> {
   if (await placesReady()) {
     try {
-      for (const comps of await (await places()).componentsAt({ lat, lng })) {
+      for (const comps of await (await places()).componentsAt({ lat, lng }, MARKET.language, MARKET.country)) {
         const c = cityFromComponents(comps);
         if (c) return c;
       }
@@ -317,7 +376,7 @@ export function detectRuCity(): Promise<void> {
       // не дольше 3 с: от города зависят цены и наличие — без ответа ставим Москву и спрашиваем город
       const r = await fetch(gatewayEndpoint("/geo"), { headers: { accept: "application/json" }, signal: AbortSignal.timeout(3000) });
       const g = (await r.json().catch(() => null)) as { country?: string; lat?: number; lng?: number } | null;
-      if (g?.country === "RU" && typeof g.lat === "number" && typeof g.lng === "number") found = await cityAt(g.lat, g.lng);
+      if (g?.country === MARKET.country && typeof g.lat === "number" && typeof g.lng === "number") found = await cityAt(g.lat, g.lng);
     } catch {
       /* шлюз без /geo или нет связи */
     }
@@ -326,7 +385,7 @@ export function detectRuCity(): Promise<void> {
   return detecting;
 }
 
-const GEO_ASKED = "coralclub.ru.geoAsked";
+const GEO_ASKED = US ? "coralclub.us.geoAsked" : "coralclub.ru.geoAsked";
 
 /**
  * Город по геолокации сразу при первом заходе: браузер показывает свой баннер разрешения. Один раз на браузер
@@ -359,12 +418,19 @@ export async function autoGeolocateRuCity(): Promise<RuCity | null> {
 export function cityByGeolocation(): Promise<RuCity | null> {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
-      reject(new Error("Браузер не умеет определять местоположение"));
+      reject(new Error(L("Браузер не умеет определять местоположение", "This browser can’t detect your location")));
       return;
     }
     navigator.geolocation.getCurrentPosition(
       (pos) => resolve(cityAt(pos.coords.latitude, pos.coords.longitude)),
-      (e) => reject(new Error(e.code === e.PERMISSION_DENIED ? "Нет доступа к геолокации — разрешите его в браузере" : "Не удалось определить местоположение")),
+      (e) =>
+        reject(
+          new Error(
+            e.code === e.PERMISSION_DENIED
+              ? L("Нет доступа к геолокации — разрешите его в браузере", "No access to your location — allow it in the browser")
+              : L("Не удалось определить местоположение", "Couldn’t detect your location"),
+          ),
+        ),
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
     );
   });
@@ -380,6 +446,6 @@ export function searchLocalCities(q: string): RuCity[] {
     const s = c.startsWith(n) ? 0 : c.includes(n) ? 1 : a.includes(n) ? 2 : -1;
     return { city, area, s };
   }).filter((x) => x.s >= 0);
-  scored.sort((x, y) => x.s - y.s || x.city.localeCompare(y.city, "ru"));
+  scored.sort((x, y) => x.s - y.s || x.city.localeCompare(y.city, MARKET.language));
   return scored.slice(0, 12).map(({ city, area }) => ({ city, area }));
 }

@@ -15,6 +15,7 @@ import { loadShareRef, shareCartUrl } from "@/lib/ru/shareCart";
 import friend from "@/components/friend/Friend.module.css";
 import { RuCards } from "./RuCards";
 import styles from "./RuCart.module.css";
+import { L, MARKET } from "@/lib/ru/market";
 
 const LOGIN_NEXT = `${RU_BASE}/login/?next=${encodeURIComponent(`${RU_BASE}/checkout/`)}`;
 
@@ -101,12 +102,12 @@ export function RuCart() {
 
   const links = JSON.stringify({ checkout: asset(member ? `${RU_BASE}/checkout/` : LOGIN_NEXT), shop: asset(`${RU_BASE}/`), login: asset(LOGIN_NEXT) });
   // кнопка оформления: гостю — «Войти и оформить» (вход или регистрация, потом оформление), участнику — «Оформить»
-  const labels = JSON.stringify({ checkout: member ? "Оформить" : "Войти и оформить" });
+  const labels = JSON.stringify({ checkout: member ? L("Оформить", "Check out") : L("Войти и оформить", "Sign in and check out") });
   return (
     <div className={`appShell ${friend.page}`}>
       <Script src={asset("/cart/cart.js")} strategy="afterInteractive" />
       {member ? (
-        <cc-cart ref={el} key="member" locale="ru" links={links} labels={labels} {...(freeFrom ? { "free-from": String(freeFrom) } : {})}>
+        <cc-cart ref={el} key="member" locale={L("ru", "en")} links={links} labels={labels} {...(freeFrom ? { "free-from": String(freeFrom) } : {})}>
           <div slot="cart-extra">
             <RuCartRecs />
           </div>
@@ -120,9 +121,9 @@ export function RuCart() {
           key="guest"
           cart="local"
           cart-key={RU_CART_KEY}
-          locale="ru"
-          currency="RUB"
-          money-locale="ru-RU"
+          locale={L("ru", "en")}
+          currency={MARKET.currency}
+          money-locale={MARKET.locale}
           links={links}
           labels={labels}
           {...(freeFrom ? { "free-from": String(freeFrom) } : {})}
@@ -160,7 +161,7 @@ function RuCartRecs() {
   if (!list.length) return null;
   return (
     <div className={styles.recs}>
-      <RuCards products={list} title="Вам может понравиться" label="Вам может понравиться" listId="cart_recommend" />
+      <RuCards products={list} title={L("Вам может понравиться", "You may also like")} label={L("Вам может понравиться", "You may also like")} listId="cart_recommend" />
     </div>
   );
 }
@@ -180,7 +181,7 @@ function RuCartHits() {
   if (!list.length) return null;
   return (
     <div className={`${styles.recs} ${styles.hits}`}>
-      <RuCards products={list} title="Хиты продаж" label="Хиты продаж" listId="cart_empty_hits" availableFirst />
+      <RuCards products={list} title={L("Хиты продаж", "Best sellers")} label={L("Хиты продаж", "Best sellers")} listId="cart_empty_hits" availableFirst />
     </div>
   );
 }

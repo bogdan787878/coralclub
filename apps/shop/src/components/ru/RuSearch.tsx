@@ -11,16 +11,21 @@ import { RU_BASE, RU_PRODUCTS, ruProductByCode, ruVariant, type RuProduct } from
 import { RuCard } from "./RuCards";
 import grid from "./RuCatalog.module.css";
 import styles from "./RuSearch.module.css";
+import { L } from "@/lib/ru/market";
 
 /** Частые запросы — пока ничего не введено. */
-const POPULAR = ["Энергия", "Плохо сплю", "Коллаген", "Магний", "Детокс", "Иммунитет", "Для суставов", "Без глютена"];
+const POPULAR = L(
+  ["Энергия", "Плохо сплю", "Коллаген", "Магний", "Детокс", "Иммунитет", "Для суставов", "Без глютена"],
+  ["Energy", "Sleep", "Collagen", "Magnesium", "Detox", "Immunity", "Joints", "Gluten-free"],
+);
 
 type Extra = { code: number; en: string; terms: string[]; ingredients: string[]; text: string };
 
 /** Индекс поиска: товары каталога + то, что знает канон (content/ru/search.json — грузится только здесь). */
 let engine: Promise<Search> | null = null;
 function loadEngine(): Promise<Search> {
-  engine ??= import("../../../content/ru/search.json").then((m) => {
+  // условие — на process.env прямо здесь: сборщик выбрасывает чужой индекс
+  engine ??= (process.env.NEXT_PUBLIC_MARKET === "us" ? import("../../../content/us/search.json") : import("../../../content/ru/search.json")).then((m) => {
     const extra = new Map((m.default as Extra[]).map((e) => [e.code, e]));
     // фасовки (курс, 3 коробки масок, вкусы шейка) — отдельными строками: в каталоге их нет, в поиске есть
     const docs: SearchDoc[] = RU_PRODUCTS.flatMap((p) => {
@@ -133,7 +138,7 @@ export function RuSearch() {
 
         {!q.trim() && (
           <section className={styles.block}>
-            <p className={styles.label}>Часто ищут</p>
+            <p className={styles.label}>{L("Часто ищут", "Popular searches")}</p>
             <div className={styles.chips}>
               {POPULAR.map((p) => (
                 <button key={p} type="button" className={styles.chip} onClick={() => (track("search_suggestion_click", { search_term: p }), setQ(p))} data-analytics-id="search_popular_chip">
@@ -154,16 +159,16 @@ export function RuSearch() {
             )}
             {result.understood && (
               <p className={styles.note}>
-                Показываем результаты по запросу «{result.understood}»
+                {L("Показываем результаты по запросу", "Showing results for")} «{result.understood}»
               </p>
             )}
             {result.status === "ok" &&
               (products.length ? (
                 <>
                   <p className={styles.count}>
-                    {result.partial ? "Точных совпадений нет — похожие продукты" : `Найдено: ${products.length}`}
+                    {result.partial ? L("Точных совпадений нет — похожие продукты", "No exact matches — similar products") : L(`Найдено: ${products.length}`, `Found: ${products.length}`)}
                   </p>
-                  <ul key={result.ids.join(",")} className={`${grid.grid} ${styles.results}`} data-analytics-list="search" data-analytics-list-name="Поиск" data-analytics-list-items={products.map((p) => p.code).join(",")}>
+                  <ul key={result.ids.join(",")} className={`${grid.grid} ${styles.results}`} data-analytics-list="search" data-analytics-list-name={L("Поиск", "Search")} data-analytics-list-items={products.map((p) => p.code).join(",")}>
                     {products.map((p, i) => (
                       <li key={p.code}>
                         <RuCard p={p} index={i + 1} eager={i < 4} />
@@ -173,9 +178,9 @@ export function RuSearch() {
                 </>
               ) : (
                 <div className={styles.block}>
-                  <p className={styles.note}>Ничего не нашли. Попробуйте иначе или загляните в каталог.</p>
+                  <p className={styles.note}>{L("Ничего не нашли. Попробуйте иначе или загляните в каталог.", "Nothing found. Try different words or browse the catalog.")}</p>
                   <Link className={`${styles.chip} ${styles.chipIntent}`} href={`${RU_BASE}/catalog/`}>
-                    Каталог →
+                    {L("Каталог →", "Catalog →")}
                   </Link>
                 </div>
               ))}

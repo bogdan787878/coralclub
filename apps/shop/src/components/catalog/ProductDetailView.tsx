@@ -14,6 +14,7 @@ import styles from "@/app/landing/product/[slug]/page.module.css";
 import grid from "@/app/friend/product/[slug]/grid.module.css";
 import tabsCss from "@/app/friend/product/[slug]/tabs.module.css";
 import facts from "@/components/friend/PdpBlocks.module.css";
+import { L, US } from "@/lib/ru/market";
 
 /** Таблица активных веществ (как «Supplement Facts» на странице товара «Друга клуба»). */
 export function Facts({ p, headingId }: { p: ProductDetail; headingId: string }) {
@@ -22,23 +23,23 @@ export function Facts({ p, headingId }: { p: ProductDetail; headingId: string })
   return (
     <section className={facts.block} aria-labelledby={headingId}>
       <h2 id={headingId} className={shop.moreTitle} style={{ fontSize: "1.25rem" }}>
-        Состав
+        {L("Состав", "Supplement Facts")}
       </h2>
       {p.ingredients.length > 0 && (
         <>
           {/* заголовок колонки сайта — «Количество на 1 таблетку» */}
-          {p.ingredientsHeader && <p className={facts.serving}>Содержание {p.ingredientsHeader.replace(/^количество\s*/i, "").trim() || "в порции"}</p>}
+          {p.ingredientsHeader && <p className={facts.serving}>{US ? p.ingredientsHeader : `Содержание ${p.ingredientsHeader.replace(/^количество\s*/i, "").trim() || "в порции"}`}</p>}
           <div className={facts.tableWrap}>
             <table className={facts.table}>
               <thead>
                 <tr>
-                  <th scope="col">Активные ингредиенты</th>
+                  <th scope="col">{L("Активные ингредиенты", "Active ingredients")}</th>
                   <th scope="col" className={facts.num}>
-                    Количество
+                    {L("Количество", "Amount")}
                   </th>
                   {anyPercent && (
                     <th scope="col" className={facts.num}>
-                      % РУСП*
+                      {L("% РУСП*", "% DV*")}
                     </th>
                   )}
                 </tr>
@@ -54,12 +55,12 @@ export function Facts({ p, headingId }: { p: ProductDetail; headingId: string })
               </tbody>
             </table>
           </div>
-          {anyPercent && <p className={facts.note}>* Рекомендуемый уровень суточного потребления.</p>}
+          {anyPercent && <p className={facts.note}>{L("* Рекомендуемый уровень суточного потребления.", "* Percent Daily Value.")}</p>}
         </>
       )}
       {p.composition && (
         <p className={facts.text}>
-          <b>Состав:</b> {p.composition}
+          <b>{L("Состав:", "Ingredients:")}</b> {p.composition.replace(/^\s*(Состав|Ingredients)\s*:\s*/i, "")}
         </p>
       )}
     </section>

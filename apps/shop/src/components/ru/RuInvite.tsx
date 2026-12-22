@@ -7,6 +7,7 @@ import { cc4 } from "@coral/api";
 import { inviteUrl } from "@/lib/ru/ref";
 import { Button, Icon, Sheet } from "@/components/ui";
 import styles from "./RuInvite.module.css";
+import { L, US } from "@/lib/ru/market";
 
 /**
  * Пригласить в клуб — для вошедшего участника (дистрибьютора). Ссылка ведёт на главную этого магазина и запоминает
@@ -38,8 +39,13 @@ export function RuInvite({ memberId, accountWhy = "", onManual }: { memberId: st
       const l = typeof d === "string" ? d : (d?.link ?? d?.url ?? "");
       setLink(l);
       if (!l) {
-        const api = r.ok ? "ссылка пустая" : `API ответил ${r.status || "нет связи"}${r.json?.message ? `: ${r.json.message}` : ""}`;
-        setError(`Не удалось получить пригласительную ссылку: ${[accountWhy && `аккаунт — ${accountWhy}`, `ссылка — ${api}`].filter(Boolean).join("; ")}. Попробуйте выйти и войти заново.`);
+        const api = r.ok ? L("ссылка пустая", "empty link") : `${L("API ответил", "API answered")} ${r.status || L("нет связи", "no connection")}${r.json?.message ? `: ${r.json.message}` : ""}`;
+        setError(
+          L(
+            `Не удалось получить пригласительную ссылку: ${[accountWhy && `аккаунт — ${accountWhy}`, `ссылка — ${api}`].filter(Boolean).join("; ")}. Попробуйте выйти и войти заново.`,
+            `Couldn’t get your invite link: ${[accountWhy && `account — ${accountWhy}`, `link — ${api}`].filter(Boolean).join("; ")}. Try signing out and in again.`,
+          ),
+        );
       }
     });
     return () => {
@@ -64,7 +70,7 @@ export function RuInvite({ memberId, accountWhy = "", onManual }: { memberId: st
     setNote("");
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Приглашение в Coral Club", url: link });
+        await navigator.share({ title: L("Приглашение в Coral Club", "Invitation to Coral Club"), url: link });
         return;
       } catch (e) {
         if (e instanceof DOMException && e.name === "AbortError") return;
@@ -72,7 +78,7 @@ export function RuInvite({ memberId, accountWhy = "", onManual }: { memberId: st
     }
     try {
       await navigator.clipboard.writeText(link);
-      setNote("Ссылка скопирована");
+      setNote(L("Ссылка скопирована", "Link copied"));
     } catch {
       setNote(link);
     }
@@ -87,7 +93,7 @@ export function RuInvite({ memberId, accountWhy = "", onManual }: { memberId: st
     try {
       const file = await qrFile();
       if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: "Приглашение в Coral Club" });
+        await navigator.share({ files: [file], title: L("Приглашение в Coral Club", "Invitation to Coral Club") });
         return;
       }
     } catch (e) {
@@ -103,27 +109,30 @@ export function RuInvite({ memberId, accountWhy = "", onManual }: { memberId: st
   return (
     <section className={styles.invite} aria-labelledby="ru-invite-h">
       <h2 id="ru-invite-h" className={styles.title}>
-        Пригласить в клуб
+        {L("Пригласить в клуб", "Invite to the club")}
       </h2>
       {/* кнопки — UI kit: главная — регистрация вручную, ссылка и QR — второстепенные */}
-      <Button variant="primary" block onClick={onManual}>
-        Заполнить анкету
-      </Button>
+      {/* США: анкеты через API нет (полная регистрация — на сайте) — только ссылка и QR */}
+      {!US && (
+        <Button variant="primary" block onClick={onManual}>
+          {L("Заполнить анкету", "Fill in the form")}
+        </Button>
+      )}
       <div className={styles.row}>
         <Button variant="secondary" block onClick={shareLink} disabled={!link}>
           <span className={styles.btnIcon}>
             <Icon name="share" size={20} />
-            Ссылка
+            {L("Ссылка", "Link")}
           </span>
         </Button>
         <Button variant="secondary" block onClick={() => setQrOpen(true)} disabled={!link || !qr}>
           <span className={styles.btnIcon}>
             <Icon name="share" size={20} />
-            QR-код
+            {L("QR-код", "QR code")}
           </span>
         </Button>
       </div>
-      {link === null && <p className={styles.note}>Загружаем вашу ссылку…</p>}
+      {link === null && <p className={styles.note}>{L("Загружаем вашу ссылку…", "Loading your link…")}</p>}
       {error && <p className={styles.note}>{error}</p>}
       {note && (
         <p className={styles.note} role="status">
@@ -131,13 +140,13 @@ export function RuInvite({ memberId, accountWhy = "", onManual }: { memberId: st
         </p>
       )}
 
-      <Sheet open={qrOpen} onClose={() => setQrOpen(false)} title="QR-код приглашения" closeLabel="Закрыть">
+      <Sheet open={qrOpen} onClose={() => setQrOpen(false)} title={L("QR-код приглашения", "Invite QR code")} closeLabel={L("Закрыть", "Close")}>
         <div className={styles.qrBody}>
           {/* eslint-disable-next-line @next/next/no-img-element -- QR из data: URL, нарисован на странице */}
-          {qr && <img className={styles.qr} src={qr} alt="QR-код вашей пригласительной ссылки" width={280} height={280} />}
-          <p className={styles.note}>Наведите камеру телефона — откроется магазин; при регистрации человек попадёт в клуб под вами.</p>
+          {qr && <img className={styles.qr} src={qr} alt={L("QR-код вашей пригласительной ссылки", "QR code of your invite link")} width={280} height={280} />}
+          <p className={styles.note}>{L("Наведите камеру телефона — откроется магазин; при регистрации человек попадёт в клуб под вами.", "Point a phone camera at it — the shop opens; when the person joins, they join under you.")}</p>
           <Button variant="primary" block onClick={shareQr}>
-            Поделиться QR-кодом
+            {L("Поделиться QR-кодом", "Share QR code")}
           </Button>
         </div>
       </Sheet>

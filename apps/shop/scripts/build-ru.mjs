@@ -14,17 +14,25 @@
  *  3. проверяет, что все локальные ссылки и файлы страниц есть в сборке, и что маршрутов ровно столько, сколько
  *     у магазина России.
  *
+ * Магазин США — та же сборка на рынке США (SHOP_MARKET=us, npm run build:us): страницы те же, тексты английские,
+ * каталог, цены и наличие — США (content/us), оформление — шлюз Cloudflare. Base path по умолчанию /us,
+ * результат — dist/us и dist/us.zip; ролики сообщества (public/reels) остаются.
+ *
  * Шлюзу чек-аута нужен адрес сайта в ALLOWED_ORIGINS (packages/gateway/wrangler.toml), иначе вход, регистрация и
  * оформление с нового домена работать не будут.
  */
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const BASE = (process.env.RU_BASE_PATH ?? "").replace(/\/+$/, "");
-const BUILD = path.join(ROOT, "dist/ru-build");
-const OUT = path.join(ROOT, "dist/ru");
+const US = process.env.SHOP_MARKET === "us";
+const NAME = US ? "us" : "ru";
+const BASE = (process.env.RU_BASE_PATH ?? (US ? "/us" : "")).replace(/\/+$/, "");
+// next build пишет в dist/ru-build (distDir в next.config.ts); сборка США потом переезжает в свою папку
+const NEXT_OUT = path.join(ROOT, "dist/ru-build");
+const BUILD = path.join(ROOT, `dist/${NAME}-build`);
+const OUT = path.join(ROOT, `dist/${NAME}`);
 
 const run = (cmd, args, env = {}) => execFileSync(cmd, args, { stdio: "inherit", env: { ...process.env, ...env }, cwd: ROOT });
 
@@ -39,23 +47,25 @@ function walk(dir, base = dir) {
 }
 
 // 1 ── сборка
+rmSync(NEXT_OUT, { recursive: true, force: true });
 rmSync(BUILD, { recursive: true, force: true });
 rmSync(OUT, { recursive: true, force: true });
 // свежий каталог перед каждой выкладкой (GitHub Actions): новые товары витрины и акций главной сайта появляются сами,
 // со своими страницами. Не ответило (канон или API) — собираем с закоммиченным каталогом. Локально — по RU_SYNC=1.
 if (process.env.CI || process.env.RU_SYNC === "1") {
   try {
-    run("node", ["scripts/sync-ru-catalog.mjs"]);
+    run("node", [US ? "scripts/sync-us-catalog.mjs" : "scripts/sync-ru-catalog.mjs"]);
   } catch {
-    console.warn("! каталог не обновился — сборка с закоммиченным content/ru/catalog.json");
+    console.warn(`! каталог не обновился — сборка с закоммиченным content/${NAME}/catalog.json`);
   }
 }
 run("npm", ["run", "gen"]);
 run("npm", ["run", "mfe"]); // Layout и корзина (public/layout, public/cart)
-run("npx", ["next", "build"], { DEPLOY_TARGET: "ru", RU_BASE_PATH: BASE, NEXT_PUBLIC_IMG_VARIANTS: "1" });
+run("npx", ["next", "build"], { DEPLOY_TARGET: "ru", RU_BASE_PATH: BASE, NEXT_PUBLIC_IMG_VARIANTS: "1", NEXT_PUBLIC_MARKET: US ? "us" : "" });
 // next build пишет типы маршрутов этой сборки в общий .next/types — вернуть типы основного сайта
 run("npx", ["next", "typegen"]);
-if (!existsSync(BUILD)) throw new Error(`нет результата сборки в ${BUILD}`);
+if (!existsSync(NEXT_OUT)) throw new Error(`нет результата сборки в ${NEXT_OUT}`);
+if (US) renameSync(NEXT_OUT, BUILD);
 
 // 2 ── из public/ — только то, на что ссылаются
 const textFiles = walk(BUILD).filter((f) => /\.(html|txt|js|css|json)$/.test(f));
@@ -81,8 +91,17 @@ for (const f of walk(BUILD)) {
     removed++;
   }
 }
-// папки public/, которых у магазина нет: админка CMS, ролики, гайд по картинкам товаров
-for (const dir of ["admin", "reels", "pdp-guide"]) rmSync(path.join(BUILD, dir), { recursive: true, force: true });
+// папки public/, которых у магазина нет: админка CMS, ролики (у США — есть: истории сообщества), гайд по картинкам
+for (const dir of US ? ["admin", "pdp-guide"] : ["admin", "reels", "pdp-guide"]) rmSync(path.join(BUILD, dir), { recursive: true, force: true });
+// США: манифест «На экран Домой» — по-английски
+if (US) {
+  const mf = path.join(BUILD, "manifest.webmanifest");
+  if (existsSync(mf)) {
+    const m = JSON.parse(readFileSync(mf, "utf8"));
+    Object.assign(m, { name: "Coral Club — shop", description: "The Coral Club health system: hydration, restart and personalization.", lang: "en" });
+    writeFileSync(mf, JSON.stringify(m, null, 2) + "\n");
+  }
+}
 const dropEmpty = (dir) => {
   for (const name of readdirSync(dir)) {
     const sub = path.join(dir, name);
@@ -163,9 +182,9 @@ if (missing.size) {
 }
 
 try {
-  rmSync(path.join(ROOT, "dist/ru.zip"), { force: true });
-  execFileSync("zip", ["-qr", path.join(ROOT, "dist/ru.zip"), "."], { cwd: OUT });
-  console.log("dist/ru.zip записан");
+  rmSync(path.join(ROOT, `dist/${NAME}.zip`), { force: true });
+  execFileSync("zip", ["-qr", path.join(ROOT, `dist/${NAME}.zip`), "."], { cwd: OUT });
+  console.log(`dist/${NAME}.zip записан`);
 } catch {
-  console.log("zip недоступен — выкладывайте папку dist/ru");
+  console.log(`zip недоступен — выкладывайте папку dist/${NAME}`);
 }

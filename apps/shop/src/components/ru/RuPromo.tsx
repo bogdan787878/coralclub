@@ -8,6 +8,7 @@ import { loadRuBanners, promoSlug, type RuBanner } from "@/lib/ru/live";
 import ads from "../../../content/ru/ads.json";
 import styles from "./Ru.module.css";
 import cat from "./RuCatalog.module.css";
+import { L, US } from "@/lib/ru/market";
 
 type Ad = { advertiser: string; inn: string; erid?: string };
 const ADS = ads as { advertiser: string; inn: string; banners: Record<string, Ad> };
@@ -15,6 +16,8 @@ const ADS = ads as { advertiser: string; inn: string; banners: Record<string, Ad
 /** Маркировка баннера (content/ru/ads.json, scripts/sync-ru-ads.mjs — с главной coralclub.ru): по пути ссылки; новой
  *  акции, которой ещё нет в файле, — рекламодатель по умолчанию, без токена. */
 function adOf(b: RuBanner): Ad | null {
+  // маркировка рекламы — закон России; у США её нет
+  if (US) return null;
   let key = "";
   try {
     key = new URL(b.href, RU_SITE).pathname;
@@ -85,7 +88,7 @@ export function RuPromo({ title }: { title?: ReactNode } = {}) {
 
   return (
     <Carousel
-      label="Акции"
+      label={L("Акции", "Promotions")}
       title={title}
       itemWidth={single ? "100%" : "var(--ru-promo-w)"}
       maxCols={single ? 1 : 4}
@@ -118,7 +121,7 @@ export function RuPromo({ title }: { title?: ReactNode } = {}) {
                     <span className={cat.saleBadges}>
                       {b.badges.map((x) => (
                         <span key={x.text} className={x.kind === "off" ? cat.saleOff : cat.saleNote}>
-                          {x.kind === "off" ? `Акция ${x.text}` : x.text}
+                          {x.kind === "off" ? `${L("Акция", "Sale")} ${x.text}` : x.text}
                         </span>
                       ))}
                     </span>

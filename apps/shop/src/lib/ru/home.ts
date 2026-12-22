@@ -10,6 +10,8 @@ import { asset } from "@/lib/asset";
 import hydramaxSeries from "../../../content/series/hydramax-plus.json";
 import { RU_DOMAINS, RU_PRODUCTS, type RuProduct } from "./shop";
 import { nb } from "./typo";
+import { US } from "./market";
+import heroImages from "../../../content/hero-images.json";
 
 /** Заголовок «основа + акцент» без висячих предлогов и союзов на телефоне. */
 const t = (lead: string, accent: string) => ({ lead: nb(lead), accent: nb(accent) });
@@ -65,7 +67,7 @@ export const RU_PHASES: { id: RuPhaseId; name: string; sub?: string; icon: strin
 
 /* ---------------------------- Водный баланс ---------------------------- */
 
-export const HYDRATION_PACK: RuPack = {
+const HYDRATION_PACK_RU: RuPack = {
   code: 80720,
   title: t("Одной воды мало", "Нужны минералы"),
   blurb: nb("Обычная вода быстро уходит из организма — удерживают её минералы и электролиты"),
@@ -103,7 +105,7 @@ export const BEAUTY_PACKS: RuPack[] = [
 /* ------------------------- Комплексное очищение ------------------------- */
 
 /** Три ключевых набора раздела «Очищение» сайта, по шагам программы, — везде версии Плюс. */
-export const DETOX_PACKS: RuPack[] = [
+const DETOX_PACKS_RU: RuPack[] = [
   {
     code: 8036007,
     title: t("Шесть продуктов, одна задача", "Снизить внутреннюю нагрузку"),
@@ -161,3 +163,83 @@ export const SYSTEMS: Record<"beauty" | "sport", RuSystemRow[]> = {
     domainRow("bones-joints", "Суставы", "и связки"),
   ]),
 };
+
+/* ------------------------------------ США ------------------------------------ */
+
+/** Обложка фазы США: широкий кадр (веб) той же сцены, что на телефоне, — коробки США (английские упаковки). */
+function heroImage(id: string, alt: string, wide: string, mobile?: string): RuHero["image"] {
+  const e = heroImages.items.find((i) => i.id === id);
+  const m = mobile ?? e?.mobile ?? wide;
+  return { desktopSrc: asset(wide), mobileSrc: asset(m), alt };
+}
+
+/** Фаза главной США: обложка (слайд) и пилюля переключателя. Тексты — американской главной (content/home.tsx). */
+export type UsPhase = { id: RuPhaseId; name: string; hero: RuHero & { body: string } };
+
+/** Три фазы США — триада компании: Hydration · Restart · Personalization (id — как у старых фаз России). */
+export const US_PHASES: UsPhase[] = [
+  {
+    id: "hydration",
+    name: "Hydration",
+    hero: {
+      title: { lead: ["Your morning starts"], accent: "with water" },
+      body: "Mineralized water, electrolytes and antioxidants — the base every other supplement builds on.",
+      cta: "Shop hydration",
+      image: heroImage("hydration", "Hydramax Plus pack with Coral-Mine, PentoKan, Oceanmin and H-500", "/images/hero/hero-hydramax-wide.webp", "/images/hero/hero-hydramax-mobile.webp"),
+    },
+  },
+  {
+    id: "detox",
+    name: "Restart",
+    hero: {
+      title: { lead: ["Come out lighter,"], accent: "calmer, clearer" },
+      body: "A gentle, step-by-step reset: Coral Detox, Parashield and Go Detox, one after another.",
+      cta: "Start the reset",
+      image: heroImage("restart", "Parashield, Coral Detox and Go Detox packs", "/images/hero/hero-detox-wide.webp"),
+    },
+  },
+  {
+    id: "balance",
+    name: "Personalization",
+    hero: {
+      title: { lead: ["Understand yourself.", "Choose your path."], accent: "Feel better." },
+      body: "Hydration and reset are behind you — now pick from 12 health domains and build your own route.",
+      cta: "Find my route",
+      image: heroImage("personalization", "Promarine Collagen Tripeptides and Hydro Boost mask", "/images/hero/hero-balance-wide.webp"),
+    },
+  },
+];
+
+const HYDRATION_PACK_US: RuPack = {
+  code: 807201,
+  title: { lead: "Water alone isn’t enough", accent: "You need minerals" },
+  blurb: "Plain water leaves the body fast — minerals and electrolytes are what keep it in",
+  images: hydramaxSeries.images,
+  // Coral-Mine, PentoKan, Oceanmin, H-500
+  parts: [2221, 2141, 2251151, 91800],
+};
+
+/** Restart США — три шага программы, коды витрины США. */
+const DETOX_PACKS_US: RuPack[] = [
+  {
+    code: 803601,
+    title: { lead: "Six products, one goal", accent: "Lower the load inside" },
+    blurb: "Coral Detox Plus — the extended Coral Detox: enzymes, antioxidants, minerals, lecithin, alfalfa and PentoKan. The reset starts here",
+    parts: [91118, 91800, 2102, 2141, 2221],
+  },
+  {
+    code: 803301,
+    title: { lead: "Parashield Plus", accent: "Gut protection" },
+    blurb: "Plant extracts, enzymes, probiotics and minerals — the second step of the reset, a 2-month course",
+    parts: [2124, 91643, 91860, 91118, 2153, 2152, 2150, 2221],
+  },
+  {
+    code: 1210,
+    title: { lead: "What’s in the box", accent: "Three stages, one sequence" },
+    blurb: "Go Detox — a 14-day program: three packet sets by stage, Go Detox Mix powder and a probiotic for the whole course",
+    parts: [913020, 913030, 913050, 913040, 2150],
+  },
+];
+
+export const HYDRATION_PACK = US ? HYDRATION_PACK_US : HYDRATION_PACK_RU;
+export const DETOX_PACKS = US ? DETOX_PACKS_US : DETOX_PACKS_RU;

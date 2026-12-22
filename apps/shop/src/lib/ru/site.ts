@@ -4,8 +4,9 @@
  */
 import { gatewayEndpoint, nextGatewaySid } from "@/lib/lk/config";
 import { ruOnDomain, siteFetch } from "./domain";
+import { MARKET } from "./market";
 
-const SITE = "coralclub.ru";
+const SITE = MARKET.siteHost;
 const SID_KEY = "ru_reg_sid";
 
 

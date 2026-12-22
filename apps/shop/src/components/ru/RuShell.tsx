@@ -22,6 +22,7 @@ import { RuPhoneHeader } from "./RuPhoneHeader";
 import { captureRef } from "@/lib/ru/ref";
 import { ruDomainTransport, ruOnDomain } from "@/lib/ru/domain";
 import shell from "./RuShell.module.css";
+import { L } from "@/lib/ru/market";
 
 /** Верх шапки магазина на телефоне (RuPhoneHeader.module.css, начало градиента) — им же красим полосу со временем. */
 const PHONE_HEAD_COLOR = "#0c2527";
@@ -223,12 +224,12 @@ export function RuShell({ children }: { children: ReactNode }) {
         <cc-layout
           key={`${member ? "member" : "guest"}-${revealHome ? "home" : "page"}`}
           {...(revealHome ? { "reveal-after": "phases" } : {})}
-          locale="ru"
+          locale={L("ru", "en")}
           {...(member ? {} : { cart: "local", "cart-key": RU_CART_KEY })}
           tabs="home catalog cart me"
           // нижнее меню — только залитые иконки, без подписей: ниже по высоте (как у маркетплейсов)
           tabbar="icons"
-          labels={JSON.stringify({ catalog: "Каталог", me: member ? "Аккаунт" : "Войти" })}
+          labels={JSON.stringify({ catalog: L("Каталог", "Catalog"), me: member ? L("Аккаунт", "Account") : L("Войти", "Sign in") })}
           links={links}
           active={active}
           {...(pdpPhone || phoneHead ? { parts: "tabbar" } : {})}
@@ -246,12 +247,12 @@ export function RuShell({ children }: { children: ReactNode }) {
             <RuCityButton />
             {inSearch ? (
               // в поиске лупа становится крестиком: выйти из режима поиска
-              <button type="button" className={`${menu.flagBtn} ${shell.phoneOnly}`} onClick={closeSearch} aria-label="Закрыть поиск" style={{ color: "inherit" }}>
+              <button type="button" className={`${menu.flagBtn} ${shell.phoneOnly}`} onClick={closeSearch} aria-label={L("Закрыть поиск", "Close search")} style={{ color: "inherit" }}>
                 <Icon name="close" />
               </button>
             ) : (
               // переход внутри приложения, без перезагрузки страницы — поиск появляется плавно
-              <Link className={`${menu.flagBtn} ${shell.phoneOnly}`} href={`${RU_BASE}/search/`} aria-label="Поиск" style={{ color: "inherit" }}>
+              <Link className={`${menu.flagBtn} ${shell.phoneOnly}`} href={`${RU_BASE}/search/`} aria-label={L("Поиск", "Search")} style={{ color: "inherit" }}>
                 <Icon name="search" />
               </Link>
             )}

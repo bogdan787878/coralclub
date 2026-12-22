@@ -10,6 +10,7 @@
  *  2. сборка магазина России в корень (scripts/build-ru.mjs, RU_BASE_PATH="") — со своими проверками ссылок и файлов;
  *  3. out/ = эта сборка + перенаправления со старых адресов /ru/… на те же страницы без /ru (с ?параметрами и
  *     #якорем: пригласительные ссылки ?tab=register&ref=… работают);
+ *  3a. магазин США — та же сборка на рынке США в out/us (scripts/build-ru.mjs, SHOP_MARKET=us, base path /us);
  *  4. проверка результата: ключевые страницы на месте, лишних разделов нет. Не прошла — выкладка останавливается,
  *     на сайте остаётся прошлая рабочая версия.
  */
@@ -63,12 +64,19 @@ for (const rel of pages) {
   writeFileSync(path.join(dir, "index.html"), redirect(`/${rel}`));
 }
 
+// 3a ── магазин США в /us
+run("npm", ["run", "build:us", "-w", "@coral/shop"], { RU_BASE_PATH: "/us" });
+const us = path.join(SHOP, "dist/us");
+if (!existsSync(path.join(us, "index.html"))) throw new Error("нет сборки магазина США в apps/shop/dist/us");
+cpSync(us, path.join(OUT, "us"), { recursive: true });
+
 // 4 ── проверка результата
 const problems = [];
-const must = ["index.html", "404.html", "catalog/index.html", "search/index.html", "cart/index.html", "login/index.html", "checkout/index.html", "checkout/done/index.html", "ru/index.html", "ru/catalog/index.html", "layout/layout.js"];
+const must = ["us/index.html", "us/catalog/index.html", "us/checkout/index.html", "us/layout/layout.js", "index.html", "404.html", "catalog/index.html", "search/index.html", "cart/index.html", "login/index.html", "checkout/index.html", "checkout/done/index.html", "ru/index.html", "ru/catalog/index.html", "layout/layout.js"];
 for (const f of must) if (!existsSync(path.join(OUT, f))) problems.push(`нет ${f}`);
 const products = pages.filter((p) => p.startsWith("product/")).length;
 if (products < 100) problems.push(`страниц товаров ${products} — меньше 100`);
+if (!existsSync(path.join(OUT, "us/reels"))) problems.push("у магазина США нет роликов /us/reels");
 const forbidden = ["lk", "friend", "speed", "pdp-guide", "proto", "lab", "landing", "landings", "quiz", "products", "account", "admin", "reels", "v2"];
 for (const d of forbidden) if (existsSync(path.join(OUT, d))) problems.push(`лишний раздел /${d}/`);
 // страница магазина без кода приложения — битая сборка
@@ -78,4 +86,6 @@ if (problems.length) {
   console.error("ВЫКЛАДКА ОСТАНОВЛЕНА:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log(`Pages: только магазин России — ${pages.length} страниц (товаров ${products}), /ru/… → без /ru (${pages.length} перенаправлений)`);
+const usProducts = walk(path.join(OUT, "us")).filter((f) => /^product\/[^/]+\/index\.html$/.test(f)).length;
+console.log(`Pages: магазин США в /us — товаров ${usProducts}`);
+console.log(`Pages: магазин России — ${pages.length} страниц (товаров ${products}), /ru/… → без /ru (${pages.length} перенаправлений)`);

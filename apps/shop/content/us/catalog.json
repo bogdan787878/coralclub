@@ -1,0 +1,5325 @@
+{
+ "source": {
+  "canon": "https://lucidos.ru/assembler/pm/core.json",
+  "canonVersion": "20261204-koralina-pm",
+  "api": "https://api.coral.club/api/v1",
+  "country": "US",
+  "synced": "2026-12-22"
+ },
+ "domains": {
+  "energy": "Energy",
+  "metabolism_weight": "Metabolism and healthy weight",
+  "sleep_stress": "Sleep and stress",
+  "digestive_gut_health": "Digestion and gut health",
+  "immunity": "Immunity",
+  "skin_hair_nails": "Skin, hair and nails",
+  "bones_joints": "Bones and joints",
+  "healthy_aging": "Healthy aging",
+  "hormonal_balance": "Hormonal balance",
+  "heart_cardiovascular": "Heart and blood vessels",
+  "brain_focus_memory": "Brain, focus and memory",
+  "blood_sugar": "Blood sugar balance",
+  "vision_eye_care": "Vision",
+  "reproductive_health": "Reproductive health"
+ },
+ "products": [
+  {
+   "code": 91109,
+   "slug": "activin",
+   "name": "ActiVin",
+   "pack": "60 Vegetable Capsules",
+   "category": "60 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "healthy_aging"
+   ],
+   "primary": "healthy_aging",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91109
+   ],
+   "lead": "Activin combines grape seed extract, antioxidant vitamins C and E, and other beneficial ingredients that help protect cells from oxidative stress.",
+   "feat": [],
+   "form": "",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/fc2/og3jep3bcnlomvmavsa5v41uvlcyxvj5.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/ced/lmovf29jg0yxpe5jqfhopng8341j39j4.webp",
+    "https://us.coral.club/upload/iblock/bcb/zf63e4gyvs0f8f0dkg12fy9i1i9xli8e.webp",
+    "https://us.coral.club/upload/iblock/fc2/og3jep3bcnlomvmavsa5v41uvlcyxvj5.webp"
+   ]
+  },
+  {
+   "code": 610105,
+   "slug": "advanced-collagen-biocellulose-facial-mask",
+   "name": "Advanced Collagen Biocellulose Facial Mask",
+   "pack": "5x0.85 fl. oz Sachets in a Box",
+   "category": "5x0.85 fl. oz Sachets in a Box",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    610105,
+    610101,
+    6101053
+   ],
+   "lead": "Biocellulose mask with collagen tripeptides, seawater, NARA-5 peptides and argireline. Aimed at intensive nourishment and combating signs of aging.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [
+    "/images/products/advanced-collagen-biocellulose-facial-mask.png",
+    "/images/products/ChatGPT Image Sep 13, 2026 at 11_11_58 PM 1.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/96e/n6kupljwfz6av5a6lejrknllb8iupurp.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/7c2/1sr0tjc4nl05mvfjbyrjjuajwpuexk6f.webp",
+    "https://us.coral.club/upload/iblock/958/j6zipni70ojp59llqaugld590429e4eb.webp",
+    "https://us.coral.club/upload/iblock/a32/nzqmrzi5bxq847oqm0d8g4xtorc3zxxb.webp",
+    "https://us.coral.club/upload/iblock/0e1/hszuyvvq4y71up320ciadsrd6lcedtkc.webp",
+    "https://us.coral.club/upload/iblock/883/zye11ft8dj92um95o7atlcurmy503xvz.webp",
+    "https://us.coral.club/upload/iblock/96e/n6kupljwfz6av5a6lejrknllb8iupurp.webp"
+   ],
+   "variants": [
+    {
+     "code": 610101,
+     "pack": "1 Sachet 0.85 fl. oz. 25 ml",
+     "option": "",
+     "name": "Advanced Collagen Biocellulose Facial Mask",
+     "preview": "https://us.coral.club/upload/iblock/686/3zrwsfb22805bxh6df6hi1wiggi1k2w2.webp"
+    },
+    {
+     "code": 610105,
+     "pack": "5x0.85 fl. oz Sachets in a Box",
+     "option": "",
+     "name": "Advanced Collagen Biocellulose Facial Mask",
+     "preview": "https://us.coral.club/upload/iblock/96e/n6kupljwfz6av5a6lejrknllb8iupurp.webp"
+    },
+    {
+     "code": 6101053,
+     "pack": "25 ml (5 Sachet*3)",
+     "option": "",
+     "name": "Advanced Collagen Biocellulose Facial Mask",
+     "preview": "https://us.coral.club/upload/iblock/39e/gov6xeb9alljfm9pdevbv8gvsfooqucf.webp"
+    }
+   ]
+  },
+  {
+   "code": 91829,
+   "slug": "aquaox",
+   "name": "AquaOx",
+   "pack": "60 Vegetable Capsules",
+   "category": "60 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "healthy_aging",
+    "heart_cardiovascular"
+   ],
+   "primary": "healthy_aging",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91829
+   ],
+   "lead": "Harness the power of our phytonutrient-packed blend, featuring pomegranates, cocoa beans, acai berries, and rosemary!",
+   "feat": [],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/04b/aksw3rnottua0in3urmxd0e2hza6u0dt.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/752/j8zrc4tlud0vgcmxy5djk4gfih4p924w.webp",
+    "https://us.coral.club/upload/iblock/e87/iw9khoke20wwjjoyb6l7kwssd36ms9p6.webp",
+    "https://us.coral.club/upload/iblock/04b/aksw3rnottua0in3urmxd0e2hza6u0dt.webp"
+   ]
+  },
+  {
+   "code": 91118,
+   "slug": "assimilator",
+   "name": "Assimilator",
+   "pack": "90 Vegetable Capsules",
+   "category": "90 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91118
+   ],
+   "lead": "Assimilator is a plant-based enzyme supplement containing a blend of amylase, cellulase, maltase, and lactase to help break down carbohydrates and support healthy digestion.",
+   "feat": [],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/assimilator.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/621/vm1nbocaujopmq02gf3xud7ksqjz7rh2.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/9f7/iybqvkml9bkfqbol4j51kbi1b2qanmes.webp",
+    "https://us.coral.club/upload/iblock/15e/k3am7ac9x58vuh9y6shup9bahlvk8jik.webp",
+    "https://us.coral.club/upload/iblock/690/n72haz3v20l293u3x58ds02zas03hx1j.webp",
+    "https://us.coral.club/upload/iblock/621/vm1nbocaujopmq02gf3xud7ksqjz7rh2.webp"
+   ]
+  },
+  {
+   "code": 231918,
+   "slug": "assimilator-enzy-prime",
+   "name": "Assimilator, 90 Capsules + Enzy-Prime, 60 Capsules",
+   "pack": "Pack",
+   "category": "Pack",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "kit": 1,
+   "parts": [
+    91118,
+    2319
+   ],
+   "codes": [
+    231918
+   ],
+   "lead": "**[Assimilator](https://us.coral.club/shop/assimilator.html)** Assimilator is a powerful plant-based enzyme supplement containing a blend of amylase, cellulase, maltase, and lactase to help break down carbohydrates and promote healthy digestion.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/40f/po8m8m756sxf9m82cbd1xqd0su0arxyh.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/8e1/5dvwu4ks1ntqjbaid2e6t706sa4uaszp.webp",
+    "https://us.coral.club/upload/iblock/40f/po8m8m756sxf9m82cbd1xqd0su0arxyh.webp"
+   ]
+  },
+  {
+   "code": 918141,
+   "slug": "b-luron",
+   "name": "B-Luron",
+   "pack": "500 ml, 2 bottles",
+   "category": "500 ml, 2 bottles",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    918141
+   ],
+   "lead": "B-Luron is a dietary supplement containing hyaluronic acid and chondroitin Complex (HCC), formulated with advanced technology to support joint comfort, mobility, and cartilage health.",
+   "feat": [
+    "Халяль",
+    "Без сои",
+    "Для пескетарианцев",
+    "Без ГМО",
+    "Без глютена"
+   ],
+   "form": "Жидкость",
+   "own": [
+    "/images/products/bar6cmifim4pgndxjdg81o4qipfeydot.webp"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/945/t6ylaezt62hqwj3vx36r7hd5nflavybc.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/f95/bar6cmifim4pgndxjdg81o4qipfeydot.webp",
+    "https://us.coral.club/upload/iblock/907/d0ydj6bqk5wnxyxaezeyj2g4idt3wi3c.webp",
+    "https://us.coral.club/upload/iblock/b88/9l4zl49lbj1o9evyth7mv9nnx2bum9oa.webp",
+    "https://us.coral.club/upload/iblock/6cb/6lz3zje3xybabziihe259f4ipi6v2o2z.webp",
+    "https://us.coral.club/upload/iblock/945/t6ylaezt62hqwj3vx36r7hd5nflavybc.webp"
+   ]
+  },
+  {
+   "code": 918141150,
+   "slug": "b-luron-advanced-collagen-biocellulose-facial-mask-us",
+   "name": "B-Luron + Advanced Collagen Biocellulose Facial Mask",
+   "pack": "",
+   "category": "",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints",
+    "vision_eye_care",
+    "skin_hair_nails",
+    "reproductive_health"
+   ],
+   "primary": "bones_joints",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "kit": 2,
+   "parts": [
+    610105
+   ],
+   "codes": [
+    918141150
+   ],
+   "lead": "**[B-Luron](https://us.coral.club/shop/b-luron.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/a75/rhtj4q7ezc8jy4i0y98952bwcxdvbzaq.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/798/erdy0aci89ma57ii800cfaqic5yrunn0.webp",
+    "https://us.coral.club/upload/iblock/551/3vafcyd2se67590y1y40gpaf82xongae.webp",
+    "https://us.coral.club/upload/iblock/a75/rhtj4q7ezc8jy4i0y98952bwcxdvbzaq.webp"
+   ]
+  },
+  {
+   "code": 91814016,
+   "slug": "b-luron-coral-mine",
+   "name": "B-Luron + Coral-Mine",
+   "pack": "",
+   "category": "",
+   "phase": [
+    "hydration"
+   ],
+   "domains": [
+    "heart_cardiovascular",
+    "sleep_stress",
+    "bones_joints",
+    "skin_hair_nails"
+   ],
+   "primary": "heart_cardiovascular",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91814016
+   ],
+   "lead": "**[B-Luron](https://us.coral.club/shop/b-luron.",
+   "feat": [],
+   "form": "",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/0e6/t9x6b3usdtpgzjraaaqhm94bgflll3q5.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/ed4/9chv6nkwyi4f5o9oyysdqrlvy6849wh6.webp",
+    "https://us.coral.club/upload/iblock/0e6/t9x6b3usdtpgzjraaaqhm94bgflll3q5.webp"
+   ]
+  },
+  {
+   "code": 918141250,
+   "slug": "b-luron-hydro-boost-biocellulose-facial-mask-us",
+   "name": "B-Luron + Hydro Boost Biocellulose Facial Mask (5 sachets)",
+   "pack": "set of products",
+   "category": "set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints",
+    "vision_eye_care",
+    "skin_hair_nails",
+    "reproductive_health"
+   ],
+   "primary": "bones_joints",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "kit": 3,
+   "parts": [],
+   "codes": [
+    918141250
+   ],
+   "lead": "[B-Luron](https://coralclub.us/shop/b-luron.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/a8f/brlb50ch0kdcwry2z7dclutgou09a0yc.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/961/u5ozpea314xd8iiclt60mb7vh0z6ltuo.webp",
+    "https://us.coral.club/upload/iblock/376/ou6k5adnnk0ho87xqjtwipdzfy95566w.webp",
+    "https://us.coral.club/upload/iblock/a8f/brlb50ch0kdcwry2z7dclutgou09a0yc.webp"
+   ]
+  },
+  {
+   "code": 918141350,
+   "slug": "b-luron-skin-harmony-biocellulose-facial-mask-us",
+   "name": "B-Luron + Skin Harmony Biocellulose facial mask (5 sachets)",
+   "pack": "set of products",
+   "category": "set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints",
+    "vision_eye_care",
+    "skin_hair_nails",
+    "reproductive_health"
+   ],
+   "primary": "bones_joints",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "kit": 4,
+   "parts": [
+    610305
+   ],
+   "codes": [
+    918141350
+   ],
+   "lead": "**[Coral-Mine](https://us.coral.club/shop/coral-mine.html?offer=2220)** Coral-Mine - is a naturally derived product sourced from deep-sea coral formations (scleractinians) nestled in the Sea of Japan's depths, close to the Okinawa and Tokunoshima islands.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/d0c/en0x8vnhe6pzr3q6oa7tphc1relj2fyr.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/827/m21rbp6y1zr31bao984832qez0rfko4x.webp",
+    "https://us.coral.club/upload/iblock/141/qdd28o6ensp4432til6hhl9038pp3t3z.webp",
+    "https://us.coral.club/upload/iblock/d0c/en0x8vnhe6pzr3q6oa7tphc1relj2fyr.webp"
+   ]
+  },
+  {
+   "code": 2315,
+   "slug": "b-prime-direct",
+   "name": "B-Prime Direct",
+   "pack": "30 stick-packets (2 g each)",
+   "category": "30 stick-packets (2 g each)",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "energy",
+    "skin_hair_nails",
+    "sleep_stress"
+   ],
+   "primary": "energy",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2315
+   ],
+   "lead": "- 10 B vitamins in their most advanced forms - Balanced formula with high-potency doses - Innovative format: efficient and easy to use - Pleasant citrus flavor with no added sugar **B vitamins** play a vital role in the body, supporting normal energy metabolism, maintaining the nervous system, enhancing cognitive abilities, and promoting healthy skin, hair, and nails.",
+   "feat": [
+    "Без глютена",
+    "Для вегетарианцев"
+   ],
+   "form": "Саше и стики",
+   "own": [
+    "/images/products/b-prime-direct.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/85c/vwb8dimztr4dwa7qcgzei9ram1564v6l.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/a6a/nf68u0ea3pkljryqk6orhw358obi6s5n.webp",
+    "https://us.coral.club/upload/iblock/5d3/5ohmw5dgqepojfrelfg9no5x11d6zx24.webp",
+    "https://us.coral.club/upload/iblock/ce1/xvnw49u2as4bcqrwta6caop56ozmi6re.webp",
+    "https://us.coral.club/upload/iblock/14b/q71gmzmnk2uq6rk50al3guemsjmnkecw.webp",
+    "https://us.coral.club/upload/iblock/690/3c3vnce4cqjbowo0tetrzx0x2jbrrayr.webp",
+    "https://us.coral.club/upload/iblock/78e/hj54csczo77ln99ydtvv4l5o4b7psxla.webp",
+    "https://us.coral.club/upload/iblock/85c/vwb8dimztr4dwa7qcgzei9ram1564v6l.webp"
+   ]
+  },
+  {
+   "code": 2195,
+   "slug": "calci-prime",
+   "name": "Calci-Prime",
+   "pack": "120 Vegetable Capsules",
+   "category": "120 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2195
+   ],
+   "lead": "- Calcium from the patented ingredient Aquamin™\\* for proven effectiveness - Synergistic vitamins and minerals: magnesium, zinc, silicon, boron, manganese, vitamins D3 and K2 - Strengthens bones and teeth - Supports healthy joints and muscle function - Promotes healthy blood vessels **Calcium** is essential for maintaining strong bones and teeth.",
+   "feat": [
+    "Растительные капсулы",
+    "Без сои",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/c9f/7cs3941p9ol43a01368n51htrji1io1z.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/5d0/68khte3f5c8l656dwnifc5inxirqo694.webp",
+    "https://us.coral.club/upload/iblock/882/vvguio0vr6atneqc4696nv02il5air0w.webp",
+    "https://us.coral.club/upload/iblock/c9f/7cs3941p9ol43a01368n51htrji1io1z.webp"
+   ]
+  },
+  {
+   "code": 80370101,
+   "slug": "cardiopack-usa",
+   "name": "Cardiopack",
+   "pack": "",
+   "category": "",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "heart_cardiovascular"
+   ],
+   "primary": "heart_cardiovascular",
+   "beauty": [],
+   "set": true,
+   "parts": [
+    2141,
+    2501,
+    91881
+   ],
+   "codes": [
+    80370101
+   ],
+   "lead": "Cardiopack is a comprehensive set designed to support cardiovascular health by providing key nutrients that help maintain normal heart function and promote healthy circulation.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/455/3al8niqpjetia34stkj64fl05y1khv1p.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/b8c/nuwy570appp1bn1z116pak7i5nx2nhj0.webp",
+    "https://us.coral.club/upload/iblock/043/26e2qg7vtxp1azs832od0clmfdc008qe.webp",
+    "https://us.coral.club/upload/iblock/564/7b85wnj6dfodb34eqncg21xt52o5gbmr.webp",
+    "https://us.coral.club/upload/iblock/455/3al8niqpjetia34stkj64fl05y1khv1p.webp"
+   ]
+  },
+  {
+   "code": 1405,
+   "slug": "cascara-sagrada-rbc",
+   "name": "Cascara Sagrada",
+   "pack": "100 Tablets",
+   "category": "100 Tablets",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    1405
+   ],
+   "lead": "Looking for gentle digestive support? Cascara Sagrada is a plant-based botanical traditionally used to help maintain regularity and support healthy intestinal function. It supports the body's natural elimination processes and overall digestive balance.",
+   "feat": [
+    "Без сои",
+    "Для вегетарианцев"
+   ],
+   "form": "Таблетки",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/5c7/ksv2se2yk20dfjfdrzp45p9dklba215v.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/6bd/zplioimrjbi257bvbskcn9atl57alplo.webp",
+    "https://us.coral.club/upload/iblock/62b/etewfvrw8v5ugc0zp113h401mx85ljkb.webp",
+    "https://us.coral.club/upload/iblock/5c7/ksv2se2yk20dfjfdrzp45p9dklba215v.webp"
+   ]
+  },
+  {
+   "code": 2196,
+   "slug": "chewable-papaya",
+   "name": "Chewable Papaya",
+   "pack": "90 chewable tablets",
+   "category": "90 chewable tablets",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2196
+   ],
+   "lead": "Plant enzymes and exotic fruit extracts to support digestion.",
+   "feat": [],
+   "form": "Таблетки",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/0f6/sjjmpnz7ktwb7n3hsvp1k95x7lxbp98v.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/807/ho12zaqhjdhwq6062ee7iaa223scxqe9.webp",
+    "https://us.coral.club/upload/iblock/4f2/e6l3e273o1npmobbanqs7gl0cgzdccpo.webp",
+    "https://us.coral.club/upload/iblock/0f6/sjjmpnz7ktwb7n3hsvp1k95x7lxbp98v.webp"
+   ]
+  },
+  {
+   "code": 2129,
+   "slug": "chlorella-tablets",
+   "name": "Chlorella Tablets",
+   "pack": "180 Tablets",
+   "category": "180 Tablets",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2129
+   ],
+   "lead": "Chlorella is a nutrient-rich algae known for its natural antioxidant properties. It is carefully cultured to help ensure quality and is processed for digestibility and absorption.",
+   "feat": [
+    "Без глютена",
+    "Без сои",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Таблетки",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/30c/2nb6ykl8rdj6rnz34z76wv050mja57gt.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/617/n2z6y4rsj7i619ebxl437hbmvzck29kb.webp",
+    "https://us.coral.club/upload/iblock/06e/tbm7jk7znw7979xnauxwue0tzy5xcbtn.webp",
+    "https://us.coral.club/upload/iblock/30c/2nb6ykl8rdj6rnz34z76wv050mja57gt.webp"
+   ]
+  },
+  {
+   "code": 91823,
+   "slug": "circuphyt",
+   "name": "CircuPhyt",
+   "pack": "60 Capsules",
+   "category": "60 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "heart_cardiovascular"
+   ],
+   "primary": "brain_focus_memory",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91823
+   ],
+   "lead": "Introducing CircuPhyt, a plant-based complex featuring herbal ingredients traditionally used to support healthy circulation and vascular tone.\\* It helps maintain the integrity of blood vessel walls and supports lymphatic flow for overall leg wellness.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/adf/51n75rm9mmvq8okfta6unf6ex112gq8m.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/aa6/gyubekhmacf8dz0cw0270zyu1i2npkgg.webp",
+    "https://us.coral.club/upload/iblock/5b8/d4bxlkf3zkqk17v17ssqh0akzjzrpql8.webp",
+    "https://us.coral.club/upload/iblock/adf/51n75rm9mmvq8okfta6unf6ex112gq8m.webp"
+   ]
+  },
+  {
+   "code": 2577,
+   "slug": "coenzyme-q10-kaneka",
+   "name": "Coenzyme Q10",
+   "pack": "60 vegetable capsules",
+   "category": "60 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "energy",
+    "healthy_aging",
+    "heart_cardiovascular"
+   ],
+   "primary": "energy",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2577
+   ],
+   "lead": "Coenzyme Q10 (Ubiquinone) supports cellular energy production.\\* The Coenzyme Q10 in this formula is Kaneka Q10®, produced in Japan using a patented fermentation process developed by Kaneka Corporation.",
+   "feat": [],
+   "form": "",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/219/72f28s81wj0kvs3zhx4fy18vlfjwc50r.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/549/ntpjbkweg3e8wy8xr81ocucjswnrsi2y.webp",
+    "https://us.coral.club/upload/iblock/864/wkwwfi5lnp4es9ap5ye0pjbd99aptf7a.webp",
+    "https://us.coral.club/upload/iblock/219/72f28s81wj0kvs3zhx4fy18vlfjwc50r.webp"
+   ]
+  },
+  {
+   "code": 2171,
+   "slug": "colostrum-plus",
+   "name": "Colostrum Plus",
+   "pack": "120 vegetable capsules",
+   "category": "120 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2171
+   ],
+   "lead": "Bovine colostrum is a natural source of biologically active components, including immunoglobulins, lactoferrin, and transfer factors, which support immune function and overall health.",
+   "feat": [
+    "Без глютена",
+    "Растительные капсулы",
+    "Содержит лактозу",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/colostrum-plus.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/cff/uj3bvw1qjp2v3ogvpkpxksqwgzo2hqtr.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/b72/bt8x0u2l8jjzweghn4lbv4od9ca4lftg.webp",
+    "https://us.coral.club/upload/iblock/023/2s1tiqlmo8yddj233qhhrsmu0kbjima9.webp",
+    "https://us.coral.club/upload/iblock/cff/uj3bvw1qjp2v3ogvpkpxksqwgzo2hqtr.webp"
+   ]
+  },
+  {
+   "code": 2314,
+   "slug": "combination-flow",
+   "name": "Combination Flow",
+   "pack": "60 capsules",
+   "category": "60 capsules",
+   "phase": [
+    "unassigned"
+   ],
+   "domains": [
+    "immunity"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2314
+   ],
+   "lead": "Combination Flow is a complex designed to support kidney and urinary system health, formulated with plant extracts and vitamin B6.",
+   "feat": [
+    "Растительные капсулы",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/ea5/vfih1ohlyukr0ipdpd5e2zas59db4ske.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/743/w6akxemrpdprgqnz68e7qsugaxjwhlqf.webp",
+    "https://us.coral.club/upload/iblock/fff/5t1as1ku2207eroh8i3kldx671n02ih0.webp",
+    "https://us.coral.club/upload/iblock/052/6ivf7ddsysjb09hmul7gtwyahyn0dxzb.webp",
+    "https://us.coral.club/upload/iblock/ea5/vfih1ohlyukr0ipdpd5e2zas59db4ske.webp"
+   ]
+  },
+  {
+   "code": 91645,
+   "slug": "cool-relief",
+   "name": "Cool Relief",
+   "pack": "120 g",
+   "category": "120 g",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91645
+   ],
+   "lead": "Cool Relief cream offers both cooling and warming sensations to support muscle recovery after minor strains,, bumps and bruises.\\* It gently warms the muscles to help ease tension and promote comfortable movement.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/73e/tvjuj6yqwra7kze8f48g1ay2ehknroel.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/7b0/f142xqry29c28q19fq7kdkaon9y6j33w.webp",
+    "https://us.coral.club/upload/iblock/73e/tvjuj6yqwra7kze8f48g1ay2ehknroel.webp"
+   ]
+  },
+  {
+   "code": 2102,
+   "slug": "coral-alfalfa",
+   "name": "Coral Alfalfa",
+   "pack": "120 Capsules",
+   "category": "120 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "healthy_aging",
+    "heart_cardiovascular",
+    "hormonal_balance",
+    "metabolism_weight"
+   ],
+   "primary": "healthy_aging",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2102
+   ],
+   "lead": "Coral Alfalfa is made from the leaves and juice concentrate of the alfalfa plant. The alfalfa plant contains naturally occurring phytonutrients and trace amounts of certain vitamins, minerals, and other plant compounds.",
+   "feat": [
+    "Без глютена",
+    "Халяль",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/015/uxzg2dtplgk1di0sprq5o5btueyouvxq.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/fe6/xbyzwl8c02mwjgmxeav7b2z8l1rpmv3p.webp",
+    "https://us.coral.club/upload/iblock/c8d/b4oxz0v2is38n21wa8gbvv61l1l4pjlx.webp",
+    "https://us.coral.club/upload/iblock/015/uxzg2dtplgk1di0sprq5o5btueyouvxq.webp"
+   ]
+  },
+  {
+   "code": 91640,
+   "slug": "coral-artichoke",
+   "name": "Coral Artichoke",
+   "pack": "90 Capsules",
+   "category": "90 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91640
+   ],
+   "lead": "Discover Coral Artichoke. This formula features a blend of carefully selected herbal ingredients that help support liver health, promote healthy bile flow, contribute to the body's natural detoxification processes, and support normal digestive function.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/coral-artichoke.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/052/q05trqji3dc3qvhi4ej3sjhws2o4zt0t.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/801/itifgxygmomk5h5ww31ph4533dhcm4qz.png",
+    "https://us.coral.club/upload/iblock/1ae/0gjeehub2blq9cxsehky07oi60404wfn.webp",
+    "https://us.coral.club/upload/iblock/052/q05trqji3dc3qvhi4ej3sjhws2o4zt0t.webp"
+   ]
+  },
+  {
+   "code": 91643,
+   "slug": "coral-black-walnut",
+   "name": "Coral Black Walnut",
+   "pack": "90 Vegetable Capsules",
+   "category": "90 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91643
+   ],
+   "lead": "This product features plant-based ingredients traditionally used to support digestive health and help promote internal balance.",
+   "feat": [
+    "Без глютена",
+    "Халяль",
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/295/qbainbl7kp5xx8vsza05rzna5nzaihnc.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/632/vrfuinbr7hyn9l7oizl4e2xce6m80x2o.webp",
+    "https://us.coral.club/upload/iblock/d14/faoa2krxfopqaeygaijr5t4nnvelqa0y.webp",
+    "https://us.coral.club/upload/iblock/295/qbainbl7kp5xx8vsza05rzna5nzaihnc.webp"
+   ]
+  },
+  {
+   "code": 91846,
+   "slug": "coral-boswellia",
+   "name": "Coral Boswellia",
+   "pack": "90 Capsules",
+   "category": "90 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91846
+   ],
+   "lead": "Boswellia is a natural supplement that contains aromatic resins rich in boswellic acids. These compounds help support joint comfort and mobility and contribute to the maintenance of healthy cartilage.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/7fb/ca352l442ws90ph3dmbo1mspmu3rx5qn.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/7b7/g714lpcbms5yqhcowd1065xh8wi63kjw.webp",
+    "https://us.coral.club/upload/iblock/7fb/ca352l442ws90ph3dmbo1mspmu3rx5qn.webp"
+   ]
+  },
+  {
+   "code": 91860,
+   "slug": "coral-burdock-root",
+   "name": "Coral Burdock Root",
+   "pack": "90 Capsules",
+   "category": "90 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91860
+   ],
+   "lead": "Unlock the secrets of nature's treasure trove with Coral Burdock Root.",
+   "feat": [
+    "Без глютена",
+    "Халяль",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/f34/2vr2sm3m6fd4xn3yodffl85jwhwnsdgi.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/cf4/i8gu6f7f9gqy6obifgxpa7blqxs5j07w.webp",
+    "https://us.coral.club/upload/iblock/0c1/vqwgmb4de84s5piwxdewodngdgyrfbzi.webp",
+    "https://us.coral.club/upload/iblock/f34/2vr2sm3m6fd4xn3yodffl85jwhwnsdgi.webp"
+   ]
+  },
+  {
+   "code": 91890,
+   "slug": "coral-carnitine",
+   "name": "Coral Carnitine",
+   "pack": "180 Capsules",
+   "category": "180 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "energy",
+    "heart_cardiovascular",
+    "metabolism_weight"
+   ],
+   "primary": "energy",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91890
+   ],
+   "lead": "If you're looking to support your energy and overall wellness, Coral Carnitine is a great addition to your routine.",
+   "feat": [
+    "Без глютена",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/xs-4.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/0a9/v3hpt3w3spadcbt858hjjfh2mk3ylg3u.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/412/w8i6q93urb15hbr0cwk0q27s9napf66h.webp",
+    "https://us.coral.club/upload/iblock/8c6/vk0zpz2soeb4shmj8x565o1tsvk2jhu8.webp",
+    "https://us.coral.club/upload/iblock/0a9/v3hpt3w3spadcbt858hjjfh2mk3ylg3u.webp"
+   ]
+  },
+  {
+   "code": 91642,
+   "slug": "coral-cat-s-claw",
+   "name": "Coral Cat's Claw",
+   "pack": "60 Capsules",
+   "category": "60 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91642
+   ],
+   "lead": "Coral Cat's Claw is a natural herbal supplement that combines cat's claw, burdock root, and green tea extracts. These botanicals help support the body's natural defenses and contribute to overall vitality, wellness, and natural energy levels.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/coral-cat-s-claw.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/661/n2g6k65283q0psl0mgmko0l4bvkmi23o.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/5f5/11atsv2odxbofgifj1umitgvbca1d260.webp",
+    "https://us.coral.club/upload/iblock/109/q7n7cx3vk2fqkrb4nvx59fhb25fs2miz.webp",
+    "https://us.coral.club/upload/iblock/661/n2g6k65283q0psl0mgmko0l4bvkmi23o.webp"
+   ]
+  },
+  {
+   "code": 803503,
+   "slug": "coral-detox",
+   "name": "Coral Detox",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "healthy_aging"
+   ],
+   "primary": "healthy_aging",
+   "beauty": [],
+   "set": true,
+   "parts": [
+    91118,
+    91800,
+    2221
+   ],
+   "codes": [
+    803503
+   ],
+   "lead": "If you're looking to feel refreshed and energized, Coral Detox provides a set of products designed to support your body's natural detoxification processes.",
+   "feat": [],
+   "form": "Набор",
+   "own": [
+    "/images/products/coral-detox-plus.png",
+    "/images/products/ChatGPT Image Sep 11, 2026 at 11_19_19 PM.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/709/qz3aqk4bz5llgxw4a5zfwry64vz9jv5r.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/e9e/kxuqrm63epoh45wgfdg5wox9bo1ct0m9.webp",
+    "https://us.coral.club/upload/iblock/748/nqlsgkqrsenvas1vfeivhbsu0cbq38m9.webp",
+    "https://us.coral.club/upload/iblock/332/dz226nm0ae13ez9falbdekdsl8a4s8sp.webp",
+    "https://us.coral.club/upload/iblock/645/58sztlzb903e5e80n5437tx1j553iqrm.webp",
+    "https://us.coral.club/upload/iblock/709/qz3aqk4bz5llgxw4a5zfwry64vz9jv5r.webp"
+   ]
+  },
+  {
+   "code": 803601,
+   "slug": "coral-detox-plus",
+   "name": "Coral Detox Plus",
+   "pack": "set of products",
+   "category": "set of products",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "healthy_aging"
+   ],
+   "primary": "healthy_aging",
+   "beauty": [],
+   "set": true,
+   "parts": [
+    91118,
+    91800,
+    2102,
+    2141,
+    2221
+   ],
+   "codes": [
+    803601
+   ],
+   "lead": "Coral Detox Plus is an advanced evolution of our Coral Detox formula. It features a blend of ingredients designed to support the body’s natural detoxification processes, provide antioxidant support, and promote overall wellness.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/68f/rrr7fm4346lnqs29g7tnan3lj3ph4nm0.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/28f/qlpf8kunyca4sfuom3opyigyhwx0wcpf.webp",
+    "https://us.coral.club/upload/iblock/138/mn2kpkcqjcpcspm06g9a2ib4v1tvtlep.webp",
+    "https://us.coral.club/upload/iblock/0ae/3w4fsm7013i9h9zdqe813sfnvz9s4rnm.webp",
+    "https://us.coral.club/upload/iblock/68f/rrr7fm4346lnqs29g7tnan3lj3ph4nm0.webp"
+   ]
+  },
+  {
+   "code": 80360121,
+   "slug": "coral-detox-plus-coral-mine-usa",
+   "name": "Coral Detox Plus + Coral-Mine",
+   "pack": "Set of products + Coral-Mine",
+   "category": "Set of products + Coral-Mine",
+   "phase": [
+    "reset"
+   ],
+   "domains": [],
+   "primary": "",
+   "beauty": [],
+   "set": true,
+   "kit": 5,
+   "parts": [],
+   "codes": [
+    80360121
+   ],
+   "lead": "Our popular Coral Detox Plus set complete with extra Coral Mine (30 sachets).",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/d2a/x0filu5x8222hr39v7txksx1dvs6c89i.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/71a/ls0tpcq4s50sc43s5cmr41lvg75zsrtc.webp",
+    "https://us.coral.club/upload/iblock/d2a/x0filu5x8222hr39v7txksx1dvs6c89i.webp"
+   ]
+  },
+  {
+   "code": 91805,
+   "slug": "coral-kelp",
+   "name": "Coral Kelp",
+   "pack": "60 Capsules",
+   "category": "60 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "hormonal_balance"
+   ],
+   "primary": "hormonal_balance",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91805
+   ],
+   "lead": "By combining the beneficial properties of herbs and seaweed, Coral Kelp is a crafted nutritional supplement that may support endocrine system health and help promote the body's natural detoxification processes.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/cee/d6fp3r78asq508tstst9yxc9g382fqgw.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/e74/qy8oggsrj2esxpo6y77bs0gp0vz5409a.webp",
+    "https://us.coral.club/upload/iblock/875/108zz7ebd9z6b3ihqc8zfizzfpliyro4.webp",
+    "https://us.coral.club/upload/iblock/cee/d6fp3r78asq508tstst9yxc9g382fqgw.webp"
+   ]
+  },
+  {
+   "code": 91650,
+   "slug": "coral-lecithin",
+   "name": "Coral Lecithin",
+   "pack": "120 Capsules",
+   "category": "120 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "digestive_gut_health",
+    "heart_cardiovascular"
+   ],
+   "primary": "brain_focus_memory",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91650
+   ],
+   "lead": "Coral Lecithin helps maintain bodily functions and systems, supports the central nervous system and the gastrointestinal tract. It also helps in the digestion and absorption of fats.",
+   "feat": [
+    "Капсулы из говяжьего желатина"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/coral-lecithin.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/08a/lssdxt6ofg6h5ob6sbt7n301f84jdess.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/102/tx3s6iicwwvvsygjamc6acc9y19w510t.webp",
+    "https://us.coral.club/upload/iblock/4fd/orr0ia3wl630pvubnbnrg8mdh4dpmxcz.webp",
+    "https://us.coral.club/upload/iblock/d9a/lmqmbtnindiigejz2535bmd3g6ttdj53.webp",
+    "https://us.coral.club/upload/iblock/08a/lssdxt6ofg6h5ob6sbt7n301f84jdess.webp"
+   ]
+  },
+  {
+   "code": 91641,
+   "slug": "coral-licorice",
+   "name": "Coral Licorice Root",
+   "pack": "100 Capsules",
+   "category": "100 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health",
+    "immunity"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91641
+   ],
+   "lead": "Coral Licorice Root is a versatile product derived from licorice root and ginger extracts. This multi-purpose product may support immune health and helps promote digestive comfort.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/coral-licorice.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/645/ew1opeuouxph4i5qiydm2z3dia6fp6vg.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/3d7/z0j79lb3yrxg7us4ip8n14gfsv1vsj98.webp",
+    "https://us.coral.club/upload/iblock/619/gda0qumngzkx7hxkze3mlty65i55c8a1.webp",
+    "https://us.coral.club/upload/iblock/645/ew1opeuouxph4i5qiydm2z3dia6fp6vg.webp"
+   ]
+  },
+  {
+   "code": 91881,
+   "slug": "coral-magnesium",
+   "name": "Coral Magnesium",
+   "pack": "90 Capsules",
+   "category": "90 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints",
+    "energy",
+    "heart_cardiovascular",
+    "sleep_stress"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91881
+   ],
+   "lead": "Coral Magnesium contains magnesium glycinate and magnesium taurate, which are easily absorbed by the body and are generally well tolerated. Magnesium is essential to the body to synthesize enzymes, thus playing a role in over 300 enzyme reactions in the body.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/coral-magnesium.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/1c6/jqqlcs3oqm5fcj17lawuqybgw4tae8lx.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/f45/5l1jjzytqal1vbf4hncte3f67x8mrh4d.webp",
+    "https://us.coral.club/upload/iblock/a04/3w3x9a4b867atnvhm21mhpxqp5pwmjt0.webp",
+    "https://us.coral.club/upload/iblock/1c6/jqqlcs3oqm5fcj17lawuqybgw4tae8lx.webp"
+   ]
+  },
+  {
+   "code": 2501,
+   "slug": "coral-taurine",
+   "name": "Coral Taurine",
+   "pack": "60 vegetable capsules",
+   "category": "60 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "heart_cardiovascular"
+   ],
+   "primary": "heart_cardiovascular",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2501
+   ],
+   "lead": "Provides taurine, an amino acid naturally found throughout the body that helps support normal cardiovascular function.\\* **TAURINE** Taurine is naturally produced by the body and is found in the heart, brain, muscles, and eyes.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/coral-taurine.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/a04/gj2jf8do9kpsterrdut7ygoc0kfv7jos.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/158/fagg804tbweybr4rzsvaoilztdbfz7rk.webp",
+    "https://us.coral.club/upload/iblock/7ba/a42q2yqsx9rhprz04bw21ccv31c7gqcs.webp",
+    "https://us.coral.club/upload/iblock/1e0/ts09ycwehlku4tus6irjdfkcj3ctne0e.webp",
+    "https://us.coral.club/upload/iblock/a04/gj2jf8do9kpsterrdut7ygoc0kfv7jos.webp"
+   ]
+  },
+  {
+   "code": 2221,
+   "slug": "coral-mine",
+   "name": "Coral-Mine",
+   "pack": "10 Sachets",
+   "category": "10 Sachets",
+   "phase": [
+    "hydration"
+   ],
+   "domains": [
+    "heart_cardiovascular",
+    "sleep_stress"
+   ],
+   "primary": "heart_cardiovascular",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2221,
+    22206
+   ],
+   "lead": "Coral-Mine is a naturally derived mineral product sourced from deep-sea coral formations in the Sea of Japan near the Okinawa and Tokunoshima islands.",
+   "feat": [
+    "Без сои"
+   ],
+   "form": "Саше и стики",
+   "own": [],
+   "preview": "https://us.coral.club/upload/uf/fea/r4ry247vdt0m2i83zkeqjwb6f60eibpb.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/1e1/mqcyszjtektortvk8qpt2kg439ectcdw.webp",
+    "https://us.coral.club/upload/iblock/e4e/n4a8wvp4hfljqa59321m6q2rrjtc3iag.webp",
+    "https://us.coral.club/upload/iblock/1db/umqmjluzkga45t6q5u76ycdyyjzwz7e3.webp",
+    "https://us.coral.club/upload/iblock/669/1swkrm5u77yi98eysleobcksjy7dwdv3.webp",
+    "https://us.coral.club/upload/uf/fea/r4ry247vdt0m2i83zkeqjwb6f60eibpb.webp"
+   ],
+   "variants": [
+    {
+     "code": 2221,
+     "pack": "10 Sachets",
+     "option": "",
+     "name": "Coral-Mine",
+     "preview": "https://us.coral.club/upload/uf/fea/r4ry247vdt0m2i83zkeqjwb6f60eibpb.webp"
+    },
+    {
+     "code": 22206,
+     "pack": "3x10 Sachets",
+     "option": "",
+     "name": "Coral-Mine",
+     "preview": "https://us.coral.club/upload/iblock/945/5ggvfp68gdib3c5q4wk37u0d20wmwmwf.png"
+    }
+   ]
+  },
+  {
+   "code": 5720,
+   "slug": "coralbrite",
+   "name": "Coralbrite Toothpaste",
+   "pack": "80 g",
+   "category": "80 g",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [],
+   "primary": "",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    5720
+   ],
+   "lead": "CoralBrite Toothpaste with hydroxyapatite is formulated with ingredients derived from coral fossils. It helps support the natural remineralization of tooth enamel and maintain overall oral cleanliness and comfort.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/623/6qd0g4nmxbhuuople61mnjhu79r4ocl0.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/33e/32tq7hrouwfq9fnwxowd2uw22gngelid.webp",
+    "https://us.coral.club/upload/iblock/5a6/q4fj3gb7gfsydktbrx2u15rg3ogm2peu.webp",
+    "https://us.coral.club/upload/iblock/fb2/wh11xhx4tme702u65x0s6fbq63u7xl1n.webp",
+    "https://us.coral.club/upload/iblock/81f/kifbiqq8yb1at3kivh5jy52sj2hosb1s.webp",
+    "https://us.coral.club/upload/iblock/623/6qd0g4nmxbhuuople61mnjhu79r4ocl0.webp"
+   ]
+  },
+  {
+   "code": 5801245,
+   "slug": "liumi-cosmetics-set-quotarchitecture-aquaquot",
+   "name": "Cosmetics set \"Architecture Aqua\"",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    5801,
+    5802,
+    5805,
+    5804
+   ],
+   "codes": [
+    5801245
+   ],
+   "lead": "A skincare system focused on improving the look of firmness and lift without feeling heavy on the skin. Suitable for mature skin.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/ffc/yi5xaf42sq26hb9f4zkje29e6ebpjift.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/dac/9quo95g028gktv1t2p7xy8kgf4dp26s6.webp",
+    "https://us.coral.club/upload/iblock/ffc/yi5xaf42sq26hb9f4zkje29e6ebpjift.webp"
+   ]
+  },
+  {
+   "code": 2197,
+   "slug": "d-spray-2000",
+   "name": "D-Spray 2000",
+   "pack": "10 ml, 170 doses",
+   "category": "10 ml, 170 doses",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints",
+    "immunity"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2197
+   ],
+   "lead": "A high-dose vitamin D3 in a convenient, easy-to-use spray bottle. 1 spray = 50 µg (2000 IU).",
+   "feat": [],
+   "form": "Спрей",
+   "own": [
+    "/images/products/d-spray-2000.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/c58/43y96jwgi80a44pax1d6a563dul1vv3i.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/019/tfvtyt66xfjx8qjo7stacqbzkowii897.webp",
+    "https://us.coral.club/upload/iblock/260/68ywsdfb7xu7wbnle7kyj2oz38pp1c50.webp",
+    "https://us.coral.club/upload/iblock/c58/43y96jwgi80a44pax1d6a563dul1vv3i.webp"
+   ]
+  },
+  {
+   "code": 211801,
+   "slug": "daily-delicious-beauty-protein-mix-orange-mango-500-g",
+   "name": "Daily Delicious Beauty Protein Mix Orange-Mango",
+   "pack": "500 g / 20 servings",
+   "category": "500 g / 20 servings",
+   "phase": [
+    "hydration"
+   ],
+   "domains": [
+    "energy",
+    "metabolism_weight",
+    "reproductive_health"
+   ],
+   "primary": "energy",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    211801,
+    211701,
+    211501,
+    211601,
+    213701,
+    213601,
+    213501,
+    213801
+   ],
+   "lead": "A tasty shake with protein, vitamins, minerals, and collagen--your favorite new beauty ritual. Enjoy the delicious way to treat yourself!",
+   "feat": [],
+   "form": "",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/ac2/uf8yot1mlwnolf9qpzo2fummkr44swf0.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/f40/t6lun53agipl6l3n5zkahjq6nzsttsnq.webp",
+    "https://us.coral.club/upload/iblock/ac2/uf8yot1mlwnolf9qpzo2fummkr44swf0.webp"
+   ],
+   "variants": [
+    {
+     "code": 213701,
+     "pack": "25 g / 1 serving",
+     "option": "Chocolate",
+     "name": "Daily Delicious Beauty Protein Mix Chocolate",
+     "preview": "https://us.coral.club/upload/iblock/117/757jzr0q2g24p41udy6r0rs7tdu1k0kq.webp"
+    },
+    {
+     "code": 213601,
+     "pack": "25 g / 1 serving",
+     "option": "Vanilla",
+     "name": "Daily Delicious Beauty Protein Mix Vanilla",
+     "preview": "https://us.coral.club/upload/iblock/152/ginpydeffd69wjq8pi9gtcrs3d8c6may.webp"
+    },
+    {
+     "code": 213501,
+     "pack": "25 g / 1 serving",
+     "option": "Raspberry",
+     "name": "Daily Delicious Beauty Protein Mix Raspberry",
+     "preview": "https://us.coral.club/upload/iblock/1c8/eu50l5j5zjvw58js7h3f8ksezgllguck.webp"
+    },
+    {
+     "code": 213801,
+     "pack": "25 g / 1 serving",
+     "option": "Orange-Mango",
+     "name": "Daily Delicious Beauty Protein Mix Orange-Mango",
+     "preview": "https://us.coral.club/upload/iblock/c05/b79y5pm72nfxumi4h3q9ejcrhws8t98o.webp"
+    },
+    {
+     "code": 211801,
+     "pack": "500 g / 20 servings",
+     "option": "Orange-Mango",
+     "name": "Daily Delicious Beauty Protein Mix Orange-Mango",
+     "preview": "https://us.coral.club/upload/iblock/ac2/uf8yot1mlwnolf9qpzo2fummkr44swf0.webp"
+    },
+    {
+     "code": 211701,
+     "pack": "500 g / 20 servings",
+     "option": "Chocolate",
+     "name": "Daily Delicious Beauty Protein Mix Chocolate",
+     "preview": "https://us.coral.club/upload/iblock/dc5/chdc3grd19qn66glbahznlcyipwbcj4o.webp"
+    },
+    {
+     "code": 211501,
+     "pack": "500 g / 20 servings",
+     "option": "Raspberry",
+     "name": "Daily Delicious Beauty Protein Mix Raspberry",
+     "preview": "https://us.coral.club/upload/iblock/1b0/vxohoud97pjdjxvshgui75l4pk1ixls2.webp"
+    },
+    {
+     "code": 211601,
+     "pack": "500 g / 20 servings",
+     "option": "Vanilla",
+     "name": "Daily Delicious Beauty Protein Mix Vanilla",
+     "preview": "https://us.coral.club/upload/iblock/7a1/vv4ndqxy40qojkfmqdig4k4wx8nv38xn.webp"
+    }
+   ]
+  },
+  {
+   "code": 2103,
+   "slug": "daily-delicious-hi-fiber-acai-blueberry",
+   "name": "Daily Delicious Hi-Fiber Acai & Blueberry",
+   "pack": "Powder 0.6 lb (270 g)",
+   "category": "Powder 0.6 lb (270 g)",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2103
+   ],
+   "lead": "Hi-Fiber supports a balanced gut microflora and helps support healthy cholesterol and blood sugar levels already within the normal range.",
+   "feat": [
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Порошок",
+   "own": [
+    "/images/products/daily-delicious-hi-fiber-acai-blueberry.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/e0c/55b3yy6uq37spubd3w32gzw85pbegw38.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/fc8/ccdtlvi1i2xenpnmfdk1f9bw70zdrhnr.webp",
+    "https://us.coral.club/upload/iblock/7f7/kfjxxy08o8z6ju9bcq07j7ns1gskhum6.webp",
+    "https://us.coral.club/upload/iblock/7cf/1ri9249oz4muwmln5ugski703shxto55.webp",
+    "https://us.coral.club/upload/iblock/77a/pod0vfzs2w3endyfpc09dgm6b82qwk3t.webp",
+    "https://us.coral.club/upload/iblock/e0c/55b3yy6uq37spubd3w32gzw85pbegw38.webp"
+   ]
+  },
+  {
+   "code": 2304,
+   "slug": "dha-d3-smart-chews",
+   "name": "DHA+D3 Smart Chews",
+   "pack": "30 chewable tablets",
+   "category": "30 chewable tablets",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "immunity"
+   ],
+   "primary": "brain_focus_memory",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2304
+   ],
+   "lead": "Contributes to normal intellectual and physical development of children 4 years and older.",
+   "feat": [
+    "Без сои"
+   ],
+   "form": "Пастилки",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/aee/yqyh789md0pqvmei5kk1n9a88es2bk10.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/a4c/9f7b9ssvobag5akd5wtzwfl75k741ikc.webp",
+    "https://us.coral.club/upload/iblock/3ff/1eejaiua1hq5n8002ycdc9mhz0dajtrd.webp",
+    "https://us.coral.club/upload/iblock/aee/yqyh789md0pqvmei5kk1n9a88es2bk10.webp"
+   ]
+  },
+  {
+   "code": 5710,
+   "slug": "emu-oil",
+   "name": "Emu oil",
+   "pack": "50 ml",
+   "category": "50 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    5710
+   ],
+   "lead": "Emu oil helps nourish and soften the skin, leaving it smooth and hydrated. Suitable for all skin types and non-comedogenic.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/70f/2fva8jm5ilmg4foom37ozf84r89ltxdz.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/21c/9t23m0eakh26i746tzudxvv7dxyyu10c.webp",
+    "https://us.coral.club/upload/iblock/915/gexjxlgcr24sl3u8xiye3i81v16931o5.webp",
+    "https://us.coral.club/upload/iblock/753/7juanhxgtus51hdhqm17vwdl8fejp1qu.webp",
+    "https://us.coral.club/upload/iblock/0fe/yw8s47r3p1cqj0o90qcs8nmgkt9ozle6.webp",
+    "https://us.coral.club/upload/iblock/70f/2fva8jm5ilmg4foom37ozf84r89ltxdz.webp"
+   ]
+  },
+  {
+   "code": 91605,
+   "slug": "emu-oil-with-tea-tree-oil",
+   "name": "Emu Oil with Tea Tree Oil",
+   "pack": "15 ml",
+   "category": "15 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91605
+   ],
+   "lead": "A balanced plant-based antioxidant formula helps nourish and moisturize the skin, supporting its natural barrier and resilience to environmental stressors.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/02e/yr8yeffzq6htgqhtfs72zphwieg7lm9m.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/06c/j2l9elpbp1jn2rhgxzuzlg233jm6xgjf.webp",
+    "https://us.coral.club/upload/iblock/02e/yr8yeffzq6htgqhtfs72zphwieg7lm9m.webp"
+   ]
+  },
+  {
+   "code": 2319,
+   "slug": "enzy-prime",
+   "name": "Enzy-Prime",
+   "pack": "60 vegetable capsules",
+   "category": "60 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2319
+   ],
+   "lead": "Enzy-Prime is a balanced complex of 10 enzymes specifically adapted to the modern diet, which tends to be high in carbohydrates, and supports the digestion of proteins, fats, and lactose-containing foods.",
+   "feat": [
+    "Без глютена",
+    "Растительные капсулы",
+    "Без сои",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/ecd/qefg81a8cblp3kg9q7n2ma6qrxjhvwlk.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/24f/0yvtyw0nsy1v9oopmw3cbj6wyctuqnlp.webp",
+    "https://us.coral.club/upload/iblock/6a5/5agskx81ywv32b2556cdyo0wmpcigvp1.webp",
+    "https://us.coral.club/upload/iblock/739/zww3gs7i822lrq3hvyqabkk7mn6104v7.webp",
+    "https://us.coral.club/upload/iblock/ecd/qefg81a8cblp3kg9q7n2ma6qrxjhvwlk.webp"
+   ]
+  },
+  {
+   "code": 91832,
+   "slug": "evening-formula-91832",
+   "name": "Evening Formula",
+   "pack": "60 Capsules",
+   "category": "60 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "sleep_stress"
+   ],
+   "primary": "sleep_stress",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91832
+   ],
+   "lead": "Experience peace of mind and support a more restful night's sleep with Evening Formula, a carefully crafted dietary supplement designed to help you unwind, manage occasional stress, support emotional well-being and promote restful sleep.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/232/okmttvi3ergkzia8omhlmhwkmzoew8qg.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/f82/8jsexmodkbtla52ruzy5f5hf0a0k0n8s.webp",
+    "https://us.coral.club/upload/iblock/8ca/svtvso9buomocvrrpqt5kwqlc4ia4l6z.webp",
+    "https://us.coral.club/upload/iblock/232/okmttvi3ergkzia8omhlmhwkmzoew8qg.webp"
+   ]
+  },
+  {
+   "code": 61012305,
+   "slug": "set-of-facial-masks-advanced-collagenhydro-boostskin-harmony-5-sachets3",
+   "name": "Face Mask Set: Advanced Collagen + Hydro Boost + Skin Harmony, 5 sachets",
+   "pack": "25 ml each × 3",
+   "category": "25 ml each × 3",
+   "phase": [],
+   "domains": [],
+   "primary": "",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    61012305
+   ],
+   "lead": "**[Advanced Collagen Biocellulose Facial Mask](https://us.coral.club/shop/advanced-collagen-biocellulose-facial-mask.html?offer=610105)** Biocellulose mask with collagen tripeptides, seawater, NARA-5 peptides and argireline.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/1af/f851wgreczjbmvz0hvmjz75igsehjsdd.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/19e/8txe4n674wsrfz0us0ve2jociazain6p.webp",
+    "https://us.coral.club/upload/iblock/1af/f851wgreczjbmvz0hvmjz75igsehjsdd.webp"
+   ]
+  },
+  {
+   "code": 9167501,
+   "slug": "fandetox-30-stick-packs-us",
+   "name": "FanDetox",
+   "pack": "30 Stick packs (4.5 g)",
+   "category": "30 Stick packs (4.5 g)",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    9167501
+   ],
+   "lead": "FanDetox™ is a dietary supplement formulatedto support healthy liver function and aid the body's natural detoxification processes, particularly during times of dietary or environmental stress.\\* Developed by Korean scientist, Song Hae Bok, Ph.D.",
+   "feat": [
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Саше и стики",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/222/a218ve4arve6n2aboov4zmzhyygpybvt.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/09d/szlol8jyx13cvzp3mk7tzo8jo25amv8g.webp",
+    "https://us.coral.club/upload/iblock/954/e44zpuhyc5fmal5mof0u0hxt0bjpff2g.webp",
+    "https://us.coral.club/upload/iblock/2bc/ir6gvq485ugk0kfzlynz5stqf0pl658y.webp",
+    "https://us.coral.club/upload/iblock/325/zt3fsl831ohsx8k4yfwkq17nv6xkyw8q.webp",
+    "https://us.coral.club/upload/iblock/222/a218ve4arve6n2aboov4zmzhyygpybvt.webp"
+   ]
+  },
+  {
+   "code": 91803,
+   "slug": "flexicor",
+   "name": "FlexiCor",
+   "pack": "90 Capsules",
+   "category": "90 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91803
+   ],
+   "lead": "FlexiCor is a dietary supplement formulated to support calcium absorption and help maintain strong, healthy bones.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/flexicor.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/645/xh2diyss2air8xmezowru1kato51mlrl.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/4e1/m51hgl2ldoll0w27pz81ajsrrwuaulbr.webp",
+    "https://us.coral.club/upload/iblock/455/8hm3em1ez5ih2nodg6jg61zi0ij1wghb.webp",
+    "https://us.coral.club/upload/iblock/645/xh2diyss2air8xmezowru1kato51mlrl.webp"
+   ]
+  },
+  {
+   "code": 2551,
+   "slug": "garlic-extract",
+   "name": "Garlic Extract",
+   "pack": "90 Vegetable Capsules",
+   "category": "90 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2551
+   ],
+   "lead": "Garlic Extract supports a healthy immune system. It is traditionally used to support circulation and help maintain the health of blood vessels. It also supports gut health by promoting a balanced intestinal microflora.",
+   "feat": [
+    "Без глютена",
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/f15/k5q3bk0gm73ujh4anj2xpzdyvoe14i4y.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/0c2/elrs28i0oe2r0wnaseo38rb05ou9rj2g.webp",
+    "https://us.coral.club/upload/iblock/76c/akxz03njknvc1v213uptjoi8wl5uadsg.webp",
+    "https://us.coral.club/upload/iblock/f15/k5q3bk0gm73ujh4anj2xpzdyvoe14i4y.webp"
+   ]
+  },
+  {
+   "code": 2303,
+   "slug": "ginerra",
+   "name": "Ginerra",
+   "pack": "60 Vegetable Capsules",
+   "category": "60 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2303
+   ],
+   "lead": "A complex of plant extracts and the amino acid L-glutamine to help with occasional gastrointestinal discomfort and support comfortable digestion",
+   "feat": [
+    "Растительные капсулы",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/0ff/kko7fo31jq97vtnjlm42bfh1a8m4frg8.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/203/x5movon7vqxv4ba0ovej9uw7xjf36lcr.webp",
+    "https://us.coral.club/upload/iblock/e59/s95pik61fkpqnv02hd213zdqwsf3ea0o.webp",
+    "https://us.coral.club/upload/iblock/0ff/kko7fo31jq97vtnjlm42bfh1a8m4frg8.webp"
+   ]
+  },
+  {
+   "code": 80803,
+   "slug": "glow-bundle",
+   "name": "Glow Bundle",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [],
+   "domains": [],
+   "primary": "",
+   "beauty": [],
+   "set": true,
+   "kit": 6,
+   "parts": [
+    610305
+   ],
+   "codes": [
+    80803
+   ],
+   "lead": "**Glow Bundle** **“Unlock the beauty of nature. Unleash the beauty in you.”** Where Ocean Purity Meets Skincare Revelations The ocean has always held the secret to clarity, balance, and renewal.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/91a/6ws1o5a2oyvgup1j5yvtre3bee02su2b.png",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/439/bvzwa42gk35gp9v2rt4i19nfvc8wkmaf.png",
+    "https://us.coral.club/upload/iblock/91a/6ws1o5a2oyvgup1j5yvtre3bee02su2b.png"
+   ]
+  },
+  {
+   "code": 1210,
+   "slug": "go-detox-14-day-cleanse",
+   "name": "Go Detox 14 Day Cleanse",
+   "pack": "set of products",
+   "category": "set of products",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "parts": [],
+   "codes": [
+    1210
+   ],
+   "lead": "Say hello to healthier, happier digestion with Go Detox - an innovative 14-day cleansing program designed to restore your body's natural balance and minimize occasional daily discomfort.",
+   "feat": [],
+   "form": "Набор",
+   "own": [
+    "/images/products/colo-vada-plus.png",
+    "/images/products/ChatGPT Image Sep 12, 2026 at 12_40_05 AM.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/e18/2ppthgs79klibethtzr93b3641214pdf.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/c19/c2qna5cz9e811ihrykf5vl854ia0ow7w.webp",
+    "https://us.coral.club/upload/iblock/c3b/acfbc12skg6ybmglglzd0baga3wwtmq7.webp",
+    "https://us.coral.club/upload/iblock/7e7/q24c1vo2ubkdn7hek2qtmb6p7xsy7ruo.webp",
+    "https://us.coral.club/upload/iblock/65b/3zouwklwrh6b3vtgyrpoxy23ld9rucae.webp",
+    "https://us.coral.club/upload/iblock/e18/2ppthgs79klibethtzr93b3641214pdf.webp"
+   ]
+  },
+  {
+   "code": 12010114,
+   "slug": "programm-quotgo-detox-lightquot-pack",
+   "name": "Go Detox Light + Coral-Mine",
+   "pack": "Set of products + Coral-Mine",
+   "category": "Set of products + Coral-Mine",
+   "phase": [
+    "reset"
+   ],
+   "domains": [],
+   "primary": "",
+   "beauty": [],
+   "set": true,
+   "kit": 7,
+   "parts": [
+    91118
+   ],
+   "codes": [
+    12010114,
+    120101
+   ],
+   "lead": "Go Detox Light is a 14-day program designed to support the body's natural cleansing processes and help maintain digestive balance.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/a94/0hzhu2aeel5vcxmw0ttx47xrqt8er9hh.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/8be/03ifmg9g3n6nvubz7nogj9svmovr0jos.webp",
+    "https://us.coral.club/upload/iblock/093/1hv9dp9pxso9g7plvycgdcahgteksnhd.webp",
+    "https://us.coral.club/upload/iblock/4b3/6684991gv3ra8jge0qhw2d7edqf8k1x6.webp",
+    "https://us.coral.club/upload/iblock/a94/0hzhu2aeel5vcxmw0ttx47xrqt8er9hh.webp"
+   ],
+   "variants": [
+    {
+     "code": 120101,
+     "pack": "Set of products",
+     "option": "",
+     "name": "Go Detox Light",
+     "preview": "https://us.coral.club/upload/iblock/ff1/cqytp15er2rwtalpzy77vi43y1i4mg2r.webp"
+    },
+    {
+     "code": 12010114,
+     "pack": "Set of products + Coral-Mine",
+     "option": "",
+     "name": "Go Detox Light + Coral-Mine",
+     "preview": "https://us.coral.club/upload/iblock/a94/0hzhu2aeel5vcxmw0ttx47xrqt8er9hh.webp"
+    }
+   ]
+  },
+  {
+   "code": 913050,
+   "slug": "go-detox-powder",
+   "name": "Go Detox Mix, 16 Packets",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "parts": [],
+   "codes": [
+    913050
+   ],
+   "lead": "Go Detox Powder provides Gentle Cleansing and Digestive Support\\*.",
+   "feat": [],
+   "form": "Набор",
+   "own": [
+    "/images/products/go-detox-powder.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/302/302fd6b4e9f3691badc1e11d559ee59f.png",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/568/568e595c381a48bfd9d753c9637a3a5c.png",
+    "https://us.coral.club/upload/iblock/302/302fd6b4e9f3691badc1e11d559ee59f.png"
+   ]
+  },
+  {
+   "code": 913020,
+   "slug": "go-detox-packet-1",
+   "name": "Go Detox Packet #1",
+   "pack": "14 Packets",
+   "category": "14 Packets",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "parts": [],
+   "codes": [
+    913020
+   ],
+   "lead": "**Go Detox Packet #1** is the first stage of the Go Detox program, designed to prepare the body for the next phase of cleansing. It includes Ultimate (1 tablet), Vitamin C (1 tablet), Alfalfa (2 capsules), Cascara Sagrada (1 tablet), Herbal Set No.",
+   "feat": [],
+   "form": "Набор",
+   "own": [
+    "/images/products/go-detox-packet-1.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/03e/ft1k1b0vtm3fxwsbpgthho0rn5i2sbq2.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/653/gu2e0pw8qgy7f8oaubig8ja7n5znlbdt.webp",
+    "https://us.coral.club/upload/iblock/03e/ft1k1b0vtm3fxwsbpgthho0rn5i2sbq2.webp"
+   ]
+  },
+  {
+   "code": 913030,
+   "slug": "go-detox-packet-2",
+   "name": "Go Detox Packet #2",
+   "pack": "8 Packets",
+   "category": "8 Packets",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "parts": [],
+   "codes": [
+    913030
+   ],
+   "lead": "**Go Detox Packet #2** is the second stage of the Go Detox program, designed for comprehensive cleansing support. It includes Ultimate (1 tablet), Vitamin C (1 tablet), Alfalfa (2 capsules), Cascara Sagrada (1 tablet), Herbal Set No.",
+   "feat": [],
+   "form": "Набор",
+   "own": [
+    "/images/products/go-detox-packet-2.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/17c/bp1mcrnm8f914u36jra0qly3ku3oiw9x.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/3a9/8rkcc2kxc6epb384b4xkrquc38bdi28q.webp",
+    "https://us.coral.club/upload/iblock/17c/bp1mcrnm8f914u36jra0qly3ku3oiw9x.webp"
+   ]
+  },
+  {
+   "code": 913040,
+   "slug": "go-detox-packet-3",
+   "name": "Go Detox Packet #3",
+   "pack": "6 Packets",
+   "category": "6 Packets",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "parts": [],
+   "codes": [
+    913040
+   ],
+   "lead": "**Go Detox Packet #3** is the final stage of the Go Detox program, designed to help support recovery. It includes Ultimate (1 tablet), Vitamin C (1 tablet), Alfalfa (2 capsules), Cascara Sagrada (1 tablet), and DigestAble (1 capsule).",
+   "feat": [],
+   "form": "Набор",
+   "own": [
+    "/images/products/go-detox-packet-3.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/c6a/351na4qmljzfs8zvmsl1wh6lmb3yhf10.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/08b/33us968ga7m7kwzfre56hgoshm3czr8x.webp",
+    "https://us.coral.club/upload/iblock/c6a/351na4qmljzfs8zvmsl1wh6lmb3yhf10.webp"
+   ]
+  },
+  {
+   "code": 2149,
+   "slug": "gotu-kola-extract",
+   "name": "Gotu Kola Extract",
+   "pack": "60 Vegetable Capsules",
+   "category": "60 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory"
+   ],
+   "primary": "brain_focus_memory",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2149
+   ],
+   "lead": "A plant traditionally used to support cognitive function, promote a sense of calm during occasional stress, and help maintain clarity.",
+   "feat": [
+    "Без сои",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/dd9/2ptsp07ll97zdfo480to158xxfjp4gbz.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/557/xkvoaa4gflj79j5tfxnupzxy5s8ka4ns.webp",
+    "https://us.coral.club/upload/iblock/d2d/am1rnvufh2ii9qel5np4z8w7optgsb3j.webp",
+    "https://us.coral.club/upload/iblock/dd9/2ptsp07ll97zdfo480to158xxfjp4gbz.webp"
+   ]
+  },
+  {
+   "code": 91848,
+   "slug": "griffonia",
+   "name": "Griffonia",
+   "pack": "60 Capsules",
+   "category": "60 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "reproductive_health",
+    "sleep_stress"
+   ],
+   "primary": "sleep_stress",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91848
+   ],
+   "lead": "A core product for nervous system support, Griffonia combines a natural source of 5-HTP with vitamin B6 and B12 to support the nervous system, promote emotional balance, and help maintain quality sleep.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/db4/n7ami2d8w1jl4be4frkcbth0z2lcf9qo.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/b7d/wtxhs8wgkvd6gsz0nvbiiiuyznexg3zk.webp",
+    "https://us.coral.club/upload/iblock/26f/r8goyqdni7x532bud6oayhkf7f6gkldp.webp",
+    "https://us.coral.club/upload/iblock/db4/n7ami2d8w1jl4be4frkcbth0z2lcf9qo.webp"
+   ]
+  },
+  {
+   "code": 91800,
+   "slug": "h-500",
+   "name": "H-500",
+   "pack": "60 Capsules",
+   "category": "60 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "energy"
+   ],
+   "primary": "energy",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91800,
+    91883
+   ],
+   "lead": "H-500 is a natural dietary supplement designed to support physical and mental performance. It promotes post-workout recovery, supports muscle tone, and helps maintain energy levels.",
+   "feat": [],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/h-500.png",
+    "/images/products/ChatGPT Image Sep 14, 2026 at 12_13_44 AM.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/ca1/erilopsmhvx0r4qteb1rdciplf6u9849.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/26e/qpp9916zpfm9jqxull1os39qep77znh7.webp",
+    "https://us.coral.club/upload/iblock/3ee/ip6mh2d4os7yv3zti31m3nsuan27k7ak.webp",
+    "https://us.coral.club/upload/iblock/ce2/8sxy6igfli4xpr66g3h85knk71mbcxvj.webp",
+    "https://us.coral.club/upload/iblock/7dc/3g0c4j2jaqs664qc0x92wyw78ev57emb.webp",
+    "https://us.coral.club/upload/iblock/ca1/erilopsmhvx0r4qteb1rdciplf6u9849.webp"
+   ],
+   "variants": [
+    {
+     "code": 91800,
+     "pack": "60 Capsules",
+     "option": "",
+     "name": "H-500",
+     "preview": "https://us.coral.club/upload/iblock/ca1/erilopsmhvx0r4qteb1rdciplf6u9849.webp"
+    },
+    {
+     "code": 91883,
+     "pack": "120 Capsules",
+     "option": "",
+     "name": "H-500",
+     "preview": "https://us.coral.club/upload/iblock/63f/nnz75m6tfiueot2bvnszmhu8tb1sbv4n.webp"
+    }
+   ]
+  },
+  {
+   "code": 8051011,
+   "slug": "healthy-gut-usa",
+   "name": "Healthy Gut",
+   "pack": "",
+   "category": "",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "parts": [
+    91829,
+    91118,
+    91873,
+    1405,
+    91640,
+    91860,
+    91890,
+    91650,
+    2102,
+    91881,
+    2501,
+    91643,
+    2191,
+    2196,
+    2150,
+    2221
+   ],
+   "codes": [
+    8051011
+   ],
+   "lead": "- 16 products for a 30-day program - Supports normal functioning of the intestines\\* - Supports healthy digestion and nutrient absorption\\* - Supports a healthy immune response\\* The program consists of 3 consecutive stages, each lasting 10 days.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/be2/q34ugjf1k18ae9qlcs5k0zqor3n7qlhn.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/8e2/dex3rwyggy8z4rid3kr2b6k0bw1ptuzc.webp",
+    "https://us.coral.club/upload/iblock/90a/vjrkr4rif68t0flbqhwgmsfm6rnvbehk.webp",
+    "https://us.coral.club/upload/iblock/ead/avx8k8shxx9gua3s02ysvbk0pi6elf3g.webp",
+    "https://us.coral.club/upload/iblock/be2/q34ugjf1k18ae9qlcs5k0zqor3n7qlhn.webp"
+   ]
+  },
+  {
+   "code": 80810,
+   "slug": "holiday-beauty-bundle",
+   "name": "Holiday Beauty Bundle",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [],
+   "domains": [],
+   "primary": "",
+   "beauty": [],
+   "set": true,
+   "kit": 8,
+   "parts": [],
+   "codes": [
+    80810
+   ],
+   "lead": "The bundle includes the following products: **Advanced Collagen Biocellulose Facial Mask, 5x0.85 fl. oz Sachets in a Box** A biocellulose facial mask formulated with collagen tripeptides, seawater, and peptides to nourish the skin.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/9e7/wcalc74eau8jwhi2rmirgjfj99ue28yq.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/922/2n0ocltkw8co1my9mx9zszn0ht9sybf3.webp",
+    "https://us.coral.club/upload/iblock/9e7/wcalc74eau8jwhi2rmirgjfj99ue28yq.webp"
+   ]
+  },
+  {
+   "code": 803801,
+   "slug": "hydramax",
+   "name": "Hydramax",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "hydration"
+   ],
+   "domains": [],
+   "primary": "",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    2221,
+    2141,
+    91800
+   ],
+   "codes": [
+    803801
+   ],
+   "lead": "This pack supports optimal hydration of the whole body. The products in the pack help to normalize the water-salt and acid-base balance in the body, improve the quality of the water you drink, and help increase endurance and stamina.",
+   "feat": [
+    "Без сои"
+   ],
+   "form": "Набор",
+   "own": [
+    "/images/products/hydramax.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/e00/wil4pzyvlignnlr8ush270yorqfai0wh.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/8d0/e3d1xo6xbbjorzebrt7ftu89o6s9vcb4.webp",
+    "https://us.coral.club/upload/iblock/89e/09ueeyu0bm3aah2ib3ewlojdqzygybsp.webp",
+    "https://us.coral.club/upload/iblock/737/wjgax33z9mbeyr7rczd9tsg3l91gvq47.webp",
+    "https://us.coral.club/upload/iblock/d4b/o0naqgfb7f8tb2ucw16jz81tegir4el2.webp",
+    "https://us.coral.club/upload/iblock/e00/wil4pzyvlignnlr8ush270yorqfai0wh.webp"
+   ]
+  },
+  {
+   "code": 807201,
+   "slug": "hydramax-plus",
+   "name": "Hydramax Plus",
+   "pack": "",
+   "category": "",
+   "phase": [
+    "hydration"
+   ],
+   "domains": [],
+   "primary": "",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    2221,
+    2141,
+    91800,
+    2251151
+   ],
+   "codes": [
+    807201
+   ],
+   "lead": "The extended “Hydramax” program is designed to optimize hydration with essential minerals and electrolytes, supporting water balance and promoting overall well-being. An additional component—Oceanmin—is a concentrate of deep-sea minerals, primarily magnesium.",
+   "feat": [
+    "Без сои"
+   ],
+   "form": "Набор",
+   "own": [
+    "/images/products/hydramax-plus.png",
+    "/images/products/ChatGPT Image Sep 12, 2026 at 12_51_19 AM.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/454/pnrdpr0fuaxknt2s7ui1l2nt0zndw5ip.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/2d4/dqs2742x5xdjvyd60z77v0szq0fdi2rk.webp",
+    "https://us.coral.club/upload/iblock/cb3/01rqt1454wfd9i14h3h9kti877nd54oc.webp",
+    "https://us.coral.club/upload/iblock/a91/klabbf3588b6im6uwcw3e2lns3g0efwq.webp",
+    "https://us.coral.club/upload/iblock/454/pnrdpr0fuaxknt2s7ui1l2nt0zndw5ip.webp"
+   ]
+  },
+  {
+   "code": 610205,
+   "slug": "hydro-boost-biocellulose-facial-mask",
+   "name": "Hydro Boost Biocellulose Facial Mask",
+   "pack": "5x0.85 fl. oz Sachets in a Box",
+   "category": "5x0.85 fl. oz Sachets in a Box",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    610205,
+    610201,
+    6102053
+   ],
+   "lead": "Biocellulose mask with sea water, 3D hyaluronic acid, seaweed and metabiotic. Deeply moisturizes and combats dryness, flaking and the first signs of aging.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [
+    "/images/products/hydro-boost-biocellulose-facial-mask.png",
+    "/images/products/ChatGPT Image Sep 13, 2026 at 11_19_40 PM.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/7db/n3kpuzolyqrlsuq5mcnfpwj3usg900np.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/6cb/0n6mqbordnn8yigbd78j1nea4dkby32k.webp",
+    "https://us.coral.club/upload/iblock/840/r3vbul9xyc9rky3fhe65dn3l8epqkel5.webp",
+    "https://us.coral.club/upload/iblock/d74/g7k1ccao4ek9mjcb459lb3htqv9v4r4y.webp",
+    "https://us.coral.club/upload/iblock/409/rb6cnckubnq329tfjb1k6cct4pgatwcr.webp",
+    "https://us.coral.club/upload/iblock/764/rhk6bhigww9ahesqpr3bz1s2irsyrsbe.webp",
+    "https://us.coral.club/upload/iblock/7db/n3kpuzolyqrlsuq5mcnfpwj3usg900np.webp"
+   ],
+   "variants": [
+    {
+     "code": 610201,
+     "pack": "1 Sachet 0.85 fl. oz. (25 ml)",
+     "option": "",
+     "name": "Hydro Boost Biocellulose Facial Mask",
+     "preview": "https://us.coral.club/upload/iblock/822/qp0auvpbedapwgqqe3jx7yx6ojw3099w.webp"
+    },
+    {
+     "code": 610205,
+     "pack": "5x0.85 fl. oz Sachets in a Box",
+     "option": "",
+     "name": "Hydro Boost Biocellulose Facial Mask",
+     "preview": "https://us.coral.club/upload/iblock/7db/n3kpuzolyqrlsuq5mcnfpwj3usg900np.webp"
+    },
+    {
+     "code": 6102053,
+     "pack": "25 ml (5 Sachet *3)",
+     "option": "",
+     "name": "Hydro Boost Biocellulose Facial Mask",
+     "preview": "https://us.coral.club/upload/iblock/684/flzezcg155bhq33sxesaapks0b6x2wif.webp"
+    }
+   ]
+  },
+  {
+   "code": 80390109,
+   "slug": "immunity-pack",
+   "name": "Immunity Pack",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": true,
+   "parts": [
+    2185,
+    2197,
+    2153,
+    2309,
+    2221
+   ],
+   "codes": [
+    80390109
+   ],
+   "lead": "Support your body's natural defenses with the Immunity Pack — a set of supplements and vitamins designed to help maintain immune health, support the body's resistance to everyday environmental stressors, and promote normal tissue regeneration as well as skin and mucous membrane health.",
+   "feat": [],
+   "form": "Набор",
+   "own": [
+    "/images/products/immunity-pack.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/a20/ngv5n635ubchrwtd66ywqzppu52zlqkl.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/c7f/hpv7y1i0h0j4kptdsust7prdb0muw5iu.webp",
+    "https://us.coral.club/upload/iblock/0da/3248sp02txrmfpttfn942alrxnjf461o.webp",
+    "https://us.coral.club/upload/iblock/cbf/3ruf19fb915x9dchdl3isel1813laic1.webp",
+    "https://us.coral.club/upload/iblock/a20/ngv5n635ubchrwtd66ywqzppu52zlqkl.webp"
+   ]
+  },
+  {
+   "code": 2123,
+   "slug": "iron",
+   "name": "Iron",
+   "pack": "60 Vegetable Capsules",
+   "category": "60 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "energy",
+    "skin_hair_nails"
+   ],
+   "primary": "energy",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2123
+   ],
+   "lead": "Iron is an essential mineral, vital for blood cell formation and oxygen transport. This product uses ferrous bisglycinate, a highly bioavailable form of iron.",
+   "feat": [
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/476/ziuj9idhf772xijrzkey5hcj7djxbjfi.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/4d1/31fuv027uk337ywxnfyq9kn2up1ifnz0.webp",
+    "https://us.coral.club/upload/iblock/287/3wfvl0d4vawj679ijwnw5wbtdbqt65bl.webp",
+    "https://us.coral.club/upload/iblock/476/ziuj9idhf772xijrzkey5hcj7djxbjfi.webp"
+   ]
+  },
+  {
+   "code": 91117,
+   "slug": "lax-max",
+   "name": "Lax-Max",
+   "pack": "120 Vegetable Capsules",
+   "category": "120 Vegetable Capsules",
+   "phase": [
+    "hydration",
+    "reset"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91117
+   ],
+   "lead": "Introducing Lax-Max, a gentle companion for supporting healthy bowel movements.",
+   "feat": [],
+   "form": "",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/05c/e5xvcbl9p0ogx3rppf58q0vi61c0gjce.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/a37/n9osd8q3ks17cb6gxi8diufonavr4mto.webp",
+    "https://us.coral.club/upload/iblock/05c/e5xvcbl9p0ogx3rppf58q0vi61c0gjce.webp"
+   ]
+  },
+  {
+   "code": 2302,
+   "slug": "libidextra-women",
+   "name": "Libidextra For Women",
+   "pack": "30 vegetable capsules",
+   "category": "30 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "reproductive_health"
+   ],
+   "primary": "reproductive_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2302
+   ],
+   "lead": "Supports healthy female libido and intimate wellness.",
+   "feat": [
+    "Растительные капсулы",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/5ec/qk59697z6uu44jwtvp3wziatw74hscbm.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/809/h5hew17f23enut8i7a7075khd69wfuck.webp",
+    "https://us.coral.club/upload/iblock/4b4/8fhuj0br3p94g3lf02pddf17jgwx7w3v.webp",
+    "https://us.coral.club/upload/iblock/277/3r11fkfo6u6gtkuo8heqpggfa8m1pca6.webp",
+    "https://us.coral.club/upload/iblock/5ec/qk59697z6uu44jwtvp3wziatw74hscbm.webp"
+   ]
+  },
+  {
+   "code": 2301,
+   "slug": "libidextra-men",
+   "name": "Libidextra Men",
+   "pack": "30 vegetable capsules",
+   "category": "30 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "reproductive_health"
+   ],
+   "primary": "reproductive_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2301
+   ],
+   "lead": "Supports male sexual health and libido.",
+   "feat": [
+    "Растительные капсулы",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/204/uw5alc92i8mv1112fa2o4kw4177jwngj.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/3b8/m8oh1w843jsr8ig3gp9eo97xxq46ai32.webp",
+    "https://us.coral.club/upload/iblock/784/tc9z74cvqdl8v3m38jx7599flc84ptsa.webp",
+    "https://us.coral.club/upload/iblock/a98/4b0zrzyznurpvjxx5i1ezcnukpdh7bfq.webp",
+    "https://us.coral.club/upload/iblock/204/uw5alc92i8mv1112fa2o4kw4177jwngj.webp"
+   ]
+  },
+  {
+   "code": 230102,
+   "slug": "libidextra-men-women",
+   "name": "Libidextra Men+Women",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails",
+    "reproductive_health"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [],
+   "set": true,
+   "kit": 9,
+   "parts": [
+    2302,
+    2301
+   ],
+   "codes": [
+    230102
+   ],
+   "lead": "Experience a renewed sense of vitality and desire with products designed for both men and women. These innovative blends of natural ingredients help support energy, mood, and overall well-being.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/4b8/3sjo470576bnmczg88f4h89xbd27kk63.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/e64/ph5ak2bejxyso02p9ywzmeky1w8f8ipo.webp",
+    "https://us.coral.club/upload/iblock/5a1/tok3g9twg54tmz001myv8pbsacotn4ww.webp",
+    "https://us.coral.club/upload/iblock/4b8/3sjo470576bnmczg88f4h89xbd27kk63.webp"
+   ]
+  },
+  {
+   "code": 2165,
+   "slug": "liposomal-curcumin",
+   "name": "Liposomal Curcumin",
+   "pack": "100 ml / 3.38 fl.oz",
+   "category": "100 ml / 3.38 fl.oz",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints",
+    "digestive_gut_health"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2165
+   ],
+   "lead": "Unlock the potential of curcumin with Liposomal Curcumin, a bioavailable form designed for enhanced absorption.",
+   "feat": [
+    "Без глютена",
+    "Для вегетарианцев"
+   ],
+   "form": "Жидкость",
+   "own": [
+    "/images/products/liposomal-curcumin.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/997/byfxbqpeydgai9cwu7k26l1wpnf0vvs5.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/4f7/mozoxyde9eoj3x3saj7vsz2dvxus6lq3.webp",
+    "https://us.coral.club/upload/iblock/657/ai1ys7yn95kgphj1k32jr8d47rpcnhxl.webp",
+    "https://us.coral.club/upload/iblock/30c/cnl2n4y8bob5qmhst13xnz5l33tza21s.webp",
+    "https://us.coral.club/upload/iblock/597/nvr3xj99y316jnq5cd46jdy2wcgxjwpq.webp",
+    "https://us.coral.club/upload/iblock/997/byfxbqpeydgai9cwu7k26l1wpnf0vvs5.webp"
+   ]
+  },
+  {
+   "code": 2169,
+   "slug": "lipostick-fit",
+   "name": "Lipostick Fit",
+   "pack": "15 single serving sticks / 15 ml",
+   "category": "15 single serving sticks / 15 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "metabolism_weight"
+   ],
+   "primary": "metabolism_weight",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2169,
+    216904
+   ],
+   "lead": "Lipostick fit is an innovative formula featuring natural ingredients and advanced liposomal technology. It helps support healthy metabolism and energy production.",
+   "feat": [
+    "Без глютена",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Саше и стики",
+   "own": [
+    "/images/products/lipostick-fit.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/a17/rrv6e0z9062fyks4q5o19se0nw8tl3y0.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/d14/4u161b7ztc7cioioenoqb9007nrz0jc8.webp",
+    "https://us.coral.club/upload/iblock/0b9/27ftle4ra01x14mgh1q4pn411si4gg83.webp",
+    "https://us.coral.club/upload/iblock/fc8/uk2b9ip8xbdvmccjh0fkobzo2s3meqxh.webp",
+    "https://us.coral.club/upload/iblock/ef9/flbticcr2kin9rg2gyek7jm3n4v9a017.webp",
+    "https://us.coral.club/upload/iblock/5ee/gyb39cffrb8v0ngmb0qh4gucul8khqhv.webp",
+    "https://us.coral.club/upload/iblock/a17/rrv6e0z9062fyks4q5o19se0nw8tl3y0.webp"
+   ],
+   "variants": [
+    {
+     "code": 2169,
+     "pack": "15 single serving sticks / 15 ml",
+     "option": "",
+     "name": "Lipostick Fit",
+     "preview": "https://us.coral.club/upload/iblock/a17/rrv6e0z9062fyks4q5o19se0nw8tl3y0.webp"
+    },
+    {
+     "code": 216904,
+     "pack": "60 single serving sticks / 15 ml",
+     "option": "",
+     "name": "Lipostick Fit",
+     "preview": "https://us.coral.club/upload/iblock/8c9/c4mpyi2d5qqxi670h3112luux2mexwcs.webp"
+    }
+   ]
+  },
+  {
+   "code": 5803,
+   "slug": "liumi-balancing-repair-serum",
+   "name": "LIŪMI Balancing Repair Serum",
+   "pack": "30 ml",
+   "category": "30 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    5803
+   ],
+   "lead": "A targeted serum made for oily, combination, and acne prone skin. - Helps soothe and calm the skin, support balanced looking oil levels, and support the skin’s natural barrier.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [
+    "/images/products/z441940waifbg54rqvq7bs4z1y9zcn2b 1.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/825/0l500lp6wt15vhf4m6dh3r61jp90mqul.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/947/z441940waifbg54rqvq7bs4z1y9zcn2b.webp",
+    "https://us.coral.club/upload/iblock/dde/o93o4imvqxu408xy79fj9vei41ncuujn.webp",
+    "https://us.coral.club/upload/iblock/4af/kggx8bn8re7im5t4xv16rjj1bs1n1scg.webp",
+    "https://us.coral.club/upload/iblock/1a2/yd8d5vcduwqr90m1t03wtmbaubphfdkd.webp",
+    "https://us.coral.club/upload/iblock/825/0l500lp6wt15vhf4m6dh3r61jp90mqul.webp"
+   ]
+  },
+  {
+   "code": 5805,
+   "slug": "liumi-contour-serum",
+   "name": "LIŪMI Contour Serum",
+   "pack": "30 ml",
+   "category": "30 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    5805
+   ],
+   "lead": "A lifting serum formulated for normal, dry, and combination skin: - helps enhance the look and feel of firmness and fullness; - refines the appearance of facial contours without heaviness; - promotes a refreshed, revitalized appearance.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/eb8/np1i5ty5ub3c8je4r5s9pgj3oq4rof3w.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/d4e/7vbphueiyf9n6emow5no5acearndxjvy.webp",
+    "https://us.coral.club/upload/iblock/5dd/9or28b0ikchctmvzq2ctmsmyhpmh9njl.webp",
+    "https://us.coral.club/upload/iblock/eee/evuwuhxhaa02z303dn2w8ystq7p1uadx.webp",
+    "https://us.coral.club/upload/iblock/16e/af1e6ew8bnvxwu86ka71g7956wxdxgge.webp",
+    "https://us.coral.club/upload/iblock/eb8/np1i5ty5ub3c8je4r5s9pgj3oq4rof3w.webp"
+   ]
+  },
+  {
+   "code": 5801256,
+   "slug": "liumi-cosmetics-set-quotarchitecture-intensivequot",
+   "name": "LIŪMI Cosmetics set \"Architecture Intensive\"",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    5801,
+    5802,
+    5805,
+    5806
+   ],
+   "codes": [
+    5801256
+   ],
+   "lead": "A skincare system with active formulas designed for a firmness-focused routine. This set is created to help target visible signs of aging.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/991/t7knsc8ei0boe9w9tlfldtsmxa9n05pl.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/311/dyryl6pkjbb1o0xuronyxjv2px7y2fd7.webp",
+    "https://us.coral.club/upload/iblock/991/t7knsc8ei0boe9w9tlfldtsmxa9n05pl.webp"
+   ]
+  },
+  {
+   "code": 58012345,
+   "slug": "liumi-cosmetics-set-quotarchitecture-of-balancequot",
+   "name": "LIŪMI Cosmetics set \"Architectured Balance\"",
+   "pack": "Set de productos",
+   "category": "Set de productos",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    5801,
+    5802,
+    5803,
+    5805,
+    5804
+   ],
+   "codes": [
+    58012345
+   ],
+   "lead": "A skincare system that works in two ways: helping support skin balance while improving the look of firmness. A combination of active ingredients for more intensive results.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/d26/1vj50stq89cv736la3y5vnc4eli9tew2.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/04d/8xbgnjpomn1u14t2wanqvc9ff1cckn65.webp",
+    "https://us.coral.club/upload/iblock/d26/1vj50stq89cv736la3y5vnc4eli9tew2.webp"
+   ]
+  },
+  {
+   "code": 5801234,
+   "slug": "liumi-cosmetics-set-quotbalance-aquaquot",
+   "name": "LIŪMI Cosmetics set \"Balance Aqua\"",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    5801,
+    5802,
+    5803,
+    5804
+   ],
+   "codes": [
+    5801234
+   ],
+   "lead": "A skincare system focused on restoring comfort and supporting skin balance. The standout feature of this set is its lightweight textures, designed to deliver effective care without feeling heavy or overloaded on the skin.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/c9a/up8lhgvudonkthmrvt2y20mbhxzrnbu8.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/6cd/e54gz2o1lwcyj8bd63daha3fhn6hhk0h.webp",
+    "https://us.coral.club/upload/iblock/c9a/up8lhgvudonkthmrvt2y20mbhxzrnbu8.webp"
+   ]
+  },
+  {
+   "code": 5801236,
+   "slug": "liumi-cosmetics-set-quotbalance-intensivequot",
+   "name": "LIŪMI Cosmetics set \"Balance Intensive\"",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    5801,
+    5802,
+    5803,
+    5806
+   ],
+   "codes": [
+    5801236
+   ],
+   "lead": "A skincare system designed to restore balance through nourishment and replenishment. **Who the set is for** For dry, normal, and mature skin with a need for barrier support, especially for those who prefer a richer finish.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/6db/eiwlgv7agv5akio80zcm02ozkkl5o8mh.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/c83/3k2k1yy50elqp3wkt4fqyfl4mhewjbg8.webp",
+    "https://us.coral.club/upload/iblock/6db/eiwlgv7agv5akio80zcm02ozkkl5o8mh.webp"
+   ]
+  },
+  {
+   "code": 580124,
+   "slug": "liumi-cosmetics-set-quotcomfort-aquaquot",
+   "name": "LIŪMI Cosmetics set \"Comfort Aqua\"",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    5801,
+    5802,
+    5804
+   ],
+   "codes": [
+    580124
+   ],
+   "lead": "A skincare system designed for a simple, everyday routine with clearly defined steps and a lightweight finish. **Who the set is for** For all skin types, especially for those looking to strengthen the skin barrier and build a simple, consistent daily routine.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/d90/wl30qawdj2qxv0fav1crsbcbl0272t7f.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/661/izcyzo1ciojhender8a485h1jil2tngr.webp",
+    "https://us.coral.club/upload/iblock/d90/wl30qawdj2qxv0fav1crsbcbl0272t7f.webp"
+   ]
+  },
+  {
+   "code": 580126,
+   "slug": "liumi-cosmetics-set-quotcomfort-intensivequot",
+   "name": "LIŪMI Cosmetics set \"Comfort Intensive\"",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    5801,
+    5802,
+    5806
+   ],
+   "codes": [
+    580126
+   ],
+   "lead": "A minimalist skincare system with rich, nourishing textures. An everyday routine without a serum, focused on rich, nourishing care.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/81c/y88m9niftts1sw91kvm1soi9ficgmcyl.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/490/s0cfosregi8xnase4haxbavgctevdoaf.webp",
+    "https://us.coral.club/upload/iblock/81c/y88m9niftts1sw91kvm1soi9ficgmcyl.webp"
+   ]
+  },
+  {
+   "code": 5800,
+   "slug": "liumi-cosmetics-set-quotcomplete-collectionquot",
+   "name": "LIŪMI Cosmetics set \"Full Collection\"",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "parts": [
+    5801,
+    5802,
+    5803,
+    5804,
+    5805,
+    5806
+   ],
+   "codes": [
+    5800
+   ],
+   "lead": "A customizable skincare system that lets you mix and match products based on your skin’s needs. **Who the set is for** For those who want to experience the full benefits of the LIŪMI line and whose skin responds well to active skincare.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/855/729m44dywogwncdu7f8jromrlxnnkbj3.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/589/xsppncafcwcpbt1uf0n1c29snbka5dqn.webp",
+    "https://us.coral.club/upload/iblock/855/729m44dywogwncdu7f8jromrlxnnkbj3.webp"
+   ]
+  },
+  {
+   "code": 5806,
+   "slug": "liumi-deep-renewal-cream",
+   "name": "LIŪMI Deep Renewal Cream",
+   "pack": "50 ml",
+   "category": "50 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    5806
+   ],
+   "lead": "A nourishing face cream made for normal, dry, and combination skin: - helps replenish moisture for a fuller, refreshed look; helps maintain softness and a firmer looking appearance; supports skin that looks fresh and well cared for.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/f89/ohtpldzadxa9n5709sbeyk1ci8kosjhb.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/495/1z4lppb5vbld6zbv3pbng6733gut6uda.webp",
+    "https://us.coral.club/upload/iblock/829/iz2nsqx13oclz9ajdgjqujldd1nodn1u.webp",
+    "https://us.coral.club/upload/iblock/0dd/hccjf0hjo1wiak3505zs7ounjanewizq.webp",
+    "https://us.coral.club/upload/iblock/d49/vrtup99n1z39uj4b7xkaczv2ykp207of.webp",
+    "https://us.coral.club/upload/iblock/f89/ohtpldzadxa9n5709sbeyk1ci8kosjhb.webp"
+   ]
+  },
+  {
+   "code": 5804,
+   "slug": "liumi-hydra-barrier-gel-cream",
+   "name": "LIŪMI Hydra-Barrier Gel Cream",
+   "pack": "50 ml",
+   "category": "50 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    5804
+   ],
+   "lead": "A Lightweight Hydrating Gel Cream for Daily Care for Combination and Oily Skin This lightweight gel cream helps support hydration, absorbs quickly without leaving residue, and is designed not to clog pores, helping skin stay comfortable throughout the day without a sticky or heavy feeling.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/792/b3afgc80het77x86k7rm6ci5r2egu60t.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/b51/e4sxlh3pbzwhmczyme48fa9fy53zirc3.webp",
+    "https://us.coral.club/upload/iblock/b1b/o4lxnmqy2agf127fe9j1rvlu4440cwp5.webp",
+    "https://us.coral.club/upload/iblock/739/zzuntz2g0094iu3l1af2zgvaraig8imn.webp",
+    "https://us.coral.club/upload/iblock/ed0/t348sxjvl3ad59qnksai63ondbp5hht7.webp",
+    "https://us.coral.club/upload/iblock/792/b3afgc80het77x86k7rm6ci5r2egu60t.webp"
+   ]
+  },
+  {
+   "code": 5802,
+   "slug": "liumi-hydra-infusion-toner",
+   "name": "LIŪMI Hydra-Infusion Toner",
+   "pack": "150 ml",
+   "category": "150 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    5802
+   ],
+   "lead": "A soothing toner made for all skin types and used right after cleansing. Helps support hydration, gives skin an immediate soft feel, and prepares it for serums and moisturizers.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [
+    "/images/products/mggdb8ewyfftlrghif56x7tb0ejz2j7m 1.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/4ab/qyhikoyuj09aatx7jsb2rqqh63t6a1db.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/df3/mggdb8ewyfftlrghif56x7tb0ejz2j7m.webp",
+    "https://us.coral.club/upload/iblock/7f5/2e1nqvu0irt5h850ipn2x176hjv7hq5a.webp",
+    "https://us.coral.club/upload/iblock/820/nzvefrpfuo0jngj9l6hsxbjxjtm5ja3o.webp",
+    "https://us.coral.club/upload/iblock/5a2/oqsiuwq7429i5pd3btwjd5t95m1l4e26.webp",
+    "https://us.coral.club/upload/iblock/4ab/qyhikoyuj09aatx7jsb2rqqh63t6a1db.webp"
+   ]
+  },
+  {
+   "code": 5801,
+   "slug": "liumi-purifying-gel-cleanser",
+   "name": "LIŪMI Purifying Gel Cleanser",
+   "pack": "120 ml",
+   "category": "120 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    5801
+   ],
+   "lead": "A gentle, daily cleanser formulated for all skin types: - effectively removes impurities, excess sebum, and makeup residue without stripping the skin or leaving a sensation of tightness or dryness.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [
+    "/images/products/1co007ou3lf8sbvxwnk6lzokeyqsrwzn 1.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/d31/g8hp3342o75uwnw8p945zxvl9xzgumcq.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/55f/1co007ou3lf8sbvxwnk6lzokeyqsrwzn.webp",
+    "https://us.coral.club/upload/iblock/8bb/2098tdfapsf3otbz3l6c0297y1hii4kq.webp",
+    "https://us.coral.club/upload/iblock/b38/418gsndly52f9jay7fmdsc3zu8kqnt7i.webp",
+    "https://us.coral.club/upload/iblock/ad8/a9wup3uwdtuplu1f47iydrn0pm7q7p38.webp",
+    "https://us.coral.club/upload/iblock/d31/g8hp3342o75uwnw8p945zxvl9xzgumcq.webp"
+   ]
+  },
+  {
+   "code": 91865,
+   "slug": "lymflow",
+   "name": "LymFlow",
+   "pack": "90 Capsules",
+   "category": "90 Capsules",
+   "phase": [
+    "unassigned"
+   ],
+   "domains": [
+    "heart_cardiovascular",
+    "reproductive_health"
+   ],
+   "primary": "heart_cardiovascular",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91865
+   ],
+   "lead": "Experience the benefits of LymFlow, which supports healthy lymph circulation and overall lymphatic system function. It also assists the body's natural elimination processes and supports healthy urine flow.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/208/4318exgyoh8ccyhlunon2nbbmvu7o1mi.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/1e4/lih1a54xvzkoatxvwpplkm34sg506e1r.webp",
+    "https://us.coral.club/upload/iblock/55f/pe1i3s1usexdj36qljcf68rzqzl81p44.webp",
+    "https://us.coral.club/upload/iblock/208/4318exgyoh8ccyhlunon2nbbmvu7o1mi.webp"
+   ]
+  },
+  {
+   "code": 2181,
+   "slug": "memo-prime",
+   "name": "Memo-Prime",
+   "pack": "30 vegetable capsules",
+   "category": "30 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory"
+   ],
+   "primary": "brain_focus_memory",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2181,
+    2181808
+   ],
+   "lead": "Supports memory and concentration for enhanced cognitive performance.",
+   "feat": [
+    "Без глютена",
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/memo-prime.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/0f9/zxfirodb6n0j0jmltdfp6862l5hcnolz.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/74f/8a6ub4w06lys0kgovafydeq3tpeg38yt.webp",
+    "https://us.coral.club/upload/iblock/368/52nekmzi33komlkdwb260nxf752xcnuj.webp",
+    "https://us.coral.club/upload/iblock/0f9/zxfirodb6n0j0jmltdfp6862l5hcnolz.webp"
+   ],
+   "variants": [
+    {
+     "code": 2181,
+     "pack": "30 vegetable capsules",
+     "option": "Memo-Prime",
+     "name": "Memo-Prime",
+     "preview": "https://us.coral.club/upload/iblock/0f9/zxfirodb6n0j0jmltdfp6862l5hcnolz.webp"
+    },
+    {
+     "code": 2181808,
+     "pack": "30 vegetable capsules",
+     "option": "Memo-Prime",
+     "name": "Memo-Prime",
+     "preview": "https://us.coral.club/upload/iblock/c41/kz8bcv0tshfsmm5i3izta73d2nseojty.webp"
+    }
+   ]
+  },
+  {
+   "code": 80610124,
+   "slug": "onestack-mental-force",
+   "name": "Mental Force",
+   "pack": "",
+   "category": "",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "sleep_stress"
+   ],
+   "primary": "brain_focus_memory",
+   "beauty": [],
+   "set": true,
+   "parts": [],
+   "codes": [
+    80610124
+   ],
+   "lead": "Individuals with known sensitivity to any of the components, as well as those who are pregnant or breastfeeding, should consult a healthcare professional before use.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/29f/9h0572gjxj6eu3vqx251ehxu93x0llbd.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/3f9/nv8hkplhl8jd2pix3m6naqfcqr0hhm6q.webp",
+    "https://us.coral.club/upload/iblock/469/xrc99cz63ikt7clqcur2o1xor22uzugi.webp",
+    "https://us.coral.club/upload/iblock/082/d1j1i8x0id3nsrwdxirokg6zhi77j3m7.webp",
+    "https://us.coral.club/upload/iblock/29f/9h0572gjxj6eu3vqx251ehxu93x0llbd.webp"
+   ]
+  },
+  {
+   "code": 219304,
+   "slug": "metastick-pack",
+   "name": "Metastick Pack",
+   "pack": "4 packs for one month",
+   "category": "4 packs for one month",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    219304,
+    2193
+   ],
+   "lead": "The latest innovation to help support your digestive and immune systems, is metabiotic from Coral Club. The next-generation product to quickly and effectively support your microflora.",
+   "feat": [
+    "Халяль",
+    "Без сои",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Саше и стики",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/f8d/lsa9rn91m1gurpv4hr2pyx10cmik456b.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/f92/9bgs2cvebzyu773umaqqwidn1q1gnqqi.webp",
+    "https://us.coral.club/upload/iblock/bc0/ghqwryx4b9ivm4e087koca7x1pb2mubv.webp",
+    "https://us.coral.club/upload/iblock/48a/udfris43ap2fgfarshuotrw45zrqoeck.webp",
+    "https://us.coral.club/upload/iblock/883/fjzy6vw3k1uevitln42lecd8juymhznh.webp",
+    "https://us.coral.club/upload/iblock/f8d/lsa9rn91m1gurpv4hr2pyx10cmik456b.webp"
+   ],
+   "variants": [
+    {
+     "code": 2193,
+     "pack": "15 single serving sticks (0.68 fl. oz.)",
+     "option": "",
+     "name": "Metastick",
+     "preview": "https://us.coral.club/upload/iblock/e98/xrqbamn7o7r8i20s001jliw09s66aahe.webp"
+    },
+    {
+     "code": 219304,
+     "pack": "4 packs for one month",
+     "option": "",
+     "name": "Metastick Pack",
+     "preview": "https://us.coral.club/upload/iblock/f8d/lsa9rn91m1gurpv4hr2pyx10cmik456b.webp"
+    }
+   ]
+  },
+  {
+   "code": 91819,
+   "slug": "mindset",
+   "name": "MindSet",
+   "pack": "90 Capsules",
+   "category": "90 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "sleep_stress"
+   ],
+   "primary": "brain_focus_memory",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91819
+   ],
+   "lead": "Unlock your mind's full potential with MindSet - a powerful blend of natural ingredients that support focus, memory, and your body's response to occasional stress.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/63f/xemhnxkveeys2ycttd52grmi5u74zck4.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/c48/eqegnlvvvzjtwv6r8m747p9r60wh4r80.webp",
+    "https://us.coral.club/upload/iblock/e30/sflb4ir3upkxu09blf40pmsuj3u592yx.webp",
+    "https://us.coral.club/upload/iblock/63f/xemhnxkveeys2ycttd52grmi5u74zck4.webp"
+   ]
+  },
+  {
+   "code": 2152,
+   "slug": "msm",
+   "name": "MSM",
+   "pack": "60 Vegetable Capsules",
+   "category": "60 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints",
+    "skin_hair_nails"
+   ],
+   "primary": "bones_joints",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2152
+   ],
+   "lead": "Experience MSM, a blend of bioavailable organic sulfur, biotin, and vitamin C. This trio works synergistically to nourish and support the health of your skin, hair, and nails.",
+   "feat": [
+    "Без глютена",
+    "Халяль",
+    "Растительные капсулы",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/a80/287s8t7ibu8plrejwuovi3i1t0drp37f.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/9ec/hrjuzmweg213l9expi08rfbwq1vbzwjc.webp",
+    "https://us.coral.club/upload/iblock/092/tem3u5ezcwxjegmki1udznim7as2hmt8.webp",
+    "https://us.coral.club/upload/iblock/a80/287s8t7ibu8plrejwuovi3i1t0drp37f.webp"
+   ]
+  },
+  {
+   "code": 803401,
+   "slug": "nutripack-usca",
+   "name": "Nutripack",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "unassigned"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "parts": [
+    2102,
+    2163,
+    91650,
+    2191,
+    2150,
+    2221
+   ],
+   "codes": [
+    803401
+   ],
+   "lead": "Nutripack is a carefully crafted collection of nutrients, scientifically formulated to support the body's diverse nutritional needs.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/3ae/sprklo5ynijys56a1hunhfp2knmoi65q.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/6df/0tj5ndo3u6prsen0i1vqe5xmqurhf6x4.webp",
+    "https://us.coral.club/upload/iblock/d0b/ha2x9rrnhsdn2cxjt91ixxx4jl62r5ln.webp",
+    "https://us.coral.club/upload/iblock/27f/rflo3qvys4j8uhbuia0vrbcma62fsp2p.webp",
+    "https://us.coral.club/upload/iblock/3ae/sprklo5ynijys56a1hunhfp2knmoi65q.webp"
+   ]
+  },
+  {
+   "code": 2191,
+   "slug": "o-mega-3-tg",
+   "name": "O!Мega-3 TG",
+   "pack": "90 capsules",
+   "category": "90 capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "heart_cardiovascular"
+   ],
+   "primary": "brain_focus_memory",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2191,
+    2194
+   ],
+   "lead": "Essential Omega-3 polyunsaturated fatty acids in re-esterified triglyceride form. This form resembles the natural form and has a high concentration of Omega-3. With O!Mega-3 TG, maintaining a healthy lifestyle becomes easier.",
+   "feat": [
+    "Капсулы из говяжьего желатина"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/226/wrzrk403dn2p4pbczlp3xecvwjty9qnb.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/51c/hx001onpo8tpsdtygbybj2r8mxzslf5m.webp",
+    "https://us.coral.club/upload/iblock/4e1/x5ig4a2cdd2378kec2lhisnpfkjvm773.webp",
+    "https://us.coral.club/upload/iblock/226/wrzrk403dn2p4pbczlp3xecvwjty9qnb.webp"
+   ],
+   "variants": [
+    {
+     "code": 2194,
+     "pack": "30 capsules",
+     "option": "",
+     "name": "O!Мega-3 TG",
+     "preview": "https://us.coral.club/upload/iblock/ed5/9ex8ayxxr0719jeu4eb7s573ok6fftsq.webp"
+    },
+    {
+     "code": 2191,
+     "pack": "90 capsules",
+     "option": "",
+     "name": "O!Мega-3 TG",
+     "preview": "https://us.coral.club/upload/iblock/226/wrzrk403dn2p4pbczlp3xecvwjty9qnb.webp"
+    }
+   ]
+  },
+  {
+   "code": 2251151,
+   "slug": "oceanmin",
+   "name": "Oceanmin",
+   "pack": "15 sachets",
+   "category": "15 sachets",
+   "phase": [
+    "hydration"
+   ],
+   "domains": [
+    "bones_joints",
+    "energy",
+    "heart_cardiovascular",
+    "sleep_stress"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2251151,
+    2251301
+   ],
+   "lead": "A powerful concentrate of deep-sea minerals in ionic form that helps support vital body functions and contributes to cellular energy metabolism.",
+   "feat": [],
+   "form": "Саше и стики",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/fe7/7gj3tdxob1keuu7g8o4745vm7zfr3eku.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/2d0/7tgiu9rc4w21r6hcszankgdm8kvy3l83.webp",
+    "https://us.coral.club/upload/iblock/4a3/4n3oxt7xjk57mgovjxrqwe6ap60232im.webp",
+    "https://us.coral.club/upload/iblock/652/al9tzzotgaarmy68sdrrcfcbio1pwl2l.webp",
+    "https://us.coral.club/upload/iblock/249/bceyrilveiw2dllmm6w1tp6om57tck8e.webp",
+    "https://us.coral.club/upload/iblock/d0c/oev4f8ydf5wjdsfv2kl5totjkv529yog.webp",
+    "https://us.coral.club/upload/iblock/fe7/7gj3tdxob1keuu7g8o4745vm7zfr3eku.webp"
+   ],
+   "variants": [
+    {
+     "code": 2251151,
+     "pack": "15 sachets",
+     "option": "",
+     "name": "Oceanmin",
+     "preview": "https://us.coral.club/upload/iblock/fe7/7gj3tdxob1keuu7g8o4745vm7zfr3eku.webp"
+    },
+    {
+     "code": 2251301,
+     "pack": "30 sachets",
+     "option": "",
+     "name": "Oceanmin 1-month course",
+     "preview": "https://us.coral.club/upload/iblock/fff/xt34zbn0u4qfr8stki1ollcjogr2hogk.webp"
+    }
+   ]
+  },
+  {
+   "code": 2113,
+   "slug": "omega-3-oranges",
+   "name": "Omega 3 Oranges",
+   "pack": "30 Chewable Capsules",
+   "category": "30 Chewable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "heart_cardiovascular"
+   ],
+   "primary": "brain_focus_memory",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2113
+   ],
+   "lead": "Omega 3 oranges—a tasty way to fuel your child's overall wellness.\\* Packed with essential Omega-3 fatty acids, this formula helps maintain a healthy heart and normal blood flow\\*, while also supporting emotional well-being\\*.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/574/7qh0xuaqw1wsfj2fcgispt3vbucrf0rq.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/da0/ivggudctcx15imcxgarph3h65abx20ej.webp",
+    "https://us.coral.club/upload/iblock/3a5/6gtvhg6gbhrm2h2ckdhfdd01hd98fu5p.webp",
+    "https://us.coral.club/upload/iblock/f6e/5dew5ju4gwuj332oc07x8uq4y90p4fxn.webp",
+    "https://us.coral.club/upload/iblock/488/emjo75125wba1ny8ekamohj8wfvua3uk.webp",
+    "https://us.coral.club/upload/iblock/574/7qh0xuaqw1wsfj2fcgispt3vbucrf0rq.webp"
+   ]
+  },
+  {
+   "code": 91654,
+   "slug": "opistop",
+   "name": "OpiStop",
+   "pack": "100 Capsules",
+   "category": "100 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91654
+   ],
+   "lead": "OpiStop is a plant-based, triple-action formula designed to support the body's natural defenses.\\* This carefully crafted blend supports immune function,\\* helps maintain liver health,\\* and provides emollient properties to support skin hydration.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/fc1/7tqgnw70wc69qpssmkuxhcbjoplckxee.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/62b/mtz8wc0u6tc6b624xf9v2f39p9ukqe1g.webp",
+    "https://us.coral.club/upload/iblock/434/28rh1uquv3l3hdqwvw547cgy05lzhqg9.webp",
+    "https://us.coral.club/upload/iblock/fc1/7tqgnw70wc69qpssmkuxhcbjoplckxee.webp"
+   ]
+  },
+  {
+   "code": 2124,
+   "slug": "parafight",
+   "name": "PARAFIGHT",
+   "pack": "90 Vegetable Capsules",
+   "category": "90 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2124
+   ],
+   "lead": "Parafight is a blend of 12 natural plant extracts that work together to support the body's natural elimination processes and help maintain a clean digestive environment.",
+   "feat": [
+    "Без глютена",
+    "Халяль",
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/130/msz0ewcfzw7gf8z8v3ds5a3xam0j9mr8.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/2e0/vf0rt4jtz7uwc509v3u77ser1r5duzc1.webp",
+    "https://us.coral.club/upload/iblock/e7e/85az64oqwba7y2uknpdu21xkz97qt2sg.webp",
+    "https://us.coral.club/upload/iblock/130/msz0ewcfzw7gf8z8v3ds5a3xam0j9mr8.webp"
+   ]
+  },
+  {
+   "code": 803201,
+   "slug": "parashield",
+   "name": "Parashield",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "parts": [
+    2124,
+    91860,
+    2152,
+    2150,
+    2221
+   ],
+   "codes": [
+    803201
+   ],
+   "lead": "Get ready to support your body’s natural defenses with Parashield!",
+   "feat": [],
+   "form": "Набор",
+   "own": [
+    "/images/products/parashield.png",
+    "/images/products/ChatGPT Image Sep 12, 2026 at 03_15_06 AM.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/4bd/9va2j0vydutuoc6wadprtkgcyj56yhpp.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/fd9/p40ifxq8kaoiu7k4548xon27hjbykr92.webp",
+    "https://us.coral.club/upload/iblock/e92/2fio23lsfixc9ltf6cu6ccqw8vuop4ky.webp",
+    "https://us.coral.club/upload/iblock/4bd/9va2j0vydutuoc6wadprtkgcyj56yhpp.webp"
+   ]
+  },
+  {
+   "code": 80320141,
+   "slug": "parashield-k-usa",
+   "name": "Parashield K",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "immunity",
+    "digestive_gut_health"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": true,
+   "parts": [],
+   "codes": [
+    80320141
+   ],
+   "lead": "**PARASHIELD K** The kit helps you: - Support your body's natural cleansing processes\\* - Support healthy digestive function\\* - Support your body's natural defenses\\* - Support a healthy balance of beneficial gut bacteria\\* **ParaFight** is a plant-based formula built to support your internal balance and healthy digestion.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/340/n8npll7erh4yzauu8wc1l60rzdorwjx2.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/ce2/kj8rxlmhmxtjpm5lhcfcvw4156sk95fx.webp",
+    "https://us.coral.club/upload/iblock/d2c/uy7ekod3kxwwi7su0vqcid5t1z0h5uuk.webp",
+    "https://us.coral.club/upload/iblock/340/n8npll7erh4yzauu8wc1l60rzdorwjx2.webp"
+   ]
+  },
+  {
+   "code": 803301,
+   "slug": "parashield-plus-us",
+   "name": "Parashield Plus",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "reset"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": true,
+   "parts": [
+    2124,
+    91643,
+    91860,
+    91118,
+    2153,
+    2152,
+    2150,
+    2221
+   ],
+   "codes": [
+    803301
+   ],
+   "lead": "Parashield Plus is an extended 60-day version of the pack that helps protect you against parasites.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/dc1/we397mx6vwgzf10x09c5jzbcdzjjctd0.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/8dd/csb4bpm2r3qv2wtpps71w6i545u1y4pp.webp",
+    "https://us.coral.club/upload/iblock/496/x1ko8nfim4jv6u2u4bib64402c305g9y.webp",
+    "https://us.coral.club/upload/iblock/5ca/5ms65caivk9rud5drpyu6zr5smgybrrh.webp",
+    "https://us.coral.club/upload/iblock/dc1/we397mx6vwgzf10x09c5jzbcdzjjctd0.webp"
+   ]
+  },
+  {
+   "code": 2190,
+   "slug": "pau-darco-bark",
+   "name": "Pau D'Arco Bark",
+   "pack": "90 vegetable capsules",
+   "category": "90 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity",
+    "healthy_aging"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2190
+   ],
+   "lead": "A natural complex featuring Pau D’arco bark extract, Brazilian Mate, and Olive leaf extract. It supports the body's natural immune function and helps maintain energy and vitality\\*.",
+   "feat": [],
+   "form": "",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/b23/rffx9m3yhhxa4kix52v12yr18jgsuyc9.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/702/avxe3pvbu0p6ytkn02n5i1ohemhbm1q1.webp",
+    "https://us.coral.club/upload/iblock/305/085egr2yxk1qhpchcynq8s6loyf7m9f4.webp",
+    "https://us.coral.club/upload/iblock/b23/rffx9m3yhhxa4kix52v12yr18jgsuyc9.webp"
+   ]
+  },
+  {
+   "code": 2153,
+   "slug": "pau-d-arco-with-selenium",
+   "name": "Pau D'Arco with Selenium",
+   "pack": "90 vegetable capsules",
+   "category": "90 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2153
+   ],
+   "lead": "Paul D'arco with Selenium combines Pau d’Arco Bark, vitamin C, and selenium to provide antioxidant support, helping protect cells from free radicals and supporting normal immune function.",
+   "feat": [
+    "Без глютена",
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/pau-d-arco-with-selenium.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/63c/3ndqwz8vb14kisagneq985b7nk4nx0jt.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/19f/wgwt26m951ynx9602y7a6ebhjaagf0k4.webp",
+    "https://us.coral.club/upload/iblock/152/bm6mckx0u2jul7lcfhw4e81buvyyonwb.webp",
+    "https://us.coral.club/upload/iblock/26b/xuxxupfatpttcrufdnwfghbjeeg70odr.webp",
+    "https://us.coral.club/upload/iblock/63c/3ndqwz8vb14kisagneq985b7nk4nx0jt.webp"
+   ]
+  },
+  {
+   "code": 2125,
+   "slug": "pau-d-arco-mate",
+   "name": "Pau D`Arco with Mate",
+   "pack": "90 Vegetable Capsules",
+   "category": "90 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2125
+   ],
+   "lead": "A natural complex based featuring Pau D’arco bark extract, Brazilian Mate, and Olive leaf extract. It supports the body's natural defenses and helps maintain energy and vitality\\*.",
+   "feat": [
+    "Без лактозы",
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/pau-d-arco-mate.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/a3f/v5etvsfrloq02pqgg20m52n5a8dhpk9w.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/dff/3fr8al7mq2gpte6tfhon3pq9tcop07td.webp",
+    "https://us.coral.club/upload/iblock/95e/xgy282zpqasmf7ey52yb6tmfzimabczn.webp",
+    "https://us.coral.club/upload/iblock/a3f/v5etvsfrloq02pqgg20m52n5a8dhpk9w.webp"
+   ]
+  },
+  {
+   "code": 2141,
+   "slug": "pentokan",
+   "name": "PentoKan",
+   "pack": "20 Effervescent Tablets",
+   "category": "20 Effervescent Tablets",
+   "phase": [
+    "hydration"
+   ],
+   "domains": [
+    "energy",
+    "heart_cardiovascular"
+   ],
+   "primary": "energy",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2141
+   ],
+   "lead": "Pentokan supports energy, cellular metabolism, and cardiovascular health.",
+   "feat": [
+    "Без сои",
+    "Для вегетарианцев"
+   ],
+   "form": "Таблетки",
+   "own": [
+    "/images/products/pentokan.png",
+    "/images/products/ChatGPT Image Sep 13, 2026 at 11_47_49 PM.png"
+   ],
+   "preview": "https://us.coral.club/upload/uf/ed0/t4o16lhr0mixkefb7xdneq399iglsrlv.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/88e/q8guaabok2c95c52x64qvak6684nnzlj.webp",
+    "https://us.coral.club/upload/iblock/bfd/61x172wxll3duz4izhrhf4si75ewpk4c.png",
+    "https://us.coral.club/upload/iblock/43a/nn1kuuu5py7qt7qbjyr5cmqjhpykw41e.webp",
+    "https://us.coral.club/upload/uf/ed0/t4o16lhr0mixkefb7xdneq399iglsrlv.webp"
+   ]
+  },
+  {
+   "code": 91859,
+   "slug": "bp-phyto-control",
+   "name": "PhytoMix #1",
+   "pack": "90 Capsules",
+   "category": "90 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "heart_cardiovascular"
+   ],
+   "primary": "heart_cardiovascular",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91859
+   ],
+   "lead": "Supports cardiovascular health, helps maintain healthy blood circulation, and provides antioxidant support for overall wellness.",
+   "feat": [],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/uf/65f/u2xxkz24u5rycx30ocdrjkb0tjen1kfq.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/59d/uvm4l4cuax85tbidopdue5fvs288w7b8.webp",
+    "https://us.coral.club/upload/iblock/7af/59a1djyt9zdj4sd87pstelntm67qchhf.webp",
+    "https://us.coral.club/upload/uf/65f/u2xxkz24u5rycx30ocdrjkb0tjen1kfq.webp"
+   ]
+  },
+  {
+   "code": 2173,
+   "slug": "phytomix-for-women-new",
+   "name": "PhytoMix for Women",
+   "pack": "30 vegetable capsules",
+   "category": "30 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "hormonal_balance"
+   ],
+   "primary": "hormonal_balance",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2173
+   ],
+   "lead": "Supports women's physical and emotional well being during menopause\\*",
+   "feat": [
+    "Без глютена",
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/8b0/wlpzp3mmouavnv0mrz6vgytfzsgfrkpy.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/aa5/kpmrajna54o9ai6s6ltod6rfn3k42ik2.webp",
+    "https://us.coral.club/upload/iblock/df3/w07201ugfdu3thdta53jkwzui60n0a8i.webp",
+    "https://us.coral.club/upload/iblock/8bc/58nbnb7ax27zbng7uzsotaxg94s0zxoe.webp",
+    "https://us.coral.club/upload/iblock/8b0/wlpzp3mmouavnv0mrz6vgytfzsgfrkpy.webp"
+   ]
+  },
+  {
+   "code": 2392,
+   "slug": "premium-plankton-oil-new-2025-glass",
+   "name": "Premium Plankton Oil",
+   "pack": "60 capsules",
+   "category": "60 capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "blood_sugar",
+    "heart_cardiovascular"
+   ],
+   "primary": "blood_sugar",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2392
+   ],
+   "lead": "Calanus Oil is a source of a unique form of omega-3 obtained from Arctic zooplankton.",
+   "feat": [],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/4c7/zs7uowjjiga3dtw1j995h732ck3hiptd.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/c20/zcbofk0z8127vay8f4z4gtpc400s095k.webp",
+    "https://us.coral.club/upload/iblock/c40/us129ngfis7r7do2owirn2pmdfdbal7s.webp",
+    "https://us.coral.club/upload/iblock/4c7/zs7uowjjiga3dtw1j995h732ck3hiptd.webp"
+   ]
+  },
+  {
+   "code": 2163,
+   "slug": "spirulina",
+   "name": "Premium Spirulina",
+   "pack": "200 tablets",
+   "category": "200 tablets",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "energy",
+    "immunity",
+    "metabolism_weight"
+   ],
+   "primary": "energy",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2163
+   ],
+   "lead": "Premium Spirulina is produced from Spirulina cultivated using organic methods.",
+   "feat": [
+    "Без глютена",
+    "Без сои",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Таблетки",
+   "own": [
+    "/images/products/spirulina.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/25d/4d6014dw1c844jhh065qgqmtsrkguo25.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/0dc/e99h91vo8xp54jxsg3g7dnitgxviuxqe.webp",
+    "https://us.coral.club/upload/iblock/b5c/6c2cfz2hm70ir33yzrrhtrqfimjfbj78.webp",
+    "https://us.coral.club/upload/iblock/04f/1qfixfpi2geisom37vyfdzgk9s5dedxi.webp",
+    "https://us.coral.club/upload/iblock/189/ozz1knyvfx64s5b6ek3l21efv853cb5z.webp",
+    "https://us.coral.club/upload/iblock/25d/4d6014dw1c844jhh065qgqmtsrkguo25.webp"
+   ]
+  },
+  {
+   "code": 2140,
+   "slug": "prenatal",
+   "name": "Prenatal+",
+   "pack": "30 Softgel Capsules",
+   "category": "30 Softgel Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "reproductive_health"
+   ],
+   "primary": "reproductive_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2140
+   ],
+   "lead": "Supports maternal health and contributes to the healthy development of the fetus. Provides key nutrients that help nourish both mother and baby during pregnancy.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/uf/cf0/bjvquvmfesme0imfj3covdcrqqwrppih.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/855/faeejg6fic533mse4rrncol3zde8bi20.jpg",
+    "https://us.coral.club/upload/uf/cf0/bjvquvmfesme0imfj3covdcrqqwrppih.webp"
+   ]
+  },
+  {
+   "code": 22600303,
+   "slug": "promarine-collagen-peptides-skin-harmony-biocellulose-facial-mask",
+   "name": "Promarin Collagen Peptides Set (1-month course) & Bio-cellulose Face Masks Skin Harmony (5 sachets)",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "reproductive_health"
+   ],
+   "primary": "reproductive_health",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "kit": 10,
+   "parts": [],
+   "codes": [
+    22600303
+   ],
+   "lead": "**[Promarine Collagen Peptides](https://coralclub.us/shop/promarine-collagen-peptides-.html?offer=226003)** A set of 3 boxes for 30 days. A source of hydrolyzed marine collagen for smooth skin, shiny hair and strong nails.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/ff0/3whvc0kpdgtkwyvruos9jrxlklusc1w3.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/fb7/726m1qz1m3iigbmk86l3fxaphrwyq7uh.webp",
+    "https://us.coral.club/upload/iblock/ff0/3whvc0kpdgtkwyvruos9jrxlklusc1w3.webp"
+   ]
+  },
+  {
+   "code": 2270315,
+   "slug": "promarine-collagen-tripeptides-advanced-collagen-biocellulose-facial-mask",
+   "name": "Promarin Collagen Tripeptides Set (1-month course) & Bio-cellulose Face Masks Advanced Collagen (5 sachets)",
+   "pack": "Pack",
+   "category": "Pack",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "reproductive_health"
+   ],
+   "primary": "reproductive_health",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "kit": 11,
+   "parts": [
+    2270,
+    610105
+   ],
+   "codes": [
+    2270315
+   ],
+   "lead": "**[Promarine Collagen Tripeptides 1-month course](https://us.coral.club/shop/promarine-collagen-tripeptides.html)** Set for 30 days of use.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/c25/alxnxco5ktruteb3qp4jv9mcbwmx8mmj.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/986/x2n0hvy0fqzslrv014u6y7kanes9ubq0.webp",
+    "https://us.coral.club/upload/iblock/c25/alxnxco5ktruteb3qp4jv9mcbwmx8mmj.webp"
+   ]
+  },
+  {
+   "code": 2260,
+   "slug": "promarine-collagen",
+   "name": "Promarine Collagen Peptides",
+   "pack": "1 box of 10 bottles",
+   "category": "1 box of 10 bottles",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "healthy_aging",
+    "skin_hair_nails"
+   ],
+   "primary": "healthy_aging",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2260,
+    226003
+   ],
+   "lead": "A set of 3 boxes for 30 days. A source of hydrolyzed marine collagen for smooth skin, shiny hair and strong nails.",
+   "feat": [
+    "Без глютена",
+    "Без сои",
+    "Для пескетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Жидкость",
+   "own": [
+    "/images/products/promarine-collagen.png",
+    "/images/products/ChatGPT Image Sep 13, 2026 at 06_51_20 PM.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/eaf/wpd0oads41dluzau00iczz9c8z3ppqid.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/fee/uzm0olz3jce343vpwngllbmjkxrp1b2k.webp",
+    "https://us.coral.club/upload/iblock/427/m9eholxxn56clw601pborko2fzsxslzs.webp",
+    "https://us.coral.club/upload/iblock/843/r3gso0rpw3brduxqam67pug3z81hi0e2.webp",
+    "https://us.coral.club/upload/iblock/009/qmsetqdnvhf74ve3zxmvwpmop1kstx1a.webp",
+    "https://us.coral.club/upload/iblock/f7d/ft4srulv1g3fk4af27nughn7vxjv4qsr.webp",
+    "https://us.coral.club/upload/iblock/eaf/wpd0oads41dluzau00iczz9c8z3ppqid.webp"
+   ],
+   "variants": [
+    {
+     "code": 2260,
+     "pack": "1 box of 10 bottles",
+     "option": "",
+     "name": "Promarine Collagen Peptides",
+     "preview": "https://us.coral.club/upload/iblock/eaf/wpd0oads41dluzau00iczz9c8z3ppqid.webp"
+    },
+    {
+     "code": 226003,
+     "pack": "3 boxes of 10 bottles",
+     "option": "",
+     "name": "Promarine Collagen Peptides",
+     "preview": "https://us.coral.club/upload/iblock/b11/h6rd1trn069r05x6oj227dth1ybdneat.webp"
+    }
+   ]
+  },
+  {
+   "code": 22602220,
+   "slug": "promarine-collagen-peptides-coral-mine",
+   "name": "Promarine Collagen Peptides & Coral-Mine",
+   "pack": "Set of products + Coral-Mine",
+   "category": "Set of products + Coral-Mine",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails",
+    "reproductive_health"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "kit": 12,
+   "parts": [],
+   "codes": [
+    22602220
+   ],
+   "lead": "A pack of 2 best-selling beauty and health care products. A course of one month's use.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/e29/b2b9f7d06jfa4hj9m682b072j6390f1w.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/6f9/7k7bmidudcgdz59lfkkbxm1kleyydz9c.webp",
+    "https://us.coral.club/upload/iblock/f1c/96re9qkp8t3g1ha514z180u7ygivtx2a.webp",
+    "https://us.coral.club/upload/iblock/f0f/w02ii3650of4uonp1sehx7dqomxp9u3d.webp",
+    "https://us.coral.club/upload/iblock/65e/og5t7s396xd4beb7gmc409q4gxrfs4pe.webp",
+    "https://us.coral.club/upload/iblock/ed5/tspibb3mxh47k2v699znd6ms4syh0sd8.webp",
+    "https://us.coral.club/upload/iblock/ae6/09fzvq496lskyc0xum4iv0o0awushj97.webp",
+    "https://us.coral.club/upload/iblock/e15/0zi03astjbvb3qljftuyizu3ao9qfl16.webp",
+    "https://us.coral.club/upload/iblock/e29/b2b9f7d06jfa4hj9m682b072j6390f1w.webp"
+   ]
+  },
+  {
+   "code": 22600302,
+   "slug": "promarine-collagen-peptides-hydro-boost-biocellulose-facial-mask",
+   "name": "Promarine Collagen Peptides Set (1-month course) & Bio-cellulose Face Masks Hydro Boost (5 sachets)",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "reproductive_health"
+   ],
+   "primary": "reproductive_health",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "kit": 13,
+   "parts": [
+    2260
+   ],
+   "codes": [
+    22600302
+   ],
+   "lead": "**[Promarine Collagen Peptides](https://us.coral.club/shop/promarine-collagen-peptides.html)** Collagen is a youthful protein and component number 1 in the skin.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/5d2/iob5u7m9c26f8p9i2gppsm9259myy4rd.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/f4c/7bxp34prpx3qjx5n5i4tgn7plipioubw.webp",
+    "https://us.coral.club/upload/iblock/5d2/iob5u7m9c26f8p9i2gppsm9259myy4rd.webp"
+   ]
+  },
+  {
+   "code": 2270,
+   "slug": "promarine-collagen-tripeptides-pack",
+   "name": "Promarine Collagen Tripeptides",
+   "pack": "1 pack of 10 bottles (50 ml)",
+   "category": "1 pack of 10 bottles (50 ml)",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "healthy_aging",
+    "skin_hair_nails"
+   ],
+   "primary": "healthy_aging",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2270
+   ],
+   "lead": "A modern high-tech form of collagen for easier absorption, enriched with a complex of plant extracts, vitamins and hyaluronic acid for smooth, radiant skin, strong hair and nails.",
+   "feat": [
+    "Без лактозы",
+    "Халяль",
+    "Без сои",
+    "Для пескетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Жидкость",
+   "own": [
+    "/images/products/promarine-collagen-tripeptides-pack.png",
+    "/images/products/ChatGPT Image Sep 13, 2026 at 06_54_33 PM.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/ced/ybbvnj0k48t4o1d3do6696lf6f7ev784.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/00b/0cyroqirut9qwicg7lt81m4ys3ks5sx6.webp",
+    "https://us.coral.club/upload/iblock/331/jxbj7axjmciprs2vrttbb7s86xhn6n83.webp",
+    "https://us.coral.club/upload/iblock/56f/g6lfygittzk7pp2wzfvqfwr792gbkp1o.webp",
+    "https://us.coral.club/upload/iblock/8cc/qt51ckq4c5z4tkhakwvxmvrjto103cye.webp",
+    "https://us.coral.club/upload/iblock/e2c/6x86d2pzsl9bygmtbf3t8emrgf2w5xfm.webp",
+    "https://us.coral.club/upload/iblock/751/svffrp9mtxyq2vrbsbciuweowm21knnw.webp",
+    "https://us.coral.club/upload/iblock/ced/ybbvnj0k48t4o1d3do6696lf6f7ev784.webp"
+   ]
+  },
+  {
+   "code": 227003,
+   "slug": "promarine-collagen-tripeptides-1-month-course",
+   "name": "Promarine Collagen Tripeptides",
+   "pack": "3 packs of 10 bottles",
+   "category": "3 packs of 10 bottles",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "healthy_aging",
+    "skin_hair_nails"
+   ],
+   "primary": "healthy_aging",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    227003
+   ],
+   "lead": "Set for 30 days of use. A modern high-tech form of collagen for easier absorption, enriched with a complex of plant extracts, vitamins and hyaluronic acid for smooth, radiant skin, strong hair and nails.",
+   "feat": [
+    "Без лактозы",
+    "Халяль",
+    "Без сои",
+    "Для пескетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Жидкость",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/0df/soerkmzcgxiwuwwm3knx9p5f8jylrcgr.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/121/i16343z5992ta76x7ab3hz8irrb5uft1.webp",
+    "https://us.coral.club/upload/iblock/4aa/7vl083up7euvv913kzh6sp0uop2yi5e1.webp",
+    "https://us.coral.club/upload/iblock/832/v6rqg9rxgo4eck8d8cp457wp3b7h1muh.webp",
+    "https://us.coral.club/upload/iblock/0df/soerkmzcgxiwuwwm3knx9p5f8jylrcgr.webp"
+   ]
+  },
+  {
+   "code": 2270325,
+   "slug": "promarine-collagen-tripeptides-hydro-boost-biocellulose-facial-mask",
+   "name": "Promarine Collagen Tripeptides Set (1-month course) & HydroBoost biocellulose face masks (5 sachets)",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "reproductive_health"
+   ],
+   "primary": "reproductive_health",
+   "beauty": [
+    "out"
+   ],
+   "set": true,
+   "kit": 14,
+   "parts": [
+    2270
+   ],
+   "codes": [
+    2270325
+   ],
+   "lead": "**[Promarine Collagen Tripeptides 1-month course](https://coralclub.us/shop/promarine-collagen-tripeptides.html)** Set for 30 days of use.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/c97/t4gfkrvpyro9c7fi8ahgzjdguiob707t.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/f54/m8ra1eustdpix8jd3lfnc56onv2ndunf.webp",
+    "https://us.coral.club/upload/iblock/c97/t4gfkrvpyro9c7fi8ahgzjdguiob707t.webp"
+   ]
+  },
+  {
+   "code": 2270335,
+   "slug": "promarine-collagen-tripeptides-skin-harmony-biocellulose-facial-mask",
+   "name": "Promarine Collagen Tripeptides Set (1-month course) & Skin Harmony Biocellulose Facial Mask (5 sachets)",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [],
+   "domains": [],
+   "primary": "",
+   "beauty": [],
+   "set": true,
+   "kit": 15,
+   "parts": [],
+   "codes": [
+    2270335
+   ],
+   "lead": "",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/5be/244ci9r2z3fnn8uamxvfkkxszer1mjel.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/6df/rt7ppzsykqkanw9e3e36qd0bqud289sg.webp",
+    "https://us.coral.club/upload/iblock/5be/244ci9r2z3fnn8uamxvfkkxszer1mjel.webp"
+   ]
+  },
+  {
+   "code": 22702220,
+   "slug": "promarine-collagen-tripeptides-1-month-course-coral-mine",
+   "name": "Promarine Collagen Tripeptides, Coral-Mine",
+   "pack": "3 packs of 10 bottles (1.7 fl. oz) + 3 sachets of 10 sachets each",
+   "category": "3 packs of 10 bottles (1.7 fl. oz) + 3 sachets of 10 sachets each",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails",
+    "reproductive_health"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    22702220
+   ],
+   "lead": "Discover our next-gen collagen peptide blend coupled with our Coral-Mine minerals - a total package for enhancing both beauty and wellness.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/b45/yh9rupfocy2dfwqadhcxldcnrn94idmc.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/aba/d9m6hug23e5tz43iwy35mx8ler0j9va8.webp",
+    "https://us.coral.club/upload/iblock/1de/lbyvi9gxial051oo4m5g49208zwpgjju.webp",
+    "https://us.coral.club/upload/iblock/2b9/v9f6hxxkkvmt0h1kfer5ndeau0j0wj8u.webp",
+    "https://us.coral.club/upload/iblock/fe2/pkl5gvn1dmcbf7x6yz08gwl1se67i7xk.webp",
+    "https://us.coral.club/upload/iblock/cd9/8gvdumq411z2dkwo4k4335p8qz34siyf.webp",
+    "https://us.coral.club/upload/iblock/be7/2wdm8hyzn0b420pw30ennp95tum3red6.webp",
+    "https://us.coral.club/upload/iblock/b45/yh9rupfocy2dfwqadhcxldcnrn94idmc.webp"
+   ]
+  },
+  {
+   "code": 2178,
+   "slug": "protivity-ultra",
+   "name": "Protivity Ultra",
+   "pack": "150 caplets",
+   "category": "150 caplets",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints",
+    "energy",
+    "immunity",
+    "metabolism_weight"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2178
+   ],
+   "lead": "Protivity Ultra provides a blend of 11 essential and nonessential amino acids that help supplement dietary protein intake and support overall nutritional status.",
+   "feat": [
+    "Без глютена",
+    "Без сои"
+   ],
+   "form": "Таблетки",
+   "own": [
+    "/images/products/protivity-ultra.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/d24/vdv4l3rwcvue2wkg0612mgw5f73e2o40.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/534/zopm9ocw535xkws7i6zda8xar92eyv3b.webp",
+    "https://us.coral.club/upload/iblock/c5e/ecfif6w2r4g609s07a3ochwb1r6id9sb.webp",
+    "https://us.coral.club/upload/iblock/d24/vdv4l3rwcvue2wkg0612mgw5f73e2o40.webp"
+   ]
+  },
+  {
+   "code": 2185,
+   "slug": "pure-c",
+   "name": "Pure-C 500 mg",
+   "pack": "60 vegetable capsules",
+   "category": "60 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity",
+    "skin_hair_nails"
+   ],
+   "primary": "immunity",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2185
+   ],
+   "lead": "All the valuable properties of vitamin C in a well-absorbed and safe form of PUREWAY-C™.",
+   "feat": [],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/f22/0uev5fpx4io9yqo6vgqndu3tkxjsr3sw.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/154/v2jh1z6mzsv9b2tctn43um53t4ohqbyi.webp",
+    "https://us.coral.club/upload/iblock/5db/j2ub9a8m0b12qa629uv5sthk8ph6cyxe.webp",
+    "https://us.coral.club/upload/iblock/f22/0uev5fpx4io9yqo6vgqndu3tkxjsr3sw.webp"
+   ]
+  },
+  {
+   "code": 807101,
+   "slug": "recover-pack-us",
+   "name": "Recover Pack",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": true,
+   "parts": [
+    2251151,
+    91640,
+    2141,
+    2111,
+    2152,
+    2150,
+    91848
+   ],
+   "codes": [
+    807101
+   ],
+   "lead": "Supports the body’s natural recovery processes during periods of physical stress or fatigue.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/012/ey5rfw4h6jjvjosjd376talk4i0q3cr5.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/461/e4yz9225yj2e4jqdl8fhzx5b17vrlayx.webp",
+    "https://us.coral.club/upload/iblock/a0c/opuy7plfccyic06a5dhib44e1bj52wt4.webp",
+    "https://us.coral.club/upload/iblock/f50/a4fv63tav781pvc1ftqwu0fe718phw80.webp",
+    "https://us.coral.club/upload/iblock/012/ey5rfw4h6jjvjosjd376talk4i0q3cr5.webp"
+   ]
+  },
+  {
+   "code": 2184,
+   "slug": "safrino",
+   "name": "Safrino",
+   "pack": "30 vegetable capsules",
+   "category": "30 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "sleep_stress"
+   ],
+   "primary": "sleep_stress",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2184
+   ],
+   "lead": "Helps support emotional balance during occasional stress and promotes a relaxed mood and restful sleep.",
+   "feat": [
+    "Без глютена",
+    "Растительные капсулы",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/62c/mxh5skvwlzrws31sq9sp49aul76vevxp.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/24e/nfwrmyp0fyhbl5g5c6ioesz2x0r95d4s.webp",
+    "https://us.coral.club/upload/iblock/4fc/x1a2jxb1xh63ksuyqyai8vs6l5jc85bv.webp",
+    "https://us.coral.club/upload/iblock/907/nox26oa5jp71m77i6m36re1hm4mdhlx7.webp",
+    "https://us.coral.club/upload/iblock/62c/mxh5skvwlzrws31sq9sp49aul76vevxp.webp"
+   ]
+  },
+  {
+   "code": 2111,
+   "slug": "selenium",
+   "name": "Selenium",
+   "pack": "100 Vegetable Capsules",
+   "category": "100 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "hormonal_balance",
+    "immunity"
+   ],
+   "primary": "hormonal_balance",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2111
+   ],
+   "lead": "Selenium is an essential trace element that plays a key role in many biological processes.",
+   "feat": [
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/selenium.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/b7e/om7wiwfvjy44n82v1reikhdb7p38n1rl.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/32a/zce68qnwyqncc15113ffomas1fsd4ifk.webp",
+    "https://us.coral.club/upload/iblock/7a0/n2sytxnuekvmx5k7emweycdlyjcbwyfm.webp",
+    "https://us.coral.club/upload/iblock/b7e/om7wiwfvjy44n82v1reikhdb7p38n1rl.webp"
+   ]
+  },
+  {
+   "code": 2309,
+   "slug": "shark-liver-oil-plus",
+   "name": "Shark Liver Oil Plus",
+   "pack": "60 capsules",
+   "category": "60 capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity",
+    "skin_hair_nails"
+   ],
+   "primary": "immunity",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2309
+   ],
+   "lead": "Shark liver oil, additionally enriched with squalene and vitamin E, will help boost vitality and protect against oxidative stress.",
+   "feat": [
+    "Для пескетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/1b7/y4k24lrpdvqbzb9mrz1gq26nevdyt3l0.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/8bf/3b7x0fmiofz84bz1ti9rnz8s6kqk864z.webp",
+    "https://us.coral.club/upload/iblock/80f/b7n4sz6dj19fap1dcbpcauew23lsffyu.webp",
+    "https://us.coral.club/upload/iblock/1b7/y4k24lrpdvqbzb9mrz1gq26nevdyt3l0.webp"
+   ]
+  },
+  {
+   "code": 91637,
+   "slug": "silver-gel",
+   "name": "Silver Gel",
+   "pack": "1.5 fl. oz.",
+   "category": "1.5 fl. oz.",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91637
+   ],
+   "lead": "Silver Gel, made from colloidal silver, is produced using patented SilverSol Technology®. The gel base is designed to support absorption into the skin helping the silver reach the surface layers effectively.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/829/yzpm609ct7s26772xgr19dt85muvnq8z.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/231/zd2rd5hl9asypa5gcd8f5n2rtoobux35.webp",
+    "https://us.coral.club/upload/iblock/610/i4fzvcf4t3hkccpzlfnpgj84o1xm9mly.webp",
+    "https://us.coral.club/upload/iblock/91d/9wkjsou6xuc7b2bvymkwzmeeywh7hef5.webp",
+    "https://us.coral.club/upload/iblock/33f/wzdr8tp5gcrv015qgagonw63fg9fs88k.webp",
+    "https://us.coral.club/upload/iblock/829/yzpm609ct7s26772xgr19dt85muvnq8z.webp"
+   ]
+  },
+  {
+   "code": 91619,
+   "slug": "silver-max",
+   "name": "Silver-Max",
+   "pack": "118 ml",
+   "category": "118 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91619
+   ],
+   "lead": "Silver-Max is a colloidal silver solution containing fine silver particles suspended in purified water. The solution is carefully produced to ensure consistent particle dispersion and stability.",
+   "feat": [
+    "Без глютена"
+   ],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/uf/030/9ogkbyeu5gg6bwb2i6vrhdxyhhmtdkie.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/df9/4vo560kuy2ypkkclr0abhj7k7bw92zxf.webp",
+    "https://us.coral.club/upload/iblock/8ae/ju9siwo1hae483rfaynnn8r3vo23lud3.webp",
+    "https://us.coral.club/upload/iblock/61e/mluioxyvtt2z8q27oh3z9fve3s4zgai6.webp",
+    "https://us.coral.club/upload/uf/030/9ogkbyeu5gg6bwb2i6vrhdxyhhmtdkie.webp"
+   ]
+  },
+  {
+   "code": 610305,
+   "slug": "skin-harmony-biocellulose-facial-mask",
+   "name": "Skin Harmony Biocellulose Facial Mask",
+   "pack": "5x0.85 fl. oz Sachets in a Box",
+   "category": "5x0.85 fl. oz Sachets in a Box",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    610305,
+    610301,
+    6103053
+   ],
+   "lead": "Biocellulose mask with seawater, metabiotics, ceramides, moringa seed and seaweed extracts. Gently revitalizes \"tired\" skin that has lost some of its tone.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [
+    "/images/products/skin-harmony-biocellulose-facial-mask.png",
+    "/images/products/ChatGPT Image Sep 13, 2026 at 11_05_49 PM.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/f05/z6pza4qsqmgln8vcjvilddtot3ckii60.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/df2/agdxcpso6eftr8emy3yy7na0xfcxos92.webp",
+    "https://us.coral.club/upload/iblock/607/72rcxjc138y94d66lgryaboota1ld4ct.webp",
+    "https://us.coral.club/upload/iblock/b1f/ehtid7qkyu2i4es151nbwfyc62i35mru.webp",
+    "https://us.coral.club/upload/iblock/e57/7p7hzct7pdvd0begcr2esvg12c5desu2.webp",
+    "https://us.coral.club/upload/iblock/b74/8w3nd9ar16vz50fq7dk74yhxyvt5mwsu.webp",
+    "https://us.coral.club/upload/iblock/f05/z6pza4qsqmgln8vcjvilddtot3ckii60.webp"
+   ],
+   "variants": [
+    {
+     "code": 610301,
+     "pack": "1 Sachet 0.85 fl. oz. 25 ml",
+     "option": "",
+     "name": "Skin Harmony Biocellulose Facial Mask",
+     "preview": "https://us.coral.club/upload/iblock/694/erc949e3l04liroysxlphe0e1kksz928.webp"
+    },
+    {
+     "code": 610305,
+     "pack": "5x0.85 fl. oz Sachets in a Box",
+     "option": "",
+     "name": "Skin Harmony Biocellulose Facial Mask",
+     "preview": "https://us.coral.club/upload/iblock/f05/z6pza4qsqmgln8vcjvilddtot3ckii60.webp"
+    },
+    {
+     "code": 6103053,
+     "pack": "25 ml (5 Sachet *3)",
+     "option": "",
+     "name": "Skin Harmony Biocellulose Facial Mask",
+     "preview": "https://us.coral.club/upload/iblock/309/74nv9pgw0860t1rz5phs20gqb3bui1us.webp"
+    }
+   ]
+  },
+  {
+   "code": 2374,
+   "slug": "slim-by-slim",
+   "name": "Slim by Slim",
+   "pack": "30 stick packs, 6 g each",
+   "category": "30 stick packs, 6 g each",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "metabolism_weight"
+   ],
+   "primary": "metabolism_weight",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2374
+   ],
+   "lead": "Ditary supplement with plant extracts, taurine, and vitamin C, contains sweeteners.",
+   "feat": [
+    "Без ГМО"
+   ],
+   "form": "Саше и стики",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/b9d/thusknmaf6ti2ay92d7jq6oxy6iur3l2.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/7e1/x3lvlp0udc0fgebbu33npip77tul87h0.webp",
+    "https://us.coral.club/upload/iblock/107/3p0z2o1flgvxrb3u4pgsxmw6v1d33782.webp",
+    "https://us.coral.club/upload/iblock/b9d/thusknmaf6ti2ay92d7jq6oxy6iur3l2.webp"
+   ]
+  },
+  {
+   "code": 2150,
+   "slug": "super-flora",
+   "name": "Super-Flora",
+   "pack": "90 vegetable capsules",
+   "category": "90 vegetable capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "digestive_gut_health"
+   ],
+   "primary": "digestive_gut_health",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2150
+   ],
+   "lead": "Super-Flora is a synbiotic formula that combines the probiotics (Bifidobacterium and Lactobacillus) with the prebiotic inulin. Probiotics help support the growth of beneficial bacteria, promoting a healthy gut microbiota.",
+   "feat": [
+    "Без глютена",
+    "Халяль",
+    "Растительные капсулы",
+    "Без сои",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/super-flora.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/468/hnhmfb04tasmm0hwvidfwa3nj3qr3kqx.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/4d2/2whmnn0g4kan69js2j4ohszijpjxhpvl.webp",
+    "https://us.coral.club/upload/iblock/1bc/9eg7l7vcysejinn50ovs1h7wjyjzyuvc.webp",
+    "https://us.coral.club/upload/iblock/893/t552idlk3msn8cm6vi19o7r0b32m51l4.webp",
+    "https://us.coral.club/upload/iblock/ae6/5w7nolv1e7vmayckm2lgqtowkz0u417h.webp",
+    "https://us.coral.club/upload/iblock/468/hnhmfb04tasmm0hwvidfwa3nj3qr3kqx.webp"
+   ]
+  },
+  {
+   "code": 2187,
+   "slug": "tasty-b",
+   "name": "Tasty B",
+   "pack": "30 chewable tablets",
+   "category": "30 chewable tablets",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "energy",
+    "sleep_stress"
+   ],
+   "primary": "energy",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2187
+   ],
+   "lead": "One tasty chewable tablet provides the body's complete daily requirement of all 8 B vitamins.",
+   "feat": [
+    "Халяль",
+    "Для вегетарианцев",
+    "Без ГМО"
+   ],
+   "form": "Таблетки",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/aec/sy5f62w7dxjn6b7660msbf35st1q34g0.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/635/m4l2yt7y12dn8mx6tr5lo9m4lhoy2t7f.webp",
+    "https://us.coral.club/upload/iblock/0df/zuvae31aeonmahhxbdie6vq00qyt7zo0.webp",
+    "https://us.coral.club/upload/iblock/aec/sy5f62w7dxjn6b7660msbf35st1q34g0.webp"
+   ]
+  },
+  {
+   "code": 5701,
+   "slug": "tea-tree-oil-eu",
+   "name": "Tea Tree Oil",
+   "pack": "30 ml",
+   "category": "30 ml",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "skin_hair_nails"
+   ],
+   "primary": "skin_hair_nails",
+   "beauty": [
+    "out"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    5701
+   ],
+   "lead": "Tea Tree Oil in a concentrated solution for external application. It absorbs well into the skin to help calm, moisturize, and support its natural renewal.",
+   "feat": [],
+   "form": "Уход и косметика",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/c32/8m9fd9xfam6j6j2wqs648wr4dlg6iypt.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/71d/5ysw0md9yd95kkw50iqbmgkwivshmn15.webp",
+    "https://us.coral.club/upload/iblock/7be/f21wn87zdmidtdvfr5b361p7cgpf2tt1.webp",
+    "https://us.coral.club/upload/iblock/754/skfi3xnjw6i9wnvjxcyaw3t75c8zbn7b.webp",
+    "https://us.coral.club/upload/iblock/c32/8m9fd9xfam6j6j2wqs648wr4dlg6iypt.webp"
+   ]
+  },
+  {
+   "code": 2175,
+   "slug": "ultimate-max",
+   "name": "Ultimate Max",
+   "pack": "60 capsules",
+   "category": "60 capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "brain_focus_memory",
+    "energy",
+    "healthy_aging",
+    "heart_cardiovascular",
+    "immunity",
+    "vision_eye_care"
+   ],
+   "primary": "healthy_aging",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2175
+   ],
+   "lead": "Ultimate Max is a balanced complex of vitamins, minerals, antioxidants and phytonutrients to help replenish nutrients, support immunity, and healthy metabolism for overall health and well-being.",
+   "feat": [],
+   "form": "Капсулы",
+   "own": [
+    "/images/products/ultimate-max.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/b7a/47ea0lr77oqt7kdm2zwmlqu2qz30j6u6.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/005/5etvexjz7jz187ypt3x19bz4tkiw9q5w.webp",
+    "https://us.coral.club/upload/iblock/c52/vfhcdepm57tkdmtxgd0j1zcjg22ld5uh.webp",
+    "https://us.coral.club/upload/iblock/11a/ehs3bs5y6hyt2bdiwswupf1ncco0vjap.webp",
+    "https://us.coral.club/upload/iblock/b7a/47ea0lr77oqt7kdm2zwmlqu2qz30j6u6.webp"
+   ]
+  },
+  {
+   "code": 2114,
+   "slug": "visi-prime",
+   "name": "Visi-Prime",
+   "pack": "30 Softgel Capsules",
+   "category": "30 Softgel Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "vision_eye_care"
+   ],
+   "primary": "vision_eye_care",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2114
+   ],
+   "lead": "Visi-Prime is specially formulated to support eye health and help maintain visual performance.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/uf/eb2/6ixeve3wccbrsci7frem0pfrf4kr9b30.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/852/9f9s7gbgitq139q69hgrgarnbwjsd9a7.webp",
+    "https://us.coral.club/upload/iblock/669/pnmjduqbhfr8kdqllfeqo45f19uyo0b2.webp",
+    "https://us.coral.club/upload/iblock/85f/11po7dd5nuctexccsd0mwg77cor0a3x8.webp",
+    "https://us.coral.club/upload/uf/eb2/6ixeve3wccbrsci7frem0pfrf4kr9b30.webp"
+   ]
+  },
+  {
+   "code": 80802,
+   "slug": "welcome-to-wellness",
+   "name": "Welcome to Wellness",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [],
+   "domains": [],
+   "primary": "",
+   "beauty": [],
+   "set": true,
+   "parts": [],
+   "codes": [
+    80802
+   ],
+   "lead": "**Welcome to Wellness Bundle** **“Unlock the vitality of nature. Unleash the wellness in you.”** Imagine feeling aligned, energized, and clear — like your body and mind are finally working in sync. That balanced state isn’t a fantasy.",
+   "feat": [],
+   "form": "Набор",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/0a9/pjtigfxazgligbfpgnmb923tkvt2jg98.png",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/c6e/hlp1pb2r29yaa3jjo2kg6t7854khvyrc.png",
+    "https://us.coral.club/upload/iblock/954/fo0ulhci9vx407poq1vihv16e7k3yomf.png",
+    "https://us.coral.club/upload/iblock/0a9/pjtigfxazgligbfpgnmb923tkvt2jg98.png"
+   ]
+  },
+  {
+   "code": 807301,
+   "slug": "womens-balance",
+   "name": "Women's balance",
+   "pack": "Set of products",
+   "category": "Set of products",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "reproductive_health"
+   ],
+   "primary": "reproductive_health",
+   "beauty": [],
+   "set": true,
+   "parts": [],
+   "codes": [
+    807301
+   ],
+   "lead": "Women’s Balance is a science-based 30-day program designed to support the body’s natural balance and ability to adapt, emotional resilience, and everyday energy.",
+   "feat": [],
+   "form": "Набор",
+   "own": [
+    "/images/products/womens-balance.png"
+   ],
+   "preview": "https://us.coral.club/upload/iblock/c9f/gfhphixpvvyskcrhfk4253qbv1fm8txg.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/f26/jly5swesxigqin8jgesqb4ngjtyeqtex.webp",
+    "https://us.coral.club/upload/iblock/c65/tniejn885bqoyaw9jv4ugmexc39bkn6j.webp",
+    "https://us.coral.club/upload/iblock/780/qyaa1um6aa3cfr7mw4394rvnkh56pyai.webp",
+    "https://us.coral.club/upload/iblock/c9f/gfhphixpvvyskcrhfk4253qbv1fm8txg.webp"
+   ]
+  },
+  {
+   "code": 212601,
+   "slug": "yummy-vits-orange",
+   "name": "Yummy Vits orange flavor",
+   "pack": "30 Jellies",
+   "category": "30 Jellies",
+   "phase": [
+    "hydration"
+   ],
+   "domains": [
+    "immunity",
+    "skin_hair_nails"
+   ],
+   "primary": "immunity",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    212601
+   ],
+   "lead": "Introducing Yummy Vits, a carefully crafted vitamin and mineral complex designed to support healthy growth and development in children. These orange-flavored chewable jellies have a refreshing taste and are easy to take, even for picky eaters.",
+   "feat": [],
+   "form": "",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/0a5/y917bcirf532eivwktcw7fthezyoxkyc.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/1b1/qbhxlwngpwuedo30fwjddsw8d2deyii6.webp",
+    "https://us.coral.club/upload/iblock/186/xc11c3vaqxkjohua7by25131moi59gmi.webp",
+    "https://us.coral.club/upload/iblock/f22/z3y3gsqlo3712clvuf6wp1cynnl1fcpj.webp",
+    "https://us.coral.club/upload/iblock/d23/7k3a9u7qaobmxdzla7wdpehqzyf8t6j5.webp",
+    "https://us.coral.club/upload/iblock/0a5/y917bcirf532eivwktcw7fthezyoxkyc.webp"
+   ]
+  },
+  {
+   "code": 91873,
+   "slug": "zaferan",
+   "name": "Zaferan",
+   "pack": "60 Capsules",
+   "category": "60 Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "bones_joints",
+    "digestive_gut_health"
+   ],
+   "primary": "bones_joints",
+   "beauty": [],
+   "set": false,
+   "parts": [],
+   "codes": [
+    91873
+   ],
+   "lead": "**Curcuma (Turmeric)** Tumeric is rich in natural curcuminoids, including curcumin, which help support normal liver function and healthy bile flow.",
+   "feat": [
+    "Без глютена",
+    "Капсулы из говяжьего желатина",
+    "Без сои",
+    "Без ГМО"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/88e/1ctg5h5t04rv2p9txe96dm9x0s0ff3gm.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/896/t586tj8si1vfmoj0xx7hbj9z69af2ki5.webp",
+    "https://us.coral.club/upload/iblock/50f/nwhn6xot7bl2y0po2znftvjvpev2bg2y.webp",
+    "https://us.coral.club/upload/iblock/88e/1ctg5h5t04rv2p9txe96dm9x0s0ff3gm.webp"
+   ]
+  },
+  {
+   "code": 2305,
+   "slug": "zinc-methionine-25-mg",
+   "name": "Zinc Methionine 25 mg",
+   "pack": "90 Vegetable Capsules",
+   "category": "90 Vegetable Capsules",
+   "phase": [
+    "personalization"
+   ],
+   "domains": [
+    "immunity",
+    "skin_hair_nails"
+   ],
+   "primary": "immunity",
+   "beauty": [
+    "in"
+   ],
+   "set": false,
+   "parts": [],
+   "codes": [
+    2305
+   ],
+   "lead": "A bioavailable source of zinc in the form of a chelate compound of zinc with the amino acid methionine.",
+   "feat": [
+    "Без глютена",
+    "Без сои",
+    "Для вегетарианцев"
+   ],
+   "form": "Капсулы",
+   "own": [],
+   "preview": "https://us.coral.club/upload/iblock/4d0/lzaqah3ukz5r8r8jjacu6ju88rcdlnrs.webp",
+   "pictures": [
+    "https://us.coral.club/upload/iblock/121/z3lkgq5fjnxk2ti4m6clmim96v318nb5.webp",
+    "https://us.coral.club/upload/iblock/56b/m6zi9x6g30oypvnrveum4od40ho1ydcm.webp",
+    "https://us.coral.club/upload/iblock/4d0/lzaqah3ukz5r8r8jjacu6ju88rcdlnrs.webp"
+   ]
+  }
+ ]
+}

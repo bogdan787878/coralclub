@@ -11,6 +11,7 @@
  */
 import { cc4Base, guestToken } from "@coral/api";
 import { shop } from "./site";
+import { L, MARKET } from "./market";
 
 export type Consultant = { id: string; name: string; avatar: string; /** реферальный код участника (ссылки и реферальная корзина сайта) */ refCode: string };
 
@@ -30,10 +31,10 @@ const plain = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").tri
 export async function checkEmail(email: string): Promise<string | null> {
   const d = await shop<{ status?: boolean; error?: string }>("/restApi/validEmail/", {
     method: "POST",
-    form: { action: "CheckEmail", email, country: "RU" },
+    form: { action: "CheckEmail", email, country: MARKET.country },
   });
-  if (!d) return "Не удалось проверить почту";
-  return d.status ? null : plain(d.error ?? "Эта почта уже зарегистрирована");
+  if (!d) return L("Не удалось проверить почту", "Couldn’t check the email");
+  return d.status ? null : plain(d.error ?? L("Эта почта уже зарегистрирована", "This email is already registered"));
 }
 
 /* ---------- проверки полей (как у формы сайта) ---------- */
@@ -168,6 +169,97 @@ export async function registerAuto(f: Omit<SimpleRegForm, "consultant">, place: 
   // такой участник уже есть (код Dub / EmailDub / Registered) — войти
   if (/^(Dub|EmailDub|Registered)$/.test(d.code ?? "") || /уже зарегистр|уже существ/i.test(text)) {
     return { ok: false, exists: true, memberId, error: `Аккаунт с такими данными уже есть${memberId ? ` (Coral ID ${memberId})` : ""}. Войдите с его паролем.` };
+  }
+  return { ok: false, error: text };
+}
+
+/* ---------- полная регистрация США (как анкета coralclub.us: /restApi/registration/new/) ---------- */
+
+/**
+ * Консультант без приглашения — как на coralclub.us: сайт подбирает его по стране, городу, штату, языку и
+ * координатам города (consultant/?country&city&state&langs&latitude&longitude), анкета уходит с его Coral ID.
+ */
+export async function findAutoConsultant(q: { city: string; state: string; lang: string; coords: [number, number] | null }): Promise<Consultant | null> {
+  const query = new URLSearchParams({
+    country: MARKET.country,
+    city: q.city,
+    state: q.state,
+    langs: q.lang,
+    latitude: q.coords ? String(q.coords[0]) : "",
+    longitude: q.coords ? String(q.coords[1]) : "",
+  });
+  const d = await shop<{ status?: boolean; result?: { MEMBER_ID: string; NAME: string; AVATAR: string; REF_CODE?: string } }>(
+    `/restApi/registration/consultant/?${query}`,
+  );
+  return d?.status && d.result ? { id: String(d.result.MEMBER_ID), name: d.result.NAME, avatar: d.result.AVATAR, refCode: String(d.result.REF_CODE ?? "") } : null;
+}
+
+export type FullRegForm = {
+  name: string;
+  surname: string;
+  middleName: string;
+  /** как требует сайт страны: США — MM/DD/YYYY */
+  birthday: string;
+  gender: "M" | "F";
+  email: string;
+  /** цифры номера без кода страны */
+  phone: string;
+  phoneCode: string;
+  city: string;
+  /** штат — двухбуквенным кодом, как шлёт форма сайта */
+  state: string;
+  password: string;
+  /** Coral ID консультанта (пригласивший или подобранный сайтом) */
+  consultant: string;
+  /** консультанта подобрал сайт (автораспределение) */
+  autofit: boolean;
+  /** «lat, lng» города — только при автораспределении */
+  coords: string;
+  /** язык общения: us | ru | es */
+  language: string;
+  subscribe: boolean;
+};
+
+/** Полная анкета страны (не упрощённая регистрация). СОЗДАЁТ АККАУНТ — только по нажатию человека. */
+export async function registerFull(f: FullRegForm): Promise<SimpleRegResult> {
+  const form: Record<string, string> = {
+    name: f.name.trim(),
+    lastName: f.surname.trim(),
+    secondName: f.middleName.trim(),
+    birthday: f.birthday,
+    email: f.email.trim(),
+    phone: f.phone.replace(/\D/g, ""),
+    phoneCode: f.phoneCode,
+    gender: f.gender,
+    country: MARKET.country,
+    city: f.city.trim(),
+    state: f.state,
+    password: f.password,
+    passwordConfirmed: f.password,
+    consultant: f.consultant,
+    memberPhone: "",
+    autoselect: f.autofit ? "1" : "0",
+    agreement: "on",
+    lang_more: f.language,
+    communication: f.language,
+    subscribe_agree: f.subscribe ? "on" : "",
+    regScenario: "default",
+    coords: f.autofit ? f.coords : "",
+  };
+  type Answer = { status?: boolean; result?: { memberId?: string | number }; error?: string; code?: string; details?: { memberId?: string | number } };
+  let d: Answer | null;
+  try {
+    d = await shop<Answer>("/restApi/registration/new/", { method: "POST", form });
+  } catch {
+    return { ok: false, error: "Can’t reach Coral Club. Check your connection and try again." };
+  }
+  if (!d) return { ok: false, error: "Coral Club didn’t answer. Please try again." };
+  const id = d.result?.memberId;
+  if (d.status && id !== undefined && id !== null && String(id) !== "") return { ok: true, memberId: String(id) };
+  const text = plain(d.error || "Registration error. Check the details you entered.");
+  const memberId = d.details?.memberId ? String(d.details.memberId) : (/\b\d{5,9}\b/.exec(text)?.[0] ?? undefined);
+  if (/^(Dub|EmailDub|Registered)$/.test(d.code ?? "") || /already (registered|exists)/i.test(text)) {
+    return { ok: false, exists: true, memberId, error: `You already have an account${memberId ? ` (Coral ID ${memberId})` : ""}. Sign in with its password.` };
   }
   return { ok: false, error: text };
 }

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import RuLayout from "./ru/layout";
 import "./globals.css";
 import { FontFaces } from "@/components/app/FontFaces";
+import { L, MARKET, US } from "@/lib/ru/market";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -9,18 +10,20 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 // главная, товар, корзина, вход и оформление — в корне сайта. Сами страницы те же, что /ru в общем сайте.
 export const metadata: Metadata = {
   metadataBase: new URL("https://coralclub.pro"),
-  title: "Coral Club — магазин",
-  description: "Система здоровья Coral Club: гидратация, красота и баланс.",
+  title: L("Coral Club — магазин", "Coral Club — shop"),
+  description: L("Система здоровья Coral Club: гидратация, красота и баланс.", "The Coral Club health system: hydration, restart and personalization."),
   robots: { index: false, follow: false },
   // превью ссылки в мессенджерах (Telegram, WhatsApp, VK): картинка «Понять себя. Выбрать свой путь.»; заголовок —
   // заголовок страницы (og:title не задаём: у товара — название товара)
   openGraph: {
     type: "website",
     siteName: "Coral Club",
-    locale: "ru_RU",
-    images: [{ url: "/og/coralclub-share.jpg", width: 1200, height: 1500, alt: "Coral Club — понять себя, выбрать свой путь" }],
+    locale: L("ru_RU", "en_US"),
+    images: US
+      ? [{ url: `${BASE}/og/coralclub-share-us.jpg`, width: 1200, height: 630, alt: "Coral Club — your morning starts with water" }]
+      : [{ url: "/og/coralclub-share.jpg", width: 1200, height: 1500, alt: "Coral Club — понять себя, выбрать свой путь" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og/coralclub-share.jpg"] },
+  twitter: { card: "summary_large_image", images: [US ? `${BASE}/og/coralclub-share-us.jpg` : "/og/coralclub-share.jpg"] },
   // PWA: «На экран Домой» — манифест (public/manifest.webmanifest), иконки (public/pwa, scripts/pwa/make-icons.py),
   // на iPhone — свой заголовок и иконка. Фавиконка — app/favicon.ico (оттуда же)
   applicationName: "Coral Club",
@@ -55,7 +58,7 @@ addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&/ChunkLoa
 
 export default function RuRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru">
+    <html lang={MARKET.htmlLang}>
       <head>
         {/* первым в странице: должен успеть до загрузки файлов кода */}
         <script dangerouslySetInnerHTML={{ __html: STALE_RELOAD }} />

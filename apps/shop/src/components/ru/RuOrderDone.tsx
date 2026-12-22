@@ -12,6 +12,7 @@ import { RU_BASE } from "@/lib/ru/shop";
 import { useRuMember } from "@/lib/ru/live";
 import styles from "@/components/checkout/CheckoutPage.module.css";
 import own from "@/components/lk/LkCheckout.module.css";
+import { L, MARKET } from "@/lib/ru/market";
 
 type Status = "PAID" | "UNPAID" | "PARTIALLY_PAID" | "CANCELED" | "CANCELLED" | string;
 /** Сколько ждём подтверждения оплаты: банк сообщает магазину об оплате не мгновенно. */
@@ -82,7 +83,7 @@ export function RuOrderDone() {
 
   const toShop = (
     <Link href={`${RU_BASE}/`} className={own.link}>
-      Вернуться в магазин
+      {L("Вернуться в магазин", "Back to the shop")}
     </Link>
   );
 
@@ -90,8 +91,8 @@ export function RuOrderDone() {
     return (
       <main className={styles.page}>
         <div className={styles.empty}>
-          <h1 className={styles.title}>Заказ не найден</h1>
-          <p className={styles.host}>Откройте страницу по ссылке из письма о заказе или проверьте заказ в личном кабинете.</p>
+          <h1 className={styles.title}>{L("Заказ не найден", "Order not found")}</h1>
+          <p className={styles.host}>{L("Откройте страницу по ссылке из письма о заказе или проверьте заказ в личном кабинете.", "Open this page from the link in your order email, or check the order in your account.")}</p>
           {toShop}
         </div>
       </main>
@@ -105,8 +106,8 @@ export function RuOrderDone() {
           <span aria-hidden="true" style={{ display: "inline-flex", width: 56, height: 56, borderRadius: "50%", alignItems: "center", justifyContent: "center", background: "#c9f27a", color: "var(--color-text)" }}>
             <Icon name="check" size={28} />
           </span>
-          <h1 className={styles.title}>Заказ № {id} оформлен</h1>
-          <p className={styles.host}>Оплата прошла. Подтверждение и статус доставки придут на почту, указанную в заказе.</p>
+          <h1 className={styles.title}>{L(`Заказ № ${id} оформлен`, `Order #${id} is placed`)}</h1>
+          <p className={styles.host}>{L("Оплата прошла. Подтверждение и статус доставки придут на почту, указанную в заказе.", "Payment received. The confirmation and shipping updates will come to the email in your order.")}</p>
           {toShop}
         </div>
       </main>
@@ -117,8 +118,8 @@ export function RuOrderDone() {
     return (
       <main className={styles.page}>
         <div className={styles.empty}>
-          <h1 className={styles.title}>Заказ № {id} отменён</h1>
-          <p className={styles.host}>Если это ошибка, оформите заказ заново из корзины.</p>
+          <h1 className={styles.title}>{L(`Заказ № ${id} отменён`, `Order #${id} was canceled`)}</h1>
+          <p className={styles.host}>{L("Если это ошибка, оформите заказ заново из корзины.", "If this is a mistake, place the order again from your cart.")}</p>
           {toShop}
         </div>
       </main>
@@ -130,8 +131,8 @@ export function RuOrderDone() {
     return (
       <main className={styles.page}>
         <div className={styles.empty} role="status" aria-live="polite">
-          <h1 className={styles.title}>Проверяем оплату</h1>
-          <Loader lines={3}>Ждём подтверждения от банка, это может занять до минуты</Loader>
+          <h1 className={styles.title}>{L("Проверяем оплату", "Checking your payment")}</h1>
+          <Loader lines={3}>{L("Ждём подтверждения от банка, это может занять до минуты", "Waiting for the bank to confirm — this can take up to a minute")}</Loader>
         </div>
       </main>
     );
@@ -140,9 +141,12 @@ export function RuOrderDone() {
   return (
     <main className={styles.page}>
       <div className={styles.empty}>
-        <h1 className={styles.title}>Оплата не завершена</h1>
+        <h1 className={styles.title}>{L("Оплата не завершена", "Payment not completed")}</h1>
         <p className={styles.host}>
-          Заказ № {id} создан и ждёт оплаты{status === "PARTIALLY_PAID" ? " (оплачен частично)" : ""}. Если вы уже оплатили, подтверждение может прийти чуть позже — обновите страницу.
+          {L(
+            `Заказ № ${id} создан и ждёт оплаты${status === "PARTIALLY_PAID" ? " (оплачен частично)" : ""}. Если вы уже оплатили, подтверждение может прийти чуть позже — обновите страницу.`,
+            `Order #${id} is created and waiting for payment${status === "PARTIALLY_PAID" ? " (partly paid)" : ""}. If you’ve already paid, the confirmation may come a bit later — refresh the page.`,
+          )}
         </p>
         <button
           type="button"
@@ -150,13 +154,13 @@ export function RuOrderDone() {
           disabled={paying.busy}
           onClick={async () => {
             setPaying({ busy: true, error: "" });
-            const failed = await openBank(id, { country: "RU" });
+            const failed = await openBank(id, { country: MARKET.country });
             if (failed) setPaying({ busy: false, error: failed });
           }}
         >
-          {paying.busy ? "Переходим к оплате…" : "Перейти к оплате"}
+          {paying.busy ? L("Переходим к оплате…", "Opening payment…") : L("Перейти к оплате", "Go to payment")}
         </button>
-        {paying.error && <p className={styles.host}>Не удалось открыть оплату: {paying.error}.</p>}
+        {paying.error && <p className={styles.host}>{L("Не удалось открыть оплату:", "Couldn’t open payment:")} {paying.error}.</p>}
         {toShop}
       </div>
     </main>

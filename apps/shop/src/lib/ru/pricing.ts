@@ -10,6 +10,7 @@
  * - гость: цена, зачёркнутая обычная (в акции — обычная до акции), теги «клубная −20%» и «акция −10%»;
  * - вошедший участник: одна своя цена; в акции — зачёркнутая своя цена до акции и тег «акция −10%».
  */
+import { L } from "./market";
 export type RuPriceView = {
   price: number;
   /** зачёркнутая цена; null — не зачёркиваем */
@@ -35,5 +36,5 @@ export function ruPriceView(p: { club: number; retail: number | null; original?:
 }
 
 /** Подписи тегов: короткие в карточках, полные на странице товара. */
-export const clubTag = (off: number, full = false) => `${full ? "Цена для членов клуба" : "Клубная цена"} −${off}%`;
-export const promoTag = (off: number) => `Акция −${off}%`;
+export const clubTag = (off: number, full = false) => `${full ? L("Цена для членов клуба", "Member price") : L("Клубная цена", "Member price")} −${off}%`;
+export const promoTag = (off: number) => `${L("Акция", "Sale")} −${off}%`;

@@ -23,6 +23,7 @@ import {
   type RuCity,
 } from "@/lib/ru/city";
 import styles from "./Ru.module.css";
+import { L, MARKET } from "@/lib/ru/market";
 
 const OPEN = "cc:ru:city:open";
 const ASKED = "ru_city_asked";
@@ -38,10 +39,10 @@ export function RuCityButton() {
       type="button"
       className={styles.cityBtn}
       onClick={openRuCity}
-      aria-label={city ? `Город: ${city.city}. Изменить` : "Выбрать город"}
+      aria-label={city ? L(`Город: ${city.city}. Изменить`, `Location: ${city.city}. Change`) : L("Выбрать город", "Choose location")}
     >
       <Icon name="pin" size={18} />
-      <span>{city?.city ?? "Город"}</span>
+      <span>{city?.city ?? L("Город", "Location")}</span>
     </button>
   );
 }
@@ -162,14 +163,14 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
       try {
         const g = await loadPlaces();
         session.current ??= await g.newSession();
-        const found = await g.suggestCities(q, session.current);
+        const found = await g.suggestCities(q, session.current, MARKET.country, MARKET.language);
         if (!alive) return;
         setGoogle({
           q,
           rows: found.map((s: CitySuggestion, i) => ({
             key: `g:${i}:${s.main}|${s.secondary}`,
             city: s.main,
-            area: s.secondary.replace(/,?\s*Россия$/, ""),
+            area: s.secondary.replace(/,?\s*(Россия|USA)$/, ""),
             pick: async () => {
               const c = cityFromComponents(await (await loadPlaces()).cityComponents(s));
               session.current = null; // выбор закрывает сессию ввода Google
@@ -203,7 +204,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
     const c = await r.pick().catch(() => null);
     setBusy("");
     if (c) choose(c, q ? "search" : "list");
-    else setMsg("Этот город не в России — выберите город России.");
+    else setMsg(L("Этот город не в России — выберите город России.", "This city isn’t in the US — choose a US city."));
   };
 
   const locate = async () => {
@@ -212,10 +213,10 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
     try {
       const c = await cityByGeolocation();
       if (c) choose(c, "geo_button");
-      else setMsg("Похоже, вы не в России. Выберите город из списка.");
+      else setMsg(L("Похоже, вы не в России. Выберите город из списка.", "Looks like you’re outside the US. Choose a city from the list."));
     } catch (e) {
       setMsg(
-        e instanceof Error ? e.message : "Не удалось определить местоположение",
+        e instanceof Error ? e.message : L("Не удалось определить местоположение", "Couldn’t detect your location"),
       );
     } finally {
       setBusy("");
@@ -239,18 +240,18 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
       <Sheet
         open
         onClose={close}
-        title={`Ваш город — ${city.city}?`}
-        closeLabel="Закрыть"
+        title={L(`Ваш город — ${city.city}?`, `Is your city ${city.city}?`)}
+        closeLabel={L("Закрыть", "Close")}
       >
         <p className={styles.cityText}>
-          {nb("Покажем сроки и условия доставки в ваш город")}
+          {L(nb("Покажем сроки и условия доставки в ваш город"), "We’ll show shipping times and terms for your location")}
         </p>
         <div className={styles.cityActions}>
           <Button variant="primary" block onClick={() => choose(city, "confirm")}>
-            Да, верно
+            {L("Да, верно", "Yes, that’s right")}
           </Button>
           <Button variant="secondary" block onClick={() => setMode("pick")}>
-            Выбрать другой
+            {L("Выбрать другой", "Choose another")}
           </Button>
         </div>
       </Sheet>
@@ -261,18 +262,18 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
     <Sheet
       open={shownMode === "pick"}
       onClose={close}
-      title="Выберите город"
-      closeLabel="Закрыть"
+      title={L("Выберите город", "Choose your city")}
+      closeLabel={L("Закрыть", "Close")}
     >
       <div className={styles.cityPick}>
         <p className={styles.cityText}>
-          {nb("Покажем сроки и условия доставки в ваш город")}
+          {L(nb("Покажем сроки и условия доставки в ваш город"), "We’ll show shipping times and terms for your location")}
         </p>
         <FloatInput
           name="ru-city"
           type="search"
-          label="Город"
-          placeholder="Начните вводить название"
+          label={L("Город", "City")}
+          placeholder={L("Начните вводить название", "Start typing a city")}
           value={query}
           onChange={setQuery}
           autoComplete="off"
@@ -284,7 +285,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
           disabled={busy === "geo"}
         >
           <Icon name="pin" size={18} />
-          {busy === "geo" ? "Определяем…" : "Определить по геолокации"}
+          {busy === "geo" ? L("Определяем…", "Detecting…") : L("Определить по геолокации", "Use my location")}
         </button>
         {msg && (
           <p className={`${styles.authMsg} ${styles.authBad}`} role="status">
@@ -293,7 +294,7 @@ export function RuCitySheet({ isHome }: { isHome: boolean }) {
         )}
         <ul className={styles.cityList}>
           {rows.length === 0 && q && (!places || google?.q === q) && (
-            <li className={styles.cityEmpty}>Город не найден</li>
+            <li className={styles.cityEmpty}>{L("Город не найден", "City not found")}</li>
           )}
           {shown.map((r) => {
             const current = sameCity(r, city);

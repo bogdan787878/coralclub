@@ -17,7 +17,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const FILE = join(root, "content/ru/catalog.json");
+// CATALOG_MARKET=us — каталог США (scripts/sync-us-catalog.mjs): своя витрина и язык
+const US = process.env.CATALOG_MARKET === "us";
+const FILE = join(root, US ? "content/us/catalog.json" : "content/ru/catalog.json");
 const API = "https://api.coral.club/api/v1";
 const APP = "1ec82603-8332-6dd2-9af6-4309c012a93e"; // идентификатор приложения (публичный, как у сайта)
 
@@ -39,7 +41,7 @@ function commonPrefix(names) {
 const session = await json(`${API}/auth/session`, {
   method: "POST",
   headers: { "content-type": "application/json", accept: "application/json" },
-  body: JSON.stringify({ applicationToken: APP, country: "RU", language: "ru" }),
+  body: JSON.stringify({ applicationToken: APP, country: US ? "US" : "RU", language: US ? "en" : "ru" }),
 });
 const token = session?.data?.access_token;
 if (!token) throw new Error("API не открыл сессию");

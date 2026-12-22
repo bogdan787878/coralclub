@@ -2,11 +2,13 @@
 
 import { Icon } from "@/components/ui";
 import styles from "./RuPoints.module.css";
+import { L } from "@/lib/ru/market";
 
-const fmt = (n: number) => n.toLocaleString("ru-RU", { maximumFractionDigits: 1 });
+const fmt = (n: number) => n.toLocaleString(L("ru-RU", "en-US"), { maximumFractionDigits: 1 });
 
 /** «балл / балла / баллов» по числу. */
 export function pointsWord(n: number): string {
+  if (L(false, true)) return n === 1 ? "point" : "points";
   if (!Number.isInteger(n)) return "балла"; // 4,8 балла
   const a = Math.abs(n) % 100;
   const b = a % 10;
@@ -23,7 +25,7 @@ export function pointsWord(n: number): string {
  */
 export function RuPoints({ n, className }: { n: number; className?: string }) {
   return (
-    <span className={`${styles.points} ${className ?? ""}`} aria-label={`${fmt(n)} ${pointsWord(n)} за покупку`} title={`${fmt(n)} ${pointsWord(n)} за покупку`}>
+    <span className={`${styles.points} ${className ?? ""}`} aria-label={`${fmt(n)} ${pointsWord(n)} ${L("за покупку", "for this purchase")}`} title={`${fmt(n)} ${pointsWord(n)} ${L("за покупку", "for this purchase")}`}>
       <Icon name="gem" size={12} />
       {fmt(n)}
     </span>
