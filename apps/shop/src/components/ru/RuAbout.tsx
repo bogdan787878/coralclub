@@ -331,7 +331,8 @@ export function RuAbout() {
       <CompanyVideo />
       <Production />
       <FriendAdvisors lang={L<"ru" | "en">("ru", "en")} mobileScroll badge={<DevelopedBadge />} />
-      <Reviews />
+      {/* у США отзывов нет (были отзывы из России и СНГ) — вместо них ролики сообщества */}
+      {!US && <Reviews />}
       {/* США: истории участников из Instagram — как на американской главной (public/reels) */}
       {US && <CommunityReels title={{ lead: "The proof isn’t on the label.", accent: "It’s in the community." }} body="Real members, real routines. Most people start Coral Club because someone they already trust did first." reels={REELS} />}
       <Final />
