@@ -1,16 +1,19 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { MARKET, US } from "@/lib/ru/market";
 
 /**
  * The country of the order in the member area: one for every page (the header's
  * flag sets it, the checkout prices delivery and payment by it), remembered
  * between visits. The list of countries is what the shop last told the checkout.
  */
-const COUNTRY_KEY = "lk_country";
-const LIST_KEY = "lk_countries";
-const DEFAULT = "RU";
-const NO_COUNTRIES: Record<string, string> = { RU: "Россия" };
+// магазин США живёт на том же домене (coralclub.pro/us), что и магазин России: свои ключи и своя страна по умолчанию,
+// иначе чек-аут США брал «RU» из магазина России (поиск адреса, доставка и оплата — по России)
+const COUNTRY_KEY = US ? "lk_country.us" : "lk_country";
+const LIST_KEY = US ? "lk_countries.us" : "lk_countries";
+const DEFAULT = MARKET.country;
+const NO_COUNTRIES: Record<string, string> = US ? { US: "United States" } : { RU: "Россия" };
 
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
