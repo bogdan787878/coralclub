@@ -258,7 +258,15 @@ function Production() {
               "Our products are made at facilities that follow internationally recognized quality and safety standards and hold the corresponding certificates",
             )}
           </p>
-          <CertificateLogos className={styles.logos} />
+          {/* телефон — бегущая строка: два одинаковых ряда подряд, лента едет на ширину одного; веб — сетка (копия скрыта) */}
+          <div className={styles.logosMarquee}>
+            <div className={styles.logosTrack}>
+              <CertificateLogos className={styles.logos} />
+              <div className={styles.logosDup} aria-hidden="true">
+                <CertificateLogos className={styles.logos} />
+              </div>
+            </div>
+          </div>
         </div>
       </Container>
     </Section>

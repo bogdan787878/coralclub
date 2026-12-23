@@ -166,6 +166,50 @@
   opacity: 0.55;
 }
 
+.logosDup {
+  display: none;
+}
+/* телефон: знаки крупнее и бегущей строкой во всю ширину экрана, края растворяются */
+@media (max-width: 767px) {
+  .logosMarquee {
+    overflow: hidden;
+    margin-inline: calc(50% - 50vw);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  }
+  .logosTrack {
+    display: flex;
+    width: max-content;
+    animation: logosRun 36s linear infinite;
+  }
+  .logosDup {
+    display: block;
+  }
+  .logosTrack .logos {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 44px;
+    padding: 4px 44px 4px 0;
+    --logo-scale: 1.1;
+  }
+  .logosTrack .logos > li {
+    flex: none;
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .logosMarquee {
+    overflow-x: auto;
+  }
+  .logosTrack {
+    animation: none;
+  }
+}
+@keyframes logosRun {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (min-width: 768px) {
   .factories {
     padding: var(--space-40) 0;

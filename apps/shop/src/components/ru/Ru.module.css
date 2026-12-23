@@ -700,8 +700,10 @@ section.phaseCardsTop {
   .heroPhases [role="tablist"][aria-label="Phases"] {
     display: none;
   }
-  .phaseUnderPills > section {
-    padding-top: 46px;
+  /* переключатель заходит на 22 px ниже обложки: от него до заголовка фазы — 32 px. div.phase.phaseUnderPills —
+     сильнее div.phase > section (24 px) */
+  div.phase.phaseUnderPills > section {
+    padding-top: 56px;
   }
 }
 @media (min-width: 1024px) {

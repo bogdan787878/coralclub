@@ -27,10 +27,7 @@ import styles from "./Ru.module.css";
 
 
 const SERIES_RU = L(
-  L(
   { add: "В корзину", removeOne: "Убрать одну", addOne: "Добавить ещё", inside: "что входит" },
-  { add: "Add to cart", removeOne: "Remove one", addOne: "Add one more", inside: "what’s inside" },
-),
   { add: "Add to cart", removeOne: "Remove one", addOne: "Add one more", inside: "what’s inside" },
 );
 

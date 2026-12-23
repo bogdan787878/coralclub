@@ -12,7 +12,7 @@ import { RuPoints, hasPoints } from "./RuPoints";
 import { RuPriceSkeleton } from "./RuPriceSkeleton";
 import { ruPriceView } from "@/lib/ru/pricing";
 import { RuPriceTags } from "./RuPriceTags";
-import { L } from "@/lib/ru/market";
+import { L, US } from "@/lib/ru/market";
 
 /** Карточка товара магазина России: цена участника, зачёркнутая обычная и тег скидки — для гостя и участника. */
 export function RuCard({
@@ -59,7 +59,7 @@ export function RuCard({
         wide={wide}
         title={title}
         tag={p.tag && nb(p.tag)}
-        labels={CARD_RU}
+        labels={US ? undefined : CARD_RU /* без меток — английские по умолчанию */}
         price={price}
         priceWas={was}
         priceNote={tags}
