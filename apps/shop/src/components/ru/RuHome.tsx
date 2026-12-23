@@ -6,6 +6,7 @@ import { HeroCarousel } from "@/components/organisms/HeroCarousel";
 import { Carousel } from "@/components/organisms/Carousel";
 import { asset } from "@/lib/asset";
 import { SeriesFeature } from "@/components/organisms/SeriesFeature";
+import { Editorial } from "@/components/organisms/Editorial";
 import { DomainCarousel } from "@/components/organisms/DomainCarousel";
 import { PhaseSwitcherPills } from "@/components/organisms/PhaseSwitcherPills";
 import Link from "next/link";
@@ -129,12 +130,51 @@ function Kits() {
   );
 }
 
+/** США: контентные блоки прежней американской главной — вода (девушка со стаканом) и кораллы Окинавы;
+ *  между акциями и хитами продаж. */
+function UsStory() {
+  return (
+    <>
+      <Editorial
+        title={{ lead: "You Are 90% Water.", accent: "Everything Else Depends On It." }}
+        image={{ src: `${asset("/images/you-are-90-water.png")}?v=4`, alt: "Woman drinking a glass of water", width: 1363, height: 1203 }}
+        badge="90% water"
+        body={
+          <>
+            <p>Most supplements skip the first step of your routine: the water you drink every day.</p>
+            <p>
+              You can take the best supplements, but if you’re dehydrated, your body doesn’t actually use them. That’s why
+              Coral Club starts with what matters first: the water you drink daily. Everything else builds on top of that.
+            </p>
+          </>
+        }
+      />
+      <Editorial
+        title={{ lead: "Minerals from the Japan islands", accent: "where people live to 100" }}
+        image={{ src: `${asset("/images/minerals-japan.png")}?v=3`, alt: "Sango fossil coral off the coast of Okinawa", width: 1324, height: 1324 }}
+        badge={
+          <>
+            <span aria-hidden="true">🇯🇵 </span>Okinawa, Japan
+          </>
+        }
+        body={
+          <p>
+            Off the coast of Okinawa, one of the planet’s five Blue Zones, lies Sango fossil coral, naturally rich in calcium,
+            magnesium and 70+ trace minerals.
+          </p>
+        }
+      />
+    </>
+  );
+}
+
 /** Акции, хиты и наборы — под каждым разделом. Акции — продукты из блока «Акции» главной сайта, рядом карточек, как наборы
  *  (баннеры акций — в каталоге, ?sale=all). */
 function Tail() {
   return (
     <>
       <SiteRow id="sale" load={loadRuSale} lead={L("Акции", "Promotions")} />
+      {US && <UsStory />}
       <SiteRow id="hits" load={loadRuHits} lead={L("Хиты", "Best")} accent={L("продаж", "sellers")} />
       <Kits />
     </>
