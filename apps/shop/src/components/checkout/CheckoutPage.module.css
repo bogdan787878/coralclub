@@ -279,6 +279,16 @@ details[open] > .sumHead svg {
   gap: var(--space-12);
 }
 
+/* две колонки поровну (город и штат в адресе США): ширина не зависит от содержимого */
+.rowEven {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+.rowEven > * {
+  min-width: 0;
+}
+
 .addLines {
   display: flex;
   flex-wrap: wrap;

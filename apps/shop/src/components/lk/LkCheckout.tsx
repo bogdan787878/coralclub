@@ -371,7 +371,7 @@ export function LkCheckout({
                         autoComplete="address-line1"
                       />
                       <FloatInput label="Apt, suite, unit (optional)" placeholder="Apt 4B" value={form.apartment} onChange={form.setApartment} autoComplete="address-line2" />
-                      <div className={styles.row}>
+                      <div className={styles.rowEven}>
                         <FloatInput {...field("city")} label="City" value={form.cityDraft} onChange={form.setCityDraft} autoComplete="address-level2" />
                         <div data-field="region">
                           <StateCombobox options={US_STATES} name="address-level1" value={form.region} onChange={form.setRegion} error={attempted && !form.region} hint={attempted && !form.region ? "Choose a state" : undefined} />
