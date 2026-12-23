@@ -21,6 +21,8 @@ export type EditorialProps = {
   tone?: Tone;
   /** Optional tag over the image (solid navy pill, bottom-left, slight tilt). */
   badge?: ReactNode;
+  /** Image as a rounded square (base radius) instead of the shape baked into the file. */
+  rounded?: boolean;
 };
 
 /**
@@ -33,12 +35,13 @@ export function Editorial({
   body,
   tone = "surface",
   badge,
+  rounded,
 }: EditorialProps) {
   return (
     <Section tone={tone} className={styles.section}>
       <Container className={styles.container}>
         <div className={styles.inner}>
-          <div className={styles.media}>
+          <div className={`${styles.media} ${rounded ? styles.rounded : ""}`}>
             {image.src ? (
               <Image
                 className={styles.mediaImg}

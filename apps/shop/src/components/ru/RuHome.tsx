@@ -130,14 +130,15 @@ function Kits() {
   );
 }
 
-/** США: контентные блоки прежней американской главной — вода (девушка со стаканом) и кораллы Окинавы;
+/** США: контентные блоки прежней американской главной — вода (девушка со стаканом) и кораллы Окинавы (оригиналы из Figma, скруглённый квадрат);
  *  между акциями и хитами продаж. */
 function UsStory() {
   return (
     <>
       <Editorial
         title={{ lead: "You Are 90% Water.", accent: "Everything Else Depends On It." }}
-        image={{ src: `${asset("/images/you-are-90-water.png")}?v=4`, alt: "Woman drinking a glass of water", width: 1363, height: 1203 }}
+        image={{ src: asset("/images/you-are-90-water-square.jpg"), alt: "Woman drinking a glass of water", width: 1024, height: 1024 }}
+        rounded
         badge="90% water"
         body={
           <>
@@ -151,7 +152,8 @@ function UsStory() {
       />
       <Editorial
         title={{ lead: "Minerals from the Japan islands", accent: "where people live to 100" }}
-        image={{ src: `${asset("/images/minerals-japan.png")}?v=3`, alt: "Sango fossil coral off the coast of Okinawa", width: 1324, height: 1324 }}
+        image={{ src: asset("/images/minerals-japan-square.jpg"), alt: "Sango fossil coral off the coast of Okinawa", width: 941, height: 941 }}
+        rounded
         badge={
           <>
             <span aria-hidden="true">🇯🇵 </span>Okinawa, Japan

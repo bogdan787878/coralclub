@@ -36,6 +36,16 @@
   height: auto; /* whole image, its own aspect — no crop */
 }
 
+/* rounded square: photo cropped to 1:1, corners like cards and hero; tag sits inside the corner */
+.rounded .mediaImg {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius-base);
+}
+.rounded .badge {
+  left: var(--space-16);
+}
+
 .placeholder {
   display: block;
   width: 100%;
